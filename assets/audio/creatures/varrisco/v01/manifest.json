@@ -1,0 +1,216 @@
+{
+  "species": "varrisco",
+  "asset": "rugido",
+  "version": "v01",
+  "stage": "som_sintetizado_exportado_revisao_artistica_pendente",
+  "descricao": "Rugido do Varrisco por síntese procedural fonte-filtro (sem amostras gravadas), alinhado ao clipe roar do GLB v11 e à janela do rugido do Hunter Lab.",
+  "files": [
+    {
+      "path": "assets/audio/creatures/varrisco/v01/varrisco-rugido-v01.wav",
+      "bytes": 268844,
+      "sha256": "28c3f96da8249dbab78f6a1c7c9d66497710dee9d790499465f767f1f9aec3be",
+      "git_blob_sha1": "c0107e3b55c24be7dfb6d2982a0155c1af7e49f5",
+      "formato": "WAV PCM 16 bits (pontilhamento TPDF)",
+      "uso": "mestre; toca em qualquer navegador",
+      "taxa_hz": 48000,
+      "canais": 1,
+      "amostras": 134400,
+      "duracao_s": 2.8,
+      "pico_dbfs": -1.01,
+      "pico_verdadeiro_dbtp": -1.0,
+      "loudness_integrada_lufs": -11.6,
+      "rms_dbfs": -13.0,
+      "dc_offset": -0.000869,
+      "amostras_saturadas": 0
+    },
+    {
+      "path": "assets/audio/creatures/varrisco/v01/varrisco-rugido-v01.ogg",
+      "bytes": 30782,
+      "sha256": "520f74f4e94f0beb7d215d5aaf011a555a0aa00d19a7b4aadd9cee35fbe35cfb",
+      "git_blob_sha1": "f727d2d0b45f1e35b2a024291648dbf6ab5dd3e8",
+      "formato": "Ogg Vorbis q6 (libvorbis, ffmpeg bitexact)",
+      "uso": "versão leve para Web Audio",
+      "taxa_hz": 48000,
+      "canais": 1,
+      "amostras_decodificadas": 134400,
+      "duracao_s": 2.8,
+      "correlacao_envelope_com_wav": 1.0
+    },
+    {
+      "path": "assets/audio/creatures/varrisco/v01/previews/varrisco-rugido-v01-espectrograma.png",
+      "bytes": 470802,
+      "sha256": "d3316d84d229ad5bf90c6b8426e7b738d2b05a96448ae3bebe539b9fc23ac80d",
+      "git_blob_sha1": "494c7374aca8b040dfca421719a62376657e62a7",
+      "formato": "PNG",
+      "uso": "prévia: forma de onda, espectrograma, RMS × mandíbula"
+    }
+  ],
+  "sincronia": {
+    "clipe": "roar",
+    "inicio_do_arquivo": "t = 0 do arquivo = início do clipe roar (tocar junto com o clipe, sem atraso)",
+    "glb_referencia": {
+      "path": "assets/models/creatures/varrisco/v11/varrisco-animated-v11-LOD0.glb",
+      "sha256": "16a1265690dbf532318a4e577f859df57541d7c51699d7e1dc50f8f6df2a1861",
+      "junta": "jaw",
+      "quadros_chave": 61,
+      "interpolacao": "LINEAR",
+      "duracao_clipe_s": 2.0,
+      "abertura_max_graus": 59.6,
+      "tabela_do_gerador_confere": true
+    },
+    "hunter_lab": {
+      "fonte": "labs/hunters/src/monstro-varrisco.js",
+      "raio_m": 9.0,
+      "atordoa_s": 1.0,
+      "dur_s": 2.0,
+      "ativo_s": [
+        0.6,
+        1.6
+      ],
+      "clipe_tocado": "roar",
+      "clipe_fonte": "labs/hunters/src/visual-monstro.js"
+    },
+    "eventos_s": {
+      "rosnado": [
+        0.0,
+        0.33
+      ],
+      "inspiracao": [
+        0.27,
+        0.545
+      ],
+      "explosao": 0.555,
+      "rugido_aberto": [
+        0.56,
+        1.55
+      ],
+      "fechamento": [
+        1.53,
+        1.7
+      ],
+      "chocalho": [
+        1.6,
+        2.15
+      ],
+      "expiracao": [
+        1.8,
+        2.35
+      ]
+    },
+    "medido": {
+      "inicio_explosao_s": 0.57,
+      "criterio_inicio": "primeira janela RMS de 20 ms após 0,45 s a até 10 dB do pico",
+      "mandibula_passa_28_graus_s": 0.585,
+      "pico_rms_s": 0.69,
+      "correlacao_rms_db_x_mandibula_0_4_a_1_9_s": 0.896,
+      "rms_janela_ativa_dbfs": -9.0,
+      "rms_antes_da_janela_dbfs": -21.4,
+      "secoes": {
+        "rosnado": {
+          "inicio_s": 0.0,
+          "fim_s": 0.33,
+          "rms_dbfs": -22.6
+        },
+        "inspiracao": {
+          "inicio_s": 0.3,
+          "fim_s": 0.545,
+          "rms_dbfs": -20.5
+        },
+        "explosao": {
+          "inicio_s": 0.556,
+          "fim_s": 0.7,
+          "rms_dbfs": -9.2
+        },
+        "rugido_aberto": {
+          "inicio_s": 0.7,
+          "fim_s": 1.5,
+          "rms_dbfs": -8.7
+        },
+        "fechamento": {
+          "inicio_s": 1.6,
+          "fim_s": 1.9,
+          "rms_dbfs": -16.7
+        },
+        "chocalho_expiracao": {
+          "inicio_s": 1.9,
+          "fim_s": 2.2,
+          "rms_dbfs": -21.5
+        },
+        "cauda": {
+          "inicio_s": 2.2,
+          "fim_s": 2.8,
+          "rms_dbfs": -46.3
+        }
+      }
+    }
+  },
+  "source": {
+    "gerador": {
+      "path": "assets/audio/creatures/varrisco/v01/source/gerar_rugido_v01.py",
+      "bytes": 18785,
+      "sha256": "ff737af69dc3dbfb451f05d2601b11ffb61b864cbef7acd093e9c2ebd9f6e46d",
+      "git_blob_sha1": "b5aa6bee7f4158871befda3a26e15ebbe6a37520"
+    },
+    "validador": {
+      "path": "assets/audio/creatures/varrisco/v01/source/validar_rugido_v01.py",
+      "bytes": 16891,
+      "sha256": "9a8b8aaaa316e9a77ce7659316312997c2cc0292bfcb7638233bd6e5bbb66c40",
+      "git_blob_sha1": "4cd44620d46c90757b3791d74f288b414812d47e"
+    },
+    "teste_navegador": {
+      "path": "assets/audio/creatures/varrisco/v01/source/validar_navegador.cjs",
+      "bytes": 1508,
+      "sha256": "7ca77f4cc7651523aa6ddf4881e9091d6a9f6bdf60b942466156c18cf464c0eb",
+      "git_blob_sha1": "6002507bb67b0cd87a92d86d113fc50527d200b1"
+    },
+    "semente": 20261203,
+    "dependencias": {
+      "python": "3.13.18",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+    },
+    "comando": "python assets/audio/creatures/varrisco/v01/source/gerar_rugido_v01.py && python assets/audio/creatures/varrisco/v01/source/validar_rugido_v01.py",
+    "variante_seca": "gerar_rugido_v01.py --seco gera varrisco-rugido-v01-seco.* sem reverberação (não publicada)"
+  },
+  "qa": {
+    "erros": [],
+    "navegador": {
+      "executado": true,
+      "navegador": "chromium 158.0.8127.36",
+      "resultados": [
+        {
+          "arquivo": "varrisco-rugido-v01.wav",
+          "ok": true,
+          "duracao_s": 2.8,
+          "taxa_hz": 48000,
+          "canais": 1,
+          "amostras": 134400,
+          "pico_dbfs": -1.0055396870819766,
+          "rms_dbfs": -12.966270736115286
+        },
+        {
+          "arquivo": "varrisco-rugido-v01.ogg",
+          "ok": true,
+          "duracao_s": 2.8,
+          "taxa_hz": 48000,
+          "canais": 1,
+          "amostras": 134400,
+          "pico_dbfs": -0.8117955442817898,
+          "rms_dbfs": -12.977402943066272
+        }
+      ]
+    },
+    "reproducao": {
+      "executado": true,
+      "wav_identico": true,
+      "ogg_identico": true
+    },
+    "escuta": "não verificada por quem gerou: avaliação feita por espectrograma, envelope e medições"
+  },
+  "status": {
+    "validacao_tecnica": "aprovada",
+    "aprovacao_artistica": "pendente",
+    "integracao": "não integrado ao Hunter Lab, à Alpha ou ao gameplay"
+  }
+}
