@@ -1,0 +1,242 @@
+{
+ "id": "raizauro",
+ "nome": "Raizauro",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/raizauro/raizauro-savanna-animated-v02-LOD0.glb",
+   "assets/models/creatures/raizauro/raizauro-savanna-animated-v02-LOD1.glb",
+   "assets/models/creatures/raizauro/raizauro-savanna-animated-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 199400,
+   "sha256": "499a75771a19bbb765983ca271c87b96eaf7064bcddc009b68215eb7201a264a"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.25,
+  "eixoVertical": "+Y",
+  "pes": [
+   "fore_L_fetlock",
+   "fore_R_fetlock",
+   "hind_L_fetlock",
+   "hind_R_fetlock"
+  ],
+  "asas": [],
+  "mandibula": "jaw"
+ },
+ "perfil": {
+  "massaKg": 825,
+  "massaEstimada": false,
+  "anatomia": "lagarto",
+  "pe": "garra",
+  "voz": "reptil_grave",
+  "taxa": 0.663,
+  "ganho": 0.875,
+  "justificativa": "825 kg rastejante (crawl/bask/root_pull); arrasto de corpo e sibilo grave"
+ },
+ "resumo": {
+  "id": "raizauro",
+  "nome": "Raizauro",
+  "origem": "build-real",
+  "clipes": 12,
+  "proprio": 2,
+  "compartilhado": 6,
+  "silencio": 4,
+  "marcadores": 21,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.7,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.589,
+     "som": "passo"
+    },
+    {
+     "t": 1.006,
+     "som": "passo"
+    },
+    {
+     "t": 1.441,
+     "som": "passo"
+    }
+   ]
+  },
+  "crawl": {
+   "dur": 2.5,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.771,
+     "som": "passo",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.636,
+     "som": "passo",
+     "ganho": 0.6
+    },
+    {
+     "t": 2.085,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "dig": {
+   "dur": 2.6,
+   "categoria": "cavar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.655,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.517,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.926,
+     "som": "cavar",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "root_pull": {
+   "dur": 2.8,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.942,
+     "som": "cavar"
+    },
+    {
+     "t": 1.633,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "chew": {
+   "dur": 2.3,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.385,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.152,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.342,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.918,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "bask": {
+   "dur": 4.2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "tail_sweep": {
+   "dur": 1.5,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.375,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.675,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "threat": {
+   "dur": 2.2,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.22,
+     "som": "voz_ameaca"
+    },
+    {
+     "t": 1.283,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "alert": {
+   "dur": 2.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "rest": {
+   "dur": 3.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2.5,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.25,
+     "som": "voz_morte"
+    },
+    {
+     "t": 2.483,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildhaven · Laboratório de áudio das criaturas</title>
+<style>
+  :root { --bg:#14171a; --painel:#1d2226; --linha:#2d343a; --texto:#e6e2d6; --fraco:#9aa3a8; --ouro:#e2c275; --ok:#7fcf8a; --erro:#e07a6a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--texto); font:14px/1.4 system-ui, "Segoe UI", sans-serif; display:grid; grid-template-columns: 340px 1fr; grid-template-rows: 1fr auto; height:100vh; }
+  aside { grid-row: 1 / 3; background:var(--painel); border-right:1px solid var(--linha); overflow:auto; padding:12px 14px; }
+  h1 { font-size:16px; margin:0 0 2px; color:var(--ouro); } h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--fraco); margin:16px 0 6px; }
+  label { display:block; margin:6px 0 2px; color:var(--fraco); font-size:12px; }
+  select, input[type=range], button { width:100%; } select, button { background:#262c31; color:var(--texto); border:1px solid var(--linha); border-radius:6px; padding:6px 8px; font:inherit; }
+  button { cursor:pointer; } button:hover, button:focus-visible { border-color:var(--ouro); outline:none; }
+  button[aria-pressed=true] { background:#3a3420; border-color:var(--ouro); }
+  .linha { display:flex; gap:6px; } .linha > * { flex:1; }
+  #vista { position:relative; min-height:0; } #vista canvas { display:block; width:100%; height:100%; }
+  #legenda { position:absolute; left:12px; top:10px; background:#000a; padding:6px 10px; border-radius:6px; font-size:13px; max-width:70%; }
+  #contato { position:absolute; right:12px; top:10px; font-weight:700; font-size:18px; padding:4px 10px; border-radius:6px; opacity:0; transition:opacity .4s; }
+  #rodape { background:var(--painel); border-top:1px solid var(--linha); padding:8px 12px; }
+  #linhaTempo { width:100%; height:92px; display:block; cursor:pointer; }
+  .info { font-size:12px; color:var(--fraco); } .info b { color:var(--texto); font-weight:600; }
+  #marcadores { font:12px ui-monospace, Consolas, monospace; max-height:180px; overflow:auto; margin:0; padding-left:18px; }
+  #marcadores li.tocou { color:var(--ouro); }
+  .stats { font:12px ui-monospace, Consolas, monospace; white-space:pre; color:var(--fraco); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"}}</script>
+</head>
+<body>
+<aside>
+  <h1>Áudio das criaturas</h1>
+  <div class="info">Laboratório independente. GLBs só lidos; sons e marcadores em manifestos externos.</div>
+
+  <h2>Criatura</h2>
+  <label for="especie">Animal</label><select id="especie"></select>
+  <label for="lod">Modelo (LOD)</label><select id="lod"></select>
+  <label for="clipe">Animação</label><select id="clipe"></select>
+  <div class="info" id="clipeInfo"></div>
+
+  <h2>Reprodução</h2>
+  <div class="linha"><button id="tocar">▶ Tocar com som</button><button id="pausar">⏸ Pausar</button></div>
+  <div class="linha" style="margin-top:6px"><button id="repetir" aria-pressed="true">🔁 Repetir clipe</button><button id="reiniciar">⏮ Do início</button></div>
+  <label for="velocidade">Velocidade <span id="velTxt">1,00×</span></label><input id="velocidade" type="range" min="0.25" max="2" step="0.05" value="1">
+  <label for="interromperCom">Interromper agora com</label>
+  <div class="linha"><select id="interromperCom"></select><button id="interromper" style="flex:0 0 96px">Interromper</button></div>
+
+  <h2>Golpe (depende do jogo)</h2>
+  <label for="acerto">Som de contato</label>
+  <select id="acerto"><option value="acerto">Acerto confirmado</option><option value="erro">Erro (só movimento)</option><option value="alternar">Alternar acerto/erro</option></select>
+  <h2>Mundo</h2>
+  <label for="solo">Solo</label>
+  <select id="solo"><option value="terra">Terra</option><option value="areia">Areia</option><option value="vegetacao">Vegetação</option><option value="agua">Água rasa</option></select>
+  <label for="volume">Volume</label><input id="volume" type="range" min="0" max="1.5" step="0.05" value="1">
+  <div class="linha" style="margin-top:6px"><button id="mudo" aria-pressed="false">🔇 Mudo</button><button id="gravar">⏺ Gravar demo</button></div>
+
+  <h2>Várias criaturas</h2>
+  <label for="qtd">Quantidade na manada <span id="qtdTxt">8</span></label><input id="qtd" type="range" min="2" max="16" step="1" value="8">
+  <div class="linha"><button id="manada">Manada</button><button id="aproximar">Câmera vai e volta</button></div>
+  <div class="linha" style="margin-top:6px"><button id="descarregar">Descarregar tudo</button></div>
+
+  <h2>Identidade sonora</h2>
+  <div class="info" id="perfil"></div>
+  <h2>Marcadores do clipe</h2>
+  <ol id="marcadores"></ol>
+  <h2>Motor</h2>
+  <div class="stats" id="stats" aria-live="off"></div>
+</aside>
+<main id="vista"><div id="legenda" role="status"></div><div id="contato" aria-live="polite"></div></main>
+<footer id="rodape"><canvas id="linhaTempo" aria-label="Linha do tempo do clipe com marcadores; clique para posicionar"></canvas></footer>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+{
+ "id": "carniroca",
+ "nome": "Carniroca",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/carniroca/carniroca-optimized-v02-LOD0.glb",
+   "assets/models/creatures/carniroca/carniroca-optimized-v02-LOD1.glb",
+   "assets/models/creatures/carniroca/carniroca-optimized-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 568820,
+   "sha256": "bb074a3822150a9a8e817aa46b0deb40fa9c3f9f407049eb36175f907a45a278"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 0.945,
+  "eixoVertical": "+Y",
+  "pes": [
+   "Foot_L",
+   "Foot_R"
+  ],
+  "asas": [
+   "Wingtip_L",
+   "Wingtip_R"
+  ],
+  "mandibula": "Jaw"
+ },
+ "perfil": {
+  "massaKg": 6,
+  "massaEstimada": false,
+  "anatomia": "ave",
+  "pe": "ave",
+  "voz": "ave_grande",
+  "taxa": 1.506,
+  "ganho": 0.49,
+  "justificativa": "necrófago alado 6 kg; asas largas, chiado rouco em threaten/call"
+ },
+ "resumo": {
+  "id": "carniroca",
+  "nome": "Carniroca",
+  "origem": "build-real",
+  "clipes": 25,
+  "proprio": 4,
+  "compartilhado": 16,
+  "silencio": 5,
+  "marcadores": 38,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "breathing": {
+   "dur": 3.2,
+   "categoria": "respiracao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.16,
+     "som": "respiracao",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "walk": {
+   "dur": 1.4,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.611,
+     "som": "passo"
+    },
+    {
+     "t": 1.263,
+     "som": "passo"
+    }
+   ]
+  },
+  "hop": {
+   "dur": 0.8,
+   "categoria": "salto",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.331,
+     "som": "asa"
+    },
+    {
+     "t": 0.356,
+     "som": "passo"
+    }
+   ]
+  },
+  "takeoff": {
+   "dur": 1.6,
+   "categoria": "salto",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.52,
+     "som": "asa"
+    },
+    {
+     "t": 0.9,
+     "som": "sopro",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "fly": {
+   "dur": 1.45,
+   "categoria": "voo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.369,
+     "som": "asa"
+    },
+    {
+     "t": 1.091,
+     "som": "asa"
+    }
+   ]
+  },
+  "glide": {
+   "dur": 2.7,
+   "categoria": "voo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.004,
+     "som": "asa"
+    }
+   ]
+  },
+  "flap_hard": {
+   "dur": 0.72,
+   "categoria": "voo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.123,
+     "som": "asa"
+    },
+    {
+     "t": 0.361,
+     "som": "asa"
+    },
+    {
+     "t": 0.599,
+     "som": "asa"
+    }
+   ]
+  },
+  "bank_left": {
+   "dur": 2.1,
+   "categoria": "voo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.25,
+     "som": "asa"
+    },
+    {
+     "t": 1.865,
+     "som": "asa"
+    }
+   ]
+  },
+  "bank_right": {
+   "dur": 2.1,
+   "categoria": "voo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.25,
+     "som": "asa"
+    },
+    {
+     "t": 1.865,
+     "som": "asa"
+    }
+   ]
+  },
+  "land": {
+   "dur": 1.7,
+   "categoria": "salto",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.582,
+     "som": "asa"
+    },
+    {
+     "t": 1.492,
+     "som": "passo"
+    },
+    {
+     "t": 1.676,
+     "som": "asa"
+    }
+   ]
+  },
+  "wing_fold": {
+   "dur": 1.5,
+   "categoria": "corpo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.183,
+     "som": "penas",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "perch": {
+   "dur": 2.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "scan": {
+   "dur": 2.7,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "approach_carcass": {
+   "dur": 1.8,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.763,
+     "som": "passo",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.654,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "peck_carrion": {
+   "dur": 1.55,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.433,
+     "som": "bicada"
+    },
+    {
+     "t": 0.95,
+     "som": "bicada"
+    },
+    {
+     "t": 1.467,
+     "som": "bicada"
+    }
+   ]
+  },
+  "tear_meat": {
+   "dur": 1.9,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.531,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.164,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.797,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "swallow": {
+   "dur": 1.1,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.186,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.553,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.919,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "threaten": {
+   "dur": 1.3,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.069,
+     "som": "voz_ameaca"
+    }
+   ]
+  },
+  "call": {
+   "dur": 1.7,
+   "categoria": "chamado",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.281,
+     "som": "voz_chamado"
+    }
+   ]
+  },
+  "preen": {
+   "dur": 2.9,
+   "categoria": "corpo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 2.267,
+     "som": "penas",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "rest": {
+   "dur": 2.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "sleep": {
+   "dur": 3.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "hurt": {
+   "dur": 0.85,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.085,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "death": {
+   "dur": 2.8,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.28,
+     "som": "voz_morte"
+    },
+    {
+     "t": 2.183,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

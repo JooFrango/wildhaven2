@@ -1,0 +1,220 @@
+{
+ "id": "turvagal",
+ "nome": "Turvagal",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/turvagal/turvagal-savanna-animated-v03-LOD0.glb",
+   "assets/models/creatures/turvagal/turvagal-savanna-animated-v03-LOD1.glb",
+   "assets/models/creatures/turvagal/turvagal-savanna-animated-v03-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 835972,
+   "sha256": "2ddd469b8b0ee9f5a2492d1a3f82923c57e280611e3844fa1c680e62c8fd96f3"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.41,
+  "eixoVertical": "+Y",
+  "pes": [
+   "fore_L_fetlock",
+   "fore_R_fetlock",
+   "hind_L_fetlock",
+   "hind_R_fetlock"
+  ],
+  "asas": [],
+  "mandibula": "jaw"
+ },
+ "perfil": {
+  "massaKg": 320,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "casco",
+  "voz": "hipopotamo",
+  "taxa": 0.776,
+  "ganho": 0.801,
+  "justificativa": "260-380 kg anfíbio (wade/swim); água e grunhido ressonante"
+ },
+ "resumo": {
+  "id": "turvagal",
+  "nome": "Turvagal",
+  "origem": "build-real",
+  "clipes": 11,
+  "proprio": 2,
+  "compartilhado": 7,
+  "silencio": 2,
+  "marcadores": 20,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3.2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.55,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.464,
+     "som": "passo"
+    },
+    {
+     "t": 1.088,
+     "som": "passo"
+    },
+    {
+     "t": 1.285,
+     "som": "passo"
+    }
+   ]
+  },
+  "trot": {
+   "dur": 1.05,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.367,
+     "som": "passo"
+    },
+    {
+     "t": 0.489,
+     "som": "passo"
+    },
+    {
+     "t": 0.9,
+     "som": "passo"
+    }
+   ]
+  },
+  "graze": {
+   "dur": 3.6,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.6,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.8,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.101,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "drink": {
+   "dur": 3.5,
+   "categoria": "beber",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.327,
+     "som": "beber"
+    }
+   ]
+  },
+  "wade": {
+   "dur": 2.1,
+   "categoria": "agua_passos",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.601,
+     "som": "passo_agua"
+    },
+    {
+     "t": 1.493,
+     "som": "passo_agua"
+    },
+    {
+     "t": 1.729,
+     "som": "passo_agua"
+    }
+   ]
+  },
+  "swim": {
+   "dur": 1.6,
+   "categoria": "agua_nado",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.79,
+     "som": "nado"
+    }
+   ]
+  },
+  "emerge": {
+   "dur": 2.4,
+   "categoria": "areia_mergulho",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.48,
+     "som": "areia_mergulho"
+    }
+   ]
+  },
+  "threat": {
+   "dur": 1.8,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.18,
+     "som": "voz_ameaca"
+    },
+    {
+     "t": 1.051,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "rest": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2.6,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.26,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.82,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

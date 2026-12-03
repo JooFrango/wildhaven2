@@ -1,0 +1,203 @@
+{
+ "id": "velsari",
+ "nome": "Velsari",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/velsari/velsari-savanna-optimized-v02-LOD0.glb",
+   "assets/models/creatures/velsari/velsari-savanna-optimized-v02-LOD1.glb",
+   "assets/models/creatures/velsari/velsari-savanna-optimized-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 1135904,
+   "sha256": "f073b93fc3927eb0e26691d198d868749e3238b8355887d6b37f13122479e87a"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.325,
+  "eixoVertical": "+Y",
+  "pes": [
+   "Velsari_FrontLeft_Ankle",
+   "Velsari_FrontRight_Ankle",
+   "Velsari_BackLeft_Ankle",
+   "Velsari_BackRight_Ankle"
+  ],
+  "asas": [],
+  "mandibula": "Velsari_Jaw"
+ },
+ "perfil": {
+  "massaKg": 22,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "casco",
+  "voz": "cervideo",
+  "taxa": 1.213,
+  "ganho": 0.592,
+  "justificativa": "22 kg saltador (leap/call); casco leve, chamado agudo"
+ },
+ "resumo": {
+  "id": "velsari",
+  "nome": "Velsari",
+  "origem": "build-real",
+  "clipes": 10,
+  "proprio": 2,
+  "compartilhado": 5,
+  "silencio": 3,
+  "marcadores": 18,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 2.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.45,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.187,
+     "som": "passo"
+    },
+    {
+     "t": 0.489,
+     "som": "passo"
+    },
+    {
+     "t": 0.635,
+     "som": "passo"
+    },
+    {
+     "t": 0.847,
+     "som": "passo"
+    },
+    {
+     "t": 1.149,
+     "som": "passo"
+    },
+    {
+     "t": 1.295,
+     "som": "passo"
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.68,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.231,
+     "som": "passo"
+    },
+    {
+     "t": 0.529,
+     "som": "passo"
+    }
+   ]
+  },
+  "leap": {
+   "dur": 1.07,
+   "categoria": "salto",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.017,
+     "som": "sopro",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.965,
+     "som": "passo"
+    }
+   ]
+  },
+  "graze": {
+   "dur": 2.65,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.857,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.428,
+     "som": "mastigar"
+    },
+    {
+     "t": 2,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 1.9,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "call": {
+   "dur": 1.5,
+   "categoria": "chamado",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.493,
+     "som": "voz_chamado"
+    }
+   ]
+  },
+  "flee": {
+   "dur": 0.65,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.231,
+     "som": "passo"
+    },
+    {
+     "t": 0.529,
+     "som": "passo"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 1.6,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 1.45,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.725,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.433,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

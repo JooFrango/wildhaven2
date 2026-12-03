@@ -1,0 +1,239 @@
+{
+ "id": "folhisco",
+ "nome": "Folhisco",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/folhisco/folhisco-optimized-v02-LOD0.glb",
+   "assets/models/creatures/folhisco/folhisco-optimized-v02-LOD1.glb",
+   "assets/models/creatures/folhisco/folhisco-optimized-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 462504,
+   "sha256": "0ef862fbb4c24937850861e5878339e25a0fa45b2858e581d8b445167a126933"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 0.264,
+  "eixoVertical": "+Y",
+  "pes": [
+   "Shank_L",
+   "Shank_R"
+  ],
+  "asas": [
+   "Wing_L",
+   "Wing_R"
+  ],
+  "mandibula": "LowerBeak"
+ },
+ "perfil": {
+  "massaKg": 2.5,
+  "massaEstimada": false,
+  "anatomia": "ave",
+  "pe": "ave",
+  "voz": "ave_pequena",
+  "taxa": 1.743,
+  "ganho": 0.422,
+  "justificativa": "ave terrestre 2-3 kg em bando; denuncia-se por farfalhar e alarm_call curto"
+ },
+ "resumo": {
+  "id": "folhisco",
+  "nome": "Folhisco",
+  "origem": "build-real",
+  "clipes": 15,
+  "proprio": 3,
+  "compartilhado": 7,
+  "silencio": 5,
+  "marcadores": 16,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.318,
+     "som": "passo"
+    },
+    {
+     "t": 0.818,
+     "som": "passo"
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.6,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.191,
+     "som": "passo"
+    },
+    {
+     "t": 0.491,
+     "som": "passo"
+    }
+   ]
+  },
+  "peck": {
+   "dur": 1.25,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.268,
+     "som": "bicada"
+    },
+    {
+     "t": 0.3,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.733,
+     "som": "bicada"
+    }
+   ]
+  },
+  "scratch": {
+   "dur": 1.6,
+   "categoria": "cavar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.622,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.153,
+     "som": "cavar",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "scan_head": {
+   "dur": 2.8,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "alert": {
+   "dur": 1.6,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "alarm_call": {
+   "dur": 1.9,
+   "categoria": "chamado",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.123,
+     "som": "voz_chamado"
+    }
+   ]
+  },
+  "jump_flap": {
+   "dur": 1.2,
+   "categoria": "voo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.863,
+     "som": "asa"
+    }
+   ]
+  },
+  "hide": {
+   "dur": 2.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "hurt": {
+   "dur": 0.8,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.08,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "death": {
+   "dur": 2.4,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.24,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.717,
+     "som": "queda"
+    }
+   ]
+  },
+  "drink": {
+   "dur": 1.6,
+   "categoria": "beber",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.286,
+     "som": "beber"
+    }
+   ]
+  },
+  "preen": {
+   "dur": 2.2,
+   "categoria": "corpo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.017,
+     "som": "penas",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "sleep": {
+   "dur": 3.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  }
+ }
+}

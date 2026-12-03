@@ -1,0 +1,219 @@
+{
+ "id": "arumbar",
+ "nome": "Arumbar",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/arumbar/arumbar-savanna-optimized-v04-LOD0.glb",
+   "assets/models/creatures/arumbar/arumbar-savanna-optimized-v04-LOD1.glb",
+   "assets/models/creatures/arumbar/arumbar-savanna-optimized-v04-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 3520032,
+   "sha256": "e003c0fb3b95d010c49b22a50259461bbba32b51174ce464131e3c44a9dcadfd"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 3.45,
+  "eixoVertical": "+Y",
+  "pes": [
+   "Arumbar_FrontLeft_Ankle",
+   "Arumbar_FrontRight_Ankle",
+   "Arumbar_BackLeft_Ankle",
+   "Arumbar_BackRight_Ankle"
+  ],
+  "asas": [],
+  "mandibula": "Arumbar_Jaw"
+ },
+ "perfil": {
+  "massaKg": 3500,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "casco",
+  "voz": "bovino_grave",
+  "taxa": 0.521,
+  "ganho": 0.988,
+  "justificativa": "3,5 t blindado tipo bisão; passada lenta e muito pesada"
+ },
+ "resumo": {
+  "id": "arumbar",
+  "nome": "Arumbar",
+  "origem": "build-real",
+  "clipes": 8,
+  "proprio": 1,
+  "compartilhado": 5,
+  "silencio": 2,
+  "marcadores": 25,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 2.45,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.75,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.349,
+     "som": "passo"
+    },
+    {
+     "t": 1.198,
+     "som": "passo"
+    },
+    {
+     "t": 1.381,
+     "som": "passo"
+    },
+    {
+     "t": 1.718,
+     "som": "passo"
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.85,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.302,
+     "som": "passo"
+    },
+    {
+     "t": 0.372,
+     "som": "passo"
+    },
+    {
+     "t": 0.718,
+     "som": "passo"
+    },
+    {
+     "t": 0.798,
+     "som": "passo"
+    }
+   ]
+  },
+  "graze": {
+   "dur": 3.1,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.285,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.393,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.464,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.82,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.216,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.809,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.365,
+     "som": "mastigar"
+    },
+    {
+     "t": 3.011,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "drink": {
+   "dur": 3,
+   "categoria": "beber",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.529,
+     "som": "beber"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "charge": {
+   "dur": 0.85,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.302,
+     "som": "passo"
+    },
+    {
+     "t": 0.367,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.372,
+     "som": "passo"
+    },
+    {
+     "t": 0.583,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    },
+    {
+     "t": 0.718,
+     "som": "passo"
+    },
+    {
+     "t": 0.798,
+     "som": "passo"
+    }
+   ]
+  },
+  "death": {
+   "dur": 1.65,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.67,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.633,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

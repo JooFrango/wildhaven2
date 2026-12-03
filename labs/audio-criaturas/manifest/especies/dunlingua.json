@@ -1,0 +1,322 @@
+{
+ "id": "dunlingua",
+ "nome": "Dunlíngua",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/dunlingua/dunlingua-optimized-v03-LOD0.glb",
+   "assets/models/creatures/dunlingua/dunlingua-optimized-v03-LOD1.glb",
+   "assets/models/creatures/dunlingua/dunlingua-optimized-v03-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 1471876,
+   "sha256": "cc893d55f56a57456e48d66f415c29d30711305794fe9ebfe66a0862f6085e1c"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.09,
+  "eixoVertical": "+Y",
+  "pes": [
+   "Dunlingua_ForeL_foot",
+   "Dunlingua_ForeR_foot",
+   "Dunlingua_HindL_foot",
+   "Dunlingua_HindR_foot"
+  ],
+  "asas": [],
+  "mandibula": "Dunlingua_Jaw"
+ },
+ "perfil": {
+  "massaKg": 100,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "garra",
+  "voz": "fungador",
+  "taxa": 0.942,
+  "ganho": 0.71,
+  "justificativa": "insetívoro de língua 100 kg; garras escavadoras, fungadas"
+ },
+ "resumo": {
+  "id": "dunlingua",
+  "nome": "Dunlíngua",
+  "origem": "build-real",
+  "clipes": 16,
+  "proprio": 3,
+  "compartilhado": 7,
+  "silencio": 6,
+  "marcadores": 33,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.25,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.115,
+     "som": "passo"
+    },
+    {
+     "t": 0.531,
+     "som": "passo"
+    },
+    {
+     "t": 0.948,
+     "som": "passo"
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.75,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.013,
+     "som": "passo"
+    },
+    {
+     "t": 0.205,
+     "som": "passo"
+    },
+    {
+     "t": 0.397,
+     "som": "passo"
+    },
+    {
+     "t": 0.591,
+     "som": "passo"
+    }
+   ]
+  },
+  "scent": {
+   "dur": 2.3,
+   "categoria": "farejar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.46,
+     "som": "farejar"
+    },
+    {
+     "t": 1.265,
+     "som": "farejar"
+    },
+    {
+     "t": 1.466,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "inspect": {
+   "dur": 2.3,
+   "categoria": "farejar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.46,
+     "som": "farejar"
+    },
+    {
+     "t": 1.265,
+     "som": "farejar"
+    },
+    {
+     "t": 1.466,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "dig": {
+   "dur": 2.3,
+   "categoria": "cavar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.314,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 0.626,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 0.931,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.236,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.466,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.54,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.861,
+     "som": "cavar",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "feed": {
+   "dur": 1.6,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.333,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.832,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.333,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.377,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "tongue_out": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "tongue_in": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "sun_bask": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "alert": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "defend": {
+   "dur": 2.3,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.23,
+     "som": "voz_ameaca",
+     "ganho": 0.7
+    },
+    {
+     "t": 1.466,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "flee": {
+   "dur": 0.75,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.013,
+     "som": "passo"
+    },
+    {
+     "t": 0.205,
+     "som": "passo"
+    },
+    {
+     "t": 0.397,
+     "som": "passo"
+    },
+    {
+     "t": 0.591,
+     "som": "passo"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "hurt": {
+   "dur": 2.3,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.23,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "death": {
+   "dur": 1.45,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.675,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.383,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

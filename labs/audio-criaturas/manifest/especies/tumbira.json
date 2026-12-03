@@ -1,0 +1,440 @@
+{
+ "id": "tumbira",
+ "nome": "tumbira",
+ "origem": "laboratorio",
+ "modelo": {
+  "lods": [
+   "labs/ia-criaturas/animacoes/v4/tumbira/v02/tumbira-v02-skinned-animated-LOD0-anim-v4.glb"
+  ],
+  "lod0": {
+   "bytes": 971804,
+   "sha256": "aa176b06f72529aa4b9b9ec4f36c956d262664c1952a5ca0c00dcedbd8076d64"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 0.557,
+  "eixoVertical": "+Z",
+  "pes": [
+   "tumbira_back_L_foot",
+   "tumbira_back_R_foot"
+  ],
+  "asas": [],
+  "mandibula": "tumbira_jaw"
+ },
+ "perfil": {
+  "massaKg": 7,
+  "massaEstimada": true,
+  "anatomia": "quadrupede",
+  "pe": "pata",
+  "voz": "suino",
+  "taxa": 1.468,
+  "ganho": 0.502,
+  "justificativa": "quadrúpede do laboratório v4, sem ficha; massa estimada pelo modelo"
+ },
+ "resumo": {
+  "id": "tumbira",
+  "nome": "tumbira",
+  "origem": "laboratorio",
+  "clipes": 32,
+  "proprio": 8,
+  "compartilhado": 10,
+  "silencio": 14,
+  "marcadores": 33,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 1.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.403,
+     "som": "passo"
+    },
+    {
+     "t": 0.903,
+     "som": "passo"
+    }
+   ]
+  },
+  "flee": {
+   "dur": 0.62,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.248,
+     "som": "passo"
+    },
+    {
+     "t": 0.559,
+     "som": "passo"
+    }
+   ]
+  },
+  "turn_left": {
+   "dur": 1.5,
+   "categoria": "locomocao",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "giro no lugar sem pé erguido: silêncio"
+  },
+  "turn_right": {
+   "dur": 1.5,
+   "categoria": "locomocao",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "giro no lugar sem pé erguido: silêncio"
+  },
+  "alert": {
+   "dur": 1.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "forage": {
+   "dur": 2,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.67,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.364,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "feed": {
+   "dur": 1.5,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.209,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.503,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.699,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.222,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "drink": {
+   "dur": 2,
+   "categoria": "beber",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.517,
+     "som": "beber"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "sleep": {
+   "dur": 2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "hurt": {
+   "dur": 1.5,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.15,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "death": {
+   "dur": 2.7,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.27,
+     "som": "voz_morte"
+    },
+    {
+     "t": 2.317,
+     "som": "queda"
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.62,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.248,
+     "som": "passo"
+    },
+    {
+     "t": 0.559,
+     "som": "passo"
+    }
+   ]
+  },
+  "hop": {
+   "dur": 1,
+   "categoria": "salto",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.889,
+     "som": "passo"
+    }
+   ]
+  },
+  "browse": {
+   "dur": 2,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.235,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.624,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.931,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.235,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.624,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.931,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "tail_balance": {
+   "dur": 1.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "call": {
+   "dur": 1.5,
+   "categoria": "chamado",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.375,
+     "som": "voz_chamado"
+    }
+   ]
+  },
+  "look_around": {
+   "dur": 1.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "defensive_idle_v4": {
+   "dur": 2.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "dodge_left_v4": {
+   "dur": 1,
+   "categoria": "locomocao",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "pernas sem elevação neste clipe: sem passada (revisar animação)"
+  },
+  "dodge_right_v4": {
+   "dur": 1,
+   "categoria": "locomocao",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "pernas sem elevação neste clipe: sem passada (revisar animação)"
+  },
+  "backstep_v4": {
+   "dur": 1,
+   "categoria": "locomocao",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "pernas sem elevação neste clipe: sem passada (revisar animação)"
+  },
+  "tail_defense_v4": {
+   "dur": 1,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.367,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.683,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "hit_front_v4": {
+   "dur": 1,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.1,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "hit_left_v4": {
+   "dur": 1,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.1,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "hit_right_v4": {
+   "dur": 1,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.1,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "stagger_v4": {
+   "dur": 1.1,
+   "categoria": "dor_passos",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.11,
+     "som": "voz_dor",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "limp_walk_v4": {
+   "dur": 1.4,
+   "categoria": "locomocao",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "pernas sem elevação neste clipe: sem passada (revisar animação)"
+  },
+  "injured_idle_v4": {
+   "dur": 2.8,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "social_sniff_v4": {
+   "dur": 1.8,
+   "categoria": "farejar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.36,
+     "som": "farejar"
+    },
+    {
+     "t": 0.99,
+     "som": "farejar"
+    }
+   ]
+  },
+  "social_greet_v4": {
+   "dur": 1.7,
+   "categoria": "chamado",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.17,
+     "som": "voz_chamado"
+    }
+   ]
+  }
+ }
+}

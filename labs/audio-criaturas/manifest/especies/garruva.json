@@ -1,0 +1,287 @@
+{
+ "id": "garruva",
+ "nome": "Garruva",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/garruva/garruva-savanna-animated-v02-LOD0.glb",
+   "assets/models/creatures/garruva/garruva-savanna-animated-v02-LOD1.glb",
+   "assets/models/creatures/garruva/garruva-savanna-animated-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 209172,
+   "sha256": "927c38b8b723ff68394746bb0e6acaeda956f2b0b8d799ddce514dd54655689e"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.4,
+  "eixoVertical": "+Y",
+  "pes": [
+   "fore_L_fetlock",
+   "fore_R_fetlock",
+   "hind_L_fetlock",
+   "hind_R_fetlock"
+  ],
+  "asas": [],
+  "mandibula": "jaw"
+ },
+ "perfil": {
+  "massaKg": 350,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "pata",
+  "voz": "carnivoro",
+  "taxa": 0.765,
+  "ganho": 0.808,
+  "justificativa": "predador/necrófago 350 kg (jaw_snap, carcass_feed); rosnado grave"
+ },
+ "resumo": {
+  "id": "garruva",
+  "nome": "Garruva",
+  "origem": "build-real",
+  "clipes": 13,
+  "proprio": 2,
+  "compartilhado": 8,
+  "silencio": 3,
+  "marcadores": 30,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.7,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.564,
+     "som": "passo"
+    },
+    {
+     "t": 0.981,
+     "som": "passo"
+    },
+    {
+     "t": 1.453,
+     "som": "passo"
+    }
+   ]
+  },
+  "prowl": {
+   "dur": 1.9,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.612,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.134,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.617,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.95,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.388,
+     "som": "passo"
+    },
+    {
+     "t": 0.456,
+     "som": "passo"
+    },
+    {
+     "t": 0.846,
+     "som": "passo"
+    }
+   ]
+  },
+  "sniff": {
+   "dur": 2.3,
+   "categoria": "farejar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.46,
+     "som": "farejar"
+    },
+    {
+     "t": 1.265,
+     "som": "farejar"
+    },
+    {
+     "t": 1.342,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "carcass_feed": {
+   "dur": 3.1,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.518,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.552,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.808,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.585,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "tear_flesh": {
+   "dur": 2.1,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.437,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.962,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.225,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.487,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.012,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "jaw_snap": {
+   "dur": 0.9,
+   "categoria": "ataque_mordida",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.683,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.883,
+     "som": "estalo"
+    },
+    {
+     "t": 0.883,
+     "som": "impacto",
+     "tipo": "mordida",
+     "contato": true
+    }
+   ]
+  },
+  "threat": {
+   "dur": 2.2,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.22,
+     "som": "voz_ameaca"
+    },
+    {
+     "t": 1.283,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "tail_sweep": {
+   "dur": 1.5,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.375,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.675,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "rest": {
+   "dur": 3.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2.5,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.25,
+     "som": "voz_morte"
+    },
+    {
+     "t": 2.483,
+     "som": "queda"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 2.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  }
+ }
+}

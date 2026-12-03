@@ -1,0 +1,203 @@
+{
+ "id": "frutavil",
+ "nome": "Frutavil",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/frutavil/frutavil-savanna-animated-v01-LOD0.glb",
+   "assets/models/creatures/frutavil/frutavil-savanna-animated-v01-LOD1.glb",
+   "assets/models/creatures/frutavil/frutavil-savanna-animated-v01-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 248540,
+   "sha256": "91f8c8d150ea70db4d3428052b0ef0b5237494c589d86054384d268ab75f432e"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.09,
+  "eixoVertical": "+Y",
+  "pes": [
+   "leg0_foot",
+   "leg1_foot"
+  ],
+  "asas": [
+   "wing_right",
+   "wing_left"
+  ],
+  "mandibula": null
+ },
+ "perfil": {
+  "massaKg": 3,
+  "massaEstimada": false,
+  "anatomia": "ave",
+  "pe": "ave",
+  "voz": "ave_pequena",
+  "taxa": 1.69,
+  "ganho": 0.436,
+  "justificativa": "ave frugívora 3 kg; voo curto e piados"
+ },
+ "resumo": {
+  "id": "frutavil",
+  "nome": "Frutavil",
+  "origem": "build-real",
+  "clipes": 11,
+  "proprio": 1,
+  "compartilhado": 6,
+  "silencio": 4,
+  "marcadores": 16,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.2,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.327,
+     "som": "passo"
+    },
+    {
+     "t": 0.392,
+     "som": "passo"
+    },
+    {
+     "t": 0.933,
+     "som": "passo"
+    },
+    {
+     "t": 1.038,
+     "som": "passo"
+    }
+   ]
+  },
+  "hop": {
+   "dur": 1,
+   "categoria": "salto",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.209,
+     "som": "asa"
+    },
+    {
+     "t": 0.225,
+     "som": "passo"
+    },
+    {
+     "t": 0.707,
+     "som": "asa"
+    },
+    {
+     "t": 0.726,
+     "som": "passo"
+    }
+   ]
+  },
+  "perch": {
+   "dur": 2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "peck": {
+   "dur": 1.15,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.575,
+     "som": "bicada"
+    }
+   ]
+  },
+  "eat_fruit": {
+   "dur": 2.4,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.2,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "wing_flap": {
+   "dur": 0.78,
+   "categoria": "voo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.197,
+     "som": "asa"
+    },
+    {
+     "t": 0.583,
+     "som": "asa"
+    }
+   ]
+  },
+  "short_flight": {
+   "dur": 1.1,
+   "categoria": "voo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.278,
+     "som": "asa"
+    },
+    {
+     "t": 0.822,
+     "som": "asa"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 1.8,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "rest": {
+   "dur": 3.2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.2,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.4,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}
