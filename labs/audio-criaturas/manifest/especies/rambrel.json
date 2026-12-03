@@ -1,0 +1,225 @@
+{
+ "id": "rambrel",
+ "nome": "Rambrél",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/rambrel/rambrel-savanna-animated-v03-LOD0.glb",
+   "assets/models/creatures/rambrel/rambrel-savanna-animated-v03-LOD1.glb",
+   "assets/models/creatures/rambrel/rambrel-savanna-animated-v03-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 842548,
+   "sha256": "577eb16f0c28e66a18b05bfcefcd1044b5ae036a5e047af857e032615905ce4c"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 2.89,
+  "eixoVertical": "+Y",
+  "pes": [
+   "fore_L_fetlock",
+   "fore_R_fetlock",
+   "hind_L_fetlock",
+   "hind_R_fetlock"
+  ],
+  "asas": [],
+  "mandibula": "jaw"
+ },
+ "perfil": {
+  "massaKg": 250,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "casco",
+  "voz": "caprino",
+  "taxa": 0.809,
+  "ganho": 0.782,
+  "justificativa": "200-300 kg, cabeçada (headbutt); casco médio, balido"
+ },
+ "resumo": {
+  "id": "rambrel",
+  "nome": "Rambrél",
+  "origem": "build-real",
+  "clipes": 11,
+  "proprio": 2,
+  "compartilhado": 6,
+  "silencio": 3,
+  "marcadores": 20,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3.2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.55,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.713,
+     "som": "passo"
+    },
+    {
+     "t": 1.356,
+     "som": "passo"
+    }
+   ]
+  },
+  "trot": {
+   "dur": 1.05,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.467,
+     "som": "passo"
+    },
+    {
+     "t": 0.934,
+     "som": "passo"
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.75,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.33,
+     "som": "passo"
+    },
+    {
+     "t": 0.674,
+     "som": "passo"
+    }
+   ]
+  },
+  "browse": {
+   "dur": 4.2,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.701,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.1,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.452,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3.499,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "chew": {
+   "dur": 2.2,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.367,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.1,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.284,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.833,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 2.2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "headbutt": {
+   "dur": 1.25,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.967,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1.233,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "defend": {
+   "dur": 1.8,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.18,
+     "som": "voz_ameaca",
+     "ganho": 0.7
+    },
+    {
+     "t": 1.051,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "rest": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2.6,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.26,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.82,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,465 @@
+{
+ "id": "torvalho",
+ "nome": "Torvalho",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/torvalho/torvalho-optimized-v02-LOD0.glb",
+   "assets/models/creatures/torvalho/torvalho-optimized-v02-LOD1.glb",
+   "assets/models/creatures/torvalho/torvalho-optimized-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 929440,
+   "sha256": "ec3661ea6877fc477e04cebc66841ed7ce7ed14876016c8fffff3e7a8ae565e5"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.645,
+  "eixoVertical": "+Y",
+  "pes": [
+   "ForeHoof_L",
+   "ForeHoof_R",
+   "HindHoof_L",
+   "HindHoof_R"
+  ],
+  "asas": [],
+  "mandibula": "Jaw"
+ },
+ "perfil": {
+  "massaKg": 650,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "casco",
+  "voz": "bovino",
+  "taxa": 0.69,
+  "ganho": 0.856,
+  "justificativa": "manada defensiva 480-820 kg; passada pesada e espaçada, alarm_bellow"
+ },
+ "resumo": {
+  "id": "torvalho",
+  "nome": "Torvalho",
+  "origem": "build-real",
+  "clipes": 27,
+  "proprio": 3,
+  "compartilhado": 16,
+  "silencio": 8,
+  "marcadores": 46,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "walk": {
+   "dur": 1.75,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.475,
+     "som": "passo"
+    },
+    {
+     "t": 0.644,
+     "som": "passo"
+    },
+    {
+     "t": 1.191,
+     "som": "passo"
+    },
+    {
+     "t": 1.513,
+     "som": "passo"
+    }
+   ]
+  },
+  "trot": {
+   "dur": 1.05,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.176,
+     "som": "passo"
+    },
+    {
+     "t": 0.318,
+     "som": "passo"
+    },
+    {
+     "t": 0.687,
+     "som": "passo"
+    },
+    {
+     "t": 0.837,
+     "som": "passo"
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.77,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.123,
+     "som": "passo"
+    },
+    {
+     "t": 0.237,
+     "som": "passo"
+    }
+   ]
+  },
+  "calf_follow": {
+   "dur": 1.25,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.217,
+     "som": "passo"
+    },
+    {
+     "t": 0.375,
+     "som": "passo"
+    },
+    {
+     "t": 0.831,
+     "som": "passo"
+    },
+    {
+     "t": 0.992,
+     "som": "passo"
+    }
+   ]
+  },
+  "idle": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "graze": {
+   "dur": 3,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.28,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.825,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.32,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "chew": {
+   "dur": 1.2,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.302,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.727,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.102,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "ruminate": {
+   "dur": 3.2,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.378,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.967,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.589,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.177,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.691,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "sniff_air": {
+   "dur": 2.4,
+   "categoria": "farejar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.48,
+     "som": "farejar"
+    },
+    {
+     "t": 1.32,
+     "som": "farejar"
+    }
+   ]
+  },
+  "watch": {
+   "dur": 2.8,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "alert": {
+   "dur": 1.9,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "alarm_bellow": {
+   "dur": 2.15,
+   "categoria": "chamado",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.219,
+     "som": "voz_chamado"
+    }
+   ]
+  },
+  "herd_guard": {
+   "dur": 2.8,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "stomp": {
+   "dur": 1.3,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.6,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.682,
+     "som": "passo"
+    },
+    {
+     "t": 0.75,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "charge_windup": {
+   "dur": 1.1,
+   "categoria": "respiracao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.055,
+     "som": "respiracao",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "charge": {
+   "dur": 0.73,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.031,
+     "som": "passo"
+    },
+    {
+     "t": 0.383,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.445,
+     "som": "passo"
+    },
+    {
+     "t": 0.567,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "horn_sweep": {
+   "dur": 1.4,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.3,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.65,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "head_toss": {
+   "dur": 1.4,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.317,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.633,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "drink": {
+   "dur": 3,
+   "categoria": "beber",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 2.869,
+     "som": "beber"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 4.1,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "sleep": {
+   "dur": 4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "dust_bath": {
+   "dur": 3,
+   "categoria": "corpo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.567,
+     "som": "areia_mergulho",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "tail_swish": {
+   "dur": 2,
+   "categoria": "corpo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.417,
+     "som": "farfalhar",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "turn_left": {
+   "dur": 1.1,
+   "categoria": "locomocao",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "giro no lugar sem pé erguido: silêncio"
+  },
+  "turn_right": {
+   "dur": 1.1,
+   "categoria": "locomocao",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "giro no lugar sem pé erguido: silêncio"
+  },
+  "hurt": {
+   "dur": 0.9,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.09,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "death": {
+   "dur": 3.4,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.34,
+     "som": "voz_morte"
+    },
+    {
+     "t": 2.38,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

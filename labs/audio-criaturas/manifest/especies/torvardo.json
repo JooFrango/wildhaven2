@@ -1,0 +1,235 @@
+{
+ "id": "torvardo",
+ "nome": "Torvardo",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/torvardo/torvardo-savanna-animated-v02-LOD0.glb",
+   "assets/models/creatures/torvardo/torvardo-savanna-animated-v02-LOD1.glb",
+   "assets/models/creatures/torvardo/torvardo-savanna-animated-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 197428,
+   "sha256": "dca76d30b64d9dd36a519e71f167469cf7eb0d3fa5ce6965a82c0e59338f9302"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.95,
+  "eixoVertical": "+Y",
+  "pes": [
+   "fore_L_fetlock",
+   "fore_R_fetlock",
+   "hind_L_fetlock",
+   "hind_R_fetlock"
+  ],
+  "asas": [],
+  "mandibula": "jaw"
+ },
+ "perfil": {
+  "massaKg": 1400,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "casco",
+  "voz": "bovino_grave",
+  "taxa": 0.607,
+  "ganho": 0.916,
+  "justificativa": "1,4 t tipo rinoceronte (charge/stomp); bufo e passada pesada"
+ },
+ "resumo": {
+  "id": "torvardo",
+  "nome": "Torvardo",
+  "origem": "build-real",
+  "clipes": 12,
+  "proprio": 2,
+  "compartilhado": 7,
+  "silencio": 3,
+  "marcadores": 20,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.7,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.783,
+     "som": "passo"
+    },
+    {
+     "t": 1.506,
+     "som": "passo"
+    }
+   ]
+  },
+  "trot": {
+   "dur": 1,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.444,
+     "som": "passo"
+    },
+    {
+     "t": 0.898,
+     "som": "passo"
+    }
+   ]
+  },
+  "charge": {
+   "dur": 0.9,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.35,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.393,
+     "som": "passo"
+    },
+    {
+     "t": 0.6,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    },
+    {
+     "t": 0.815,
+     "som": "passo"
+    }
+   ]
+  },
+  "graze": {
+   "dur": 3.7,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.618,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.852,
+     "som": "mastigar"
+    },
+    {
+     "t": 3.085,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "stomp": {
+   "dur": 1.4,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1.083,
+     "som": "passo"
+    },
+    {
+     "t": 1.383,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "headbutt": {
+   "dur": 1.3,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.95,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1.283,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "alert": {
+   "dur": 2.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "threat": {
+   "dur": 2.2,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.22,
+     "som": "voz_ameaca"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 3.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2.5,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.25,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.75,
+     "som": "queda"
+    }
+   ]
+  },
+  "drink": {
+   "dur": 3.4,
+   "categoria": "beber",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.328,
+     "som": "beber"
+    }
+   ]
+  }
+ }
+}

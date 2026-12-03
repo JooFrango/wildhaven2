@@ -1,0 +1,219 @@
+{
+ "id": "mastelio",
+ "nome": "Mastélio",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/mastelio/mastelio-savanna-animated-v02-LOD0.glb",
+   "assets/models/creatures/mastelio/mastelio-savanna-animated-v02-LOD1.glb",
+   "assets/models/creatures/mastelio/mastelio-savanna-animated-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 202468,
+   "sha256": "dd5de9e2871d5836f1ff491f20cae0d1e6a102bed40d1a7bb31017a676dc0bc8"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.85,
+  "eixoVertical": "+Y",
+  "pes": [
+   "fore_L_fetlock",
+   "fore_R_fetlock",
+   "hind_L_fetlock",
+   "hind_R_fetlock"
+  ],
+  "asas": [],
+  "mandibula": "jaw"
+ },
+ "perfil": {
+  "massaKg": 975,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "casco",
+  "voz": "tromba",
+  "taxa": 0.645,
+  "ganho": 0.888,
+  "justificativa": "975 kg com tromba (curl_trunk); passada pesada, barrido"
+ },
+ "resumo": {
+  "id": "mastelio",
+  "nome": "Mastélio",
+  "origem": "build-real",
+  "clipes": 12,
+  "proprio": 2,
+  "compartilhado": 7,
+  "silencio": 3,
+  "marcadores": 18,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.7,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.787,
+     "som": "passo"
+    },
+    {
+     "t": 1.514,
+     "som": "passo"
+    }
+   ]
+  },
+  "trot": {
+   "dur": 1,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.444,
+     "som": "passo"
+    },
+    {
+     "t": 0.9,
+     "som": "passo"
+    }
+   ]
+  },
+  "forage": {
+   "dur": 3.1,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.518,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.552,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.585,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "pluck_fruit": {
+   "dur": 2.8,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.467,
+     "som": "bicada"
+    },
+    {
+     "t": 1.4,
+     "som": "bicada"
+    },
+    {
+     "t": 2.333,
+     "som": "bicada"
+    }
+   ]
+  },
+  "curl_trunk": {
+   "dur": 2.7,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.35,
+     "som": "farfalhar"
+    }
+   ]
+  },
+  "chew": {
+   "dur": 2.3,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.385,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.152,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.918,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "drink": {
+   "dur": 3.4,
+   "categoria": "beber",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.313,
+     "som": "beber"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 2.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "defend": {
+   "dur": 1.7,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.17,
+     "som": "voz_ameaca",
+     "ganho": 0.7
+    }
+   ]
+  },
+  "rest": {
+   "dur": 3.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2.5,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.25,
+     "som": "voz_morte"
+    },
+    {
+     "t": 2.483,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

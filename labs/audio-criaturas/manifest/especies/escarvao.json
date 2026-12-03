@@ -1,0 +1,378 @@
+{
+ "id": "escarvao",
+ "nome": "Escarvão",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/escarvao/v02/escarvao_cobre_rig_anim_v02.glb"
+  ],
+  "lod0": {
+   "bytes": 1959516,
+   "sha256": "cef2ac4d2ba20cfc2c91ad197ddc7b01779375893d044cb06f68ee5cbf41506f"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 2.2,
+  "eixoVertical": "+Y",
+  "pes": [
+   "leg_-1_0_tarsus",
+   "leg_-1_1_tarsus",
+   "leg_-1_2_tarsus",
+   "leg_-1_3_tarsus",
+   "leg_1_0_tarsus",
+   "leg_1_1_tarsus",
+   "leg_1_2_tarsus",
+   "leg_1_3_tarsus"
+  ],
+  "asas": [],
+  "mandibula": null
+ },
+ "perfil": {
+  "massaKg": 90,
+  "massaEstimada": false,
+  "anatomia": "escorpiao",
+  "pe": "quitina",
+  "voz": "artropode",
+  "taxa": 0.959,
+  "ganho": 0.702,
+  "justificativa": "escorpião 90 kg que se enterra; tique de quitina, pinça estalando"
+ },
+ "resumo": {
+  "id": "escarvao",
+  "nome": "Escarvão",
+  "origem": "build-real",
+  "clipes": 18,
+  "proprio": 3,
+  "compartilhado": 12,
+  "silencio": 3,
+  "marcadores": 40,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3.2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.35,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.578,
+     "som": "passo"
+    },
+    {
+     "t": 0.644,
+     "som": "passo"
+    },
+    {
+     "t": 1.218,
+     "som": "passo"
+    },
+    {
+     "t": 1.281,
+     "som": "passo"
+    },
+    {
+     "t": 1.333,
+     "som": "passo"
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.76,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.166,
+     "som": "passo"
+    },
+    {
+     "t": 0.345,
+     "som": "passo"
+    },
+    {
+     "t": 0.546,
+     "som": "passo"
+    },
+    {
+     "t": 0.725,
+     "som": "passo"
+    }
+   ]
+  },
+  "scuttle_side": {
+   "dur": 1.2,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.051,
+     "som": "passo"
+    },
+    {
+     "t": 0.108,
+     "som": "passo"
+    },
+    {
+     "t": 0.589,
+     "som": "passo"
+    },
+    {
+     "t": 0.667,
+     "som": "passo"
+    },
+    {
+     "t": 0.733,
+     "som": "passo"
+    }
+   ]
+  },
+  "turn_left": {
+   "dur": 1.35,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.049,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.622,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.716,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.783,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "turn_right": {
+   "dur": 1.35,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.072,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.625,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.768,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "alert": {
+   "dur": 1.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "threat_display": {
+   "dur": 2.3,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.23,
+     "som": "voz_ameaca",
+     "ganho": 0.7
+    },
+    {
+     "t": 0.374,
+     "som": "passo",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.524,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "pincer_grab": {
+   "dur": 1.05,
+   "categoria": "ataque_pinca",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.817,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1,
+     "som": "estalo"
+    },
+    {
+     "t": 1,
+     "som": "impacto",
+     "tipo": "pinca",
+     "contato": true
+    }
+   ]
+  },
+  "pincer_crush": {
+   "dur": 1.3,
+   "categoria": "ataque_pinca",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.15,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1.283,
+     "som": "estalo"
+    },
+    {
+     "t": 1.283,
+     "som": "impacto",
+     "tipo": "pinca",
+     "contato": true
+    }
+   ]
+  },
+  "sting": {
+   "dur": 1.1,
+   "categoria": "ataque_ferrao",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.167,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.417,
+     "som": "impacto",
+     "tipo": "ferrao",
+     "contato": true
+    }
+   ]
+  },
+  "tail_sweep": {
+   "dur": 1.35,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.338,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.608,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "burrow": {
+   "dur": 2.25,
+   "categoria": "areia_mergulho",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.45,
+     "som": "areia_mergulho"
+    }
+   ]
+  },
+  "emerge": {
+   "dur": 1.8,
+   "categoria": "areia_mergulho",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.36,
+     "som": "areia_mergulho"
+    }
+   ]
+  },
+  "feed": {
+   "dur": 2.15,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.075,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "hurt": {
+   "dur": 0.75,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.075,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 3.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2.6,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.26,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.82,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

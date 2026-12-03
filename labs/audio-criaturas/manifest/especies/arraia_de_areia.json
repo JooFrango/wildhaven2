@@ -1,0 +1,336 @@
+{
+ "id": "arraia_de_areia",
+ "nome": "Arraia-de-Areia",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/arraia-de-areia/v03/arraia-de-areia-v03-rig-animated-LOD0.glb"
+  ],
+  "lod0": {
+   "bytes": 5607416,
+   "sha256": "c6d20ba62d51632db0a660974e9febb3ba65a09e6e56ab1ccf59269b0da4f672"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 3.85,
+  "eixoVertical": "+Y",
+  "pes": [],
+  "asas": [],
+  "mandibula": "arraia_lower_jaw"
+ },
+ "perfil": {
+  "massaKg": 440,
+  "massaEstimada": false,
+  "anatomia": "nadador_areia",
+  "pe": "nenhum",
+  "voz": "raia",
+  "taxa": 0.736,
+  "ganho": 0.826,
+  "justificativa": "440 kg, manto que desliza na areia; ronco grave curto"
+ },
+ "resumo": {
+  "id": "arraia_de_areia",
+  "nome": "Arraia-de-Areia",
+  "origem": "build-real",
+  "clipes": 22,
+  "proprio": 3,
+  "compartilhado": 16,
+  "silencio": 3,
+  "marcadores": 27,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "swim_sand": {
+   "dur": 3.6,
+   "categoria": "areia_nado",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.49,
+     "som": "areia_deslize"
+    }
+   ]
+  },
+  "swim_fast": {
+   "dur": 2.4,
+   "categoria": "areia_nado",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.213,
+     "som": "areia_deslize"
+    },
+    {
+     "t": 1.805,
+     "som": "areia_deslize"
+    }
+   ]
+  },
+  "glide_shallow": {
+   "dur": 4.8,
+   "categoria": "areia_nado",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.532,
+     "som": "areia_deslize"
+    }
+   ]
+  },
+  "dive": {
+   "dur": 4,
+   "categoria": "areia_mergulho",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.267,
+     "som": "areia_mergulho"
+    }
+   ]
+  },
+  "surface": {
+   "dur": 3.8,
+   "categoria": "areia_mergulho",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.017,
+     "som": "areia_mergulho"
+    }
+   ]
+  },
+  "burrow": {
+   "dur": 4.5,
+   "categoria": "areia_mergulho",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.767,
+     "som": "areia_mergulho"
+    }
+   ]
+  },
+  "turn_left": {
+   "dur": 3.2,
+   "categoria": "areia_nado",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 3.183,
+     "som": "areia_deslize"
+    }
+   ]
+  },
+  "turn_right": {
+   "dur": 3.2,
+   "categoria": "areia_nado",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.356,
+     "som": "areia_deslize"
+    }
+   ]
+  },
+  "feed_roots": {
+   "dur": 5.2,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.49,
+     "som": "mastigar"
+    },
+    {
+     "t": 4.09,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "filter_feed": {
+   "dur": 4.5,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 2.895,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "scavenge": {
+   "dur": 5,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.253,
+     "som": "mastigar"
+    },
+    {
+     "t": 3.753,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 2.9,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "threat_display": {
+   "dur": 4.2,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0,
+     "som": "voz_ameaca"
+    }
+   ]
+  },
+  "fin_slap": {
+   "dur": 2.9,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.483,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1.267,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "tail_sweep": {
+   "dur": 3.2,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.883,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 2.767,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "charge": {
+   "dur": 2.7,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 2.65,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 2.683,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "evade": {
+   "dur": 3.4,
+   "categoria": "areia_nado",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 2.518,
+     "som": "areia_deslize"
+    }
+   ]
+  },
+  "hurt": {
+   "dur": 2.2,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.22,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 6,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 5.3,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 2.623,
+     "som": "voz_morte"
+    },
+    {
+     "t": 5.05,
+     "som": "queda"
+    }
+   ]
+  },
+  "breach": {
+   "dur": 4.8,
+   "categoria": "areia_mergulho",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0,
+     "som": "queda"
+    },
+    {
+     "t": 2.9,
+     "som": "areia_mergulho"
+    }
+   ]
+  }
+ }
+}

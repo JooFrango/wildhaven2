@@ -1,0 +1,229 @@
+{
+ "id": "cromatil",
+ "nome": "Cromátil",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/cromatil/cromatil-savanna-animated-v01-LOD0.glb",
+   "assets/models/creatures/cromatil/cromatil-savanna-animated-v01-LOD1.glb",
+   "assets/models/creatures/cromatil/cromatil-savanna-animated-v01-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 321120,
+   "sha256": "e20a09480c52ad9156b89a0911cbe69b99a82c202a8f2a0c641083946a14415d"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 0.415,
+  "eixoVertical": "+Y",
+  "pes": [
+   "leg0_foot",
+   "leg1_foot",
+   "leg2_foot",
+   "leg3_foot"
+  ],
+  "asas": [],
+  "mandibula": null
+ },
+ "perfil": {
+  "massaKg": 4,
+  "massaEstimada": false,
+  "anatomia": "lagarto",
+  "pe": "garra",
+  "voz": "reptil_sibilo",
+  "taxa": 1.611,
+  "ganho": 0.458,
+  "justificativa": "lagarto 4 kg (scurry/bask); garras em correria, sibilo em threat"
+ },
+ "resumo": {
+  "id": "cromatil",
+  "nome": "Cromátil",
+  "origem": "build-real",
+  "clipes": 11,
+  "proprio": 2,
+  "compartilhado": 5,
+  "silencio": 4,
+  "marcadores": 21,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.2,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.329,
+     "som": "passo"
+    },
+    {
+     "t": 0.903,
+     "som": "passo"
+    },
+    {
+     "t": 0.959,
+     "som": "passo"
+    },
+    {
+     "t": 1.04,
+     "som": "passo"
+    }
+   ]
+  },
+  "scurry": {
+   "dur": 0.75,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.211,
+     "som": "passo"
+    },
+    {
+     "t": 0.587,
+     "som": "passo"
+    },
+    {
+     "t": 0.664,
+     "som": "passo"
+    }
+   ]
+  },
+  "bask": {
+   "dur": 3.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "forage": {
+   "dur": 2.8,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.13,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.604,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.699,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "head_tilt": {
+   "dur": 2.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "tail_whip": {
+   "dur": 1.3,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.35,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.65,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "threat": {
+   "dur": 1.4,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.14,
+     "som": "voz_ameaca"
+    },
+    {
+     "t": 0.322,
+     "som": "passo",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.253,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "retreat": {
+   "dur": 1.35,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.37,
+     "som": "passo"
+    },
+    {
+     "t": 1.013,
+     "som": "passo"
+    },
+    {
+     "t": 1.079,
+     "som": "passo"
+    },
+    {
+     "t": 1.17,
+     "som": "passo"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 3.2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.2,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.4,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "id": "tarruco",
+ "nome": "Tarruco",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/tarruco/tarruco-savanna-optimized-v02-LOD0.glb",
+   "assets/models/creatures/tarruco/tarruco-savanna-optimized-v02-LOD1.glb",
+   "assets/models/creatures/tarruco/tarruco-savanna-optimized-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 1264452,
+   "sha256": "33e619c3c0d5f01dd6ffe9297f82ce49df784c80b42453f0c156fb32d332c1e4"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 0.655,
+  "eixoVertical": "+Y",
+  "pes": [
+   "Tarruco_FrontLeft_Paw",
+   "Tarruco_FrontRight_Paw",
+   "Tarruco_BackLeft_Paw",
+   "Tarruco_BackRight_Paw"
+  ],
+  "asas": [],
+  "mandibula": "Tarruco_Jaw"
+ },
+ "perfil": {
+  "massaKg": 12,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "pata",
+  "voz": "suino",
+  "taxa": 1.342,
+  "ganho": 0.544,
+  "justificativa": "12 kg fuçador (dig/sniff); grunhidos curtos"
+ },
+ "resumo": {
+  "id": "tarruco",
+  "nome": "Tarruco",
+  "origem": "build-real",
+  "clipes": 10,
+  "proprio": 1,
+  "compartilhado": 6,
+  "silencio": 3,
+  "marcadores": 22,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 2.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.45,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.123,
+     "som": "passo"
+    },
+    {
+     "t": 0.279,
+     "som": "passo"
+    },
+    {
+     "t": 0.76,
+     "som": "passo"
+    },
+    {
+     "t": 0.918,
+     "som": "passo"
+    },
+    {
+     "t": 1.401,
+     "som": "passo"
+    }
+   ]
+  },
+  "trot": {
+   "dur": 0.73,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.054,
+     "som": "passo"
+    },
+    {
+     "t": 0.382,
+     "som": "passo"
+    }
+   ]
+  },
+  "dig": {
+   "dur": 1.45,
+   "categoria": "cavar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.092,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 0.536,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 0.797,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.06,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.321,
+     "som": "cavar",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.433,
+     "som": "cavar",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "forage": {
+   "dur": 2.85,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.363,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.179,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.964,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 1.9,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "flee": {
+   "dur": 0.65,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.054,
+     "som": "passo"
+    },
+    {
+     "t": 0.385,
+     "som": "passo"
+    }
+   ]
+  },
+  "sniff": {
+   "dur": 1.7,
+   "categoria": "farejar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.34,
+     "som": "farejar"
+    },
+    {
+     "t": 0.935,
+     "som": "farejar"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 1.6,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 1.45,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.725,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.433,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

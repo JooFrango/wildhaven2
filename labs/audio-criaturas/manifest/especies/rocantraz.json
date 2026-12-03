@@ -1,0 +1,248 @@
+{
+ "id": "rocantraz",
+ "nome": "Rocantraz",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/rocantraz/rocantraz-desert-biped-optimized-v05-LOD0.glb",
+   "assets/models/creatures/rocantraz/rocantraz-desert-biped-optimized-v05-LOD1.glb",
+   "assets/models/creatures/rocantraz/rocantraz-desert-biped-optimized-v05-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 2570936,
+   "sha256": "b2455283afe6a7018e7b9bb55ddc06c3a3af67a79a680c379e7d05df50c7de94"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 4.84,
+  "eixoVertical": "+Y",
+  "pes": [
+   "Rocantraz04_LeftAnkle",
+   "Rocantraz04_RightAnkle"
+  ],
+  "asas": [],
+  "mandibula": "Rocantraz04_Jaw"
+ },
+ "perfil": {
+  "massaKg": 4000,
+  "massaEstimada": false,
+  "anatomia": "bipede",
+  "pe": "garra",
+  "voz": "rugido_grande",
+  "taxa": 0.51,
+  "ganho": 0.998,
+  "justificativa": "bípede predador 4 t; passada lenta que treme o chão, roar raro"
+ },
+ "resumo": {
+  "id": "rocantraz",
+  "nome": "Rocantraz",
+  "origem": "build-real",
+  "clipes": 12,
+  "proprio": 3,
+  "compartilhado": 7,
+  "silencio": 2,
+  "marcadores": 23,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 2.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.4,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.643,
+     "som": "passo"
+    },
+    {
+     "t": 1.343,
+     "som": "passo"
+    }
+   ]
+  },
+  "stalk": {
+   "dur": 2.5,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.149,
+     "som": "passo",
+     "ganho": 0.35
+    },
+    {
+     "t": 2.399,
+     "som": "passo",
+     "ganho": 0.35
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.73,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.335,
+     "som": "passo"
+    },
+    {
+     "t": 0.7,
+     "som": "passo"
+    }
+   ]
+  },
+  "charge": {
+   "dur": 0.73,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.017,
+     "som": "sopro",
+     "ganho": 1
+    },
+    {
+     "t": 0.333,
+     "som": "passo"
+    },
+    {
+     "t": 0.35,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    },
+    {
+     "t": 0.698,
+     "som": "passo"
+    }
+   ]
+  },
+  "bite": {
+   "dur": 1.4,
+   "categoria": "ataque_mordida",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.067,
+     "som": "sopro",
+     "ganho": 1
+    },
+    {
+     "t": 0.467,
+     "som": "estalo"
+    },
+    {
+     "t": 0.467,
+     "som": "impacto",
+     "tipo": "mordida",
+     "contato": true
+    }
+   ]
+  },
+  "swipe": {
+   "dur": 1.6,
+   "categoria": "ataque_garra",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.067,
+     "som": "sopro",
+     "ganho": 1
+    },
+    {
+     "t": 0.267,
+     "som": "impacto",
+     "tipo": "garra",
+     "contato": true
+    }
+   ]
+  },
+  "roar": {
+   "dur": 2.36,
+   "categoria": "rugido",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.225,
+     "som": "voz_rugido"
+    }
+   ]
+  },
+  "feed": {
+   "dur": 2.8,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.877,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.447,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.019,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.519,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "defend": {
+   "dur": 2,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.2,
+     "som": "voz_ameaca",
+     "ganho": 0.7
+    }
+   ]
+  },
+  "rest": {
+   "dur": 2.1,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "die": {
+   "dur": 1.55,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.775,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.533,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

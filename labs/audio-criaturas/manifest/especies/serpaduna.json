@@ -1,0 +1,233 @@
+{
+ "id": "serpaduna",
+ "nome": "Serpáduna",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/serpaduna/v03/serpaduna_v03_uncoiled_rigged.glb"
+  ],
+  "lod0": {
+   "bytes": 1649172,
+   "sha256": "4591ad59b0ec8a7539733044a250af9d284b53a0eeb26f971a8bc67694397424"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 0.185,
+  "eixoVertical": "+Y",
+  "pes": [],
+  "asas": [],
+  "mandibula": "mandible_hinge"
+ },
+ "perfil": {
+  "massaKg": 900,
+  "massaEstimada": false,
+  "anatomia": "serpente",
+  "pe": "nenhum",
+  "voz": "reptil_sibilo",
+  "taxa": 0.653,
+  "ganho": 0.882,
+  "justificativa": "serpente 900 kg; sem passada, escamas e sibilo longo"
+ },
+ "resumo": {
+  "id": "serpaduna",
+  "nome": "Serpáduna",
+  "origem": "build-real",
+  "clipes": 13,
+  "proprio": 2,
+  "compartilhado": 7,
+  "silencio": 4,
+  "marcadores": 20,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 6,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "slither": {
+   "dur": 4,
+   "categoria": "rastejo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0,
+     "som": "escamas"
+    },
+    {
+     "t": 0.9,
+     "som": "escamas"
+    },
+    {
+     "t": 1.8,
+     "som": "escamas"
+    },
+    {
+     "t": 2.7,
+     "som": "escamas"
+    },
+    {
+     "t": 3.6,
+     "som": "escamas"
+    }
+   ]
+  },
+  "fast_slither": {
+   "dur": 2.4,
+   "categoria": "rastejo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0,
+     "som": "escamas"
+    },
+    {
+     "t": 0.9,
+     "som": "escamas"
+    },
+    {
+     "t": 1.8,
+     "som": "escamas"
+    }
+   ]
+  },
+  "coil_enter": {
+   "dur": 6,
+   "categoria": "rastejo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 3,
+     "som": "escamas"
+    }
+   ]
+  },
+  "coil_defend": {
+   "dur": 5,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.25,
+     "som": "voz_ameaca"
+    }
+   ]
+  },
+  "coil_exit": {
+   "dur": 6,
+   "categoria": "rastejo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 5.983,
+     "som": "escamas"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "tongue_flick": {
+   "dur": 1.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "ambush_strike": {
+   "dur": 2.2,
+   "categoria": "ataque_mordida",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.617,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1.562,
+     "som": "estalo"
+    },
+    {
+     "t": 1.562,
+     "som": "impacto",
+     "tipo": "mordida",
+     "contato": true
+    }
+   ]
+  },
+  "venom_bite": {
+   "dur": 1.8,
+   "categoria": "ataque_mordida",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.3,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1.368,
+     "som": "estalo"
+    },
+    {
+     "t": 1.368,
+     "som": "impacto",
+     "tipo": "mordida",
+     "contato": true
+    }
+   ]
+  },
+  "swallow_whole": {
+   "dur": 7,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 3.255,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 7,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 4,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.96,
+     "som": "voz_morte"
+    },
+    {
+     "t": 2.8,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

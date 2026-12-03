@@ -1,0 +1,340 @@
+{
+ "id": "pica_termita",
+ "nome": "Pica-Termita de Crista",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/pica-termita/pica-termita-optimized-v03-LOD0.glb",
+   "assets/models/creatures/pica-termita/pica-termita-optimized-v03-LOD1.glb",
+   "assets/models/creatures/pica-termita/pica-termita-optimized-v03-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 1235248,
+   "sha256": "810f0b045c7e421ccea7a56634553f12592cfb3250593283791bd3092e8e23d1"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.73,
+  "eixoVertical": "+Y",
+  "pes": [
+   "PicaTermita_FootL",
+   "PicaTermita_FootR"
+  ],
+  "asas": [
+   "PicaTermita_WingTipL",
+   "PicaTermita_WingTipR"
+  ],
+  "mandibula": "PicaTermita_Beak"
+ },
+ "perfil": {
+  "massaKg": 2,
+  "massaEstimada": false,
+  "anatomia": "ave",
+  "pe": "ave",
+  "voz": "ave_pequena",
+  "taxa": 1.8,
+  "ganho": 0.404,
+  "justificativa": "ave 2 kg que bica cupinzeiros; bicadas secas e piado de crista"
+ },
+ "resumo": {
+  "id": "pica_termita",
+  "nome": "Pica-Termita de Crista",
+  "origem": "build-real",
+  "clipes": 18,
+  "proprio": 3,
+  "compartilhado": 9,
+  "silencio": 6,
+  "marcadores": 36,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.25,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.389,
+     "som": "passo"
+    },
+    {
+     "t": 0.806,
+     "som": "passo"
+    },
+    {
+     "t": 1.223,
+     "som": "passo"
+    }
+   ]
+  },
+  "hop": {
+   "dur": 2.3,
+   "categoria": "salto",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.24,
+     "som": "asa"
+    },
+    {
+     "t": 0.257,
+     "som": "passo"
+    },
+    {
+     "t": 0.527,
+     "som": "passo"
+    },
+    {
+     "t": 0.812,
+     "som": "asa"
+    },
+    {
+     "t": 0.831,
+     "som": "passo"
+    },
+    {
+     "t": 1.099,
+     "som": "passo"
+    },
+    {
+     "t": 1.384,
+     "som": "asa"
+    },
+    {
+     "t": 1.404,
+     "som": "passo"
+    },
+    {
+     "t": 1.67,
+     "som": "passo"
+    },
+    {
+     "t": 1.954,
+     "som": "asa"
+    },
+    {
+     "t": 1.977,
+     "som": "passo"
+    },
+    {
+     "t": 2.241,
+     "som": "passo"
+    }
+   ]
+  },
+  "fly": {
+   "dur": 2.3,
+   "categoria": "voo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.205,
+     "som": "asa"
+    },
+    {
+     "t": 0.587,
+     "som": "asa"
+    },
+    {
+     "t": 0.97,
+     "som": "asa"
+    },
+    {
+     "t": 1.361,
+     "som": "asa"
+    },
+    {
+     "t": 1.746,
+     "som": "asa"
+    },
+    {
+     "t": 2.124,
+     "som": "asa"
+    }
+   ]
+  },
+  "land": {
+   "dur": 2.3,
+   "categoria": "salto",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.644,
+     "som": "asa"
+    },
+    {
+     "t": 0.826,
+     "som": "passo"
+    }
+   ]
+  },
+  "lookout": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "inspect": {
+   "dur": 2.3,
+   "categoria": "farejar",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.46,
+     "som": "farejar"
+    },
+    {
+     "t": 1.265,
+     "som": "farejar"
+    }
+   ]
+  },
+  "peck": {
+   "dur": 1.6,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.583,
+     "som": "bicada"
+    }
+   ]
+  },
+  "feed": {
+   "dur": 1.6,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.583,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "tongue_out": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "tongue_in": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "crest_display": {
+   "dur": 2.3,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.23,
+     "som": "voz_ameaca"
+    }
+   ]
+  },
+  "wing_spread": {
+   "dur": 2.3,
+   "categoria": "corpo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.4,
+     "som": "penas",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "alert": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "flee": {
+   "dur": 0.75,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.18,
+     "som": "passo"
+    },
+    {
+     "t": 0.372,
+     "som": "passo"
+    },
+    {
+     "t": 0.565,
+     "som": "passo"
+    },
+    {
+     "t": 0.733,
+     "som": "passo"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "hurt": {
+   "dur": 2.3,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.23,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "death": {
+   "dur": 1.45,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.145,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.383,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

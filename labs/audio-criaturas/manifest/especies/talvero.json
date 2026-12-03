@@ -1,0 +1,210 @@
+{
+ "id": "talvero",
+ "nome": "Talvero",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/talvero/talvero-savanna-animated-v05-LOD0.glb",
+   "assets/models/creatures/talvero/talvero-savanna-animated-v05-LOD1.glb",
+   "assets/models/creatures/talvero/talvero-savanna-animated-v05-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 801760,
+   "sha256": "4296123fedb777b4a07bd6b7ab1ba86b95648a74873580380c268fadf854e786"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 2.08,
+  "eixoVertical": "+Y",
+  "pes": [
+   "fore_L_fetlock",
+   "fore_R_fetlock",
+   "hind_L_fetlock",
+   "hind_R_fetlock"
+  ],
+  "asas": [],
+  "mandibula": "jaw"
+ },
+ "perfil": {
+  "massaKg": 210,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "casco",
+  "voz": "equino",
+  "taxa": 0.833,
+  "ganho": 0.768,
+  "justificativa": "180-240 kg, galope e coice (kick); casco equino, bufo"
+ },
+ "resumo": {
+  "id": "talvero",
+  "nome": "Talvero",
+  "origem": "build-real",
+  "clipes": 10,
+  "proprio": 1,
+  "compartilhado": 6,
+  "silencio": 3,
+  "marcadores": 19,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3.2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.55,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.722,
+     "som": "passo"
+    },
+    {
+     "t": 1.365,
+     "som": "passo"
+    }
+   ]
+  },
+  "trot": {
+   "dur": 1.05,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.47,
+     "som": "passo"
+    },
+    {
+     "t": 0.937,
+     "som": "passo"
+    }
+   ]
+  },
+  "gallop": {
+   "dur": 0.75,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.197,
+     "som": "passo"
+    },
+    {
+     "t": 0.276,
+     "som": "passo"
+    },
+    {
+     "t": 0.329,
+     "som": "passo"
+    },
+    {
+     "t": 0.609,
+     "som": "passo"
+    },
+    {
+     "t": 0.676,
+     "som": "passo"
+    }
+   ]
+  },
+  "graze": {
+   "dur": 3.6,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.6,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.8,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.101,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 2.2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "flee": {
+   "dur": 0.78,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.341,
+     "som": "passo"
+    },
+    {
+     "t": 0.704,
+     "som": "passo"
+    }
+   ]
+  },
+  "kick": {
+   "dur": 1.45,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.017,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.55,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "rest": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2.6,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.26,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.82,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

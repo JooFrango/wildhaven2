@@ -1,0 +1,239 @@
+{
+ "id": "cervalume",
+ "nome": "Cervalume",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/cervalume/v02/cervalume-optimized-v02-LOD0.glb",
+   "assets/models/creatures/cervalume/v02/cervalume-optimized-v02-LOD1.glb",
+   "assets/models/creatures/cervalume/v02/cervalume-optimized-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 115172,
+   "sha256": "e2917785e8ead0fe9bc663f0066bdc9e4b8971c408480d360d1e0d89df8a4bf9"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1.8,
+  "eixoVertical": "+Y",
+  "pes": [
+   "ForePaw_L",
+   "ForePaw_R",
+   "HindPaw_L",
+   "HindPaw_R"
+  ],
+  "asas": [],
+  "mandibula": "Jaw"
+ },
+ "perfil": {
+  "massaKg": 20,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "casco",
+  "voz": "cervideo",
+  "taxa": 1.232,
+  "ganho": 0.584,
+  "justificativa": "20 kg com galhada; casco leve e rápido"
+ },
+ "resumo": {
+  "id": "cervalume",
+  "nome": "Cervalume",
+  "origem": "build-real",
+  "clipes": 14,
+  "proprio": 3,
+  "compartilhado": 7,
+  "silencio": 4,
+  "marcadores": 18,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "walk": {
+   "dur": 1.6,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.554,
+     "som": "passo"
+    },
+    {
+     "t": 1.354,
+     "som": "passo"
+    }
+   ]
+  },
+  "trot": {
+   "dur": 0.92,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.137,
+     "som": "passo"
+    },
+    {
+     "t": 0.297,
+     "som": "passo"
+    },
+    {
+     "t": 0.601,
+     "som": "passo"
+    },
+    {
+     "t": 0.76,
+     "som": "passo"
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.66,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.445,
+     "som": "passo"
+    },
+    {
+     "t": 0.545,
+     "som": "passo"
+    }
+   ]
+  },
+  "idle": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "graze": {
+   "dur": 3.2,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 3.084,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 1.45,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "flee": {
+   "dur": 0.66,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.461,
+     "som": "passo"
+    }
+   ]
+  },
+  "defend": {
+   "dur": 1.8,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.18,
+     "som": "voz_ameaca",
+     "ganho": 0.7
+    },
+    {
+     "t": 0.262,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "antler_push": {
+   "dur": 1.5,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.333,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.717,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    }
+   ]
+  },
+  "follow_herd": {
+   "dur": 1.35,
+   "categoria": "locomocao",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "pernas sem elevação neste clipe: sem passada (revisar animação)"
+  },
+  "drink": {
+   "dur": 2.8,
+   "categoria": "beber",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 2.685,
+     "som": "beber"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "hurt": {
+   "dur": 0.9,
+   "categoria": "dor",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.09,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "death": {
+   "dur": 2.8,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.28,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.96,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}

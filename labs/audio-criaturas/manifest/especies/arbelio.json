@@ -1,0 +1,224 @@
+{
+ "id": "arbelio",
+ "nome": "Arbélio",
+ "origem": "build-real",
+ "modelo": {
+  "lods": [
+   "assets/models/creatures/arbelio/arbelio-savanna-faceted-v02-LOD0.glb",
+   "assets/models/creatures/arbelio/arbelio-savanna-faceted-v02-LOD1.glb",
+   "assets/models/creatures/arbelio/arbelio-savanna-faceted-v02-LOD2.glb"
+  ],
+  "lod0": {
+   "bytes": 549124,
+   "sha256": "f3fcb4e9753e32e2fcbd41b4c2d1d1b5b326824b450cbae1028023276d991f64"
+  },
+  "lodsMesmosClipes": true,
+  "alturaRig": 1,
+  "eixoVertical": "+Y",
+  "pes": [
+   "leg0_foot",
+   "leg1_foot",
+   "leg2_foot",
+   "leg3_foot"
+  ],
+  "asas": [],
+  "mandibula": null
+ },
+ "perfil": {
+  "massaKg": 5,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "garra",
+  "voz": "roedor",
+  "taxa": 1.552,
+  "ganho": 0.476,
+  "justificativa": "trepador de acácia 5 kg (climb/grip); garras finas e chilreio"
+ },
+ "resumo": {
+  "id": "arbelio",
+  "nome": "Arbélio",
+  "origem": "build-real",
+  "clipes": 11,
+  "proprio": 1,
+  "compartilhado": 5,
+  "silencio": 5,
+  "marcadores": 20,
+  "desconhecidos": 0
+ },
+ "clipes": {
+  "idle": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.2,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.298,
+     "som": "passo"
+    },
+    {
+     "t": 0.395,
+     "som": "passo"
+    },
+    {
+     "t": 0.869,
+     "som": "passo"
+    },
+    {
+     "t": 0.961,
+     "som": "passo"
+    },
+    {
+     "t": 1.073,
+     "som": "passo"
+    }
+   ]
+  },
+  "climb": {
+   "dur": 1.7,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.305,
+     "som": "passo",
+     "ganho": 0.6
+    },
+    {
+     "t": 0.434,
+     "som": "passo",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.099,
+     "som": "passo",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.234,
+     "som": "passo",
+     "ganho": 0.6
+    }
+   ]
+  },
+  "leap": {
+   "dur": 1.2,
+   "categoria": "salto",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.95,
+     "som": "passo"
+    },
+    {
+     "t": 1.017,
+     "som": "sopro",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.09,
+     "som": "passo"
+    }
+   ]
+  },
+  "grip": {
+   "dur": 2.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "forage": {
+   "dur": 2.8,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 1.4,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.618,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "balance": {
+   "dur": 2.4,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "alert": {
+   "dur": 1.8,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "flee": {
+   "dur": 0.72,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.135,
+     "som": "passo"
+    },
+    {
+     "t": 0.217,
+     "som": "passo"
+    },
+    {
+     "t": 0.484,
+     "som": "passo"
+    },
+    {
+     "t": 0.594,
+     "som": "passo"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 3.2,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 2,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.2,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.4,
+     "som": "queda"
+    }
+   ]
+  }
+ }
+}
