@@ -1,0 +1,661 @@
+{
+  "versao": "1.0",
+  "espaco": "Blender Z para cima, personagem olhando para -Y, +X = lado esquerdo do personagem (sufixo _e); metros no bind do V05",
+  "regioes": [
+    "rosto",
+    "couro_cabeludo",
+    "orelhas",
+    "pescoco",
+    "peito",
+    "abdomen",
+    "costas_alta",
+    "costas_baixa",
+    "pelve",
+    "ombro_e",
+    "braco_alto_e",
+    "braco_baixo_e",
+    "antebraco_alto_e",
+    "antebraco_baixo_e",
+    "mao_e",
+    "coxa_alta_e",
+    "coxa_baixa_e",
+    "canela_alta_e",
+    "canela_baixa_e",
+    "pe_e",
+    "ombro_d",
+    "braco_alto_d",
+    "braco_baixo_d",
+    "antebraco_alto_d",
+    "antebraco_baixo_d",
+    "mao_d",
+    "coxa_alta_d",
+    "coxa_baixa_d",
+    "canela_alta_d",
+    "canela_baixa_d",
+    "pe_d"
+  ],
+  "cortes": [
+    {
+      "nome": "base_pescoco",
+      "eixo": "z",
+      "valor": 1.36,
+      "filtro": {
+        "xmin": -0.09,
+        "xmax": 0.09,
+        "zmin": 1.25,
+        "zmax": 1.47
+      }
+    },
+    {
+      "nome": "peito",
+      "eixo": "z",
+      "valor": 1.13,
+      "filtro": {
+        "xmin": -0.3,
+        "xmax": 0.3
+      }
+    },
+    {
+      "nome": "cintura",
+      "eixo": "z",
+      "valor": 0.95,
+      "filtro": {
+        "xmin": -0.3,
+        "xmax": 0.3
+      }
+    },
+    {
+      "nome": "virilha",
+      "eixo": "z",
+      "valor": 0.74,
+      "filtro": {
+        "xmin": -0.3,
+        "xmax": 0.3
+      }
+    },
+    {
+      "nome": "meia_coxa",
+      "eixo": "z",
+      "valor": 0.62,
+      "filtro": {
+        "xmin": -0.3,
+        "xmax": 0.3
+      }
+    },
+    {
+      "nome": "joelho",
+      "eixo": "z",
+      "valor": 0.43,
+      "filtro": {
+        "xmin": -0.3,
+        "xmax": 0.3
+      }
+    },
+    {
+      "nome": "meia_canela",
+      "eixo": "z",
+      "valor": 0.3,
+      "filtro": {
+        "xmin": -0.3,
+        "xmax": 0.3
+      }
+    },
+    {
+      "nome": "tornozelo",
+      "eixo": "z",
+      "valor": 0.14,
+      "filtro": {
+        "xmin": -0.3,
+        "xmax": 0.3,
+        "zmin": 0.02
+      }
+    },
+    {
+      "nome": "ombro",
+      "eixo": "x",
+      "valor": 0.24,
+      "espelhar": true,
+      "filtro": {
+        "xmin": 0.18,
+        "zmin": 1.1
+      }
+    },
+    {
+      "nome": "meia_manga",
+      "eixo": "x",
+      "valor": 0.32,
+      "espelhar": true,
+      "filtro": {
+        "xmin": 0.18,
+        "zmin": 1.1
+      }
+    },
+    {
+      "nome": "cotovelo",
+      "eixo": "x",
+      "valor": 0.43,
+      "espelhar": true,
+      "filtro": {
+        "xmin": 0.18,
+        "zmin": 1.1
+      }
+    },
+    {
+      "nome": "meio_antebraco",
+      "eixo": "x",
+      "valor": 0.54,
+      "espelhar": true,
+      "filtro": {
+        "xmin": 0.18,
+        "zmin": 1.1
+      }
+    },
+    {
+      "nome": "punho",
+      "eixo": "x",
+      "valor": 0.65,
+      "espelhar": true,
+      "filtro": {
+        "xmin": 0.18,
+        "zmin": 1.1
+      }
+    }
+  ],
+  "limites": {
+    "pe": 0.14,
+    "canela_baixa": 0.3,
+    "canela_alta": 0.43,
+    "coxa_baixa": 0.62,
+    "coxa_alta": 0.74,
+    "pelve": 0.95,
+    "abdomen": 1.13,
+    "peito": 1.36,
+    "pescoco": 1.44,
+    "braco_x": [
+      0.24,
+      0.32,
+      0.43,
+      0.54,
+      0.65
+    ],
+    "braco_zmin": 1.1,
+    "ombro_x": 0.135,
+    "ombro_zmin": 1.15,
+    "couro_cabeludo_z": 1.6,
+    "orelha": {
+      "xmin": 0.068,
+      "zmin": 1.47,
+      "zmax": 1.59
+    }
+  },
+  "mascara": "bit i = região i (BigInt ou dois Uint32 no JS)",
+  "nota_cortes": "Os cortes são fronteiras de região (por centroide do triângulo), sem laço geométrico, para respeitar o teto de triângulos. As peças cobrem a região oculta inteira com sobreposição >= 2 cm.",
+  "topologia": {
+    "razaoDecimacaoTotal": 0.955,
+    "subdividirZ": [
+      1.0,
+      1.33
+    ],
+    "subdividirNormalYMax": 0.2
+  },
+  "uv": {
+    "tamanho": 512,
+    "fatorRosto": 3.0,
+    "margem": 0.004,
+    "zonasDecalque": {
+      "rosto": {
+        "ancora": [
+          0,
+          -0.12,
+          1.53
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.065,
+          0.085
+        ]
+      },
+      "testa": {
+        "ancora": [
+          0,
+          -0.11,
+          1.61
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.05,
+          0.025
+        ]
+      },
+      "pescoco": {
+        "ancora": [
+          0,
+          -0.07,
+          1.4
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.04,
+          0.03
+        ]
+      },
+      "peito": {
+        "ancora": [
+          0,
+          -0.13,
+          1.22
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.13,
+          0.09
+        ]
+      },
+      "abdomen": {
+        "ancora": [
+          0,
+          -0.12,
+          1.04
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.11,
+          0.07
+        ]
+      },
+      "costas": {
+        "ancora": [
+          0,
+          0.14,
+          1.2
+        ],
+        "direita": [
+          -1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.14,
+          0.12
+        ]
+      },
+      "costas_baixa": {
+        "ancora": [
+          0,
+          0.13,
+          1.02
+        ],
+        "direita": [
+          -1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.11,
+          0.06
+        ]
+      },
+      "bochecha_e": {
+        "ancora": [
+          0.045,
+          -0.1,
+          1.5
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.022,
+          0.03
+        ]
+      },
+      "ombro_e": {
+        "ancora": [
+          0.2,
+          0.0,
+          1.36
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          -1,
+          0
+        ],
+        "meia": [
+          0.05,
+          0.05
+        ]
+      },
+      "braco_e": {
+        "ancora": [
+          0.33,
+          -0.04,
+          1.28
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.07,
+          0.035
+        ]
+      },
+      "antebraco_e": {
+        "ancora": [
+          0.55,
+          0.02,
+          1.31
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          -1,
+          0
+        ],
+        "meia": [
+          0.07,
+          0.03
+        ]
+      },
+      "mao_e": {
+        "ancora": [
+          0.74,
+          0.06,
+          1.27
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          -1,
+          0
+        ],
+        "meia": [
+          0.035,
+          0.03
+        ]
+      },
+      "coxa_e": {
+        "ancora": [
+          0.12,
+          -0.1,
+          0.62
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.06,
+          0.09
+        ]
+      },
+      "canela_e": {
+        "ancora": [
+          0.15,
+          -0.05,
+          0.3
+        ],
+        "direita": [
+          1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.04,
+          0.09
+        ]
+      },
+      "bochecha_d": {
+        "ancora": [
+          -0.045,
+          -0.1,
+          1.5
+        ],
+        "direita": [
+          -1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.022,
+          0.03
+        ]
+      },
+      "ombro_d": {
+        "ancora": [
+          -0.2,
+          0.0,
+          1.36
+        ],
+        "direita": [
+          -1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          -1,
+          0
+        ],
+        "meia": [
+          0.05,
+          0.05
+        ]
+      },
+      "braco_d": {
+        "ancora": [
+          -0.33,
+          -0.04,
+          1.28
+        ],
+        "direita": [
+          -1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.07,
+          0.035
+        ]
+      },
+      "antebraco_d": {
+        "ancora": [
+          -0.55,
+          0.02,
+          1.31
+        ],
+        "direita": [
+          -1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          -1,
+          0
+        ],
+        "meia": [
+          0.07,
+          0.03
+        ]
+      },
+      "mao_d": {
+        "ancora": [
+          -0.74,
+          0.06,
+          1.27
+        ],
+        "direita": [
+          -1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          -1,
+          0
+        ],
+        "meia": [
+          0.035,
+          0.03
+        ]
+      },
+      "coxa_d": {
+        "ancora": [
+          -0.12,
+          -0.1,
+          0.62
+        ],
+        "direita": [
+          -1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.06,
+          0.09
+        ]
+      },
+      "canela_d": {
+        "ancora": [
+          -0.15,
+          -0.05,
+          0.3
+        ],
+        "direita": [
+          -1,
+          0,
+          0
+        ],
+        "cima": [
+          0,
+          0,
+          1
+        ],
+        "meia": [
+          0.04,
+          0.09
+        ]
+      }
+    },
+    "pinturaRosto": {
+      "olhoMeiaLargura": 0.0125,
+      "olhoMeiaAltura": 0.0058,
+      "irisRaio": 0.0052,
+      "pupilaRaio": 0.0018,
+      "bocaMeiaLargura": 0.022,
+      "labioAltura": 0.0055
+    },
+    "faixaPeitoral": {
+      "zmin": 1.115,
+      "zmax": 1.262
+    }
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "versao": "1.0",
+  "gerador": "ferramentas/node/cor_texturas.mjs",
+  "tamanho": 512,
+  "formato": "PNG RGBA8, sRGB não; dados lineares (carregar como dados, sem conversão de cor)",
+  "densidadeReferenciaPxM": 256,
+  "escalaUV": "multiplicador de UV sugerido para uma malha com UV a 256 px/m (UV 1,0 = 2 m em 512 px): escalaUV = 2 / metrosPorRepeticao",
+  "canais": {
+    "base": "R luminância (entra na rampa), G variação de fio/fibra, B 0 (sem estampa), A propensão ao desgaste (0,05-1)",
+    "cabelo": "R luminância com fios e mechas, G mecha (baixa frequência), B 0, A 1. v = raiz (linha 0, topo da imagem) -> ponta; repete só em u",
+    "sobreposicao": "R luminância da sobreposição, G 0,5, B 0, A cobertura (0 fora)",
+    "estampa": "R 0,5, G 0,5, B máscara (xadrez usa 0, 0,5 e 1), A 1"
+  },
+  "familias": {
+    "couro_curtido": 0,
+    "couro_cru": 1,
+    "couro_escuro": 2,
+    "couro_rustico": 3,
+    "linho": 4,
+    "la": 5,
+    "algodao_grosso": 6,
+    "feltro": 7,
+    "canhamo": 8,
+    "acolchoado": 9,
+    "pelagem_curta": 10,
+    "pelagem_longa": 11,
+    "pelagem_malhada": 12,
+    "metal_fosco": 13,
+    "cabelo_liso": 14,
+    "cabelo_ondulado": 15,
+    "cabelo_cacheado": 16,
+    "cabelo_crespo": 17,
+    "barba": 18,
+    "costura": 19,
+    "remendo": 20,
+    "desgaste": 21,
+    "sujeira": 22,
+    "puido": 23,
+    "bordado": 24,
+    "listras": 25,
+    "xadrez": 26,
+    "losangos": 27,
+    "pontos": 28,
+    "faixas_borda": 29,
+    "zigue_zague": 30,
+    "escamas": 31,
+    "folhas": 32,
+    "espinha_de_peixe": 33,
+    "tear": 34,
+    "pele_corpo": -1
+  },
+  "camadas": [
+    {
+      "indice": 0,
+      "familia": "couro_curtido",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/couro_curtido.png",
+      "sha256": "984f5d1a7b537dbd7cc3b9cf269a480e8c7980307e0675462433bce7ef8f67d8",
+      "bytes": 492887,
+      "metrosPorRepeticao": 0.6,
+      "escalaUV": 3.3333,
+      "propriedades": {
+        "roughness": 0.55
+      }
+    },
+    {
+      "indice": 1,
+      "familia": "couro_cru",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/couro_cru.png",
+      "sha256": "4ed935e9cdf046480e87e7ffeae9bd175714f43f9ec063dc7309c9440de411e8",
+      "bytes": 303485,
+      "metrosPorRepeticao": 0.6,
+      "escalaUV": 3.3333,
+      "propriedades": {
+        "roughness": 0.65
+      }
+    },
+    {
+      "indice": 2,
+      "familia": "couro_escuro",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/couro_escuro.png",
+      "sha256": "5fb15277d85e8cbfd15edbc841a4c2e48045704cdfee6f58a33a88aadca3c10a",
+      "bytes": 444407,
+      "metrosPorRepeticao": 0.6,
+      "escalaUV": 3.3333,
+      "propriedades": {
+        "roughness": 0.5
+      }
+    },
+    {
+      "indice": 3,
+      "familia": "couro_rustico",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/couro_rustico.png",
+      "sha256": "d19b9f478365d3cd9a280892242205bbb13ea7e0c60cf9a491d98c43e7da54a5",
+      "bytes": 405546,
+      "metrosPorRepeticao": 0.8,
+      "escalaUV": 2.5,
+      "propriedades": {
+        "roughness": 0.75
+      }
+    },
+    {
+      "indice": 4,
+      "familia": "linho",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/linho.png",
+      "sha256": "ee8e17d1407bacd9f96a7e13eb1891eada5864b488950d24e13a439a998b1558",
+      "bytes": 603167,
+      "metrosPorRepeticao": 0.4,
+      "escalaUV": 5,
+      "propriedades": {
+        "roughness": 0.85
+      }
+    },
+    {
+      "indice": 5,
+      "familia": "la",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/la.png",
+      "sha256": "f854df478407346f35fa71e966e493ced8d51436c18ada899b1c0d4679598678",
+      "bytes": 639476,
+      "metrosPorRepeticao": 0.5,
+      "escalaUV": 4,
+      "propriedades": {
+        "roughness": 0.95
+      }
+    },
+    {
+      "indice": 6,
+      "familia": "algodao_grosso",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/algodao_grosso.png",
+      "sha256": "ea43f0645f724eef79e62e6c111bad837fca75a60cd8b23037d31f5f5171ade1",
+      "bytes": 485670,
+      "metrosPorRepeticao": 0.4,
+      "escalaUV": 5,
+      "propriedades": {
+        "roughness": 0.9
+      }
+    },
+    {
+      "indice": 7,
+      "familia": "feltro",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/feltro.png",
+      "sha256": "078bc596091f72b11260712952f929deedee60ed59c3b1d711f9f196160188de",
+      "bytes": 347353,
+      "metrosPorRepeticao": 0.6,
+      "escalaUV": 3.3333,
+      "propriedades": {
+        "roughness": 0.97
+      }
+    },
+    {
+      "indice": 8,
+      "familia": "canhamo",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/canhamo.png",
+      "sha256": "02b7b82ffe504c40680a7e8a89e75a3986081a324da4e2df6e4f6e306d1da6b6",
+      "bytes": 554870,
+      "metrosPorRepeticao": 0.5,
+      "escalaUV": 4,
+      "propriedades": {
+        "roughness": 0.9
+      }
+    },
+    {
+      "indice": 9,
+      "familia": "acolchoado",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/acolchoado.png",
+      "sha256": "21d2f770966b6afdf672344ab519d023ce6251528f66118c6466f0d1b871782b",
+      "bytes": 541219,
+      "metrosPorRepeticao": 0.8,
+      "escalaUV": 2.5,
+      "propriedades": {
+        "roughness": 0.88
+      }
+    },
+    {
+      "indice": 10,
+      "familia": "pelagem_curta",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/pelagem_curta.png",
+      "sha256": "e9f7ba8b03f042a694216fa92b82ad8314d8e3af2776c12a7947b405a94146b0",
+      "bytes": 435857,
+      "metrosPorRepeticao": 0.5,
+      "escalaUV": 4,
+      "propriedades": {
+        "roughness": 0.92
+      }
+    },
+    {
+      "indice": 11,
+      "familia": "pelagem_longa",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/pelagem_longa.png",
+      "sha256": "54e2ed84fa8d343594cd2577eed003c3c63a690d265ef9730fce7b3344485f7a",
+      "bytes": 430456,
+      "metrosPorRepeticao": 0.5,
+      "escalaUV": 4,
+      "propriedades": {
+        "roughness": 0.92
+      }
+    },
+    {
+      "indice": 12,
+      "familia": "pelagem_malhada",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/pelagem_malhada.png",
+      "sha256": "b380f09306cd80c92e1f46c87a35b246a277c530cbfbc0536eeedbce56a786b0",
+      "bytes": 387300,
+      "metrosPorRepeticao": 0.5,
+      "escalaUV": 4,
+      "propriedades": {
+        "roughness": 0.92
+      }
+    },
+    {
+      "indice": 13,
+      "familia": "metal_fosco",
+      "tipo": "base",
+      "arquivo": "texturas/materiais/metal_fosco.png",
+      "sha256": "dd0fd4f6e4bcbb3a4246b96ef00d557c3a7bfe3c3cd99cde7b77c45a73fe9d48",
+      "bytes": 274896,
+      "metrosPorRepeticao": 0.6,
+      "escalaUV": 3.3333,
+      "propriedades": {
+        "roughness": 0.55,
+        "metalness": 0.6
+      }
+    },
+    {
+      "indice": 14,
+      "familia": "cabelo_liso",
+      "tipo": "cabelo",
+      "arquivo": "texturas/materiais/cabelo_liso.png",
+      "sha256": "3a3a9c75066943ac724b577c2749fe69b09bfd1761c9a9aec8b0bdaf714e69e9",
+      "bytes": 157582,
+      "metrosPorRepeticao": 0.5,
+      "escalaUV": 4,
+      "propriedades": {
+        "roughness": 0.5
+      }
+    },
+    {
+      "indice": 15,
+      "familia": "cabelo_ondulado",
+      "tipo": "cabelo",
+      "arquivo": "texturas/materiais/cabelo_ondulado.png",
+      "sha256": "cb1d6af18efc924b3f665303d408e4930256c84fdf8a29aeaa4e8b5be7487e29",
+      "bytes": 353079,
+      "metrosPorRepeticao": 0.5,
+      "escalaUV": 4,
+      "propriedades": {
+        "roughness": 0.5
+      }
+    },
+    {
+      "indice": 16,
+      "familia": "cabelo_cacheado",
+      "tipo": "cabelo",
+      "arquivo": "texturas/materiais/cabelo_cacheado.png",
+      "sha256": "120a2df7ef163c0be538f2ac4f9834008643c4b4ae68f9bedc2d099253a4f05f",
+      "bytes": 363015,
+      "metrosPorRepeticao": 0.5,
+      "escalaUV": 4,
+      "propriedades": {
+        "roughness": 0.55
+      }
+    },
+    {
+      "indice": 17,
+      "familia": "cabelo_crespo",
+      "tipo": "cabelo",
+      "arquivo": "texturas/materiais/cabelo_crespo.png",
+      "sha256": "2204050439278dc68ce5d22f3dda6ab25834c7c76e344c6a3125dabd9aea5f6a",
+      "bytes": 375026,
+      "metrosPorRepeticao": 0.4,
+      "escalaUV": 5,
+      "propriedades": {
+        "roughness": 0.65
+      }
+    },
+    {
+      "indice": 18,
+      "familia": "barba",
+      "tipo": "cabelo",
+      "arquivo": "texturas/materiais/barba.png",
+      "sha256": "5914b1b2655f457994af805a84d20ccb89248c5622dc7f12fb7bd1401689807b",
+      "bytes": 449585,
+      "metrosPorRepeticao": 0.25,
+      "escalaUV": 8,
+      "propriedades": {
+        "roughness": 0.6
+      }
+    },
+    {
+      "indice": 19,
+      "familia": "costura",
+      "tipo": "sobreposicao",
+      "arquivo": "texturas/materiais/costura.png",
+      "sha256": "e9df4e9c08f1c92e51add348e6e56bcdfd1030037c2fe1e919a0b24d79936afd",
+      "bytes": 2373,
+      "metrosPorRepeticao": 0.5,
+      "escalaUV": 4,
+      "propriedades": {}
+    },
+    {
+      "indice": 20,
+      "familia": "remendo",
+      "tipo": "sobreposicao",
+      "arquivo": "texturas/materiais/remendo.png",
+      "sha256": "2403c92a51e33cca0b5c2d8723b98cb1ccdacc73bfaaf5c1cc7f5ab72535368d",
+      "bytes": 61150,
+      "metrosPorRepeticao": 1,
+      "escalaUV": 2,
+      "propriedades": {}
+    },
+    {
+      "indice": 21,
+      "familia": "desgaste",
+      "tipo": "sobreposicao",
+      "arquivo": "texturas/materiais/desgaste.png",
+      "sha256": "cbd807912553803777dd67278288ffef03d4040d58ab49158b0be778501b08fa",
+      "bytes": 340151,
+      "metrosPorRepeticao": 1,
+      "escalaUV": 2,
+      "propriedades": {}
+    },
+    {
+      "indice": 22,
+      "familia": "sujeira",
+      "tipo": "sobreposicao",
+      "arquivo": "texturas/materiais/sujeira.png",
+      "sha256": "25675dbc5f4b687912e955aa86cbdf15a8eec5297d485c9cf24793559174dca3",
+      "bytes": 175102,
+      "metrosPorRepeticao": 1,
+      "escalaUV": 2,
+      "propriedades": {}
+    },
+    {
+      "indice": 23,
+      "familia": "puido",
+      "tipo": "sobreposicao",
+      "arquivo": "texturas/materiais/puido.png",
+      "sha256": "d59456dc9f9f2d0966a2c59a7fa8f4b6d0acbe8012ac8be78e79f39d087ad252",
+      "bytes": 120855,
+      "metrosPorRepeticao": 0.6,
+      "escalaUV": 3.3333,
+      "propriedades": {}
+    },
+    {
+      "indice": 24,
+      "familia": "bordado",
+      "tipo": "sobreposicao",
+      "arquivo": "texturas/materiais/bordado.png",
+      "sha256": "670f9b50fb42248ee7fffa6a1183cc6fca430f693efc798b149d679cfd18d366",
+      "bytes": 4307,
+      "metrosPorRepeticao": 0.5,
+      "escalaUV": 4,
+      "propriedades": {}
+    },
+    {
+      "indice": 25,
+      "familia": "listras",
+      "tipo": "estampa",
+      "arquivo": "texturas/materiais/listras.png",
+      "sha256": "a7f57026b5012c1d4fa2fb5821c3c121dc32e49ac3bfafa009fde77bee90437a",
+      "bytes": 1909,
+      "metrosPorRepeticao": 1,
+      "escalaUV": 2,
+      "propriedades": {}
+    },
+    {
+      "indice": 26,
+      "familia": "xadrez",
+      "tipo": "estampa",
+      "arquivo": "texturas/materiais/xadrez.png",
+      "sha256": "22d7fd232b379c2ae990cb009178df34360e6d7b45dfea6705eaee072bf06041",
+      "bytes": 5689,
+      "metrosPorRepeticao": 1,
+      "escalaUV": 2,
+      "propriedades": {}
+    },
+    {
+      "indice": 27,
+      "familia": "losangos",
+      "tipo": "estampa",
+      "arquivo": "texturas/materiais/losangos.png",
+      "sha256": "c2cc00554795d6c9a885047bf3888d84f1473ddbd1cd605dcb8dcb8ba5f4a8af",
+      "bytes": 7424,
+      "metrosPorRepeticao": 0.8,
+      "escalaUV": 2.5,
+      "propriedades": {}
+    },
+    {
+      "indice": 28,
+      "familia": "pontos",
+      "tipo": "estampa",
+      "arquivo": "texturas/materiais/pontos.png",
+      "sha256": "05078369f5286d8ad48f58931435a13a5bee31dc6d68e1ec63432f082741e843",
+      "bytes": 5111,
+      "metrosPorRepeticao": 0.6,
+      "escalaUV": 3.3333,
+      "propriedades": {}
+    },
+    {
+      "indice": 29,
+      "familia": "faixas_borda",
+      "tipo": "estampa",
+      "arquivo": "texturas/materiais/faixas_borda.png",
+      "sha256": "534f49b1dd08aa803e64344f61b1b77ff739dd475c48b8568a4714366c9d392c",
+      "bytes": 2134,
+      "metrosPorRepeticao": 1,
+      "escalaUV": 2,
+      "propriedades": {}
+    },
+    {
+      "indice": 30,
+      "familia": "zigue_zague",
+      "tipo": "estampa",
+      "arquivo": "texturas/materiais/zigue_zague.png",
+      "sha256": "072c2182f4c14b1b54e71dda00e4761fcd5d6e4dd2a43352f40232ef8d84884e",
+      "bytes": 6702,
+      "metrosPorRepeticao": 0.8,
+      "escalaUV": 2.5,
+      "propriedades": {}
+    },
+    {
+      "indice": 31,
+      "familia": "escamas",
+      "tipo": "estampa",
+      "arquivo": "texturas/materiais/escamas.png",
+      "sha256": "bb1836b7985f00fe1c477f089263cf6644694144ac296f386776e4b92d63ad4f",
+      "bytes": 10218,
+      "metrosPorRepeticao": 0.6,
+      "escalaUV": 3.3333,
+      "propriedades": {}
+    },
+    {
+      "indice": 32,
+      "familia": "folhas",
+      "tipo": "estampa",
+      "arquivo": "texturas/materiais/folhas.png",
+      "sha256": "d919722ec204e995b0fa853dc738b874886e31d70f80417d19ad279a932e8564",
+      "bytes": 27755,
+      "metrosPorRepeticao": 0.8,
+      "escalaUV": 2.5,
+      "propriedades": {}
+    },
+    {
+      "indice": 33,
+      "familia": "espinha_de_peixe",
+      "tipo": "estampa",
+      "arquivo": "texturas/materiais/espinha_de_peixe.png",
+      "sha256": "69f704cb418f28b0eee8518bda7e4c155649fc82183b439f1e855ca806165d78",
+      "bytes": 6816,
+      "metrosPorRepeticao": 0.6,
+      "escalaUV": 3.3333,
+      "propriedades": {}
+    },
+    {
+      "indice": 34,
+      "familia": "tear",
+      "tipo": "estampa",
+      "arquivo": "texturas/materiais/tear.png",
+      "sha256": "f0a3fe5b34f6581161b2f593114d9a598b148dc9204617b7d19ae83b479a7feb",
+      "bytes": 4876,
+      "metrosPorRepeticao": 1,
+      "escalaUV": 2,
+      "propriedades": {}
+    }
+  ],
+  "especiais": {
+    "pele_corpo": {
+      "camada": -1,
+      "textura": "textura do corpo (contratos/cor.json texturaCorpo, 512², UV nova)",
+      "propriedades": {
+        "roughness": 0.6
+      }
+    }
+  }
+}

@@ -22,7 +22,7 @@ def importar(caminho):
     return [o for o in bpy.data.objects if o not in antes]
 
 
-def exportar(caminho, objetos=None, animacoes=False, morphs=True):
+def exportar(caminho, objetos=None, animacoes=False, morphs=True, extras=False):
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
     if objetos is not None:
         bpy.ops.object.select_all(action='DESELECT')
@@ -34,7 +34,7 @@ def exportar(caminho, objetos=None, animacoes=False, morphs=True):
         export_morph=morphs, export_morph_normal=False, export_apply=False,
         export_yup=True, export_texcoords=True, export_normals=True,
         export_skins=True, export_all_influences=False, export_def_bones=False,
-        export_extras=False, export_cameras=False, export_lights=False)
+        export_extras=extras, export_cameras=False, export_lights=False)
     return sha256(caminho)
 
 
@@ -56,16 +56,24 @@ def pose_repouso():
             o.animation_data_clear() if o.animation_data else None
 
 
-def _bbox(objs):
-    pts = [o.matrix_world @ Vector(c) for o in objs if o.type == 'MESH' for c in o.bound_box]
+def _bbox(objs, faixa=None):
+    dg = bpy.context.evaluated_depsgraph_get()
+    pts = []
+    for o in objs:
+        me = o.evaluated_get(dg).to_mesh()
+        pts += [o.matrix_world @ v.co for v in me.vertices]
+        o.evaluated_get(dg).to_mesh_clear()
+    if faixa:
+        pts = [p for p in pts if faixa[0] <= p.z <= faixa[1]]
     lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
     hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
     return lo, hi
 
 
-def lamina(saida, vistas=(0, 90, 180, 45), alvo=None, lado=480, fundo=(0.62, 0.64, 0.66), recorte=None):
+def lamina(saida, vistas=(0, 90, 180, 45), alvo=None, lado=480, fundo=(0.62, 0.64, 0.66), recorte=None, cor='TEXTURE'):
     """Renderiza o conteúdo da cena (Workbench, textura) em vistas lado a lado. Ângulos em graus em torno de Z;
     0 = frente (câmera em -Y olhando +Y). recorte=(zmin, zmax) enquadra só uma faixa de altura (ex.: cabeça)."""
+    saida = os.path.abspath(saida)
     sc = bpy.context.scene
     try:
         sc.render.engine = 'BLENDER_WORKBENCH'
@@ -73,7 +81,7 @@ def lamina(saida, vistas=(0, 90, 180, 45), alvo=None, lado=480, fundo=(0.62, 0.6
         pass
     sh = sc.display.shading
     sh.light = 'STUDIO'
-    sh.color_type = 'TEXTURE'
+    sh.color_type = cor
     sh.show_cavity = False
     sh.show_object_outline = False
     sc.render.film_transparent = False
@@ -81,9 +89,7 @@ def lamina(saida, vistas=(0, 90, 180, 45), alvo=None, lado=480, fundo=(0.62, 0.6
         sc.world = bpy.data.worlds.new('W')
     sc.world.color = fundo
     malhas = [o for o in sc.objects if o.type == 'MESH' and o.visible_get()]
-    lo, hi = _bbox(malhas)
-    if recorte:
-        lo.z, hi.z = recorte
+    lo, hi = _bbox(malhas, recorte)
     centro = (lo + hi) / 2
     altura = (hi.z - lo.z) * 1.08
     largura = max(hi.x - lo.x, hi.y - lo.y) * 1.08
@@ -122,3 +128,19 @@ def lamina(saida, vistas=(0, 90, 180, 45), alvo=None, lado=480, fundo=(0.62, 0.6
     out.save()
     bpy.data.objects.remove(cam)
     return saida
+
+
+def previa_sexo(feminino):
+    """Troca a textura de prévia do corpo (faixa peitoral só no feminino). Só afeta renders do .blend."""
+    nome = 'corpo_previa_f' if feminino else 'corpo_previa'
+    img = bpy.data.images.get(nome)
+    if img is None:
+        arq = os.path.join(LAB, 'texturas', 'corpo', nome + '_v01.png')
+        if not os.path.exists(arq):
+            return
+        img = bpy.data.images.load(arq); img.name = nome
+    for m in bpy.data.materials:
+        if m.name.startswith('mat:pele_corpo') and m.use_nodes:
+            for n in m.node_tree.nodes:
+                if n.type == 'TEX_IMAGE':
+                    n.image = img

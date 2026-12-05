@@ -1,0 +1,219 @@
+{
+  "versao": 1,
+  "modelo": "refletancia_linear = fibra * exp(-(eumelanina*sigmaEumelanina + feomelanina*sigmaFeomelanina)); final = (1-grisalho)*pigmentado + grisalho*fibraBranca",
+  "fibra": [
+    0.8,
+    0.72,
+    0.55
+  ],
+  "fibraBranca": [
+    0.72,
+    0.72,
+    0.69
+  ],
+  "sigmaEumelanina": [
+    3.8,
+    4.1,
+    4.4
+  ],
+  "sigmaFeomelanina": [
+    0.5,
+    2,
+    4.5
+  ],
+  "presets": {
+    "preto": {
+      "eumelanina": 0.95,
+      "feomelanina": 0.08,
+      "grisalho": 0,
+      "srgb": [
+        40,
+        29,
+        18
+      ],
+      "hex": "#281d12",
+      "oklch": [
+        0.2408,
+        0.026,
+        66.0623
+      ]
+    },
+    "castanho_escuro": {
+      "eumelanina": 0.7,
+      "feomelanina": 0.12,
+      "grisalho": 0,
+      "srgb": [
+        65,
+        50,
+        32
+      ],
+      "hex": "#413220",
+      "oklch": [
+        0.3289,
+        0.0364,
+        71.1066
+      ]
+    },
+    "castanho": {
+      "eumelanina": 0.5,
+      "feomelanina": 0.16,
+      "grisalho": 0,
+      "srgb": [
+        93,
+        73,
+        48
+      ],
+      "hex": "#5d4930",
+      "oklch": [
+        0.4198,
+        0.0468,
+        72.2082
+      ]
+    },
+    "castanho_claro": {
+      "eumelanina": 0.32,
+      "feomelanina": 0.16,
+      "grisalho": 0,
+      "srgb": [
+        129,
+        105,
+        72
+      ],
+      "hex": "#816948",
+      "oklch": [
+        0.5359,
+        0.0565,
+        74.939
+      ]
+    },
+    "loiro_escuro": {
+      "eumelanina": 0.18,
+      "feomelanina": 0.14,
+      "grisalho": 0,
+      "srgb": [
+        165,
+        139,
+        102
+      ],
+      "hex": "#a58b66",
+      "oklch": [
+        0.6514,
+        0.0603,
+        76.1239
+      ]
+    },
+    "loiro": {
+      "eumelanina": 0.08,
+      "feomelanina": 0.1,
+      "grisalho": 0,
+      "srgb": [
+        197,
+        174,
+        136
+      ],
+      "hex": "#c5ae88",
+      "oklch": [
+        0.7612,
+        0.0579,
+        80.1133
+      ]
+    },
+    "loiro_claro": {
+      "eumelanina": 0.03,
+      "feomelanina": 0.06,
+      "grisalho": 0,
+      "srgb": [
+        217,
+        198,
+        163
+      ],
+      "hex": "#d9c6a3",
+      "oklch": [
+        0.8335,
+        0.0515,
+        82.7491
+      ]
+    },
+    "ruivo_morango": {
+      "eumelanina": 0.05,
+      "feomelanina": 0.4,
+      "grisalho": 0,
+      "srgb": [
+        194,
+        140,
+        76
+      ],
+      "hex": "#c28c4c",
+      "oklch": [
+        0.68,
+        0.1044,
+        69.1405
+      ]
+    },
+    "ruivo": {
+      "eumelanina": 0.1,
+      "feomelanina": 0.7,
+      "grisalho": 0,
+      "srgb": [
+        167,
+        96,
+        33
+      ],
+      "hex": "#a76021",
+      "oklch": [
+        0.5595,
+        0.1184,
+        57.5398
+      ]
+    },
+    "acobreado_escuro": {
+      "eumelanina": 0.28,
+      "feomelanina": 0.65,
+      "grisalho": 0,
+      "srgb": [
+        123,
+        71,
+        23
+      ],
+      "hex": "#7b4717",
+      "oklch": [
+        0.4512,
+        0.0932,
+        58.8834
+      ]
+    },
+    "grisalho": {
+      "eumelanina": 0.7,
+      "feomelanina": 0.1,
+      "grisalho": 0.55,
+      "srgb": [
+        173,
+        172,
+        167
+      ],
+      "hex": "#adaca7",
+      "oklch": [
+        0.7438,
+        0.0072,
+        97.3872
+      ]
+    },
+    "branco": {
+      "eumelanina": 0.3,
+      "feomelanina": 0.05,
+      "grisalho": 1,
+      "srgb": [
+        221,
+        221,
+        216
+      ],
+      "hex": "#ddddd8",
+      "oklch": [
+        0.8961,
+        0.0067,
+        106.5348
+      ]
+    }
+  },
+  "gerador": "src/aparencia/cor.js pigmentoCabelo"
+}

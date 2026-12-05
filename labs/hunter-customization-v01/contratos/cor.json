@@ -1,0 +1,54 @@
+{
+  "versao": "1.0",
+  "paleta": {
+    "largura": 32,
+    "altura": 24,
+    "formato": "RGBA8",
+    "alfa": "desgaste da linha (0-1)"
+  },
+  "linhas": {
+    "pele": 0,
+    "olhos": 1,
+    "labios": 2,
+    "cabelo": 3,
+    "barba": 4,
+    "sobrancelha": 5,
+    "roupa_intima": 6,
+    "camisa": 7,
+    "calca": 10,
+    "botas": 13,
+    "luvas": 15,
+    "armadura": 17,
+    "tatuagem": 20,
+    "pintura": 21,
+    "cicatriz": 22,
+    "reservado": 23
+  },
+  "canaisPorSlot": {
+    "camisa": 3,
+    "calca": 3,
+    "botas": 2,
+    "luvas": 2,
+    "armadura": 3,
+    "cabelo": 1,
+    "barba": 1
+  },
+  "texturaCorpo": {
+    "tamanho": 512,
+    "R": "luminancia",
+    "G": "variacao",
+    "B": "sub-slot em quartos: 0 pele, 0,25 labios, 0,5 iris/esclera, 0,75 roupa intima, 1,0 faixa peitoral (roupa intima so no sexo feminino; pele no masculino)",
+    "olhos": "no sub-slot de olhos, R > 0,9 = esclera: os 4 tons mais altos da rampa da linha de olhos são brancos levemente quentes"
+  },
+  "atlasMateriais": {
+    "tamanho": 512,
+    "R": "luminancia",
+    "G": "variacao de fibra/fio",
+    "B": "mascara de estampa (canal B)",
+    "A": "mascara de desgaste/sujeira"
+  },
+  "decalques": {
+    "tamanho": 512,
+    "somenteProximos": 16
+  }
+}

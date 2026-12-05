@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>dourado: calculando…</title>
+<style>body{font:14px/1.4 system-ui,sans-serif;margin:2rem}pre{background:#f3f3f3;padding:1rem;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Teste dourado do gerador procedural (navegador)</h1>
+<p>Sirva a raiz do laboratório por HTTP (ex.: <code>node testes/dourados/servir.mjs</code>) e abra
+<code>http://localhost:8707/testes/dourados/dourado-navegador.html</code>. O título vira <code>OK &lt;agregado&gt;</code> ou <code>FALHA &lt;agregado&gt;</code>.</p>
+<pre id="resultado">calculando…</pre>
+<script type="module">
+import { carregarCatalogo } from '../../src/core/catalogo.js';
+import { calcularDourado } from './dourado.js';
+const saida = document.getElementById('resultado');
+try {
+  const t0 = performance.now();
+  const [cat, esperado] = await Promise.all([
+    carregarCatalogo('../../catalogos/simulado/indice.json'),
+    fetch('./procedural-1000.json').then((r) => r.json()),
+  ]);
+  const r = await calcularDourado(cat, esperado.n);
+  const divergentes = r.hashes.filter(([s, h], i) => esperado.hashes[i][0] !== s || esperado.hashes[i][1] !== h).map((x) => x[0]);
+  const ok = divergentes.length === 0 && r.agregado === esperado.agregado;
+  document.title = `${ok ? 'OK' : 'FALHA'} ${r.agregado}`;
+  saida.textContent = JSON.stringify({
+    resultado: ok ? 'OK' : 'FALHA', agregado: r.agregado, esperado: esperado.agregado, n: r.n,
+    divergentes: divergentes.length, primeirasDivergentes: divergentes.slice(0, 10),
+    catalogVersion: r.catalogVersion, generatorVersion: r.generatorVersion,
+    ms: Math.round(performance.now() - t0), navegador: navigator.userAgent,
+  }, null, 2);
+} catch (e) {
+  document.title = `FALHA erro: ${e.message}`;
+  saida.textContent = String(e.stack || e);
+}
+</script>
+</body>
+</html>

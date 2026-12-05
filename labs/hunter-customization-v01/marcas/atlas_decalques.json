@@ -1,0 +1,2894 @@
+{
+ "versao": "1.0.0",
+ "imagem": "atlas_decalques.png",
+ "tamanho": 2048,
+ "canais": {
+  "R": "intensidade (alfa do carimbo)",
+  "G": "posto do fio 0..1 (só sobrancelhas e sombras de barba; o fio aparece se G < densidade)",
+  "B": "não usado"
+ },
+ "convencao": "rect = [x, y, largura, altura] em px, origem no topo esquerdo; cm = [largura, altura] físicas do carimbo; o topo do retângulo é o \"para cima\" do carimbo. As margens (2 px) têm R = 0.",
+ "cor": "cor = paleta[linhaCor][coluna], coluna = tom (tinta), tom - 8 (escurecer) ou tom + 8 (clarear), limitada a 0..31. Natural: linha 0 (pele).",
+ "itens": {
+  "cic_corte_01": {
+   "categoria": "cicatriz",
+   "rect": [
+    30,
+    73,
+    144,
+    58
+   ],
+   "cm": [
+    3,
+    1.2
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.7,
+     0.66
+    ],
+    "rot": 70
+   }
+  },
+  "cic_corte_02": {
+   "categoria": "cicatriz",
+   "rect": [
+    206,
+    70,
+    200,
+    64
+   ],
+   "cm": [
+    5,
+    1.6
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "bochecha_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": -20
+   }
+  },
+  "cic_garra_01": {
+   "categoria": "cicatriz",
+   "rect": [
+    410,
+    18,
+    200,
+    167
+   ],
+   "cm": [
+    6,
+    5
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.32,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "cic_perfuracao_01": {
+   "categoria": "cicatriz",
+   "rect": [
+    685,
+    73,
+    58,
+    58
+   ],
+   "cm": [
+    1.2,
+    1.2
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "bochecha_d",
+    "uv": [
+     0.5,
+     0.4
+    ],
+    "rot": 0
+   }
+  },
+  "cic_sutura_01": {
+   "categoria": "cicatriz",
+   "rect": [
+    818,
+    70,
+    200,
+    64
+   ],
+   "cm": [
+    5,
+    1.6
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "testa",
+    "uv": [
+     0.55,
+     0.5
+    ],
+    "rot": 8
+   }
+  },
+  "cic_raspao_01": {
+   "categoria": "cicatriz",
+   "rect": [
+    1026,
+    42,
+    192,
+    120
+   ],
+   "cm": [
+    4,
+    2.5
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.12
+    ],
+    "rot": 0
+   }
+  },
+  "cic_corte_03": {
+   "categoria": "cicatriz",
+   "rect": [
+    1226,
+    80,
+    200,
+    44
+   ],
+   "cm": [
+    9,
+    2
+   ],
+   "zonas": [
+    "pescoco"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "pescoco",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": -6
+   }
+  },
+  "cic_garra_02": {
+   "categoria": "cicatriz",
+   "rect": [
+    1430,
+    24,
+    200,
+    156
+   ],
+   "cm": [
+    18,
+    14
+   ],
+   "zonas": [
+    "peito"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "peito",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "cic_queimadura_01": {
+   "categoria": "cicatriz",
+   "rect": [
+    1634,
+    18,
+    200,
+    167
+   ],
+   "cm": [
+    12,
+    10
+   ],
+   "zonas": [
+    "peito",
+    "costas"
+   ],
+   "linhaCor": 22,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "peito",
+    "uv": [
+     0.35,
+     0.6
+    ],
+    "rot": 0
+   }
+  },
+  "cic_sutura_02": {
+   "categoria": "cicatriz",
+   "rect": [
+    1838,
+    73,
+    200,
+    57
+   ],
+   "cm": [
+    14,
+    4
+   ],
+   "zonas": [
+    "peito",
+    "costas"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "peito",
+    "uv": [
+     0.6,
+     0.35
+    ],
+    "rot": -15
+   }
+  },
+  "cic_corte_04": {
+   "categoria": "cicatriz",
+   "rect": [
+    2,
+    293,
+    200,
+    25
+   ],
+   "cm": [
+    26,
+    3.2
+   ],
+   "zonas": [
+    "costas"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "costas",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 35
+   }
+  },
+  "cic_garra_04": {
+   "categoria": "cicatriz",
+   "rect": [
+    206,
+    233,
+    200,
+    145
+   ],
+   "cm": [
+    22,
+    16
+   ],
+   "zonas": [
+    "costas"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "costas",
+    "uv": [
+     0.5,
+     0.55
+    ],
+    "rot": 0
+   }
+  },
+  "cic_perfuracao_02": {
+   "categoria": "cicatriz",
+   "rect": [
+    438,
+    234,
+    144,
+    144
+   ],
+   "cm": [
+    3,
+    3
+   ],
+   "zonas": [
+    "costas",
+    "peito",
+    "coxa_e",
+    "coxa_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "costas",
+    "uv": [
+     0.3,
+     0.7
+    ],
+    "rot": 0
+   }
+  },
+  "cic_mordida_01": {
+   "categoria": "cicatriz",
+   "rect": [
+    614,
+    234,
+    200,
+    143
+   ],
+   "cm": [
+    7,
+    5
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "braco_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 90
+   }
+  },
+  "cic_garra_03": {
+   "categoria": "cicatriz",
+   "rect": [
+    818,
+    231,
+    200,
+    150
+   ],
+   "cm": [
+    8,
+    6
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "antebraco_e",
+    "uv": [
+     0.41,
+     0.62
+    ],
+    "rot": 12
+   }
+  },
+  "cic_raspao_03": {
+   "categoria": "cicatriz",
+   "rect": [
+    1022,
+    243,
+    200,
+    125
+   ],
+   "cm": [
+    8,
+    5
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "antebraco_d",
+    "uv": [
+     0.5,
+     0.85
+    ],
+    "rot": 90
+   }
+  },
+  "cic_queimadura_02": {
+   "categoria": "cicatriz",
+   "rect": [
+    1226,
+    222,
+    200,
+    167
+   ],
+   "cm": [
+    6,
+    5
+   ],
+   "zonas": [
+    "mao_e",
+    "mao_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "mao_d",
+    "uv": [
+     0.5,
+     0.45
+    ],
+    "rot": 0
+   }
+  },
+  "cic_raspao_02": {
+   "categoria": "cicatriz",
+   "rect": [
+    1430,
+    236,
+    200,
+    140
+   ],
+   "cm": [
+    5,
+    3.5
+   ],
+   "zonas": [
+    "mao_e",
+    "mao_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "clarear",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "mao_e",
+    "uv": [
+     0.5,
+     0.6
+    ],
+    "rot": 0
+   }
+  },
+  "cic_mordida_02": {
+   "categoria": "cicatriz",
+   "rect": [
+    1634,
+    239,
+    200,
+    133
+   ],
+   "cm": [
+    9,
+    6
+   ],
+   "zonas": [
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "canela_d",
+    "uv": [
+     0.5,
+     0.6
+    ],
+    "rot": 90
+   }
+  },
+  "cic_perfuracao_03": {
+   "categoria": "cicatriz",
+   "rect": [
+    1866,
+    234,
+    144,
+    144
+   ],
+   "cm": [
+    3,
+    3
+   ],
+   "zonas": [
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 22,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "coxa_e",
+    "uv": [
+     0.5,
+     0.55
+    ],
+    "rot": 0
+   }
+  },
+  "tat_samambaia_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    59,
+    410,
+    86,
+    200
+   ],
+   "cm": [
+    6,
+    14
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "antebraco_d",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "tat_pena_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    275,
+    410,
+    62,
+    200
+   ],
+   "cm": [
+    4,
+    13
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "pescoco"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "braco_d",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "tat_peixe_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    410,
+    460,
+    200,
+    100
+   ],
+   "cm": [
+    12,
+    6
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "antebraco_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 90
+   }
+  },
+  "tat_pegadas_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    671,
+    410,
+    86,
+    200
+   ],
+   "cm": [
+    6,
+    14
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "canela_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "tat_galhada_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    818,
+    426,
+    200,
+    167
+   ],
+   "cm": [
+    12,
+    10
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "peito",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "tat_ramo_bagas_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    1022,
+    430,
+    200,
+    160
+   ],
+   "cm": [
+    10,
+    8
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "pescoco"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "antebraco_d",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 90
+   }
+  },
+  "tat_cogumelos_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    1226,
+    410,
+    200,
+    200
+   ],
+   "cm": [
+    7,
+    7
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "peito",
+    "costas"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "coxa_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "tat_libelula_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    1430,
+    430,
+    200,
+    160
+   ],
+   "cm": [
+    10,
+    8
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "peito",
+    "costas",
+    "pescoco",
+    "mao_e",
+    "mao_d"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "braco_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "tat_faixa_espinhos_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    1634,
+    482,
+    200,
+    55
+   ],
+   "cm": [
+    11,
+    3
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "pescoco"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "braco_d",
+    "uv": [
+     0.5,
+     0.75
+    ],
+    "rot": 0
+   }
+  },
+  "tat_faixa_ondas_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    1838,
+    482,
+    200,
+    55
+   ],
+   "cm": [
+    11,
+    3
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "pescoco"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "antebraco_e",
+    "uv": [
+     0.5,
+     0.2
+    ],
+    "rot": 0
+   }
+  },
+  "tat_faixa_divisas_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    2,
+    686,
+    200,
+    55
+   ],
+   "cm": [
+    11,
+    3
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "pescoco"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "coxa_d",
+    "uv": [
+     0.5,
+     0.8
+    ],
+    "rot": 0
+   }
+  },
+  "tat_constelacao_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    206,
+    634,
+    200,
+    160
+   ],
+   "cm": [
+    10,
+    8
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "pescoco"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "costas",
+    "uv": [
+     0.5,
+     0.75
+    ],
+    "rot": 0
+   }
+  },
+  "tat_constelacao_02": {
+   "categoria": "tatuagem",
+   "rect": [
+    410,
+    630,
+    200,
+    167
+   ],
+   "cm": [
+    12,
+    10
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "peito",
+    "uv": [
+     0.7,
+     0.6
+    ],
+    "rot": 0
+   }
+  },
+  "tat_exp_montanhas_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    614,
+    672,
+    200,
+    83
+   ],
+   "cm": [
+    12,
+    5
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "antebraco_d",
+    "uv": [
+     0.5,
+     0.3
+    ],
+    "rot": 90
+   }
+  },
+  "tat_exp_contagem_01": {
+   "categoria": "tatuagem",
+   "rect": [
+    818,
+    674,
+    200,
+    80
+   ],
+   "cm": [
+    10,
+    4
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "peito",
+    "costas",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 20,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.92,
+   "densidade": false,
+   "padrao": {
+    "zona": "antebraco_e",
+    "uv": [
+     0.5,
+     0.85
+    ],
+    "rot": 90
+   }
+  },
+  "pin_mascara_olhos": {
+   "categoria": "pintura",
+   "rect": [
+    1022,
+    684,
+    200,
+    60
+   ],
+   "cm": [
+    15,
+    4.5
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.57
+    ],
+    "rot": 0
+   }
+  },
+  "pin_listras_rosto": {
+   "categoria": "pintura",
+   "rect": [
+    1226,
+    671,
+    200,
+    86
+   ],
+   "cm": [
+    14,
+    6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.43
+    ],
+    "rot": 0
+   }
+  },
+  "pin_pontos_rosto": {
+   "categoria": "pintura",
+   "rect": [
+    1430,
+    692,
+    200,
+    43
+   ],
+   "cm": [
+    14,
+    3
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pin_queixo": {
+   "categoria": "pintura",
+   "rect": [
+    1634,
+    642,
+    200,
+    143
+   ],
+   "cm": [
+    7,
+    5
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.15
+    ],
+    "rot": 0
+   }
+  },
+  "pin_faixa_testa": {
+   "categoria": "pintura",
+   "rect": [
+    1838,
+    689,
+    200,
+    50
+   ],
+   "cm": [
+    12,
+    3
+   ],
+   "zonas": [
+    "testa",
+    "rosto"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "testa",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pin_olheiras": {
+   "categoria": "pintura",
+   "rect": [
+    2,
+    897,
+    200,
+    42
+   ],
+   "cm": [
+    12,
+    2.5
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.53
+    ],
+    "rot": 0
+   }
+  },
+  "pin_mao_espalmada": {
+   "categoria": "pintura",
+   "rect": [
+    222,
+    818,
+    167,
+    200
+   ],
+   "cm": [
+    10,
+    12
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "peito",
+    "uv": [
+     0.3,
+     0.55
+    ],
+    "rot": 0
+   }
+  },
+  "pin_dedos_riscos": {
+   "categoria": "pintura",
+   "rect": [
+    460,
+    818,
+    100,
+    200
+   ],
+   "cm": [
+    9,
+    18
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "costas",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pin_camuflagem_manchas": {
+   "categoria": "pintura",
+   "rect": [
+    614,
+    818,
+    200,
+    200
+   ],
+   "cm": [
+    20,
+    20
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "costas",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pin_camuflagem_listras": {
+   "categoria": "pintura",
+   "rect": [
+    818,
+    818,
+    200,
+    200
+   ],
+   "cm": [
+    20,
+    20
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "coxa_d",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pin_pontos_braco": {
+   "categoria": "pintura",
+   "rect": [
+    1100,
+    818,
+    44,
+    200
+   ],
+   "cm": [
+    4,
+    18
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "peito"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "braco_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pin_faixas_braco": {
+   "categoria": "pintura",
+   "rect": [
+    1226,
+    827,
+    200,
+    182
+   ],
+   "cm": [
+    11,
+    10
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "antebraco_d",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 90
+   }
+  },
+  "pin_arco_peito": {
+   "categoria": "pintura",
+   "rect": [
+    1430,
+    882,
+    200,
+    71
+   ],
+   "cm": [
+    28,
+    10
+   ],
+   "zonas": [
+    "peito",
+    "costas"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "peito",
+    "uv": [
+     0.5,
+     0.55
+    ],
+    "rot": 0
+   }
+  },
+  "pin_borrao_argila": {
+   "categoria": "pintura",
+   "rect": [
+    1634,
+    861,
+    200,
+    114
+   ],
+   "cm": [
+    14,
+    8
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "rosto"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "coxa_e",
+    "uv": [
+     0.5,
+     0.4
+    ],
+    "rot": 20
+   }
+  },
+  "pin_maos_tingidas": {
+   "categoria": "pintura",
+   "rect": [
+    1880,
+    818,
+    116,
+    200
+   ],
+   "cm": [
+    11,
+    19
+   ],
+   "zonas": [
+    "mao_e",
+    "mao_d"
+   ],
+   "linhaCor": 21,
+   "mistura": "tinta",
+   "tom": 16,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "mao_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "sardas_01": {
+   "categoria": "natural",
+   "rect": [
+    2,
+    1076,
+    200,
+    92
+   ],
+   "cm": [
+    13,
+    6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.7,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.52
+    ],
+    "rot": 0
+   }
+  },
+  "sardas_02": {
+   "categoria": "natural",
+   "rect": [
+    206,
+    1072,
+    200,
+    100
+   ],
+   "cm": [
+    14,
+    7
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.75,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.52
+    ],
+    "rot": 0
+   }
+  },
+  "sardas_03": {
+   "categoria": "natural",
+   "rect": [
+    410,
+    1068,
+    200,
+    107
+   ],
+   "cm": [
+    30,
+    16
+   ],
+   "zonas": [
+    "peito",
+    "costas"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.7,
+   "densidade": false,
+   "padrao": {
+    "zona": "costas",
+    "uv": [
+     0.5,
+     0.8
+    ],
+    "rot": 0
+   }
+  },
+  "sardas_04": {
+   "categoria": "natural",
+   "rect": [
+    672,
+    1022,
+    83,
+    200
+   ],
+   "cm": [
+    10,
+    24
+   ],
+   "zonas": [
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 0.65,
+   "densidade": false,
+   "padrao": {
+    "zona": "braco_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pinta_01": {
+   "categoria": "natural",
+   "rect": [
+    889,
+    1093,
+    58,
+    58
+   ],
+   "cm": [
+    1.2,
+    1.2
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d",
+    "pescoco",
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 1,
+   "densidade": false,
+   "padrao": {
+    "zona": "bochecha_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pinta_02": {
+   "categoria": "natural",
+   "rect": [
+    1083,
+    1083,
+    77,
+    77
+   ],
+   "cm": [
+    1.6,
+    1.6
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d",
+    "pescoco",
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 14,
+   "opacidade": 1,
+   "densidade": false,
+   "padrao": {
+    "zona": "pescoco",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pinta_03": {
+   "categoria": "natural",
+   "rect": [
+    1297,
+    1093,
+    58,
+    58
+   ],
+   "cm": [
+    1.2,
+    1.2
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d",
+    "pescoco",
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": false,
+   "padrao": {
+    "zona": "peito",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pinta_04": {
+   "categoria": "natural",
+   "rect": [
+    1501,
+    1093,
+    58,
+    58
+   ],
+   "cm": [
+    1.2,
+    1.2
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d",
+    "pescoco",
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 1,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pinta_05": {
+   "categoria": "natural",
+   "rect": [
+    1695,
+    1093,
+    77,
+    58
+   ],
+   "cm": [
+    1.6,
+    1.2
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d",
+    "pescoco",
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 14,
+   "opacidade": 1,
+   "densidade": false,
+   "padrao": {
+    "zona": "costas",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pinta_06": {
+   "categoria": "natural",
+   "rect": [
+    1899,
+    1083,
+    77,
+    77
+   ],
+   "cm": [
+    1.6,
+    1.6
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d",
+    "pescoco",
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": false,
+   "padrao": {
+    "zona": "antebraco_d",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pinta_07": {
+   "categoria": "natural",
+   "rect": [
+    73,
+    1297,
+    58,
+    58
+   ],
+   "cm": [
+    1.2,
+    1.2
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d",
+    "pescoco",
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 16,
+   "opacidade": 1,
+   "densidade": false,
+   "padrao": {
+    "zona": "bochecha_d",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "pinta_08": {
+   "categoria": "natural",
+   "rect": [
+    267,
+    1287,
+    77,
+    77
+   ],
+   "cm": [
+    1.6,
+    1.6
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d",
+    "pescoco",
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 14,
+   "opacidade": 1,
+   "densidade": false,
+   "padrao": {
+    "zona": "coxa_e",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "mancha_nasc_01": {
+   "categoria": "natural",
+   "rect": [
+    410,
+    1246,
+    200,
+    160
+   ],
+   "cm": [
+    5,
+    4
+   ],
+   "zonas": [
+    "testa",
+    "bochecha_e",
+    "bochecha_d",
+    "pescoco",
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 18,
+   "opacidade": 0.8,
+   "densidade": false,
+   "padrao": {
+    "zona": "peito",
+    "uv": [
+     0.7,
+     0.4
+    ],
+    "rot": 0
+   }
+  },
+  "mancha_nasc_02": {
+   "categoria": "natural",
+   "rect": [
+    614,
+    1251,
+    200,
+    150
+   ],
+   "cm": [
+    8,
+    6
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 18,
+   "opacidade": 0.8,
+   "densidade": false,
+   "padrao": {
+    "zona": "costas",
+    "uv": [
+     0.3,
+     0.3
+    ],
+    "rot": 0
+   }
+  },
+  "mancha_nasc_03": {
+   "categoria": "natural",
+   "rect": [
+    822,
+    1230,
+    192,
+    192
+   ],
+   "cm": [
+    4,
+    4
+   ],
+   "zonas": [
+    "rosto",
+    "testa",
+    "bochecha_e",
+    "bochecha_d",
+    "pescoco",
+    "peito",
+    "costas",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d",
+    "mao_e",
+    "mao_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 18,
+   "opacidade": 0.8,
+   "densidade": false,
+   "padrao": {
+    "zona": "pescoco",
+    "uv": [
+     0.3,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "mancha_nasc_04": {
+   "categoria": "natural",
+   "rect": [
+    1022,
+    1251,
+    200,
+    150
+   ],
+   "cm": [
+    12,
+    9
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 20,
+   "opacidade": 0.8,
+   "densidade": false,
+   "padrao": {
+    "zona": "coxa_d",
+    "uv": [
+     0.5,
+     0.6
+    ],
+    "rot": 0
+   }
+  },
+  "vitiligo_01": {
+   "categoria": "natural",
+   "rect": [
+    1251,
+    1226,
+    150,
+    200
+   ],
+   "cm": [
+    9,
+    12
+   ],
+   "zonas": [
+    "mao_e",
+    "mao_d",
+    "braco_e",
+    "braco_d",
+    "antebraco_e",
+    "antebraco_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "clarear",
+   "tom": 23,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "mao_d",
+    "uv": [
+     0.5,
+     0.55
+    ],
+    "rot": 0
+   }
+  },
+  "vitiligo_02": {
+   "categoria": "natural",
+   "rect": [
+    1430,
+    1226,
+    200,
+    200
+   ],
+   "cm": [
+    14,
+    14
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 0,
+   "mistura": "clarear",
+   "tom": 23,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.48
+    ],
+    "rot": 0
+   }
+  },
+  "vitiligo_03": {
+   "categoria": "natural",
+   "rect": [
+    1634,
+    1226,
+    200,
+    200
+   ],
+   "cm": [
+    24,
+    24
+   ],
+   "zonas": [
+    "peito",
+    "costas",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
+   ],
+   "linhaCor": 0,
+   "mistura": "clarear",
+   "tom": 23,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "peito",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "idade_linhas_01": {
+   "categoria": "natural",
+   "rect": [
+    1858,
+    1226,
+    160,
+    200
+   ],
+   "cm": [
+    16,
+    20
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 14,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "idade_linhas_02": {
+   "categoria": "natural",
+   "rect": [
+    22,
+    1430,
+    160,
+    200
+   ],
+   "cm": [
+    16,
+    20
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 14,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "idade_linhas_03": {
+   "categoria": "natural",
+   "rect": [
+    226,
+    1430,
+    160,
+    200
+   ],
+   "cm": [
+    16,
+    20
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 0,
+   "mistura": "escurecer",
+   "tom": 14,
+   "opacidade": 0.9,
+   "densidade": false,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   }
+  },
+  "sob_reta": {
+   "categoria": "sobrancelha",
+   "rect": [
+    410,
+    1502,
+    200,
+    55
+   ],
+   "cm": [
+    13,
+    3.6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 5,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.645
+    ],
+    "rot": 0
+   }
+  },
+  "sob_arco_suave": {
+   "categoria": "sobrancelha",
+   "rect": [
+    614,
+    1502,
+    200,
+    55
+   ],
+   "cm": [
+    13,
+    3.6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 5,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.645
+    ],
+    "rot": 0
+   }
+  },
+  "sob_arco_alto": {
+   "categoria": "sobrancelha",
+   "rect": [
+    818,
+    1502,
+    200,
+    55
+   ],
+   "cm": [
+    13,
+    3.6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 5,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.645
+    ],
+    "rot": 0
+   }
+  },
+  "sob_angular": {
+   "categoria": "sobrancelha",
+   "rect": [
+    1022,
+    1502,
+    200,
+    55
+   ],
+   "cm": [
+    13,
+    3.6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 5,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.645
+    ],
+    "rot": 0
+   }
+  },
+  "sob_grossa_reta": {
+   "categoria": "sobrancelha",
+   "rect": [
+    1226,
+    1502,
+    200,
+    55
+   ],
+   "cm": [
+    13,
+    3.6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 5,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.645
+    ],
+    "rot": 0
+   }
+  },
+  "sob_fina": {
+   "categoria": "sobrancelha",
+   "rect": [
+    1430,
+    1502,
+    200,
+    55
+   ],
+   "cm": [
+    13,
+    3.6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 5,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.645
+    ],
+    "rot": 0
+   }
+  },
+  "sob_cerrada": {
+   "categoria": "sobrancelha",
+   "rect": [
+    1634,
+    1502,
+    200,
+    55
+   ],
+   "cm": [
+    13,
+    3.6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 5,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.645
+    ],
+    "rot": 0
+   }
+  },
+  "sob_descendente": {
+   "categoria": "sobrancelha",
+   "rect": [
+    1838,
+    1502,
+    200,
+    55
+   ],
+   "cm": [
+    13,
+    3.6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 5,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.645
+    ],
+    "rot": 0
+   }
+  },
+  "sob_ascendente": {
+   "categoria": "sobrancelha",
+   "rect": [
+    2,
+    1706,
+    200,
+    55
+   ],
+   "cm": [
+    13,
+    3.6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 5,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.645
+    ],
+    "rot": 0
+   }
+  },
+  "sob_falhada": {
+   "categoria": "sobrancelha",
+   "rect": [
+    206,
+    1706,
+    200,
+    55
+   ],
+   "cm": [
+    13,
+    3.6
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 5,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.645
+    ],
+    "rot": 0
+   }
+  },
+  "bsb_por_fazer": {
+   "categoria": "sombra_barba",
+   "rect": [
+    410,
+    1652,
+    200,
+    163
+   ],
+   "cm": [
+    16,
+    13
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 4,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.2955
+    ],
+    "rot": 0
+   }
+  },
+  "bsb_sombra_rala": {
+   "categoria": "sombra_barba",
+   "rect": [
+    614,
+    1652,
+    200,
+    163
+   ],
+   "cm": [
+    16,
+    13
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 4,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.2955
+    ],
+    "rot": 0
+   }
+  },
+  "bsb_sombra_cerrada": {
+   "categoria": "sombra_barba",
+   "rect": [
+    818,
+    1652,
+    200,
+    163
+   ],
+   "cm": [
+    16,
+    13
+   ],
+   "zonas": [
+    "rosto"
+   ],
+   "linhaCor": 4,
+   "mistura": "tinta",
+   "tom": 12,
+   "opacidade": 1,
+   "densidade": true,
+   "padrao": {
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.2955
+    ],
+    "rot": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wildhaven.hunter.catalog/1",
+  "title": "Catálogo de categoria (um arquivo por categoria; o índice fixa a versão)",
+  "type": "object",
+  "required": ["categoria", "versao", "itens"],
+  "properties": {
+    "categoria": { "type": "string" },
+    "versao": { "type": "string" },
+    "itens": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": ["id", "nome", "peso"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "estável para sempre" },
+        "nome": { "type": "string" },
+        "peso": { "type": "number", "minimum": 0, "description": "peso de sorteio base" },
+        "sexo": { "enum": ["m", "f", "u"] },
+        "slot": { "type": "string" },
+        "camada": { "type": "integer" },
+        "lod0": { "type": "string" }, "lod1": { "type": "string" },
+        "sha256": { "type": "object" },
+        "triangulos": { "type": "object" },
+        "regioesOcultas": { "type": "array", "items": { "type": "integer" } },
+        "subregioesOcultas": { "type": "array", "items": { "type": "string" } },
+        "materiais": { "type": "object", "description": "nome do material no GLB -> família da biblioteca" },
+        "canaisCor": { "type": "array", "items": { "enum": ["A", "B", "C"] } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "conflitos": { "type": "array", "items": { "type": "string" }, "description": "tags incompatíveis" },
+        "texturas": { "type": "array", "items": { "enum": ["liso", "ondulado", "cacheado", "crespo"] } },
+        "politicaCabelo": { "enum": ["ocultar_tudo", "ocultar_coroa", "variante_sob_capacete"] },
+        "politicaBarba": { "enum": ["ocultar", "manter", "manter_inferior"] },
+        "varianteSobCapacete": { "type": "string" },
+        "arquetipos": { "type": "object", "additionalProperties": { "type": "number" }, "description": "multiplicadores de peso por arquétipo" },
+        "obsoleto": { "type": "boolean" },
+        "fallbackVariant": { "type": "string" }
+      }
+    }
+  }
+}

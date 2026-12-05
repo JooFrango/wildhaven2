@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wildhaven.hunter.visual-identity/1",
+  "title": "Identidade visual resolvida de um Hunter (somente aparência)",
+  "type": "object",
+  "required": ["schema", "seed", "catalogVersion", "generatorVersion", "natural", "adquirido", "cosmetico", "travas"],
+  "properties": {
+    "schema": { "const": "wildhaven.hunter.visual-identity/1" },
+    "seed": { "type": "string", "pattern": "^WH-[0-9A-Z]{4}-[0-9A-Z]{4}$" },
+    "catalogVersion": { "type": "string" },
+    "generatorVersion": { "type": "string" },
+    "natural": {
+      "type": "object",
+      "required": ["sexo", "idade", "corpo", "altura_m", "proporcoes", "rosto", "pele", "olhos", "cabelo", "marcas"],
+      "properties": {
+        "sexo": { "enum": ["masculino", "feminino"] },
+        "idade": { "type": "integer", "minimum": 18, "maximum": 70 },
+        "corpo": { "type": "object", "required": ["tipo", "massa", "gordura"], "properties": {
+          "tipo": { "enum": ["magro", "atletico", "musculoso", "robusto", "pesado"] },
+          "massa": { "type": "number", "minimum": -1, "maximum": 1 },
+          "gordura": { "type": "number", "minimum": -1, "maximum": 1 } } },
+        "altura_m": { "type": "number", "minimum": 1.45, "maximum": 1.95 },
+        "proporcoes": { "type": "object", "required": ["pernas", "bracos", "ombros", "cabeca"],
+          "additionalProperties": { "type": "number", "minimum": 0.9, "maximum": 1.1 } },
+        "rosto": { "type": "object", "required": ["preset", "ajustes"], "properties": {
+          "preset": { "type": "string" },
+          "ajustes": { "type": "object", "additionalProperties": { "type": "number", "minimum": -1, "maximum": 1 } } } },
+        "pele": { "type": "object", "required": ["tom", "subtom"], "properties": {
+          "tom": { "type": "string" }, "subtom": { "enum": ["frio", "neutro", "quente", "oliva"] } } },
+        "olhos": { "type": "string" },
+        "olhoDireito": { "type": "string", "description": "só em heterocromia" },
+        "cabelo": { "type": "object", "required": ["textura", "eumelanina", "feomelanina", "grisalho"], "properties": {
+          "textura": { "enum": ["liso", "ondulado", "cacheado", "crespo"] },
+          "eumelanina": { "type": "number", "minimum": 0, "maximum": 1 },
+          "feomelanina": { "type": "number", "minimum": 0, "maximum": 1 },
+          "grisalho": { "type": "number", "minimum": 0, "maximum": 1 } } },
+        "marcas": { "type": "array", "items": { "type": "object", "required": ["tipo", "intensidade"] } }
+      }
+    },
+    "adquirido": { "type": "object", "required": ["cicatrizes", "tatuagens"], "properties": {
+      "cicatrizes": { "type": "array", "items": { "$ref": "#/$defs/decalque" } },
+      "tatuagens": { "type": "array", "items": { "$ref": "#/$defs/decalque" } } } },
+    "cosmetico": {
+      "type": "object",
+      "required": ["penteado", "barba", "sobrancelha", "pinturas", "tintura", "roupas"],
+      "properties": {
+        "penteado": { "type": ["string", "null"] },
+        "barba": { "type": ["string", "null"] },
+        "sombraBarba": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sobrancelha": { "type": "string" },
+        "tintura": { "type": ["object", "null"], "description": "cor cosmética que substitui o pigmento natural do cabelo" },
+        "pinturas": { "type": "array", "items": { "$ref": "#/$defs/decalque" } },
+        "roupas": { "type": "object", "description": "slot -> peça",
+          "additionalProperties": { "type": "object", "required": ["id", "cores"], "properties": {
+            "id": { "type": "string" }, "cores": { "type": "object" }, "estampa": { "type": ["string", "null"] },
+            "desgaste": { "type": "number", "minimum": 0, "maximum": 1 } } } },
+        "armaduras": { "type": "object" }
+      }
+    },
+    "travas": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "decalque": { "type": "object", "required": ["id", "zona", "uv", "rot"], "properties": {
+      "id": { "type": "string" }, "zona": { "type": "string" },
+      "uv": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+      "rot": { "type": "number" }, "escala": { "type": "number" }, "intensidade": { "type": "number" } } }
+  }
+}

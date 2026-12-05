@@ -1,0 +1,134 @@
+{
+  "agente": "07",
+  "fase": "F5 (catálogo simulado)",
+  "sementeLote": "DISTRIBUICAO-V01",
+  "catalogo": "catalogos/simulado/indice.json",
+  "catalogVersion": "1.0.0",
+  "generatorVersion": "1.0.0",
+  "tolerancia": "±2 pontos percentuais",
+  "aprovado": true,
+  "n": 10000,
+  "invalidas": 0,
+  "exemplosInvalidos": [],
+  "maiorDesvioPP": 0.63,
+  "comparacao": {
+    "sexo": {
+      "masculino": {
+        "alvo": 0.5,
+        "medido": 0.5008,
+        "desvioPP": 0.08
+      },
+      "feminino": {
+        "alvo": 0.5,
+        "medido": 0.4992,
+        "desvioPP": -0.08
+      }
+    },
+    "faixaEtaria": {
+      "18-25": {
+        "alvo": 0.22,
+        "medido": 0.217,
+        "desvioPP": -0.3
+      },
+      "26-40": {
+        "alvo": 0.45,
+        "medido": 0.4476,
+        "desvioPP": -0.24
+      },
+      "41-55": {
+        "alvo": 0.23,
+        "medido": 0.2362,
+        "desvioPP": 0.62
+      },
+      "56-70": {
+        "alvo": 0.1,
+        "medido": 0.0992,
+        "desvioPP": -0.08
+      }
+    },
+    "tipoCorporal": {
+      "magro": {
+        "alvo": 0.15,
+        "medido": 0.1563,
+        "desvioPP": 0.63
+      },
+      "atletico": {
+        "alvo": 0.3,
+        "medido": 0.2943,
+        "desvioPP": -0.57
+      },
+      "musculoso": {
+        "alvo": 0.25,
+        "medido": 0.2544,
+        "desvioPP": 0.44
+      },
+      "robusto": {
+        "alvo": 0.18,
+        "medido": 0.1806,
+        "desvioPP": 0.06
+      },
+      "pesado": {
+        "alvo": 0.12,
+        "medido": 0.1144,
+        "desvioPP": -0.56
+      }
+    },
+    "barbaMasculino": {
+      "sem": {
+        "alvo": 0.3,
+        "medido": 0.3057,
+        "desvioPP": 0.57
+      },
+      "sombra": {
+        "alvo": 0.2,
+        "medido": 0.1949,
+        "desvioPP": -0.51
+      },
+      "modelo": {
+        "alvo": 0.5,
+        "medido": 0.4994,
+        "desvioPP": -0.06
+      }
+    }
+  },
+  "outros": {
+    "cicatrizPorFaixa": {
+      "18-25": {
+        "alvo": 0.35,
+        "medido": 0.3369
+      },
+      "26-40": {
+        "alvo": 0.5,
+        "medido": 0.4933
+      },
+      "41-55": {
+        "alvo": 0.62,
+        "medido": 0.6304
+      },
+      "56-70": {
+        "alvo": 0.75,
+        "medido": 0.7671
+      }
+    },
+    "tatuagem": {
+      "alvo": 0.3,
+      "medido": 0.295
+    },
+    "pintura": {
+      "alvo": 0.15,
+      "medido": 0.1524
+    },
+    "heterocromia": {
+      "alvo": 0.005,
+      "medido": 0.0048
+    },
+    "tinturaCabelo": {
+      "alvo": 0.08,
+      "medido": 0.079
+    },
+    "maxMarcasNoRosto": {
+      "limite": 3,
+      "medido": 3
+    }
+  }
+}

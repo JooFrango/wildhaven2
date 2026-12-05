@@ -1,0 +1,83 @@
+{
+  "versao": "1.0.0",
+  "descricao": "Distribuições iniciais da seção 3.5 do plano. Probabilidades somam 1 em cada grupo.",
+  "sexo": { "masculino": 0.5, "feminino": 0.5 },
+  "faixasEtarias": [
+    { "id": "18-25", "min": 18, "max": 25, "p": 0.22 },
+    { "id": "26-40", "min": 26, "max": 40, "p": 0.45 },
+    { "id": "41-55", "min": 41, "max": 55, "p": 0.23 },
+    { "id": "56-70", "min": 56, "max": 70, "p": 0.10 }
+  ],
+  "tipoCorporal": { "magro": 0.15, "atletico": 0.30, "musculoso": 0.25, "robusto": 0.18, "pesado": 0.12 },
+  "corpoPorTipo": {
+    "magro": { "massa": -0.35, "gordura": -0.45 },
+    "atletico": { "massa": 0.0, "gordura": -0.2 },
+    "musculoso": { "massa": 0.5, "gordura": -0.1 },
+    "robusto": { "massa": 0.4, "gordura": 0.3 },
+    "pesado": { "massa": 0.2, "gordura": 0.6 }
+  },
+  "corpoDp": 0.15,
+  "altura": {
+    "corteDp": 2.2,
+    "masculino": { "media": 1.73, "dp": 0.06, "min": 1.62, "max": 1.90 },
+    "feminino": { "media": 1.63, "dp": 0.06, "min": 1.52, "max": 1.80 }
+  },
+  "proporcoes": {
+    "amplitude": { "pernas": 0.03, "bracos": 0.03, "ombros": 0.06, "cabeca": 0.04 },
+    "porTipo": {
+      "magro": { "ombros": -0.02, "bracos": 0.005 },
+      "musculoso": { "ombros": 0.025 },
+      "robusto": { "ombros": 0.02, "pernas": -0.005 },
+      "pesado": { "ombros": 0.01, "pernas": -0.01 }
+    }
+  },
+  "rosto": { "ajustesMax": 3, "dp": 0.3, "limiteRaio2": 3.0, "grupos": ["rosto", "cranio"] },
+  "pigmento": {
+    "eumelanina": { "base": 0.1, "porLatente": 0.85, "dp": 0.18 },
+    "feomelanina": { "porEumelanina": -0.3, "dp": 0.18 },
+    "grisalho": { "inicio": 32, "inicioDp": 5, "fim": 72, "dp": 0.1 },
+    "sardas": { "base": 0.03, "porFeoClara": 0.7, "max": 0.8 },
+    "nucleoTom": 0.12,
+    "pisoTom": 0.03,
+    "nucleoOlhos": 0.25,
+    "pisoOlhos": 0.08
+  },
+  "pigmentosDerivados": {
+    "sobrancelha": { "eumelaninaExtra": 0.08, "grisalhoFator": 0.6 },
+    "barba": { "feomelaninaExtra": 0.12, "grisalhoFator": 1.25, "grisalhoExtra": 0.05 }
+  },
+  "subtom": { "frio": 0.25, "neutro": 0.25, "quente": 0.25, "oliva": 0.25 },
+  "heterocromia": 0.005,
+  "tinturaCabelo": 0.08,
+  "barba": {
+    "probs": { "sem": 0.30, "sombra": 0.20, "modelo": 0.50 },
+    "deslocamentoPorFaixa": { "sem": [0.10, 0.02, -0.08, -0.12], "modelo": [-0.14, -0.02, 0.10, 0.16] }
+  },
+  "marcas": {
+    "cicatrizPorFaixa": [0.35, 0.50, 0.62, 0.75],
+    "cicatrizExtra": 0.35,
+    "cicatrizMax": 3,
+    "tatuagem": 0.30,
+    "tatuagemExtra": 0.3,
+    "tatuagemMax": 2,
+    "pintura": 0.15,
+    "pinturaMax": 1,
+    "rostoMax": 3,
+    "zonasRosto": ["rosto", "testa", "bochecha_e", "bochecha_d"],
+    "pinta": 0.30,
+    "manchaNascenca": 0.05,
+    "vitiligo": 0.02,
+    "idade": [{ "idadeMin": 42, "id": "idade_01" }, { "idadeMin": 52, "id": "idade_02" }, { "idadeMin": 62, "id": "idade_03" }]
+  },
+  "roupas": {
+    "slots": { "camisa": "camisas", "calca": "calcas", "botas": "botas", "luvas": "luvas" },
+    "vizinhos": [["camisa", "calca"], ["calca", "botas"], ["camisa", "luvas"]],
+    "contrasteMinL": 0.08,
+    "contrastePeleMinL": 0.08,
+    "acentoMinC": 0.10,
+    "acentosMax": 1,
+    "desgasteMax": 0.5,
+    "estampa": { "p": 0.12, "slots": ["camisa", "calca"], "ids": ["listras", "xadrez", "losangos", "pontos", "faixas_borda", "zigue_zague", "escamas", "folhas", "espinha_peixe", "tear"] }
+  },
+  "reparo": { "tentativas": 8 }
+}

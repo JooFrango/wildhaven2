@@ -1,0 +1,26 @@
+{
+  "versao": "1.0.0",
+  "descricao": "Regras declarativas de coerência das peças. 'se' e os alvos casam por tag, tags (qualquer uma) e slot; 'se' de modificaPeso também aceita arquetipo, sexo, idadeMin e idadeMax. As regras exclui e requer valem nos dois sentidos durante a montagem; a validação final reprova o que sobrar, e o reparo tenta de novo em fluxo próprio.",
+  "exclui": [
+    { "id": "sandalia_sem_pelagem", "se": { "tag": "sandalia" }, "proibe": { "tag": "pelagem" } },
+    { "id": "deserto_sem_la", "se": { "tag": "deserto" }, "proibe": { "tag": "la" } }
+  ],
+  "requer": [
+    { "id": "montaria_pede_calca_justa", "se": { "tag": "montaria" }, "exige": { "slot": "calca", "tags": ["justa", "couro", "perneira"] } },
+    { "id": "manopla_pede_manga_longa", "se": { "tag": "manopla" }, "exige": { "slot": "camisa", "tags": ["manga_longa", "acolchoado"] } }
+  ],
+  "modificaPeso": [
+    { "id": "deserto_leve", "se": { "arquetipo": "nomade_deserto" }, "alvo": { "tag": "leve" }, "fator": 2.0 },
+    { "id": "deserto_sem_pelagem", "se": { "arquetipo": "nomade_deserto" }, "alvo": { "tag": "pelagem" }, "fator": 0.2 },
+    { "id": "montanha_quente", "se": { "arquetipo": "montanhes" }, "alvo": { "tag": "quente" }, "fator": 2.0 },
+    { "id": "ribeira_leve", "se": { "arquetipo": "ribeirinho" }, "alvo": { "tag": "leve" }, "fator": 1.5 },
+    { "id": "veterano_couro", "se": { "arquetipo": "veterano" }, "alvo": { "tag": "couro" }, "fator": 1.5 }
+  ],
+  "dependenciasTrava": {
+    "cosmetico.penteado": ["natural.sexo", "natural.cabelo.textura"],
+    "cosmetico.barba": ["natural.sexo", "cosmetico.sombraBarba"],
+    "cosmetico.sombraBarba": ["natural.sexo"],
+    "natural.rosto": ["natural.sexo"],
+    "natural.olhos": ["natural.olhoDireito"]
+  }
+}

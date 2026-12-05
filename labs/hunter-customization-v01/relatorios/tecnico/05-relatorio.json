@@ -1,0 +1,78 @@
+{
+ "agente": "05",
+ "estado": "produzido",
+ "data": "2026-12-05",
+ "arquivos": [
+  "marcas/atlas_decalques.png",
+  "marcas/atlas_decalques.json",
+  "marcas/uv-zonas-simulada.json",
+  "marcas/exemplo_veterano.json",
+  "catalogos/marcas.json",
+  "catalogos/sobrancelhas.json",
+  "src/aparencia/decalques.js",
+  "testes/decalques/decalques.test.mjs",
+  "renders/marcas/atlas.png",
+  "renders/marcas/veterano.png",
+  "renders/marcas/veterano_decalques.png",
+  "ferramentas/node/marcas_png.mjs",
+  "ferramentas/node/marcas_gerar.mjs",
+  "ferramentas/node/marcas_laminas.mjs"
+ ],
+ "sha256": {
+  "marcas/atlas_decalques.png": "ef6402ea242029dd65439a1cf45fbf54f94491a4ce133c911aa6940cc8b47553",
+  "marcas/atlas_decalques.json": "ae44376123329a08f44c028d6c143fe45b850294c16fc451e5da3b2723745ec4",
+  "marcas/uv-zonas-simulada.json": "4c5e3f44cc657b2ebb42af4400564c254043a860033e75b5c1cca013b81276cd",
+  "catalogos/marcas.json": "bae7cd87314c19e8f90d2acb5791c0f7c76acb4ee120b6a9adfceaeebe446578",
+  "catalogos/sobrancelhas.json": "4a1854702b2abc80bc43a137c5e4db1e39774ef94fdad37336349177e7385c56",
+  "renders/marcas/atlas.png": "5de10b4f8894c24bd0d1dc02fef31859200b88e3c6e45d23815bfa4971241c3a",
+  "renders/marcas/veterano.png": "4cb0d3985fd3ecba103f30475a6c6e2bc61b9dbc83788e70b4bffd0597b3bea9"
+ },
+ "contagens": {
+  "cicatrizes": 20,
+  "cicatrizesPorRegiao": { "rosto": 6, "pescoco": 1, "peito": 3, "costas": 3, "bracos": 3, "maos": 2, "pernas": 2 },
+  "cicatrizesPorTipo": { "corte": 4, "garra": 4, "mordida": 2, "queimadura": 2, "perfuracao": 3, "sutura": 2, "raspao": 3 },
+  "tatuagens": 15,
+  "pinturas": 15,
+  "marcasNaturais": 22,
+  "marcasNaturaisPorTipo": { "sardas": 4, "pintas": 8, "manchasNascenca": 4, "vitiligo": 3, "linhasIdade": 3 },
+  "sobrancelhas": 10,
+  "sombrasBarba": 3,
+  "totalCarimbos": 85
+ },
+ "atlas": { "tamanho": "2048x2048 RGB (usado 2040x1836)", "canais": "R = intensidade/alfa; G = posto do fio 0..1 (só sobrancelhas e barba, densidade contínua); B = 0", "margem": "2 px com R = 0 e rampa de 6 px em todo carimbo", "resolucaoMaxima": "200 px no maior lado, teto de 48 px/cm" },
+ "testes": {
+  "comando": "node --test \"testes/decalques/*.test.mjs\"",
+  "passaram": 9,
+  "falharam": 0,
+  "cobertos": [
+   "contagens por categoria, por região e por tipo",
+   "catálogos: id, nome, peso, zonas válidas, linhaCor (20/21/22/5/4, natural 0), mistura, id presente no atlas",
+   "atlas: retângulos dentro da imagem e sem sobreposição; margens com R = 0 (sem costura); pico de intensidade >= 100/255",
+   "composição do veterano determinística e com alfa só dentro das zonas",
+   "centróide no centro da zona; cor = paleta[linha][coluna da mistura]; carimbo no canto preso inteiro na zona; carimbo maior que a zona reduzido",
+   "rotação (0 e 90 graus) e zona orientada (eixoU = [0,1]) pelos momentos de inércia",
+   "densidade contínua de fios da sobrancelha e da sombra de barba",
+   "adicionarCicatriz: não muta, só acrescenta, valida id/uv; ids e zonas desconhecidos dão erro",
+   "gerador: segunda execução numa pasta temporária reproduz os SHA-256 dos 5 arquivos publicados"
+  ],
+  "determinismoLaminas": "gerador + lâminas rodados duas vezes: os 9 SHA-256 conferem"
+ },
+ "convencoes": {
+  "zonas": "UV 0..1 com v para cima; pixel x = u*N, y = (1 - v)*N; em three.js com UV glTF usar CanvasTexture flipY = false",
+  "uvLocal": "decalque.uv em 0..1 na zona (0,0 = canto inferior esquerdo no sistema eixoU/eixoV); rot em graus anti-horário; escala multiplica os cm do atlas",
+  "tamanhoFisico": "meiaLarguraCm/meiaAlturaCm por zona (campo novo) ou pxPorCm global",
+  "cor": "coluna = tom (tinta), tom - 8 (escurecer), tom + 8 (clarear); saída RGBA não pré-multiplicada para mix(pele, rgb, a)",
+  "ordem": "naturais, sombra de barba, sobrancelha, tatuagens, cicatrizes, pinturas",
+  "camposExtrasNaIdentidade": "cosmetico.sobrancelhaDensidade (0..1, padrão 1) e cosmetico.sombraBarbaId (padrão: cosmetico.barba se começar com bsb_, senão bsb_sombra_rala); cosmetico.sombraBarba vira intensidade e densidade; natural.marcas[] aceita zona/uv/rot opcionais (senão vale posicaoPadrao)"
+ },
+ "pendencias": [
+  "Trocar marcas/uv-zonas-simulada.json por contratos/uv-zonas.json do diretor; esse arquivo precisa de meiaLarguraCm/meiaAlturaCm por zona (ou pxPorCm) e de eixos ortonormais.",
+  "Os nomes das zonas estão em ASCII (pescoco, braco_e, antebraco_d, mao_e); o JSON real deve usar os mesmos ids.",
+  "As posições padrão do rosto (sobrancelhas v = 0,645, olhos ~0,57, boca ~0,27, barba centrada em v = 0,2955) supõem uma ilha de rosto frontal de 16x22 cm; conferir e ajustar com a UV real.",
+  "Os campos cosmetico.sobrancelhaDensidade e cosmetico.sombraBarbaId não estão no identidade.schema.json (o schema permite, mas não os declara); o agente 07 e o contrato devem adotá-los ou indicar outro nome.",
+  "Pinturas usam uma única linha de paleta (21): um pigmento por Hunter. Os pigmentos sugeridos (ocre, carvão, argila, índigo) estão em catalogos/marcas.json.",
+  "Linhas da paleta 20, 21 e 22 (tatuagem, pintura, cicatriz) dependem das rampas do agente 04; as lâminas usam uma paleta provisória.",
+  "Lâminas no modelo 3D e na câmera de jogo ficam com o diretor, depois da UV real.",
+  "Avaliação artística independente pendente; este agente não aprova o próprio trabalho."
+ ]
+}

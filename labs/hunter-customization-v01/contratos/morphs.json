@@ -1,0 +1,14 @@
+{
+  "versao": "1.0",
+  "corpo": ["corpo_sexo_feminino", "corpo_m_magro", "corpo_m_musculoso", "corpo_m_robusto", "corpo_m_pesado",
+            "corpo_f_magro", "corpo_f_musculoso", "corpo_f_robusto", "corpo_f_pesado", "corpo_massa", "corpo_gordura"],
+  "rosto": ["nariz_largura", "nariz_comprimento", "nariz_dorso", "nariz_ponta", "mandibula_largura", "mandibula_angulo",
+            "queixo_comprimento", "queixo_projecao", "testa_altura", "testa_inclinacao", "macas", "arcada", "labios_volume",
+            "boca_largura", "olhos_tamanho", "olhos_distancia", "olhos_inclinacao", "orelhas_tamanho", "orelhas_abertura",
+            "rosto_largura", "rosto_comprimento"],
+  "cranio": ["cranio_largura", "cranio_comprimento", "cranio_altura"],
+  "idade": ["idade_madura", "idade_idosa"],
+  "faixas": { "padrao": [-1, 1], "corpo_sexo_feminino": [0, 1], "corpo_m_*": [0, 1], "corpo_f_*": [0, 1], "idade_*": [0, 1] },
+  "tiposCorporais": { "magro": "corpo_{s}_magro", "atletico": null, "musculoso": "corpo_{s}_musculoso", "robusto": "corpo_{s}_robusto", "pesado": "corpo_{s}_pesado" },
+  "transferencia": { "roupas_armaduras": ["corpo"], "cabelos_barbas_capacetes": ["rosto", "cranio", "idade", "corpo_sexo_feminino"] }
+}

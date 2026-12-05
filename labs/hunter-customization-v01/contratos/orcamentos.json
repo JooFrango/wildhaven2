@@ -1,0 +1,26 @@
+{
+  "versao": "1.0",
+  "triangulos": {
+    "corpo": { "alvo": 1200, "teto": 1400, "lod1": 600, "lod2": 300 },
+    "cabelo_curto": { "alvo": [60, 250], "teto": 300 },
+    "cabelo_medio": { "alvo": [250, 450], "teto": 500 },
+    "cabelo_longo": { "alvo": [400, 700], "teto": 800, "tetoJustificado": 900 },
+    "barba_curta": { "alvo": [30, 200], "teto": 220 },
+    "barba_longa": { "alvo": [200, 400], "teto": 450 },
+    "camisa": { "alvo": [250, 600], "teto": 700 },
+    "calca": { "alvo": [250, 550], "teto": 650 },
+    "botas": { "alvo": [120, 300], "teto": 360 },
+    "luvas": { "alvo": [80, 240], "teto": 300 },
+    "armadura": { "alvo": [80, 700], "teto": 700, "capacete": 500 },
+    "hunter_equipado": { "alvo": [2300, 3000], "teto": 3500, "comArmadura": 4500, "lod1": 1800, "lod2": 900 }
+  },
+  "lod1Fracao": 0.5,
+  "materiaisPorHunter": { "alvo": 1, "teto": 2 },
+  "drawCallsLod0": { "alvo": 1, "teto": 2 },
+  "ossosPorHunter": { "min": 19, "max": 29 },
+  "texturasMB": { "compartilhadasSemCompressao": 64, "porHunterPaletaKB": 4, "decalquesPorHunterKB": 1024 },
+  "densidadePxM": { "rosto": [600, 800], "corpo": 256, "roupas": 256, "cabelo": 256, "tolerancia": 0.25 },
+  "clipping": { "locomocao": { "profundidadeMm": 5, "fracaoMax": 0.01 }, "combate": { "profundidadeMm": 10, "fracaoMax": 0.03 } },
+  "deformacao": { "ombro": 0.75, "dobraCotovelo": 0.70, "antebracoPertoCotovelo": 0.80, "joelho": 0.65, "torcaoMaxGraus": 15, "escorregamentoPeCm": 3 },
+  "montagemMs": 4
+}
