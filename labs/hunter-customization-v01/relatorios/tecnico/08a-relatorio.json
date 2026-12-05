@@ -1,0 +1,148 @@
+{
+  "agente": "08a",
+  "estado": "produzido",
+  "arquivos": [
+    {
+      "caminho": "src/montagem/nucleo.js",
+      "sha256": "5ce0b9fd4a6f9eee97e0adb6a402248a00592f1cc86a49d568c78f8940dc8c8a",
+      "bytes": 24325
+    },
+    {
+      "caminho": "src/montagem/montador.js",
+      "sha256": "6ad7cd942eb23061c9119ed657c6a7b948371a5eaf510abd8f4179e669677f38",
+      "bytes": 9590
+    },
+    {
+      "caminho": "src/montagem/png.js",
+      "sha256": "c92c7eb761ed79162c349e92f00fbb4819ea112f56fd06317f4d40f7f9498018",
+      "bytes": 2450
+    },
+    {
+      "caminho": "src/aparencia/material.js",
+      "sha256": "5693a4313bfb126c1b7c16915fa8bb7b935f1831ff609e914620859d1b714d2f",
+      "bytes": 6112
+    },
+    {
+      "caminho": "src/aparencia/paleta.js",
+      "sha256": "25f379789b1a79bced949eeefbf7b72f2ae01a335ab9bae137d7c629a03d2e80",
+      "bytes": 4502
+    },
+    {
+      "caminho": "testes/montagem/montagem.test.mjs",
+      "sha256": "fe597cfa0f2f0617b00e6bfa05293d7b902e1833a5b02d78eb20549db8385b07",
+      "bytes": 12303
+    },
+    {
+      "caminho": "testes/montagem/util.mjs",
+      "sha256": "37abd96855d4012840daefc744e42eccdddee94443e5d52f0fba4556a0a78bf0",
+      "bytes": 2917
+    },
+    {
+      "caminho": "testes/montagem/three-node.mjs",
+      "sha256": "889d568e61b1b210a9362110afb05bd46e2d508abaad5dcd79bb739e3cf3b684",
+      "bytes": 543
+    },
+    {
+      "caminho": "testes/montagem/medir.mjs",
+      "sha256": "a72172779a5db58ab905a5fb9220bbf5edad2f8e1ac339d2103573064e31a5fc",
+      "bytes": 4459
+    },
+    {
+      "caminho": "testes/montagem/servir.mjs",
+      "sha256": "213ed77de91f60ffb35689a89328f027f5d62e6e95f19e140c888d012727ffe1",
+      "bytes": 1290
+    },
+    {
+      "caminho": "testes/montagem/montador-navegador.html",
+      "sha256": "f19a289b11941b9c49df8bf59875c74597937af7754c50773af1782bc9f05e78",
+      "bytes": 3949
+    },
+    {
+      "caminho": "testes/montagem/referencia_blender.json",
+      "sha256": "65942fe54e87dce97c40863ddca010d752366ba49415619e418e1d63e65d2b06",
+      "bytes": 82804
+    },
+    {
+      "caminho": "relatorios/tecnico/08a-montagem.json",
+      "sha256": "6515705eee8557ad92e68d50c89979342911d17bde11b4fb4b6d7cacc23a8f1d",
+      "bytes": 3781
+    },
+    {
+      "caminho": "relatorios/tecnico/08a-navegador.png",
+      "sha256": "2934b3104047a4629e6d67db216744ce912f85f800d368ecb2adfca7637eef40",
+      "bytes": 170325
+    }
+  ],
+  "testes": {
+    "comando": "node --test \"testes/montagem/**/*.test.mjs\"",
+    "nota": "No Node 24.21 (Windows) \"node --test testes/montagem/\" falha (o diretório é tratado como módulo CJS); use o glob ou o arquivo.",
+    "execucoes": 2,
+    "passaram": 12,
+    "falharam": 0,
+    "casos": [
+      "âncora < 0,1 mm e k = 1; bind do GLB coerente com as IBMs (1e-4)",
+      "referência do Blender ≤ 1 mm com os pesos declarados, inclusive negativos (erro 0,003 mm; referência regerada com slider_min = −1)",
+      "rebind preserva o bind (FK = bind novo; applyBoneTransform do three = geometria, < 1e-5 m); pés no chão; cabeça presa em ±4 %",
+      "resolverPesos: sexo, tipo, idade, travas corpo_f_*/corpo_m_*",
+      "culling só das regiões declaradas (bit 30 sem sinal)",
+      "fundir: 1 geometria, atributos/contagens, normais unitárias e costuras soldadas",
+      "LOD 0/1/2 (1242/600/300 tri) com o mesmo esqueleto",
+      "filtro: 83 clipes, só .quaternion + Hips.position",
+      "mesma identidade = mesmo SHA-256 de geometria",
+      "montarHunter: 1 SkinnedMesh, 1 material, cache, atualizar com Hips × k",
+      "decodificador PNG próprio = lerPng (bytes idênticos)",
+      "paleta 32×24: esclera, desgaste no alfa, linhas do contrato"
+    ],
+    "navegador": {
+      "pagina": "testes/montagem/montador-navegador.html (servir com node testes/montagem/servir.mjs)",
+      "navegador": "Chrome headless, SwiftShader",
+      "resultado": "OK: HunterMaterial compila (1 programa para 5 Hunters), 1 draw call por Hunter no LOD0 (5 Hunters = 5 calls), glError 0; peça sintética com linho + estampa renderiza",
+      "captura": "relatorios/tecnico/08a-navegador.png"
+    }
+  },
+  "medidas": {
+    "msMontagem": {
+      "nucleoLod0": {
+        "media": 1.074,
+        "p95": 1.618,
+        "max": 2.263,
+        "n": 100
+      },
+      "nucleoLod0ComCasca": {
+        "media": 2.388,
+        "p95": 2.822,
+        "max": 4.304,
+        "n": 100
+      },
+      "montarHunterSemCache": {
+        "media": 3.034,
+        "p95": 4.377
+      },
+      "montarHunterComCache": 0.626,
+      "nota": "Melhor de 5 rodadas de 100 identidades; CPU em 100% por outros processos. O excedente do montarHunter sobre o núcleo é sobretudo a criação dos 19 Bone/Skeleton do three (0,7–1,2 ms) e rampas de cor ainda não memorizadas."
+    },
+    "erroBlender_mm": 0.003,
+    "triangulosPorHunter": {
+      "lod0": 1242,
+      "lod1": 600,
+      "lod2": 300
+    },
+    "bytesPorHunter": 108564,
+    "drawCallsLod0": 1,
+    "portaoMontagem4ms": {
+      "nucleo": true,
+      "montarHunterP95": false,
+      "worker": "proposta (não implementada): mover o núcleo (1.074 ms de média) para um Worker com arrays transferíveis; na thread principal ficariam só a criação dos objetos do three e a paleta. Medir antes numa máquina ociosa."
+    }
+  },
+  "pendencias": [
+    "Portão de 4 ms: o núcleo passa (p95 1,6 ms), o montarHunter completo ficou em p95 4,4 ms com a máquina carregada. Worker proposto, não implementado; medir antes numa máquina ociosa.",
+    "Peças reais (roupas, cabelos, barbas, armaduras) ainda não existem: resolverPecas devolve os ids em `pendentes`. Testado só com casca sintética. subregioesOcultas, politicaCabelo/politicaBarba e variantes sob capacete não implementadas.",
+    "Peças: camada padrão 1 quando o catálogo não declara; LOD2 usa lod1 (ou lod0) da peça. Cache de geometria e de rampas só em memória e sem limite.",
+    "Heterocromia (olhoDireito) não tem linha própria na paleta (cor.json só tem 1 linha de olhos).",
+    "atualizar(): com ação de peso < 1, o PropertyMixer mistura com o estado capturado na ativação (repouso), não repouso / k; pequena diferença só nessas misturas.",
+    "Decalques: material aceita CanvasTexture (definirDecalques), mas a escolha dos 16 mais próximos fica com o runtime/08B; decalques.js não foi chamado aqui (outro agente o está editando).",
+    "Normais recalculadas suaves (contrato); se o estilo facetado exigir normais planas, isso muda no fundir.",
+    "Atlas de materiais sem mipmaps (35 MiB): serrilhado de textura a distância."
+  ]
+}

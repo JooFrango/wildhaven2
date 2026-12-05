@@ -1,0 +1,162 @@
+{
+  "id": "bot_mocassim_v01",
+  "nome": "Mocassim",
+  "categoria": "botas",
+  "camada": 2,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_rustico": "couro_rustico",
+    "mat:costura": "costura",
+    "mat:canhamo": "canhamo"
+  },
+  "canaisCor": [
+    "A",
+    "B",
+    "C"
+  ],
+  "regioesOcultas": [],
+  "regioesOcultasNomes": [],
+  "coberturaParcial": {
+    "canela_baixa_e": {
+      "fracao": 0.048,
+      "faltam": [
+        [
+          0.078,
+          0.134,
+          0.371
+        ],
+        [
+          0.08,
+          0.062,
+          0.344
+        ],
+        [
+          0.091,
+          0.135,
+          0.298
+        ],
+        [
+          0.095,
+          0.029,
+          0.325
+        ]
+      ]
+    },
+    "pe_e": {
+      "fracao": 0.727,
+      "faltam": [
+        [
+          0.123,
+          0.086,
+          0.16
+        ],
+        [
+          0.129,
+          0.123,
+          0.148
+        ],
+        [
+          0.132,
+          0.056,
+          0.147
+        ],
+        [
+          0.146,
+          0.13,
+          0.163
+        ]
+      ]
+    },
+    "canela_baixa_d": {
+      "fracao": 0.048,
+      "faltam": [
+        [
+          -0.078,
+          0.134,
+          0.371
+        ],
+        [
+          -0.08,
+          0.062,
+          0.344
+        ],
+        [
+          -0.091,
+          0.135,
+          0.298
+        ],
+        [
+          -0.095,
+          0.029,
+          0.325
+        ]
+      ]
+    },
+    "pe_d": {
+      "fracao": 0.758,
+      "faltam": [
+        [
+          -0.123,
+          0.086,
+          0.16
+        ],
+        [
+          -0.129,
+          0.123,
+          0.148
+        ],
+        [
+          -0.132,
+          0.056,
+          0.147
+        ],
+        [
+          -0.146,
+          0.13,
+          0.163
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "cano:baixo",
+    "sob-calca"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "bot_mocassim_v01_lod0.glb",
+    "sha256": "33e7f25f7733677ee874d75d96082037542bb2cbd4bbcf2e7cd4e2c5f619bb1e",
+    "bytes": 60288,
+    "triangulos": 231,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_robusto",
+      "corpo_f_pesado"
+    ]
+  },
+  "lod1": {
+    "arquivo": "bot_mocassim_v01_lod1.glb",
+    "sha256": "34378a2368876cc28429a1b9a0d051478bbf0ca3ef29bdb3788ef06495716dc4",
+    "bytes": 37172,
+    "triangulos": 114,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_robusto",
+      "corpo_f_pesado"
+    ]
+  }
+}

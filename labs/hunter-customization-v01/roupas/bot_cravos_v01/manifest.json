@@ -1,0 +1,174 @@
+{
+  "id": "bot_cravos_v01",
+  "nome": "Bota com cravos",
+  "categoria": "botas",
+  "camada": 2,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_escuro": "couro_escuro",
+    "mat:couro_curtido": "couro_curtido",
+    "mat:metal_fosco": "metal_fosco"
+  },
+  "canaisCor": [
+    "A",
+    "B",
+    "C"
+  ],
+  "regioesOcultas": [
+    19,
+    30
+  ],
+  "regioesOcultasNomes": [
+    "pe_e",
+    "pe_d"
+  ],
+  "coberturaParcial": {
+    "canela_alta_e": {
+      "fracao": 0.3,
+      "faltam": [
+        [
+          0.078,
+          0.134,
+          0.371
+        ],
+        [
+          0.079,
+          0.023,
+          0.398
+        ],
+        [
+          0.08,
+          0.062,
+          0.344
+        ],
+        [
+          0.083,
+          0.009,
+          0.453
+        ]
+      ]
+    },
+    "canela_baixa_e": {
+      "fracao": 0.714,
+      "faltam": [
+        [
+          0.078,
+          0.134,
+          0.371
+        ],
+        [
+          0.08,
+          0.062,
+          0.344
+        ],
+        [
+          0.095,
+          0.029,
+          0.325
+        ],
+        [
+          0.139,
+          0.146,
+          0.39
+        ]
+      ]
+    },
+    "canela_alta_d": {
+      "fracao": 0.3,
+      "faltam": [
+        [
+          -0.078,
+          0.134,
+          0.371
+        ],
+        [
+          -0.079,
+          0.023,
+          0.398
+        ],
+        [
+          -0.08,
+          0.062,
+          0.344
+        ],
+        [
+          -0.083,
+          0.009,
+          0.453
+        ]
+      ]
+    },
+    "canela_baixa_d": {
+      "fracao": 0.714,
+      "faltam": [
+        [
+          -0.078,
+          0.134,
+          0.371
+        ],
+        [
+          -0.08,
+          0.062,
+          0.344
+        ],
+        [
+          -0.095,
+          0.029,
+          0.325
+        ],
+        [
+          -0.139,
+          0.146,
+          0.39
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "cano:medio",
+    "detalhe:cravos"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "bot_cravos_v01_lod0.glb",
+    "sha256": "76f18745990762a001db8633f6972ff06adc499337c5c09caf8aa8ae7c945338",
+    "bytes": 100920,
+    "triangulos": 338,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "bot_cravos_v01_lod1.glb",
+    "sha256": "aba9ff874a2087ca064b08644fa94948e52faaac7964d35fd41499fce54c5221",
+    "bytes": 60680,
+    "triangulos": 168,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

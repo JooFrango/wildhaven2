@@ -1,0 +1,171 @@
+{
+  "id": "luv_mitene_la_v01",
+  "nome": "Mitene de lã",
+  "categoria": "luvas",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:la": "la",
+    "mat:tear": "tear"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [
+    14,
+    25
+  ],
+  "regioesOcultasNomes": [
+    "mao_e",
+    "mao_d"
+  ],
+  "coberturaParcial": {
+    "antebraco_alto_e": {
+      "fracao": 0.062,
+      "faltam": [
+        [
+          0.388,
+          0.034,
+          1.215
+        ],
+        [
+          0.391,
+          0.072,
+          1.311
+        ],
+        [
+          0.401,
+          0.017,
+          1.233
+        ],
+        [
+          0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "antebraco_baixo_e": {
+      "fracao": 0.529,
+      "faltam": [
+        [
+          0.448,
+          0.077,
+          1.318
+        ],
+        [
+          0.479,
+          0.061,
+          1.198
+        ],
+        [
+          0.496,
+          0.007,
+          1.218
+        ],
+        [
+          0.514,
+          0.133,
+          1.229
+        ]
+      ]
+    },
+    "antebraco_alto_d": {
+      "fracao": 0.062,
+      "faltam": [
+        [
+          -0.388,
+          0.034,
+          1.215
+        ],
+        [
+          -0.391,
+          0.072,
+          1.311
+        ],
+        [
+          -0.401,
+          0.017,
+          1.233
+        ],
+        [
+          -0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "antebraco_baixo_d": {
+      "fracao": 0.529,
+      "faltam": [
+        [
+          -0.448,
+          0.077,
+          1.318
+        ],
+        [
+          -0.479,
+          0.061,
+          1.198
+        ],
+        [
+          -0.496,
+          0.007,
+          1.218
+        ],
+        [
+          -0.514,
+          0.133,
+          1.229
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "punho:curto",
+    "dedos:cobertos",
+    "volume:grosso"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "luv_mitene_la_v01_lod0.glb",
+    "sha256": "62b1bc51328fa233342e81fa3647522b17c8990818bfdf78bf51fbaea66f6d84",
+    "bytes": 51592,
+    "triangulos": 218,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa"
+    ]
+  },
+  "lod1": {
+    "arquivo": "luv_mitene_la_v01_lod1.glb",
+    "sha256": "3d3a791982eac90e1af5acc059f2f2c201bb6eff83a7f2e2513af543b2b2f0b3",
+    "bytes": 27216,
+    "triangulos": 109,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa"
+    ]
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "id": "cam_pelagem_curta_v01",
+  "nome": "Camisa de pelagem curta",
+  "categoria": "camisa",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:pelagem_curta": "pelagem_curta",
+    "mat:couro_cru": "couro_cru"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [
+    5,
+    7,
+    9,
+    20
+  ],
+  "regioesOcultasNomes": [
+    "abdomen",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d"
+  ],
+  "coberturaParcial": {
+    "rosto": {
+      "fracao": 0.065,
+      "faltam": [
+        [
+          -0.008,
+          -0.144,
+          1.509
+        ],
+        [
+          -0.01,
+          -0.124,
+          1.567
+        ],
+        [
+          -0.012,
+          -0.122,
+          1.494
+        ],
+        [
+          -0.026,
+          -0.108,
+          1.442
+        ]
+      ]
+    },
+    "couro_cabeludo": {
+      "fracao": 0.029,
+      "faltam": [
+        [
+          -0.002,
+          0.108,
+          1.516
+        ],
+        [
+          -0.012,
+          0.09,
+          1.672
+        ],
+        [
+          -0.022,
+          -0.103,
+          1.648
+        ],
+        [
+          -0.024,
+          -0.055,
+          1.686
+        ]
+      ]
+    },
+    "pescoco": {
+      "fracao": 0.676,
+      "faltam": [
+        [
+          -0.026,
+          -0.108,
+          1.442
+        ],
+        [
+          -0.051,
+          -0.095,
+          1.451
+        ],
+        [
+          -0.06,
+          0.068,
+          1.478
+        ],
+        [
+          -0.07,
+          0.011,
+          1.457
+        ]
+      ]
+    },
+    "peito": {
+      "fracao": 0.988,
+      "faltam": [
+        [
+          0.001,
+          -0.041,
+          1.328
+        ]
+      ]
+    },
+    "costas_alta": {
+      "fracao": 0.971,
+      "faltam": [
+        [
+          0.001,
+          -0.041,
+          1.328
+        ]
+      ]
+    },
+    "pelve": {
+      "fracao": 0.559,
+      "faltam": [
+        [
+          -0.024,
+          -0.062,
+          0.71
+        ],
+        [
+          -0.032,
+          0.069,
+          0.729
+        ],
+        [
+          -0.053,
+          0.079,
+          0.734
+        ],
+        [
+          -0.06,
+          0.11,
+          0.753
+        ]
+      ]
+    },
+    "braco_alto_e": {
+      "fracao": 0.789,
+      "faltam": [
+        [
+          0.38,
+          0.145,
+          1.235
+        ],
+        [
+          0.388,
+          0.034,
+          1.215
+        ],
+        [
+          0.401,
+          0.017,
+          1.233
+        ],
+        [
+          0.402,
+          0.064,
+          1.207
+        ]
+      ]
+    },
+    "braco_baixo_e": {
+      "fracao": 0.429,
+      "faltam": [
+        [
+          0.38,
+          0.145,
+          1.235
+        ],
+        [
+          0.388,
+          0.034,
+          1.215
+        ],
+        [
+          0.391,
+          0.072,
+          1.311
+        ],
+        [
+          0.401,
+          0.017,
+          1.233
+        ]
+      ]
+    },
+    "braco_alto_d": {
+      "fracao": 0.789,
+      "faltam": [
+        [
+          -0.38,
+          0.145,
+          1.235
+        ],
+        [
+          -0.388,
+          0.034,
+          1.215
+        ],
+        [
+          -0.401,
+          0.017,
+          1.233
+        ],
+        [
+          -0.402,
+          0.064,
+          1.207
+        ]
+      ]
+    },
+    "braco_baixo_d": {
+      "fracao": 0.429,
+      "faltam": [
+        [
+          -0.38,
+          0.145,
+          1.235
+        ],
+        [
+          -0.388,
+          0.034,
+          1.215
+        ],
+        [
+          -0.391,
+          0.072,
+          1.311
+        ],
+        [
+          -0.401,
+          0.017,
+          1.233
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "manga:curta",
+    "barra:quadril",
+    "gola:redonda",
+    "volume:pelagem"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "cam_pelagem_curta_v01_lod0.glb",
+    "sha256": "5809a4307d4cfb07d17b28e8d281de5001170d0759f6cc7d64fc05d9c686c845",
+    "bytes": 179224,
+    "triangulos": 690,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "cam_pelagem_curta_v01_lod1.glb",
+    "sha256": "9b23e81e6371bd2155257ca08a518202077670544595c0b49bc4c7749cdef69f",
+    "bytes": 116288,
+    "triangulos": 345,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

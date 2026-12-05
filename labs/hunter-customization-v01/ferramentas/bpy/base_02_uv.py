@@ -139,41 +139,9 @@ for f in me.polygons:
     ilm[yy, xx] = ilhas.index(chave[f.index])
 np.savez_compressed(os.path.join(rasc, 'mapas_texel.npz'), pos=pos, nor=nor, reg=regm, ilha=ilm)
 
-# 6) zonas de decalque: retângulo orientado em torno de uma âncora 3D, em UV por metro
-ZONAS = REG['uv']['zonasDecalque']
-from mathutils.bvhtree import BVHTree
-bmz = bmesh.new(); bmz.from_mesh(me); bmz.faces.ensure_lookup_table()
-bvh = BVHTree.FromBMesh(bmz)
-zonas = {}
-for nome, z in ZONAS.items():
-    a = Vector(z['ancora'])
-    loc, n, fi, _ = bvh.find_nearest(a)
-    f = me.polygons[fi]
-    li = list(f.loop_indices)
-    P = [Vector(me.vertices[me.loops[i].vertex_index].co) for i in li]
-    U = [uv[i].uv.copy() for i in li]
-    # jacobiano 3D->UV no plano do triângulo
-    e1, e2 = P[1] - P[0], P[2] - P[0]
-    g1, g2 = U[1] - U[0], U[2] - U[0]
-    G = np.array([[e1.dot(e1), e1.dot(e2)], [e1.dot(e2), e2.dot(e2)]])
-    def uv_de(d3):
-        ab = np.linalg.solve(G, [d3.dot(e1), d3.dot(e2)])
-        return g1 * ab[0] + g2 * ab[1]
-    # baricêntrica da âncora projetada
-    ab = np.linalg.solve(G, [(loc - P[0]).dot(e1), (loc - P[0]).dot(e2)])
-    centro = U[0] + g1 * ab[0] + g2 * ab[1]
-    dirU = Vector(z['direita']); dirV = Vector(z['cima'])
-    dirU = (dirU - n * dirU.dot(n)).normalized(); dirV = (dirV - n * dirV.dot(n)).normalized()
-    zonas[nome] = {'centro': [round(centro.x, 5), round(centro.y, 5)],
-                   'eixoU': [round(c, 5) for c in uv_de(dirU)], 'eixoV': [round(c, 5) for c in uv_de(dirV)],
-                   'meiaLargura': z['meia'][0], 'meiaAltura': z['meia'][1], 'ancora3D': z['ancora'],
-                   'regiao': NOMES[reg_attr.data[fi].value]}
-wh.salvar_json(os.path.join(wh.LAB, 'contratos', 'uv-zonas.json'), {
-    'versao': '1.0', 'tamanho': TAM,
-    'convencao': 'UV glTF (0..1, origem no canto inferior esquerdo como no Blender; o canvas usa y = (1 - v) * tamanho). '
-                 'eixoU/eixoV: deslocamento em UV por METRO na superfície (direita/cima físicas do carimbo). '
-                 'meiaLargura/meiaAltura em metros. Ponto local (s, t) em metros -> uv = centro + s*eixoU + t*eixoV.',
-    'zonas': zonas})
+# 6) zonas de decalque (ajuste afim por minimos quadrados; ver zonas.py)
+import zonas
+zonas.salvar(zonas.calcular(base), TAM)
 
 bpy.ops.wm.save_as_mainfile(filepath=saida)
 wh.salvar_json(os.path.join(rasc, 'base_02.json'), {'densidadePxM': dens, 'ocupacaoUV': round(ocupacao, 3), 'ilhas': len(ilhas)})

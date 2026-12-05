@@ -1,0 +1,189 @@
+{
+  "id": "cal_remendos_v01",
+  "nome": "Calça com remendos",
+  "categoria": "calca",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:canhamo": "canhamo",
+    "mat:remendo": "remendo",
+    "mat:costura": "costura"
+  },
+  "canaisCor": [
+    "A",
+    "B",
+    "C"
+  ],
+  "regioesOcultas": [
+    8,
+    15,
+    16,
+    17,
+    18,
+    26,
+    27,
+    28,
+    29
+  ],
+  "regioesOcultasNomes": [
+    "pelve",
+    "coxa_alta_e",
+    "coxa_baixa_e",
+    "canela_alta_e",
+    "canela_baixa_e",
+    "coxa_alta_d",
+    "coxa_baixa_d",
+    "canela_alta_d",
+    "canela_baixa_d"
+  ],
+  "coberturaParcial": {
+    "abdomen": {
+      "fracao": 0.155,
+      "faltam": [
+        [
+          -0.0,
+          -0.102,
+          1.143
+        ],
+        [
+          -0.103,
+          -0.083,
+          1.117
+        ],
+        [
+          -0.109,
+          0.058,
+          1.009
+        ],
+        [
+          -0.113,
+          -0.07,
+          1.123
+        ]
+      ]
+    },
+    "costas_baixa": {
+      "fracao": 0.231,
+      "faltam": [
+        [
+          -0.052,
+          0.095,
+          1.024
+        ],
+        [
+          -0.093,
+          0.076,
+          1.016
+        ],
+        [
+          -0.109,
+          0.058,
+          1.009
+        ],
+        [
+          -0.121,
+          -0.033,
+          1.009
+        ]
+      ]
+    },
+    "pe_e": {
+      "fracao": 0.424,
+      "faltam": [
+        [
+          0.114,
+          0.072,
+          0.001
+        ],
+        [
+          0.117,
+          -0.012,
+          0.002
+        ],
+        [
+          0.118,
+          -0.091,
+          0.062
+        ],
+        [
+          0.119,
+          0.121,
+          0.006
+        ]
+      ]
+    },
+    "pe_d": {
+      "fracao": 0.424,
+      "faltam": [
+        [
+          -0.114,
+          0.072,
+          0.001
+        ],
+        [
+          -0.117,
+          -0.012,
+          0.002
+        ],
+        [
+          -0.118,
+          -0.091,
+          0.062
+        ],
+        [
+          -0.119,
+          0.121,
+          0.006
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "perna:longa",
+    "volume:medio",
+    "desgaste:alto"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "cal_remendos_v01_lod0.glb",
+    "sha256": "33f73da9d72a911512e1b0c8e805376cdfbd08e730474b2ca0b8cb3c92209005",
+    "bytes": 109304,
+    "triangulos": 482,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "cal_remendos_v01_lod1.glb",
+    "sha256": "9654a6c997c8a762da7a04f65931a92368986110e68a9b5876fc331c3e48835b",
+    "bytes": 75116,
+    "triangulos": 241,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

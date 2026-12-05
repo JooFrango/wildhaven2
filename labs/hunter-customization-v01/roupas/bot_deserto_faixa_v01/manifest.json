@@ -1,0 +1,203 @@
+{
+  "id": "bot_deserto_faixa_v01",
+  "nome": "Bota do deserto com faixa",
+  "categoria": "botas",
+  "camada": 2,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:feltro": "feltro",
+    "mat:faixas_borda": "faixas_borda",
+    "mat:couro_curtido": "couro_curtido"
+  },
+  "canaisCor": [
+    "A",
+    "B",
+    "C"
+  ],
+  "regioesOcultas": [
+    19,
+    30
+  ],
+  "regioesOcultasNomes": [
+    "pe_e",
+    "pe_d"
+  ],
+  "coberturaParcial": {
+    "coxa_baixa_e": {
+      "fracao": 0.042,
+      "faltam": [
+        [
+          0.035,
+          -0.056,
+          0.622
+        ],
+        [
+          0.041,
+          0.065,
+          0.618
+        ],
+        [
+          0.045,
+          -0.046,
+          0.583
+        ],
+        [
+          0.062,
+          -0.03,
+          0.531
+        ]
+      ]
+    },
+    "canela_alta_e": {
+      "fracao": 0.55,
+      "faltam": [
+        [
+          0.079,
+          0.023,
+          0.398
+        ],
+        [
+          0.083,
+          0.009,
+          0.453
+        ],
+        [
+          0.084,
+          0.116,
+          0.429
+        ],
+        [
+          0.087,
+          0.095,
+          0.469
+        ]
+      ]
+    },
+    "canela_baixa_e": {
+      "fracao": 0.905,
+      "faltam": [
+        [
+          0.139,
+          0.146,
+          0.39
+        ],
+        [
+          0.2,
+          0.144,
+          0.388
+        ]
+      ]
+    },
+    "coxa_baixa_d": {
+      "fracao": 0.042,
+      "faltam": [
+        [
+          -0.035,
+          -0.056,
+          0.622
+        ],
+        [
+          -0.041,
+          0.065,
+          0.618
+        ],
+        [
+          -0.045,
+          -0.046,
+          0.583
+        ],
+        [
+          -0.062,
+          -0.03,
+          0.531
+        ]
+      ]
+    },
+    "canela_alta_d": {
+      "fracao": 0.55,
+      "faltam": [
+        [
+          -0.079,
+          0.023,
+          0.398
+        ],
+        [
+          -0.083,
+          0.009,
+          0.453
+        ],
+        [
+          -0.084,
+          0.116,
+          0.429
+        ],
+        [
+          -0.087,
+          0.095,
+          0.469
+        ]
+      ]
+    },
+    "canela_baixa_d": {
+      "fracao": 0.905,
+      "faltam": [
+        [
+          -0.139,
+          0.146,
+          0.39
+        ],
+        [
+          -0.2,
+          0.144,
+          0.388
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "cano:medio"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "bot_deserto_faixa_v01_lod0.glb",
+    "sha256": "cffb7330bc97f6398bfb2140d621f98f89961ab60fc1324acfec7aadf4e26299",
+    "bytes": 94256,
+    "triangulos": 349,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "bot_deserto_faixa_v01_lod1.glb",
+    "sha256": "1db388a99ce662325accb6021ff542a6688b33cf3b8b2619b4d4fe843e859db1",
+    "bytes": 65368,
+    "triangulos": 174,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

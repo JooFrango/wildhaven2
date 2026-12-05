@@ -1,0 +1,200 @@
+{
+  "id": "luv_bracadeira_v01",
+  "nome": "Luva com braçadeira",
+  "categoria": "luvas",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_curtido": "couro_curtido",
+    "mat:couro_escuro": "couro_escuro",
+    "mat:metal_fosco": "metal_fosco"
+  },
+  "canaisCor": [
+    "A",
+    "B",
+    "C"
+  ],
+  "regioesOcultas": [
+    14,
+    25
+  ],
+  "regioesOcultasNomes": [
+    "mao_e",
+    "mao_d"
+  ],
+  "coberturaParcial": {
+    "braco_baixo_e": {
+      "fracao": 0.143,
+      "faltam": [
+        [
+          0.192,
+          0.107,
+          1.203
+        ],
+        [
+          0.205,
+          -0.018,
+          1.228
+        ],
+        [
+          0.251,
+          0.056,
+          1.192
+        ],
+        [
+          0.29,
+          0.147,
+          1.309
+        ]
+      ]
+    },
+    "antebraco_alto_e": {
+      "fracao": 0.625,
+      "faltam": [
+        [
+          0.388,
+          0.034,
+          1.215
+        ],
+        [
+          0.391,
+          0.072,
+          1.311
+        ],
+        [
+          0.401,
+          0.017,
+          1.233
+        ],
+        [
+          0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "antebraco_baixo_e": {
+      "fracao": 0.941,
+      "faltam": [
+        [
+          0.448,
+          0.077,
+          1.318
+        ]
+      ]
+    },
+    "braco_baixo_d": {
+      "fracao": 0.143,
+      "faltam": [
+        [
+          -0.192,
+          0.107,
+          1.203
+        ],
+        [
+          -0.205,
+          -0.018,
+          1.228
+        ],
+        [
+          -0.251,
+          0.056,
+          1.192
+        ],
+        [
+          -0.29,
+          0.147,
+          1.309
+        ]
+      ]
+    },
+    "antebraco_alto_d": {
+      "fracao": 0.625,
+      "faltam": [
+        [
+          -0.388,
+          0.034,
+          1.215
+        ],
+        [
+          -0.391,
+          0.072,
+          1.311
+        ],
+        [
+          -0.401,
+          0.017,
+          1.233
+        ],
+        [
+          -0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "antebraco_baixo_d": {
+      "fracao": 0.941,
+      "faltam": [
+        [
+          -0.448,
+          0.077,
+          1.318
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "punho:longo",
+    "dedos:cobertos",
+    "bracadeira"
+  ],
+  "conflitos": [
+    "manga:longa",
+    "manga:larga",
+    "manga:tres-quartos",
+    "manga:enrolada"
+  ],
+  "lod0": {
+    "arquivo": "luv_bracadeira_v01_lod0.glb",
+    "sha256": "6324931ab2f26efb53ada42c0a1c66035da1612d574bfa69a1a04147859ce0be",
+    "bytes": 76760,
+    "triangulos": 276,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "luv_bracadeira_v01_lod1.glb",
+    "sha256": "f2063240ffe157da8cc0f3af5a93b65862b38bae426dd7f6b60e04c3fd65ea98",
+    "bytes": 44040,
+    "triangulos": 137,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

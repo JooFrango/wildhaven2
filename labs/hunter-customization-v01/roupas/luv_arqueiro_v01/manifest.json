@@ -1,0 +1,244 @@
+{
+  "id": "luv_arqueiro_v01",
+  "nome": "Luva de arqueiro",
+  "categoria": "luvas",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_curtido": "couro_curtido",
+    "mat:couro_escuro": "couro_escuro",
+    "mat:canhamo": "canhamo"
+  },
+  "canaisCor": [
+    "A",
+    "B",
+    "C"
+  ],
+  "regioesOcultas": [],
+  "regioesOcultasNomes": [],
+  "coberturaParcial": {
+    "braco_baixo_e": {
+      "fracao": 0.143,
+      "faltam": [
+        [
+          0.192,
+          0.107,
+          1.203
+        ],
+        [
+          0.205,
+          -0.018,
+          1.228
+        ],
+        [
+          0.251,
+          0.056,
+          1.192
+        ],
+        [
+          0.29,
+          0.147,
+          1.309
+        ]
+      ]
+    },
+    "antebraco_alto_e": {
+      "fracao": 0.625,
+      "faltam": [
+        [
+          0.388,
+          0.034,
+          1.215
+        ],
+        [
+          0.391,
+          0.072,
+          1.311
+        ],
+        [
+          0.401,
+          0.017,
+          1.233
+        ],
+        [
+          0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "antebraco_baixo_e": {
+      "fracao": 0.941,
+      "faltam": [
+        [
+          0.448,
+          0.077,
+          1.318
+        ]
+      ]
+    },
+    "mao_e": {
+      "fracao": 0.833,
+      "faltam": [
+        [
+          0.815,
+          -0.003,
+          1.243
+        ],
+        [
+          0.824,
+          0.001,
+          1.206
+        ],
+        [
+          0.848,
+          0.086,
+          1.204
+        ],
+        [
+          0.848,
+          0.041,
+          1.201
+        ]
+      ]
+    },
+    "braco_baixo_d": {
+      "fracao": 0.143,
+      "faltam": [
+        [
+          -0.192,
+          0.107,
+          1.203
+        ],
+        [
+          -0.205,
+          -0.018,
+          1.228
+        ],
+        [
+          -0.251,
+          0.056,
+          1.192
+        ],
+        [
+          -0.29,
+          0.147,
+          1.309
+        ]
+      ]
+    },
+    "antebraco_alto_d": {
+      "fracao": 0.625,
+      "faltam": [
+        [
+          -0.388,
+          0.034,
+          1.215
+        ],
+        [
+          -0.391,
+          0.072,
+          1.311
+        ],
+        [
+          -0.401,
+          0.017,
+          1.233
+        ],
+        [
+          -0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "antebraco_baixo_d": {
+      "fracao": 0.941,
+      "faltam": [
+        [
+          -0.448,
+          0.077,
+          1.318
+        ]
+      ]
+    },
+    "mao_d": {
+      "fracao": 0.833,
+      "faltam": [
+        [
+          -0.815,
+          -0.003,
+          1.243
+        ],
+        [
+          -0.824,
+          0.001,
+          1.206
+        ],
+        [
+          -0.848,
+          0.086,
+          1.204
+        ],
+        [
+          -0.848,
+          0.041,
+          1.201
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "punho:longo",
+    "dedos:expostos",
+    "bracadeira"
+  ],
+  "conflitos": [
+    "manga:longa",
+    "manga:larga",
+    "manga:tres-quartos",
+    "manga:enrolada"
+  ],
+  "lod0": {
+    "arquivo": "luv_arqueiro_v01_lod0.glb",
+    "sha256": "69aa4ae2f87330b568a7155c541d6dbda3624191ead6a6576b8456e4f14b4581",
+    "bytes": 88908,
+    "triangulos": 295,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "luv_arqueiro_v01_lod1.glb",
+    "sha256": "c0c9a04ea2450efca73f0643be86f84e39bd3f8a6764a58931214cebf466d04b",
+    "bytes": 59536,
+    "triangulos": 146,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

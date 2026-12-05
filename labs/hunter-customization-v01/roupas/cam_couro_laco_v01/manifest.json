@@ -1,0 +1,280 @@
+{
+  "id": "cam_couro_laco_v01",
+  "nome": "Camisa de couro com laço",
+  "categoria": "camisa",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_escuro": "couro_escuro",
+    "mat:costura": "costura",
+    "mat:canhamo": "canhamo"
+  },
+  "canaisCor": [
+    "A",
+    "B",
+    "C"
+  ],
+  "regioesOcultas": [
+    5,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "regioesOcultasNomes": [
+    "abdomen",
+    "costas_baixa",
+    "ombro_e",
+    "braco_alto_e",
+    "braco_baixo_e",
+    "antebraco_alto_e",
+    "antebraco_baixo_e",
+    "ombro_d",
+    "braco_alto_d",
+    "braco_baixo_d",
+    "antebraco_alto_d",
+    "antebraco_baixo_d"
+  ],
+  "coberturaParcial": {
+    "rosto": {
+      "fracao": 0.065,
+      "faltam": [
+        [
+          -0.008,
+          -0.144,
+          1.509
+        ],
+        [
+          -0.01,
+          -0.124,
+          1.567
+        ],
+        [
+          -0.012,
+          -0.122,
+          1.494
+        ],
+        [
+          -0.026,
+          -0.108,
+          1.442
+        ]
+      ]
+    },
+    "couro_cabeludo": {
+      "fracao": 0.029,
+      "faltam": [
+        [
+          -0.002,
+          0.108,
+          1.516
+        ],
+        [
+          -0.012,
+          0.09,
+          1.672
+        ],
+        [
+          -0.022,
+          -0.103,
+          1.648
+        ],
+        [
+          -0.024,
+          -0.055,
+          1.686
+        ]
+      ]
+    },
+    "pescoco": {
+      "fracao": 0.595,
+      "faltam": [
+        [
+          -0.026,
+          -0.108,
+          1.442
+        ],
+        [
+          -0.026,
+          -0.041,
+          1.427
+        ],
+        [
+          -0.051,
+          -0.095,
+          1.451
+        ],
+        [
+          -0.06,
+          0.068,
+          1.478
+        ]
+      ]
+    },
+    "peito": {
+      "fracao": 0.965,
+      "faltam": [
+        [
+          0.0,
+          -0.057,
+          1.417
+        ],
+        [
+          0.001,
+          -0.041,
+          1.328
+        ],
+        [
+          -0.001,
+          -0.041,
+          1.328
+        ]
+      ]
+    },
+    "costas_alta": {
+      "fracao": 0.941,
+      "faltam": [
+        [
+          0.001,
+          -0.041,
+          1.328
+        ],
+        [
+          -0.001,
+          -0.041,
+          1.328
+        ]
+      ]
+    },
+    "pelve": {
+      "fracao": 0.39,
+      "faltam": [
+        [
+          -0.024,
+          -0.062,
+          0.71
+        ],
+        [
+          -0.032,
+          0.069,
+          0.729
+        ],
+        [
+          -0.046,
+          -0.115,
+          0.809
+        ],
+        [
+          -0.053,
+          0.079,
+          0.734
+        ]
+      ]
+    },
+    "mao_e": {
+      "fracao": 0.306,
+      "faltam": [
+        [
+          0.711,
+          -0.047,
+          1.201
+        ],
+        [
+          0.715,
+          -0.017,
+          1.235
+        ],
+        [
+          0.715,
+          0.01,
+          1.222
+        ],
+        [
+          0.769,
+          0.066,
+          1.238
+        ]
+      ]
+    },
+    "mao_d": {
+      "fracao": 0.306,
+      "faltam": [
+        [
+          -0.711,
+          -0.047,
+          1.201
+        ],
+        [
+          -0.715,
+          -0.017,
+          1.235
+        ],
+        [
+          -0.715,
+          0.01,
+          1.222
+        ],
+        [
+          -0.769,
+          0.066,
+          1.238
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "manga:longa",
+    "barra:cintura",
+    "gola:aberta"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "cam_couro_laco_v01_lod0.glb",
+    "sha256": "4be1f7f5573879ab35da1e520655941555a0064cdf2353f04af43ae1d94c8a37",
+    "bytes": 162964,
+    "triangulos": 689,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "cam_couro_laco_v01_lod1.glb",
+    "sha256": "ae8b22cf23c9bd3bdcdbd068e48546a39a44fa44663e4a663123c2b613201b3d",
+    "bytes": 104688,
+    "triangulos": 339,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

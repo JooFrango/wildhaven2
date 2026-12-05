@@ -1,0 +1,409 @@
+{
+  "categoria": "botas",
+  "versao": "1.0.0",
+  "notas": "Gerado por ferramentas/bpy/roupas_gerar.py. regioesOcultas medidas: todos os vértices da região ficam sob a peça na pose de bind. Conflitos id:* medidos por ferramentas/bpy/roupas_teste.py (relatorios/tecnico/06-encaixe.json).",
+  "itens": [
+    {
+      "id": "bot_couro_alta_v01",
+      "nome": "Bota alta de couro",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "botas",
+      "camada": 2,
+      "lod0": "roupas/bot_couro_alta_v01/bot_couro_alta_v01_lod0.glb",
+      "lod1": "roupas/bot_couro_alta_v01/bot_couro_alta_v01_lod1.glb",
+      "sha256": {
+        "lod0": "a9c8d814308dea17c1e2237b4b76f6590fed507d71df301f267c26e538a9d702",
+        "lod1": "d3337b6285c8d35230f87d5b8a0be186d812bb631550f766235fedf789f1ceea"
+      },
+      "triangulos": {
+        "lod0": 256,
+        "lod1": 128
+      },
+      "regioesOcultas": [
+        17,
+        18,
+        19,
+        28,
+        29,
+        30
+      ],
+      "materiais": {
+        "mat:couro_curtido": "couro_curtido",
+        "mat:couro_escuro": "couro_escuro"
+      },
+      "canaisCor": [
+        "A",
+        "B"
+      ],
+      "tags": [
+        "cano:alto",
+        "id:bot_couro_alta_v01"
+      ],
+      "conflitos": [
+        "id:cal_curta_expedicao_v01"
+      ]
+    },
+    {
+      "id": "bot_cano_curto_v01",
+      "nome": "Bota de cano curto",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "botas",
+      "camada": 2,
+      "lod0": "roupas/bot_cano_curto_v01/bot_cano_curto_v01_lod0.glb",
+      "lod1": "roupas/bot_cano_curto_v01/bot_cano_curto_v01_lod1.glb",
+      "sha256": {
+        "lod0": "5766fe3d65c13c72d7cdea06c588621a736a9e98319ec2365d6de93ed72042b2",
+        "lod1": "2a2651fea2a214f3052169fa439d90983bdff26052597c5421ac8e2f9995c4b8"
+      },
+      "triangulos": {
+        "lod0": 350,
+        "lod1": 167
+      },
+      "regioesOcultas": [
+        19,
+        30
+      ],
+      "materiais": {
+        "mat:couro_escuro": "couro_escuro",
+        "mat:costura": "costura",
+        "mat:canhamo": "canhamo"
+      },
+      "canaisCor": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tags": [
+        "cano:baixo",
+        "id:bot_cano_curto_v01"
+      ],
+      "conflitos": [
+        "id:cal_perneiras_v01"
+      ]
+    },
+    {
+      "id": "bot_sandalia_tiras_v01",
+      "nome": "Sandália de tiras",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "botas",
+      "camada": 2,
+      "lod0": "roupas/bot_sandalia_tiras_v01/bot_sandalia_tiras_v01_lod0.glb",
+      "lod1": "roupas/bot_sandalia_tiras_v01/bot_sandalia_tiras_v01_lod1.glb",
+      "sha256": {
+        "lod0": "4a1d2c475fc6a16070a48a89b77562a10c30dbe276ca21aed7f5ffff30f6ea9f",
+        "lod1": "4fee593ab09dccaaa8f33490adf5f031f316fbc311e6c325decbcc9dbc941f6d"
+      },
+      "triangulos": {
+        "lod0": 256,
+        "lod1": 128
+      },
+      "regioesOcultas": [],
+      "materiais": {
+        "mat:couro_cru": "couro_cru",
+        "mat:couro_curtido": "couro_curtido"
+      },
+      "canaisCor": [
+        "A",
+        "B"
+      ],
+      "tags": [
+        "cano:baixo",
+        "pe:exposto",
+        "sob-calca",
+        "id:bot_sandalia_tiras_v01"
+      ],
+      "conflitos": []
+    },
+    {
+      "id": "bot_mocassim_v01",
+      "nome": "Mocassim",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "botas",
+      "camada": 2,
+      "lod0": "roupas/bot_mocassim_v01/bot_mocassim_v01_lod0.glb",
+      "lod1": "roupas/bot_mocassim_v01/bot_mocassim_v01_lod1.glb",
+      "sha256": {
+        "lod0": "33e7f25f7733677ee874d75d96082037542bb2cbd4bbcf2e7cd4e2c5f619bb1e",
+        "lod1": "34378a2368876cc28429a1b9a0d051478bbf0ca3ef29bdb3788ef06495716dc4"
+      },
+      "triangulos": {
+        "lod0": 231,
+        "lod1": 114
+      },
+      "regioesOcultas": [],
+      "materiais": {
+        "mat:couro_rustico": "couro_rustico",
+        "mat:costura": "costura",
+        "mat:canhamo": "canhamo"
+      },
+      "canaisCor": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tags": [
+        "cano:baixo",
+        "sob-calca",
+        "id:bot_mocassim_v01"
+      ],
+      "conflitos": [
+        "id:cal_bombacha_v01",
+        "id:cal_canhamo_reforcada_v01",
+        "id:cal_couro_justa_v01",
+        "id:cal_la_grossa_v01",
+        "id:cal_linho_larga_v01",
+        "id:cal_pele_v01",
+        "id:cal_perneiras_v01",
+        "id:cal_remendos_v01",
+        "id:cal_trabalho_bolsos_v01"
+      ]
+    },
+    {
+      "id": "bot_pele_v01",
+      "nome": "Bota de pele",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "botas",
+      "camada": 2,
+      "lod0": "roupas/bot_pele_v01/bot_pele_v01_lod0.glb",
+      "lod1": "roupas/bot_pele_v01/bot_pele_v01_lod1.glb",
+      "sha256": {
+        "lod0": "fb7618ba8d87d91e6bc6435f45bed4ce723b123690b637ce42128c77059e0abf",
+        "lod1": "822adfdd602f3d0612ab8c95f9e9459b1d38f1686a316346fb2010ba34732ed3"
+      },
+      "triangulos": {
+        "lod0": 336,
+        "lod1": 168
+      },
+      "regioesOcultas": [
+        19,
+        30
+      ],
+      "materiais": {
+        "mat:pelagem_longa": "pelagem_longa",
+        "mat:couro_cru": "couro_cru"
+      },
+      "canaisCor": [
+        "A",
+        "B"
+      ],
+      "tags": [
+        "cano:medio",
+        "volume:pelagem",
+        "id:bot_pele_v01"
+      ],
+      "conflitos": [
+        "id:cal_perneiras_v01"
+      ]
+    },
+    {
+      "id": "bot_perneira_v01",
+      "nome": "Bota com perneira",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "botas",
+      "camada": 2,
+      "lod0": "roupas/bot_perneira_v01/bot_perneira_v01_lod0.glb",
+      "lod1": "roupas/bot_perneira_v01/bot_perneira_v01_lod1.glb",
+      "sha256": {
+        "lod0": "40932c68e446997704849dd5914876c63f6c4df3de007c5cebd6fa182833ba9d",
+        "lod1": "ecb5428b1dd45e39809cbe97fafeab63eba5358760a5936dce0771bbd8156e5b"
+      },
+      "triangulos": {
+        "lod0": 349,
+        "lod1": 173
+      },
+      "regioesOcultas": [
+        19,
+        30
+      ],
+      "materiais": {
+        "mat:couro_curtido": "couro_curtido",
+        "mat:linho": "linho",
+        "mat:canhamo": "canhamo"
+      },
+      "canaisCor": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tags": [
+        "cano:alto",
+        "barra:enrolada",
+        "id:bot_perneira_v01"
+      ],
+      "conflitos": [
+        "id:cal_canhamo_reforcada_v01",
+        "id:cal_couro_justa_v01",
+        "id:cal_curta_expedicao_v01",
+        "id:cal_la_grossa_v01",
+        "id:cal_linho_larga_v01",
+        "id:cal_pele_v01",
+        "id:cal_perneiras_v01",
+        "id:cal_remendos_v01",
+        "id:cal_trabalho_bolsos_v01"
+      ]
+    },
+    {
+      "id": "bot_montaria_v01",
+      "nome": "Bota de montaria",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "botas",
+      "camada": 2,
+      "lod0": "roupas/bot_montaria_v01/bot_montaria_v01_lod0.glb",
+      "lod1": "roupas/bot_montaria_v01/bot_montaria_v01_lod1.glb",
+      "sha256": {
+        "lod0": "88ee0f750db4ce7056f0c8949740826ce0f5e18eb66ce90da630f53d121ca036",
+        "lod1": "6fc0ea4605a2b179cc95a1cd372e5649fba89acadde46138dbd730662679936a"
+      },
+      "triangulos": {
+        "lod0": 350,
+        "lod1": 175
+      },
+      "regioesOcultas": [
+        19,
+        30
+      ],
+      "materiais": {
+        "mat:couro_escuro": "couro_escuro",
+        "mat:couro_curtido": "couro_curtido",
+        "mat:metal_fosco": "metal_fosco"
+      },
+      "canaisCor": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tags": [
+        "cano:alto",
+        "bota:montaria",
+        "id:bot_montaria_v01"
+      ],
+      "conflitos": [
+        "id:cal_curta_expedicao_v01",
+        "id:cal_perneiras_v01"
+      ]
+    },
+    {
+      "id": "bot_couro_cru_v01",
+      "nome": "Bota de couro cru",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "botas",
+      "camada": 2,
+      "lod0": "roupas/bot_couro_cru_v01/bot_couro_cru_v01_lod0.glb",
+      "lod1": "roupas/bot_couro_cru_v01/bot_couro_cru_v01_lod1.glb",
+      "sha256": {
+        "lod0": "1ee0f264f1c15ef19d2f51e59ce74068bc1a8cb8590e98ad7cc55e32aa604906",
+        "lod1": "049c9ebee233f8fd54ffde7c909b3e442e3279153d833ebbb10187101ede7138"
+      },
+      "triangulos": {
+        "lod0": 310,
+        "lod1": 155
+      },
+      "regioesOcultas": [
+        19,
+        30
+      ],
+      "materiais": {
+        "mat:couro_cru": "couro_cru",
+        "mat:canhamo": "canhamo"
+      },
+      "canaisCor": [
+        "A",
+        "B"
+      ],
+      "tags": [
+        "cano:medio",
+        "id:bot_couro_cru_v01"
+      ],
+      "conflitos": [
+        "id:cal_perneiras_v01"
+      ]
+    },
+    {
+      "id": "bot_deserto_faixa_v01",
+      "nome": "Bota do deserto com faixa",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "botas",
+      "camada": 2,
+      "lod0": "roupas/bot_deserto_faixa_v01/bot_deserto_faixa_v01_lod0.glb",
+      "lod1": "roupas/bot_deserto_faixa_v01/bot_deserto_faixa_v01_lod1.glb",
+      "sha256": {
+        "lod0": "cffb7330bc97f6398bfb2140d621f98f89961ab60fc1324acfec7aadf4e26299",
+        "lod1": "1db388a99ce662325accb6021ff542a6688b33cf3b8b2619b4d4fe843e859db1"
+      },
+      "triangulos": {
+        "lod0": 349,
+        "lod1": 174
+      },
+      "regioesOcultas": [
+        19,
+        30
+      ],
+      "materiais": {
+        "mat:feltro": "feltro",
+        "mat:faixas_borda": "faixas_borda",
+        "mat:couro_curtido": "couro_curtido"
+      },
+      "canaisCor": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tags": [
+        "cano:medio",
+        "id:bot_deserto_faixa_v01"
+      ],
+      "conflitos": [
+        "id:cal_perneiras_v01"
+      ]
+    },
+    {
+      "id": "bot_cravos_v01",
+      "nome": "Bota com cravos",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "botas",
+      "camada": 2,
+      "lod0": "roupas/bot_cravos_v01/bot_cravos_v01_lod0.glb",
+      "lod1": "roupas/bot_cravos_v01/bot_cravos_v01_lod1.glb",
+      "sha256": {
+        "lod0": "76f18745990762a001db8633f6972ff06adc499337c5c09caf8aa8ae7c945338",
+        "lod1": "aba9ff874a2087ca064b08644fa94948e52faaac7964d35fd41499fce54c5221"
+      },
+      "triangulos": {
+        "lod0": 338,
+        "lod1": 168
+      },
+      "regioesOcultas": [
+        19,
+        30
+      ],
+      "materiais": {
+        "mat:couro_escuro": "couro_escuro",
+        "mat:couro_curtido": "couro_curtido",
+        "mat:metal_fosco": "metal_fosco"
+      },
+      "canaisCor": [
+        "A",
+        "B",
+        "C"
+      ],
+      "tags": [
+        "cano:medio",
+        "detalhe:cravos",
+        "id:bot_cravos_v01"
+      ],
+      "conflitos": [
+        "id:cal_perneiras_v01"
+      ]
+    }
+  ]
+}

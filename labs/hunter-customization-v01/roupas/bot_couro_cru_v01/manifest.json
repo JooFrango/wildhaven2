@@ -1,0 +1,171 @@
+{
+  "id": "bot_couro_cru_v01",
+  "nome": "Bota de couro cru",
+  "categoria": "botas",
+  "camada": 2,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_cru": "couro_cru",
+    "mat:canhamo": "canhamo"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [
+    19,
+    30
+  ],
+  "regioesOcultasNomes": [
+    "pe_e",
+    "pe_d"
+  ],
+  "coberturaParcial": {
+    "canela_alta_e": {
+      "fracao": 0.4,
+      "faltam": [
+        [
+          0.078,
+          0.134,
+          0.371
+        ],
+        [
+          0.079,
+          0.023,
+          0.398
+        ],
+        [
+          0.083,
+          0.009,
+          0.453
+        ],
+        [
+          0.084,
+          0.116,
+          0.429
+        ]
+      ]
+    },
+    "canela_baixa_e": {
+      "fracao": 0.81,
+      "faltam": [
+        [
+          0.078,
+          0.134,
+          0.371
+        ],
+        [
+          0.139,
+          0.146,
+          0.39
+        ],
+        [
+          0.2,
+          0.144,
+          0.388
+        ],
+        [
+          0.215,
+          0.084,
+          0.378
+        ]
+      ]
+    },
+    "canela_alta_d": {
+      "fracao": 0.4,
+      "faltam": [
+        [
+          -0.078,
+          0.134,
+          0.371
+        ],
+        [
+          -0.079,
+          0.023,
+          0.398
+        ],
+        [
+          -0.083,
+          0.009,
+          0.453
+        ],
+        [
+          -0.084,
+          0.116,
+          0.429
+        ]
+      ]
+    },
+    "canela_baixa_d": {
+      "fracao": 0.81,
+      "faltam": [
+        [
+          -0.078,
+          0.134,
+          0.371
+        ],
+        [
+          -0.139,
+          0.146,
+          0.39
+        ],
+        [
+          -0.2,
+          0.144,
+          0.388
+        ],
+        [
+          -0.215,
+          0.084,
+          0.378
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "cano:medio"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "bot_couro_cru_v01_lod0.glb",
+    "sha256": "1ee0f264f1c15ef19d2f51e59ce74068bc1a8cb8590e98ad7cc55e32aa604906",
+    "bytes": 80604,
+    "triangulos": 310,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "bot_couro_cru_v01_lod1.glb",
+    "sha256": "049c9ebee233f8fd54ffde7c909b3e442e3279153d833ebbb10187101ede7138",
+    "bytes": 54284,
+    "triangulos": 155,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

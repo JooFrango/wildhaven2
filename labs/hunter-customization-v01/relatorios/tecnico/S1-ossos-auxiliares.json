@@ -1,0 +1,3421 @@
+{
+  "agente": "S1",
+  "data": "2026-12-05",
+  "objetivo": "Decidir com medida se a Base Paramétrica precisa de ossos auxiliares além dos 19 do V05.",
+  "decisao": {
+    "recomendada": "manter 19 ossos e os pesos atuais",
+    "resumo": "Nenhuma variante com até 4 auxiliares faz passar um portão que os pesos sozinhos não façam passar, e torção e ombro continuam reprovados em todas. O V05 aprovado reprova os mesmos portões com a mesma régua. O ganho real dos auxiliares (torção do antebraço) não paga a mudança de contrato e de pipeline nesta rodada.",
+    "opcaoProntaSeArtePedir": "2 auxiliares LeftForeArmTwist/RightForeArmTwist (alfa 0,75) + pesos axiais (variante axialTorcao2): 21 ossos, torção p99 cai de 41–64° para 25–29° e o anel do antebraço passa a 0,93 (p01).",
+    "naoAdotar": [
+      "suavização laplaciana dos pesos (piora antebraço e torção)",
+      "pesos axiais sozinhos (ganham volume, mas concentram a torção no laço do cotovelo: quadros com torção > 15° sobem de 10–20% para 16–28%)"
+    ],
+    "recomendacaoAoDiretor": "Os portões de deformação vêm de um teste sintético da Rig v13 (pronação controlada). Sobre os 83 clipes reais nem o V05 os cumpre. Sugere-se recalibrar o portão técnico como não-regressão contra o V05 no p01, mantendo os limiares atuais como meta da Rig v13."
+  },
+  "metodo": {
+    "runtime": "Mesma matemática do montador (src/montagem/nucleo.js): bakeMorphs + adaptarEsqueleto (deltas de juntas) + rebind; LBS de 4 influências; clipes do V05 filtrados como no runtime (só .quaternion e Hips.position × k; escala e posições dos outros ossos descartadas).",
+    "quadros": "2656 quadros (todos os 83 clipes amostrados a 30 fps, interpolação LINEAR = slerp, STEP respeitado)",
+    "corpos": "atletico_m {}, pesado_m {corpo_m_pesado:1}, magro_f {corpo_sexo_feminino:1, corpo_f_magro:1}, pesado_f {corpo_sexo_feminino:1, corpo_f_pesado:1}; v05_referencia = malha e pesos do próprio V05 (calibração).",
+    "razaoVolume": "Para cada junta e lado: anel = posições de repouso únicas (costuras de UV contam uma vez) com coordenada axial s ao longo do osso filho C dentro da faixa, peso P + C >= 0,5, lado certo. Razão = média da distância dos vértices posados à polilinha posada (cabeça de P -> cabeça de C -> fim de C; ou ao segmento de C no antebraço) ÷ a mesma média no repouso. Faixas (m): ombro [-0,03; 0,04] em Arm; dobra do cotovelo [-0,04; 0,04] em ForeArm; antebraço perto do cotovelo [0,03; 0,09] em ForeArm (segmento); punho [-0,03; 0,03] em Hand; joelho [-0,06; 0,06] em Leg; quadril [-0,06; 0,04] em UpLeg.",
+    "estatisticas": "min (pior quadro, o portão literal), p01 e p05 sobre todos os quadros; fracaoQuadrosAbaixo = parcela de quadros abaixo do limiar. Pior lado vale.",
+    "torcao": "Torção da superfície no anel do antebraço perto do cotovelo, em relação ao braço: θ_ForeArm (swing-twist em Y do delta local q_bind⁻¹·q_pose) + média circular da variação do ângulo dos vértices em torno do eixo Y do antebraço, no referencial do antebraço, pose contra repouso.",
+    "pe": "Escorregamento extra do pé: nos 9 clipes de locomoção, janelas de contato do esqueleto do V05 (pé até 2 cm acima do mínimo); deslocamento horizontal do pé desde o início da janela no Hunter menos o do V05; maior módulo por clipe.",
+    "auxiliares": {
+      "meia": "XMeia (ElbowHelper/KneeHelper): filho de P, bind = bind de C; rotação local = slerp(r_bind_C, r_pose_C, 0,5). Pesos: 2·min(wP, wC) vai para o auxiliar, o excedente fica no osso dominante.",
+      "torcao": "XTwist (ForeArmTwist/ArmTwist): filho de C na cabeça de C, bind = bind de C; rotação local = Ry(−alfa·θ), θ = 2·atan2(d.y, d.w) com d = q_bind_C⁻¹·q_pose_C. Pesos: o auxiliar recebe (1 − u) do peso de C, u = s / comprimento de C.",
+      "pesosAxiais": "Sem ossos novos: na junta P/C a partição C/(P+C) vira smoothstep(−h, h, s) ao longo de C (h = 3 cm no cotovelo, 4 cm no joelho), mantendo P + C.",
+      "formulaRuntime": "Por Hunter e quadro, depois do mixer: twist: θ = 2·atan2(qd.y, qd.w), qd = conj(q_bind)·q_local(ForeArm); aux.quaternion = (0, sin(−alfa·θ/2), 0, cos(−alfa·θ/2)). meia: aux.quaternion = slerp(q_bind_C, q_local_C, 0,5) e aux.position = position de C. Nenhum canal novo nos clipes."
+    },
+    "aproximacoes": [
+      "Malha low-poly: cada anel tem só 5 a 23 posições únicas, e os laços de corte de regioes.json são serrilhados, por isso o anel é uma faixa axial. A razão é uma aproximação de raio médio, não área de seção.",
+      "A distância à polilinha penaliza dobras acima de ~140° (hunter_run dobra o cotovelo a 156–161°), onde nenhuma pele LBS preserva o raio. Por isso o p01 e a fração de quadros acompanham o mínimo.",
+      "Os auxiliares foram prototipados só na matemática (Node), sem GLB com ossos novos. As lâminas usam as posições dessa matemática, exportadas para GLB e reimportadas no Blender.",
+      "O custo em ms foi medido com o código do spike, que aloca matrizes (Node, máquina compartilhada)."
+    ]
+  },
+  "metricas": {
+    "base": {
+      "v05_referencia": {
+        "ombro": {
+          "min": 0.586,
+          "p01": 0.629,
+          "p05": 0.646,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.493,
+          "p01": 0.558,
+          "p05": 0.588,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.305,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.618,
+          "p01": 0.672,
+          "p05": 0.688,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5015,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.598,
+          "p01": 0.737,
+          "p05": 0.768,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0.0026,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.74,
+          "p01": 0.83,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.762,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 147.1,
+          "p99": 61.9,
+          "p95": 37.6,
+          "fracaoQuadrosAcima15": 0.1807,
+          "limiar": 15
+        }
+      },
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.487,
+          "p01": 0.557,
+          "p05": 0.619,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.2101,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.587,
+          "p01": 0.631,
+          "p05": 0.646,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5836,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.713,
+          "p01": 0.738,
+          "p05": 0.771,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.769,
+          "p01": 0.845,
+          "p05": 0.979,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 152,
+          "p99": 62.2,
+          "p95": 35.6,
+          "fracaoQuadrosAcima15": 0.1992,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.488,
+          "p01": 0.551,
+          "p05": 0.622,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1973,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.651,
+          "p01": 0.685,
+          "p05": 0.699,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.506,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.695,
+          "p01": 0.706,
+          "p05": 0.732,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.769,
+          "p01": 0.845,
+          "p05": 0.979,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142.8,
+          "p99": 59.8,
+          "p95": 38.6,
+          "fracaoQuadrosAcima15": 0.16,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.503,
+          "p01": 0.579,
+          "p05": 0.627,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1931,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.615,
+          "p01": 0.676,
+          "p05": 0.693,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.494,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.719,
+          "p01": 0.752,
+          "p05": 0.793,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.765,
+          "p01": 0.844,
+          "p05": 0.977,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 150.2,
+          "p99": 63.9,
+          "p95": 37.3,
+          "fracaoQuadrosAcima15": 0.1992,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.487,
+          "p01": 0.554,
+          "p05": 0.622,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.2112,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.583,
+          "p01": 0.629,
+          "p05": 0.644,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5851,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.697,
+          "p01": 0.708,
+          "p05": 0.733,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.766,
+          "p01": 0.843,
+          "p05": 0.978,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 152,
+          "p99": 63.2,
+          "p95": 35.7,
+          "fracaoQuadrosAcima15": 0.1995,
+          "limiar": 15
+        }
+      }
+    },
+    "pesos": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.598,
+          "p01": 0.618,
+          "p05": 0.635,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1807,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.475,
+          "p01": 0.536,
+          "p05": 0.618,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.2097,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.591,
+          "p01": 0.636,
+          "p05": 0.647,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.6156,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.696,
+          "p01": 0.735,
+          "p05": 0.773,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.774,
+          "p01": 0.846,
+          "p05": 0.979,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.841,
+          "p05": 0.913,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 150.4,
+          "p99": 64.8,
+          "p95": 33.6,
+          "fracaoQuadrosAcima15": 0.2123,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.586,
+          "p01": 0.609,
+          "p05": 0.625,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1819,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.486,
+          "p01": 0.561,
+          "p05": 0.627,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1931,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.639,
+          "p01": 0.653,
+          "p05": 0.689,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.59,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.676,
+          "p01": 0.707,
+          "p05": 0.741,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.774,
+          "p01": 0.845,
+          "p05": 0.979,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.775,
+          "p01": 0.838,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 136.3,
+          "p99": 54.6,
+          "p95": 29.8,
+          "fracaoQuadrosAcima15": 0.1532,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.636,
+          "p01": 0.651,
+          "p05": 0.673,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1401,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.5,
+          "p01": 0.565,
+          "p05": 0.63,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1913,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.611,
+          "p01": 0.689,
+          "p05": 0.705,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5098,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.698,
+          "p01": 0.752,
+          "p05": 0.795,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.768,
+          "p01": 0.845,
+          "p05": 0.977,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.806,
+          "p01": 0.865,
+          "p05": 0.881,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 147.7,
+          "p99": 66.8,
+          "p95": 35.1,
+          "fracaoQuadrosAcima15": 0.2067,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.632,
+          "p01": 0.662,
+          "p05": 0.681,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.471,
+          "p01": 0.533,
+          "p05": 0.62,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.2131,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.581,
+          "p01": 0.622,
+          "p05": 0.644,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.6156,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.679,
+          "p01": 0.709,
+          "p05": 0.743,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.77,
+          "p01": 0.843,
+          "p05": 0.978,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.78,
+          "p01": 0.829,
+          "p05": 0.898,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 150.4,
+          "p99": 63.3,
+          "p95": 34.9,
+          "fracaoQuadrosAcima15": 0.212,
+          "limiar": 15
+        }
+      }
+    },
+    "pesosOmbro": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.598,
+          "p01": 0.618,
+          "p05": 0.635,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1807,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.487,
+          "p01": 0.557,
+          "p05": 0.619,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.2101,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.587,
+          "p01": 0.631,
+          "p05": 0.646,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5836,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.713,
+          "p01": 0.738,
+          "p05": 0.771,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.769,
+          "p01": 0.845,
+          "p05": 0.979,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 152,
+          "p99": 62.2,
+          "p95": 35.6,
+          "fracaoQuadrosAcima15": 0.1992,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.586,
+          "p01": 0.609,
+          "p05": 0.625,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1819,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.488,
+          "p01": 0.551,
+          "p05": 0.622,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1973,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.651,
+          "p01": 0.685,
+          "p05": 0.699,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.506,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.695,
+          "p01": 0.706,
+          "p05": 0.732,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.769,
+          "p01": 0.845,
+          "p05": 0.979,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142.8,
+          "p99": 59.8,
+          "p95": 38.6,
+          "fracaoQuadrosAcima15": 0.16,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.636,
+          "p01": 0.651,
+          "p05": 0.673,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1401,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.503,
+          "p01": 0.579,
+          "p05": 0.627,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1931,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.615,
+          "p01": 0.676,
+          "p05": 0.693,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.494,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.719,
+          "p01": 0.752,
+          "p05": 0.793,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.765,
+          "p01": 0.844,
+          "p05": 0.977,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 150.2,
+          "p99": 63.9,
+          "p95": 37.3,
+          "fracaoQuadrosAcima15": 0.1992,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.632,
+          "p01": 0.662,
+          "p05": 0.681,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.487,
+          "p01": 0.554,
+          "p05": 0.622,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.2112,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.583,
+          "p01": 0.629,
+          "p05": 0.644,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5851,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.697,
+          "p01": 0.708,
+          "p05": 0.733,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.766,
+          "p01": 0.843,
+          "p05": 0.978,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 152,
+          "p99": 63.2,
+          "p95": 35.7,
+          "fracaoQuadrosAcima15": 0.1995,
+          "limiar": 15
+        }
+      }
+    },
+    "pesosAxiais": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.613,
+          "p01": 0.649,
+          "p05": 0.673,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1709,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.981,
+          "p01": 0.984,
+          "p05": 1,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.728,
+          "p01": 0.737,
+          "p05": 0.75,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.783,
+          "p01": 0.857,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142,
+          "p99": 63.5,
+          "p95": 53.3,
+          "fracaoQuadrosAcima15": 0.2775,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.55,
+          "p01": 0.605,
+          "p05": 0.672,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1465,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.976,
+          "p01": 0.979,
+          "p05": 1,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.702,
+          "p01": 0.709,
+          "p05": 0.717,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.783,
+          "p01": 0.855,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142,
+          "p99": 63.5,
+          "p95": 53.3,
+          "fracaoQuadrosAcima15": 0.2775,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.623,
+          "p01": 0.66,
+          "p05": 0.669,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1751,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.979,
+          "p01": 0.982,
+          "p05": 1,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.738,
+          "p01": 0.746,
+          "p05": 0.765,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.781,
+          "p01": 0.856,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142,
+          "p99": 63.5,
+          "p95": 53.3,
+          "fracaoQuadrosAcima15": 0.2775,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.613,
+          "p01": 0.651,
+          "p05": 0.677,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1675,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.98,
+          "p01": 0.982,
+          "p05": 1,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.703,
+          "p01": 0.712,
+          "p05": 0.719,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.781,
+          "p01": 0.854,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142,
+          "p99": 63.5,
+          "p95": 53.3,
+          "fracaoQuadrosAcima15": 0.2775,
+          "limiar": 15
+        }
+      }
+    },
+    "pesosAxiais5": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.57,
+          "p01": 0.635,
+          "p05": 0.654,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1995,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.961,
+          "p01": 0.971,
+          "p05": 0.973,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.726,
+          "p01": 0.736,
+          "p05": 0.75,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.783,
+          "p01": 0.857,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142.4,
+          "p99": 63.4,
+          "p95": 52.3,
+          "fracaoQuadrosAcima15": 0.2669,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.493,
+          "p01": 0.574,
+          "p05": 0.646,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1807,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.972,
+          "p01": 0.979,
+          "p05": 0.99,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.699,
+          "p01": 0.707,
+          "p05": 0.716,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.783,
+          "p01": 0.855,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142.1,
+          "p99": 63.2,
+          "p95": 52.9,
+          "fracaoQuadrosAcima15": 0.2752,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.58,
+          "p01": 0.648,
+          "p05": 0.653,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1935,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.955,
+          "p01": 0.963,
+          "p05": 0.966,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.735,
+          "p01": 0.744,
+          "p05": 0.766,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.781,
+          "p01": 0.856,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142.4,
+          "p99": 63.3,
+          "p95": 52.2,
+          "fracaoQuadrosAcima15": 0.2658,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.569,
+          "p01": 0.631,
+          "p05": 0.657,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1999,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.962,
+          "p01": 0.971,
+          "p05": 0.973,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.701,
+          "p01": 0.71,
+          "p05": 0.719,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.781,
+          "p01": 0.854,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142.4,
+          "p99": 63.4,
+          "p95": 52.4,
+          "fracaoQuadrosAcima15": 0.2673,
+          "limiar": 15
+        }
+      }
+    },
+    "pesosAxiais7": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.549,
+          "p01": 0.625,
+          "p05": 0.639,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1969,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.876,
+          "p01": 0.897,
+          "p05": 0.904,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.725,
+          "p01": 0.734,
+          "p05": 0.752,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.783,
+          "p01": 0.857,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142.7,
+          "p99": 62.6,
+          "p95": 50.2,
+          "fracaoQuadrosAcima15": 0.2406,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.474,
+          "p01": 0.571,
+          "p05": 0.635,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1947,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.922,
+          "p01": 0.94,
+          "p05": 0.944,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.695,
+          "p01": 0.706,
+          "p05": 0.718,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.783,
+          "p01": 0.855,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 141.5,
+          "p99": 61.9,
+          "p95": 51.7,
+          "fracaoQuadrosAcima15": 0.2628,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.557,
+          "p01": 0.627,
+          "p05": 0.646,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1867,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.881,
+          "p01": 0.9,
+          "p05": 0.906,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.734,
+          "p01": 0.743,
+          "p05": 0.771,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.781,
+          "p01": 0.856,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142.8,
+          "p99": 62.6,
+          "p95": 50.2,
+          "fracaoQuadrosAcima15": 0.2406,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.546,
+          "p01": 0.622,
+          "p05": 0.64,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1988,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.877,
+          "p01": 0.898,
+          "p05": 0.905,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.698,
+          "p01": 0.709,
+          "p05": 0.721,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.781,
+          "p01": 0.854,
+          "p05": 1,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 142.7,
+          "p99": 62.5,
+          "p95": 50.2,
+          "fracaoQuadrosAcima15": 0.2417,
+          "limiar": 15
+        }
+      }
+    },
+    "torcaoAntebraco2": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.529,
+          "p01": 0.604,
+          "p05": 0.62,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1845,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.517,
+          "p01": 0.617,
+          "p05": 0.64,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5663,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.713,
+          "p01": 0.738,
+          "p05": 0.771,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.77,
+          "p01": 0.846,
+          "p05": 0.976,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 73.2,
+          "p99": 36.5,
+          "p95": 23,
+          "fracaoQuadrosAcima15": 0.1434,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.547,
+          "p01": 0.614,
+          "p05": 0.626,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1894,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.594,
+          "p01": 0.685,
+          "p05": 0.7,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4913,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.695,
+          "p01": 0.706,
+          "p05": 0.732,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.77,
+          "p01": 0.845,
+          "p05": 0.976,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 83.7,
+          "p99": 37.2,
+          "p95": 22.1,
+          "fracaoQuadrosAcima15": 0.0889,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.537,
+          "p01": 0.604,
+          "p05": 0.624,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1717,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.547,
+          "p01": 0.665,
+          "p05": 0.687,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4857,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.719,
+          "p01": 0.752,
+          "p05": 0.793,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.766,
+          "p01": 0.844,
+          "p05": 0.975,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 74.5,
+          "p99": 36.4,
+          "p95": 23.9,
+          "fracaoQuadrosAcima15": 0.1401,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.53,
+          "p01": 0.609,
+          "p05": 0.622,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1826,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.515,
+          "p01": 0.616,
+          "p05": 0.638,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5666,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.697,
+          "p01": 0.708,
+          "p05": 0.733,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.766,
+          "p01": 0.843,
+          "p05": 0.975,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 74.5,
+          "p99": 36.2,
+          "p95": 23.7,
+          "fracaoQuadrosAcima15": 0.1446,
+          "limiar": 15
+        }
+      }
+    },
+    "torcaoAntebraco2a75": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.543,
+          "p01": 0.604,
+          "p05": 0.618,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1766,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.476,
+          "p01": 0.607,
+          "p05": 0.637,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5636,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.713,
+          "p01": 0.738,
+          "p05": 0.771,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.77,
+          "p01": 0.846,
+          "p05": 0.973,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 47.6,
+          "p99": 23.7,
+          "p95": 17.1,
+          "fracaoQuadrosAcima15": 0.061,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.564,
+          "p01": 0.612,
+          "p05": 0.625,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1815,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.526,
+          "p01": 0.683,
+          "p05": 0.699,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4891,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.695,
+          "p01": 0.706,
+          "p05": 0.732,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.77,
+          "p01": 0.846,
+          "p05": 0.973,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 51.7,
+          "p99": 25.7,
+          "p95": 16,
+          "fracaoQuadrosAcima15": 0.052,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.543,
+          "p01": 0.609,
+          "p05": 0.622,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1608,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.485,
+          "p01": 0.655,
+          "p05": 0.684,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4846,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.719,
+          "p01": 0.752,
+          "p05": 0.793,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.766,
+          "p01": 0.844,
+          "p05": 0.972,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 48.7,
+          "p99": 23.5,
+          "p95": 17.8,
+          "fracaoQuadrosAcima15": 0.0629,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.544,
+          "p01": 0.607,
+          "p05": 0.621,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1766,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.451,
+          "p01": 0.606,
+          "p05": 0.635,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5636,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.697,
+          "p01": 0.708,
+          "p05": 0.733,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.766,
+          "p01": 0.843,
+          "p05": 0.972,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 48.4,
+          "p99": 23.3,
+          "p95": 17.6,
+          "fracaoQuadrosAcima15": 0.0689,
+          "limiar": 15
+        }
+      }
+    },
+    "meiaDobra4": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.607,
+          "p01": 0.686,
+          "p05": 0.712,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0124,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.624,
+          "p01": 0.69,
+          "p05": 0.707,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4635,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.758,
+          "p01": 0.81,
+          "p05": 0.846,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.767,
+          "p01": 0.845,
+          "p05": 0.97,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 165.6,
+          "p99": 55.2,
+          "p95": 32.1,
+          "fracaoQuadrosAcima15": 0.2116,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.629,
+          "p01": 0.695,
+          "p05": 0.727,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0117,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.711,
+          "p01": 0.763,
+          "p05": 0.776,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.1589,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.735,
+          "p01": 0.766,
+          "p05": 0.801,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.767,
+          "p01": 0.844,
+          "p05": 0.971,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 146.6,
+          "p99": 56.5,
+          "p95": 35.8,
+          "fracaoQuadrosAcima15": 0.1657,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.608,
+          "p01": 0.703,
+          "p05": 0.729,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0098,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.711,
+          "p01": 0.766,
+          "p05": 0.785,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.1167,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.768,
+          "p01": 0.828,
+          "p05": 0.865,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.763,
+          "p01": 0.843,
+          "p05": 0.968,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 162.6,
+          "p99": 56.3,
+          "p95": 34.4,
+          "fracaoQuadrosAcima15": 0.2108,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.611,
+          "p01": 0.683,
+          "p05": 0.713,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0128,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.618,
+          "p01": 0.688,
+          "p05": 0.706,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4639,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.736,
+          "p01": 0.766,
+          "p05": 0.801,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.764,
+          "p01": 0.842,
+          "p05": 0.969,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 166,
+          "p99": 55.9,
+          "p95": 32.7,
+          "fracaoQuadrosAcima15": 0.2116,
+          "limiar": 15
+        }
+      }
+    },
+    "torcao4": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.614,
+          "p01": 0.616,
+          "p05": 0.653,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.53,
+          "p01": 0.604,
+          "p05": 0.62,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1815,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.517,
+          "p01": 0.617,
+          "p05": 0.64,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5663,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.713,
+          "p01": 0.738,
+          "p05": 0.771,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.77,
+          "p01": 0.846,
+          "p05": 0.976,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 73.2,
+          "p99": 36.5,
+          "p95": 23,
+          "fracaoQuadrosAcima15": 0.1434,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.614,
+          "p01": 0.616,
+          "p05": 0.648,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.547,
+          "p01": 0.613,
+          "p05": 0.626,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1867,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.594,
+          "p01": 0.685,
+          "p05": 0.7,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4913,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.695,
+          "p01": 0.706,
+          "p05": 0.732,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.77,
+          "p01": 0.845,
+          "p05": 0.976,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 83.7,
+          "p99": 37.2,
+          "p95": 22.1,
+          "fracaoQuadrosAcima15": 0.0889,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.641,
+          "p01": 0.647,
+          "p05": 0.706,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.0907,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.537,
+          "p01": 0.604,
+          "p05": 0.624,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1683,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.547,
+          "p01": 0.665,
+          "p05": 0.687,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4857,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.719,
+          "p01": 0.752,
+          "p05": 0.793,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.766,
+          "p01": 0.844,
+          "p05": 0.975,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 74.5,
+          "p99": 36.4,
+          "p95": 23.9,
+          "fracaoQuadrosAcima15": 0.1401,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.667,
+          "p01": 0.675,
+          "p05": 0.69,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1491,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.531,
+          "p01": 0.608,
+          "p05": 0.622,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1815,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.515,
+          "p01": 0.616,
+          "p05": 0.638,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.5666,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.697,
+          "p01": 0.708,
+          "p05": 0.733,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.766,
+          "p01": 0.843,
+          "p05": 0.975,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 74.5,
+          "p99": 36.2,
+          "p95": 23.7,
+          "fracaoQuadrosAcima15": 0.1446,
+          "limiar": 15
+        }
+      }
+    },
+    "misto4": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.605,
+          "p01": 0.691,
+          "p05": 0.712,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0128,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.533,
+          "p01": 0.68,
+          "p05": 0.704,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4484,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.713,
+          "p01": 0.738,
+          "p05": 0.771,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.767,
+          "p01": 0.845,
+          "p05": 0.97,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 98.6,
+          "p99": 43.7,
+          "p95": 26,
+          "fracaoQuadrosAcima15": 0.1864,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.631,
+          "p01": 0.697,
+          "p05": 0.727,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0109,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.601,
+          "p01": 0.758,
+          "p05": 0.774,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.1374,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.695,
+          "p01": 0.706,
+          "p05": 0.732,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.767,
+          "p01": 0.845,
+          "p05": 0.971,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 93.2,
+          "p99": 43.3,
+          "p95": 26.8,
+          "fracaoQuadrosAcima15": 0.122,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.603,
+          "p01": 0.701,
+          "p05": 0.729,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0098,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.65,
+          "p01": 0.757,
+          "p05": 0.782,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.1205,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.719,
+          "p01": 0.752,
+          "p05": 0.793,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.763,
+          "p01": 0.844,
+          "p05": 0.968,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 103.6,
+          "p99": 44.5,
+          "p95": 27.1,
+          "fracaoQuadrosAcima15": 0.1883,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.609,
+          "p01": 0.686,
+          "p05": 0.713,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0128,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.528,
+          "p01": 0.679,
+          "p05": 0.703,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4484,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.697,
+          "p01": 0.708,
+          "p05": 0.733,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.764,
+          "p01": 0.842,
+          "p05": 0.968,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 105.5,
+          "p99": 44.4,
+          "p95": 27,
+          "fracaoQuadrosAcima15": 0.1867,
+          "limiar": 15
+        }
+      }
+    },
+    "misto4a75": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.601,
+          "p01": 0.688,
+          "p05": 0.711,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0136,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.502,
+          "p01": 0.672,
+          "p05": 0.702,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4465,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.713,
+          "p01": 0.738,
+          "p05": 0.771,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.767,
+          "p01": 0.846,
+          "p05": 0.967,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 95,
+          "p99": 37.9,
+          "p95": 23.1,
+          "fracaoQuadrosAcima15": 0.1645,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.628,
+          "p01": 0.695,
+          "p05": 0.727,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0117,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.544,
+          "p01": 0.744,
+          "p05": 0.772,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.1514,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.695,
+          "p01": 0.706,
+          "p05": 0.732,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.767,
+          "p01": 0.845,
+          "p05": 0.968,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 83.9,
+          "p99": 36.7,
+          "p95": 22.3,
+          "fracaoQuadrosAcima15": 0.0953,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.598,
+          "p01": 0.7,
+          "p05": 0.729,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0098,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.6,
+          "p01": 0.733,
+          "p05": 0.777,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.122,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.719,
+          "p01": 0.752,
+          "p05": 0.793,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.763,
+          "p01": 0.844,
+          "p05": 0.966,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 98.2,
+          "p99": 37.7,
+          "p95": 24.1,
+          "fracaoQuadrosAcima15": 0.1691,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.605,
+          "p01": 0.684,
+          "p05": 0.712,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0139,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.498,
+          "p01": 0.672,
+          "p05": 0.701,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.4473,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "joelho": {
+          "min": 0.697,
+          "p01": 0.708,
+          "p05": 0.733,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.764,
+          "p01": 0.843,
+          "p05": 0.966,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 105,
+          "p99": 38.2,
+          "p95": 24.1,
+          "fracaoQuadrosAcima15": 0.1664,
+          "limiar": 15
+        }
+      }
+    },
+    "axialTorcao2": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.595,
+          "p01": 0.627,
+          "p05": 0.665,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.163,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.726,
+          "p01": 0.934,
+          "p05": 0.957,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.0011,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.728,
+          "p01": 0.737,
+          "p05": 0.75,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.784,
+          "p01": 0.858,
+          "p05": 0.989,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 57.3,
+          "p99": 28.3,
+          "p95": 23.5,
+          "fracaoQuadrosAcima15": 0.0821,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.618,
+          "p01": 0.643,
+          "p05": 0.675,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1419,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.698,
+          "p01": 0.931,
+          "p05": 0.953,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.0011,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.702,
+          "p01": 0.709,
+          "p05": 0.717,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.784,
+          "p01": 0.857,
+          "p05": 0.989,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 60.8,
+          "p99": 28.8,
+          "p95": 24.7,
+          "fracaoQuadrosAcima15": 0.0847,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.605,
+          "p01": 0.647,
+          "p05": 0.661,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1551,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.719,
+          "p01": 0.937,
+          "p05": 0.955,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.0011,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.738,
+          "p01": 0.746,
+          "p05": 0.765,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.782,
+          "p01": 0.857,
+          "p05": 0.99,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 58.7,
+          "p99": 27.8,
+          "p95": 24,
+          "fracaoQuadrosAcima15": 0.0836,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.595,
+          "p01": 0.628,
+          "p05": 0.668,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.1596,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.725,
+          "p01": 0.937,
+          "p05": 0.955,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.0011,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.703,
+          "p01": 0.712,
+          "p05": 0.719,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.782,
+          "p01": 0.856,
+          "p05": 0.989,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 57.9,
+          "p99": 27.6,
+          "p95": 23.7,
+          "fracaoQuadrosAcima15": 0.0825,
+          "limiar": 15
+        }
+      }
+    },
+    "axialMisto4": {
+      "atletico_m": {
+        "ombro": {
+          "min": 0.579,
+          "p01": 0.613,
+          "p05": 0.637,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.611,
+          "p01": 0.652,
+          "p05": 0.719,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.026,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.726,
+          "p01": 0.934,
+          "p05": 0.957,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.0011,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.728,
+          "p01": 0.737,
+          "p05": 0.75,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.784,
+          "p01": 0.858,
+          "p05": 0.989,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.799,
+          "p01": 0.84,
+          "p05": 0.914,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 57.3,
+          "p99": 28.3,
+          "p95": 23.5,
+          "fracaoQuadrosAcima15": 0.0821,
+          "limiar": 15
+        }
+      },
+      "pesado_m": {
+        "ombro": {
+          "min": 0.566,
+          "p01": 0.605,
+          "p05": 0.629,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1796,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.624,
+          "p01": 0.682,
+          "p05": 0.728,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0177,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.698,
+          "p01": 0.931,
+          "p05": 0.953,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.0011,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.702,
+          "p01": 0.709,
+          "p05": 0.717,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.784,
+          "p01": 0.857,
+          "p05": 0.989,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.773,
+          "p01": 0.835,
+          "p05": 0.908,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 60.8,
+          "p99": 28.8,
+          "p95": 24.7,
+          "fracaoQuadrosAcima15": 0.0847,
+          "limiar": 15
+        }
+      },
+      "magro_f": {
+        "ombro": {
+          "min": 0.633,
+          "p01": 0.644,
+          "p05": 0.672,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1442,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.635,
+          "p01": 0.698,
+          "p05": 0.737,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0105,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.719,
+          "p01": 0.937,
+          "p05": 0.955,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.0011,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.738,
+          "p01": 0.746,
+          "p05": 0.765,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.782,
+          "p01": 0.857,
+          "p05": 0.99,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.809,
+          "p01": 0.858,
+          "p05": 0.883,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 58.7,
+          "p99": 27.8,
+          "p95": 24,
+          "fracaoQuadrosAcima15": 0.0836,
+          "limiar": 15
+        }
+      },
+      "pesado_f": {
+        "ombro": {
+          "min": 0.615,
+          "p01": 0.658,
+          "p05": 0.683,
+          "limiar": 0.75,
+          "fracaoQuadrosAbaixo": 0.1653,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "dobraCotovelo": {
+          "min": 0.609,
+          "p01": 0.644,
+          "p05": 0.72,
+          "limiar": 0.7,
+          "fracaoQuadrosAbaixo": 0.0275,
+          "passaMin": false,
+          "passaP01": false
+        },
+        "antebracoPertoCotovelo": {
+          "min": 0.725,
+          "p01": 0.937,
+          "p05": 0.955,
+          "limiar": 0.8,
+          "fracaoQuadrosAbaixo": 0.0011,
+          "passaMin": false,
+          "passaP01": true
+        },
+        "joelho": {
+          "min": 0.703,
+          "p01": 0.712,
+          "p05": 0.719,
+          "limiar": 0.65,
+          "fracaoQuadrosAbaixo": 0,
+          "passaMin": true,
+          "passaP01": true
+        },
+        "punho": {
+          "min": 0.782,
+          "p01": 0.856,
+          "p05": 0.989,
+          "limiar": null
+        },
+        "quadril": {
+          "min": 0.771,
+          "p01": 0.828,
+          "p05": 0.896,
+          "limiar": null
+        },
+        "torcaoSuperficieGraus": {
+          "max": 57.9,
+          "p99": 27.6,
+          "p95": 23.7,
+          "fracaoQuadrosAcima15": 0.0825,
+          "limiar": 15
+        }
+      }
+    }
+  },
+  "escorregamentoPeExtraCm": {
+    "limiar": 3,
+    "porCorpo": {
+      "v05_referencia": {
+        "maxExtraCm": 0,
+        "porClipe": {
+          "Walking": 0,
+          "Running": 0,
+          "hunter_walk": 0,
+          "hunter_jog": 0,
+          "hunter_run": 0,
+          "combat_step_forward": 0,
+          "combat_step_back": 0,
+          "combat_step_left": 0,
+          "combat_step_right": 0
+        }
+      },
+      "atletico_m": {
+        "maxExtraCm": 0,
+        "porClipe": {
+          "Walking": 0,
+          "Running": 0,
+          "hunter_walk": 0,
+          "hunter_jog": 0,
+          "hunter_run": 0,
+          "combat_step_forward": 0,
+          "combat_step_back": 0,
+          "combat_step_left": 0,
+          "combat_step_right": 0
+        }
+      },
+      "pesado_m": {
+        "maxExtraCm": 0.58,
+        "porClipe": {
+          "Walking": 0.58,
+          "Running": 0.32,
+          "hunter_walk": 0.24,
+          "hunter_jog": 0.21,
+          "hunter_run": 0.24,
+          "combat_step_forward": 0.22,
+          "combat_step_back": 0.27,
+          "combat_step_left": 0.48,
+          "combat_step_right": 0.46
+        }
+      },
+      "magro_f": {
+        "maxExtraCm": 0.2,
+        "porClipe": {
+          "Walking": 0.13,
+          "Running": 0.13,
+          "hunter_walk": 0.13,
+          "hunter_jog": 0.14,
+          "hunter_run": 0.14,
+          "combat_step_forward": 0.07,
+          "combat_step_back": 0.08,
+          "combat_step_left": 0.2,
+          "combat_step_right": 0.2
+        }
+      },
+      "pesado_f": {
+        "maxExtraCm": 0.78,
+        "porClipe": {
+          "Walking": 0.78,
+          "Running": 0.44,
+          "hunter_walk": 0.26,
+          "hunter_jog": 0.4,
+          "hunter_run": 0.46,
+          "combat_step_forward": 0.26,
+          "combat_step_back": 0.36,
+          "combat_step_left": 0.66,
+          "combat_step_right": 0.63
+        }
+      }
+    },
+    "nota": "Independe dos auxiliares (eles não mexem nas juntas)."
+  },
+  "custo": {
+    "ossos": {
+      "atual": 19,
+      "opcaoForeArmTwist": 21,
+      "opcao4": 23,
+      "tetoOrcamento": 29
+    },
+    "msDriversMedido": "Spike (alocando Float64Array): 14–16 µs por Hunter e quadro com 2 auxiliares, 25–28 µs com 4. 16 Hunters: 0,22–0,45 ms por quadro.",
+    "msDriversEstimadoThree": "Estimativa sem medida: < 5 µs por Hunter com Quaternion do three.js sem alocação.",
+    "pipeline": "Contrato v1.1 (skin com 21–23 juntas e IBMs novas), ESQUELETO e lerGlb do núcleo (hoje rejeitam osso fora do contrato), adaptarEsqueleto/rebind, montador (Bones e drivers), base e LOD1/LOD2 reexportados, pesos de todas as peças retransferidos e portão técnico atualizado. transferir.py herda os grupos da base sem mudança de código."
+  },
+  "riscos": [
+    "Manter 19 ossos mantém o “papel de bala” no antebraço: torção p99 de 41–64° e 10–20% dos quadros acima de 15°, igual ao V05.",
+    "Ombro reprova em tudo (min 0,57–0,63, p01 0,60–0,66; V05 0,59/0,63). Nenhum dos auxiliares do plano resolve: precisaria de corretivo de deltoide/clavícula ou de pesos e topologia do ombro.",
+    "A base fica um pouco abaixo do V05 no ombro (p01 0,61 contra 0,63 no Atlético M) e no anel do antebraço (p01 0,63 contra 0,67 no Atlético M e no Pesado F).",
+    "Escorregamento extra do pé abaixo de 1 cm em todos os corpos; os clipes são no lugar, então a medida é relativa ao V05."
+  ],
+  "arquivos": {
+    "medida": "spikes/s1/medir.mjs",
+    "dados": "spikes/s1/medidas.json",
+    "poses": "spikes/s1/poses.mjs",
+    "laminasScript": "spikes/s1/laminas.py",
+    "laminas": [
+      "renders/spikes/s1/s1_torcao_antebraco_d_pesado_f.png",
+      "renders/spikes/s1/s1_dobra_cotovelo_e_pesado_f.png",
+      "renders/spikes/s1/s1_ombro_d_pesado_f.png",
+      "renders/spikes/s1/s1_joelho_pesado_f.png"
+    ],
+    "leitura": "spikes/s1/README.md"
+  }
+}

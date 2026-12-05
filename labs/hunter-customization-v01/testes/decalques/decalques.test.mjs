@@ -14,7 +14,7 @@ const LAB = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const lerJSON = (rel) => JSON.parse(readFileSync(join(LAB, rel), 'utf8'));
 const atlasJson = lerJSON('marcas/atlas_decalques.json');
 const atlas = lerPNG(readFileSync(join(LAB, 'marcas/atlas_decalques.png')));
-const zonas = lerJSON('marcas/uv-zonas-simulada.json');
+const zonas = lerJSON('contratos/uv-zonas.json'); // zonas reais do diretor
 const veterano = lerJSON('marcas/exemplo_veterano.json');
 const catMarcas = lerJSON('catalogos/marcas.json'), catSob = lerJSON('catalogos/sobrancelhas.json');
 const N = zonas.tamanho;
@@ -30,8 +30,9 @@ const alfa = (rgba) => { let s = 0; for (let i = 3; i < rgba.length; i += 4) s +
 function dentroDeZona(px, py) {
   const u = (px + 0.5) / N, v = 1 - (py + 0.5) / N;
   return Object.values(zonas.zonas).some((z) => {
-    const du = u - z.centro[0], dv = v - z.centro[1];
-    return Math.abs(du * z.eixoU[0] + dv * z.eixoU[1]) <= z.meiaLargura + 1 / N && Math.abs(du * z.eixoV[0] + dv * z.eixoV[1]) <= z.meiaAltura + 1 / N;
+    const [ux, uy] = z.eixoU, [vx, vy] = z.eixoV, det = ux * vy - vx * uy, du = u - z.centro[0], dv = v - z.centro[1];
+    const s = (du * vy - dv * vx) / det, t = (ux * dv - uy * du) / det, tol = 1.5 / N / Math.min(Math.hypot(ux, uy), Math.hypot(vx, vy));
+    return Math.abs(s) <= z.meiaLargura + tol && Math.abs(t) <= z.meiaAltura + tol;
   });
 }
 
@@ -113,20 +114,41 @@ test('posição, cor e borda: carimbo preso dentro da zona, sem corte', () => {
   assert.ok(alfa(grande) > 0);
 });
 
-test('rotação e zona orientada: um corte longo segue rot e eixoU', () => {
-  const orient = (rgba) => { // ângulo do eixo principal em px, y para baixo
+test('rotação e zona orientada: um corte longo segue rot, eixoU e eixoV', () => {
+  const orient = (rgba) => { // ângulo do eixo principal no canvas (y para baixo), em graus
     let s = 0, mx = 0, my = 0; const P = [];
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = rgba[(y * N + x) * 4 + 3]; if (a) { P.push([x, y, a]); s += a; mx += a * x; my += a * y; } }
     mx /= s; my /= s; let xx = 0, yy = 0, xy = 0;
     for (const [x, y, a] of P) { xx += a * (x - mx) ** 2; yy += a * (y - my) ** 2; xy += a * (x - mx) * (y - my); }
     return (Math.atan2(2 * xy, xx - yy) / 2) * 180 / Math.PI;
   };
-  const r0 = orient(comporDecalques(so({ id: 'cic_corte_03', zona: 'costas', uv: [0.5, 0.5], rot: 0 }), atlas, atlasJson, zonas, PAL));
-  const r90 = orient(comporDecalques(so({ id: 'cic_corte_03', zona: 'costas', uv: [0.5, 0.5], rot: 90 }), atlas, atlasJson, zonas, PAL));
-  const rz = orient(comporDecalques(so({ id: 'cic_corte_03', zona: 'antebraco_d', uv: [0.5, 0.5], rot: 0 }), atlas, atlasJson, zonas, PAL));
-  assert.ok(Math.abs(r0) < 10, `rot 0 deu ${r0}`);
-  assert.ok(Math.abs(Math.abs(r90) - 90) < 10, `rot 90 deu ${r90}`);
-  assert.ok(Math.abs(Math.abs(rz) - 90) < 10, `zona girada deu ${rz}`); // antebraco_d tem eixoU = [0, 1]
+  const esperado = ([x, y]) => (Math.atan2(-y, x) * 180) / Math.PI; // direção da UV no canvas
+  const difAng = (a, b) => { const d = (((a - b) % 180) + 180) % 180; return Math.min(d, 180 - d); };
+  const caso = (zona, rot, eixo) => {
+    const r = orient(comporDecalques(so({ id: 'cic_corte_03', zona, uv: [0.5, 0.5], rot }), atlas, atlasJson, zonas, PAL));
+    assert.ok(difAng(r, esperado(zonas.zonas[zona][eixo])) < 10, `${zona} rot ${rot}: ${r} vs ${esperado(zonas.zonas[zona][eixo])}`);
+  };
+  caso('costas', 0, 'eixoU'); caso('costas', 90, 'eixoV'); caso('pescoco', 0, 'eixoU'); caso('pescoco', 90, 'eixoV'); caso('antebraco_d', 0, 'eixoU');
+});
+
+test('rosto no contrato real: sobrancelhas sobre os olhos e barba sobre a boca medidos na textura', () => {
+  // íris (B = 0,5) e lábios (B = 0,25) medidos em texturas/corpo/corpo_dados_v01.png
+  const dados = lerPNG(readFileSync(join(LAB, 'texturas/corpo/corpo_dados_v01.png')));
+  const media = (f) => { let n = 0, sx = 0, sy = 0; for (let i = 0; i < N * N; i++) if (f(i)) { n++; sx += (i % N) + 0.5; sy += Math.floor(i / N) + 0.5; } return [sx / n, sy / n]; };
+  const B = (i) => dados.data[i * 4 + 2], boca = media((i) => B(i) === 64);
+  const oe = media((i) => B(i) === 128 && i % N >= boca[0]), od = media((i) => B(i) === 128 && i % N < boca[0]);
+  const centro = (extra) => {
+    const i = base(); Object.assign(i.cosmetico, extra);
+    const d = comporDecalques(i, atlas, atlasJson, zonas, PAL); let s = 0, mx = 0, my = 0;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = d[(y * N + x) * 4 + 3]; s += a; mx += a * (x + 0.5); my += a * (y + 0.5); }
+    return [mx / s, my / s];
+  };
+  const sob = centro({ sobrancelha: 'sob_reta' });
+  assert.ok(Math.abs(sob[0] - (oe[0] + od[0]) / 2) < 3, `sobrancelha x ${sob[0]}`);
+  const acima = (oe[1] + od[1]) / 2 - sob[1];
+  assert.ok(acima > 8 && acima < 25, `sobrancelha ${acima} px acima dos olhos`);
+  const bar = centro({ sombraBarba: 1, sombraBarbaId: 'bsb_sombra_cerrada' });
+  assert.ok(Math.abs(bar[0] - boca[0]) < 3 && Math.abs(bar[1] - boca[1]) < 20, `barba ${bar} vs boca ${boca}`);
 });
 
 test('densidade de fios da sobrancelha e da sombra de barba é contínua', () => {
@@ -155,7 +177,7 @@ test('gerador determinístico: segunda execução reproduz os arquivos publicado
   const tmp = mkdtempSync(join(tmpdir(), 'marcas-'));
   try {
     execFileSync(process.execPath, [join(LAB, 'ferramentas/node/marcas_gerar.mjs'), '--saida', tmp]);
-    for (const rel of ['marcas/atlas_decalques.png', 'marcas/atlas_decalques.json', 'marcas/uv-zonas-simulada.json', 'catalogos/marcas.json', 'catalogos/sobrancelhas.json'])
+    for (const rel of ['marcas/atlas_decalques.png', 'marcas/atlas_decalques.json', 'catalogos/marcas.json', 'catalogos/sobrancelhas.json'])
       assert.equal(sha(readFileSync(join(tmp, rel))), sha(readFileSync(join(LAB, rel))), rel);
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 });

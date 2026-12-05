@@ -17,6 +17,36 @@
    "hex": "#2d3f73"
   }
  },
+ "marcosRosto": {
+  "olho_e": [
+   0.8685,
+   0.6371
+  ],
+  "olho_d": [
+   0.1392,
+   0.6371
+  ],
+  "boca": [
+   0.5,
+   0.2588
+  ],
+  "sobrancelhas": [
+   0.5,
+   0.7647
+  ],
+  "buco": [
+   0.5,
+   0.3294
+  ],
+  "queixo": [
+   0.5,
+   0
+  ],
+  "testa": [
+   0.5,
+   0.9706
+  ]
+ },
  "itens": [
   {
    "id": "cic_corte_01",
@@ -40,8 +70,8 @@
    "posicaoPadrao": {
     "zona": "rosto",
     "uv": [
-     0.7,
-     0.66
+     0.8385,
+     0.7706
     ],
     "rot": 70
    },
@@ -100,8 +130,8 @@
    "posicaoPadrao": {
     "zona": "rosto",
     "uv": [
-     0.32,
-     0.5
+     0.2692,
+     0.4412
     ],
     "rot": 0
    },
@@ -191,7 +221,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.12
+     0.0529
     ],
     "rot": 0
    },
@@ -237,7 +267,8 @@
     "peito"
    ],
    "zonas": [
-    "peito"
+    "peito",
+    "abdomen"
    ],
    "linhaCor": 22,
    "mistura": "clarear",
@@ -265,7 +296,9 @@
    ],
    "zonas": [
     "peito",
-    "costas"
+    "abdomen",
+    "costas",
+    "costas_baixa"
    ],
    "linhaCor": 22,
    "mistura": "escurecer",
@@ -293,7 +326,9 @@
    ],
    "zonas": [
     "peito",
-    "costas"
+    "abdomen",
+    "costas",
+    "costas_baixa"
    ],
    "linhaCor": 22,
    "mistura": "clarear",
@@ -374,10 +409,14 @@
     "costas"
    ],
    "zonas": [
-    "costas",
     "peito",
+    "abdomen",
+    "costas",
+    "costas_baixa",
     "coxa_e",
-    "coxa_d"
+    "coxa_d",
+    "ombro_e",
+    "ombro_d"
    ],
    "linhaCor": 22,
    "mistura": "escurecer",
@@ -404,6 +443,8 @@
     "bracos"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -414,10 +455,10 @@
    "posicaoPadrao": {
     "zona": "braco_e",
     "uv": [
-     0.5,
-     0.5
+     0.6,
+     0.6
     ],
-    "rot": 90
+    "rot": 0
    },
    "regiao": "bracos",
    "tipo": "mordida"
@@ -434,6 +475,8 @@
     "bracos"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -444,10 +487,10 @@
    "posicaoPadrao": {
     "zona": "antebraco_e",
     "uv": [
-     0.41,
-     0.62
+     0.5,
+     0.5
     ],
-    "rot": 12
+    "rot": 0
    },
    "regiao": "bracos",
    "tipo": "garra"
@@ -464,6 +507,8 @@
     "bracos"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -474,10 +519,10 @@
    "posicaoPadrao": {
     "zona": "antebraco_d",
     "uv": [
-     0.5,
-     0.85
+     0.2,
+     0.5
     ],
-    "rot": 90
+    "rot": 0
    },
    "regiao": "bracos",
    "tipo": "raspao"
@@ -503,7 +548,7 @@
     "zona": "mao_d",
     "uv": [
      0.5,
-     0.45
+     0.5
     ],
     "rot": 0
    },
@@ -531,7 +576,7 @@
     "zona": "mao_e",
     "uv": [
      0.5,
-     0.6
+     0.5
     ],
     "rot": 0
    },
@@ -609,12 +654,16 @@
     "flora"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
     "antebraco_d",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
@@ -628,7 +677,7 @@
      0.5,
      0.5
     ],
-    "rot": 0
+    "rot": 90
    }
   },
   {
@@ -642,12 +691,16 @@
     "fauna"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
     "antebraco_d",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
@@ -662,7 +715,7 @@
      0.5,
      0.5
     ],
-    "rot": 0
+    "rot": 90
    }
   },
   {
@@ -676,12 +729,16 @@
     "fauna"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
     "antebraco_d",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
@@ -695,7 +752,7 @@
      0.5,
      0.5
     ],
-    "rot": 90
+    "rot": 0
    }
   },
   {
@@ -709,12 +766,16 @@
     "fauna"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
     "antebraco_d",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
@@ -743,11 +804,19 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
-    "antebraco_d"
+    "antebraco_d",
+    "coxa_e",
+    "coxa_d",
+    "canela_e",
+    "canela_d"
    ],
    "linhaCor": 20,
    "mistura": "tinta",
@@ -771,12 +840,16 @@
     "flora"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
     "antebraco_d",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
@@ -786,12 +859,12 @@
    "linhaCor": 20,
    "mistura": "tinta",
    "posicaoPadrao": {
-    "zona": "antebraco_d",
+    "zona": "ombro_e",
     "uv": [
      0.5,
      0.5
     ],
-    "rot": 90
+    "rot": 0
    }
   },
   {
@@ -805,6 +878,8 @@
     "flora"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -814,7 +889,9 @@
     "canela_e",
     "canela_d",
     "peito",
-    "costas"
+    "abdomen",
+    "costas",
+    "costas_baixa"
    ],
    "linhaCor": 20,
    "mistura": "tinta",
@@ -838,12 +915,16 @@
     "fauna"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
     "antebraco_d",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "pescoco",
     "mao_e",
     "mao_d"
@@ -851,7 +932,7 @@
    "linhaCor": 20,
    "mistura": "tinta",
    "posicaoPadrao": {
-    "zona": "braco_e",
+    "zona": "ombro_d",
     "uv": [
      0.5,
      0.5
@@ -870,6 +951,8 @@
     "faixa"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -885,10 +968,10 @@
    "posicaoPadrao": {
     "zona": "braco_d",
     "uv": [
-     0.5,
-     0.75
+     0.85,
+     0.5
     ],
-    "rot": 0
+    "rot": 90
    }
   },
   {
@@ -902,6 +985,8 @@
     "faixa"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -917,10 +1002,10 @@
    "posicaoPadrao": {
     "zona": "antebraco_e",
     "uv": [
-     0.5,
-     0.2
+     0.85,
+     0.5
     ],
-    "rot": 0
+    "rot": 90
    }
   },
   {
@@ -934,6 +1019,8 @@
     "faixa"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -967,7 +1054,11 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -997,7 +1088,11 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1025,12 +1120,16 @@
     "expedicao"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
     "antebraco_d",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
@@ -1042,9 +1141,9 @@
     "zona": "antebraco_d",
     "uv": [
      0.5,
-     0.3
+     0.5
     ],
-    "rot": 90
+    "rot": 0
    }
   },
   {
@@ -1058,12 +1157,16 @@
     "expedicao"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
     "antebraco_d",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "mao_e",
     "mao_d",
     "coxa_e",
@@ -1077,9 +1180,9 @@
     "zona": "antebraco_e",
     "uv": [
      0.5,
-     0.85
+     0.5
     ],
-    "rot": 90
+    "rot": 0
    }
   },
   {
@@ -1102,7 +1205,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.57
+     0.6371
     ],
     "rot": 0
    },
@@ -1128,7 +1231,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.43
+     0.4547
     ],
     "rot": 0
    },
@@ -1154,7 +1257,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.5
+     0.5194
     ],
     "rot": 0
    },
@@ -1180,7 +1283,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.15
+     0.1353
     ],
     "rot": 0
    },
@@ -1233,7 +1336,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.53
+     0.5429
     ],
     "rot": 0
    },
@@ -1252,15 +1355,13 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
-    "canela_d",
-    "braco_e",
-    "braco_d",
-    "antebraco_e",
-    "antebraco_d"
+    "canela_d"
    ],
    "linhaCor": 21,
    "mistura": "tinta",
@@ -1268,7 +1369,7 @@
     "zona": "peito",
     "uv": [
      0.3,
-     0.55
+     0.5
     ],
     "rot": 0
    },
@@ -1287,15 +1388,13 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
-    "canela_d",
-    "braco_e",
-    "braco_d",
-    "antebraco_e",
-    "antebraco_d"
+    "canela_d"
    ],
    "linhaCor": 21,
    "mistura": "tinta",
@@ -1322,15 +1421,13 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
-    "canela_d",
-    "braco_e",
-    "braco_d",
-    "antebraco_e",
-    "antebraco_d"
+    "canela_d"
    ],
    "linhaCor": 21,
    "mistura": "tinta",
@@ -1357,20 +1454,18 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
-    "canela_d",
-    "braco_e",
-    "braco_d",
-    "antebraco_e",
-    "antebraco_d"
+    "canela_d"
    ],
    "linhaCor": 21,
    "mistura": "tinta",
    "posicaoPadrao": {
-    "zona": "coxa_d",
+    "zona": "costas",
     "uv": [
      0.5,
      0.5
@@ -1381,7 +1476,7 @@
   },
   {
    "id": "pin_pontos_braco",
-   "nome": "Coluna de pontos",
+   "nome": "Fileira de pontos",
    "peso": 1,
    "sexo": "u",
    "slot": "pintura",
@@ -1391,6 +1486,8 @@
     "argila"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1406,10 +1503,10 @@
    "posicaoPadrao": {
     "zona": "braco_e",
     "uv": [
-     0.5,
-     0.5
+     0.6,
+     0.6
     ],
-    "rot": 0
+    "rot": 90
    },
    "pigmentoSugerido": "argila"
   },
@@ -1425,6 +1522,8 @@
     "ocre"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1437,9 +1536,9 @@
    "linhaCor": 21,
    "mistura": "tinta",
    "posicaoPadrao": {
-    "zona": "antebraco_d",
+    "zona": "braco_d",
     "uv": [
-     0.5,
+     0.4,
      0.5
     ],
     "rot": 90
@@ -1486,16 +1585,19 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
     "canela_d",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
-    "antebraco_d",
-    "rosto"
+    "antebraco_d"
    ],
    "linhaCor": 21,
    "mistura": "tinta",
@@ -1503,15 +1605,15 @@
     "zona": "coxa_e",
     "uv": [
      0.5,
-     0.4
+     0.45
     ],
-    "rot": 20
+    "rot": 70
    },
    "pigmentoSugerido": "argila"
   },
   {
    "id": "pin_maos_tingidas",
-   "nome": "Mão tingida até o punho",
+   "nome": "Dorso da mão tingido",
    "peso": 1,
    "sexo": "u",
    "slot": "pintura",
@@ -1555,7 +1657,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.52
+     0.5176
     ],
     "rot": 0
    }
@@ -1579,7 +1681,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.52
+     0.5176
     ],
     "rot": 0
    }
@@ -1596,7 +1698,9 @@
    ],
    "zonas": [
     "peito",
-    "costas"
+    "abdomen",
+    "costas",
+    "costas_baixa"
    ],
    "linhaCor": 0,
    "mistura": "escurecer",
@@ -1604,7 +1708,7 @@
     "zona": "costas",
     "uv": [
      0.5,
-     0.8
+     0.75
     ],
     "rot": 0
    }
@@ -1620,6 +1724,8 @@
     "sardas"
    ],
    "zonas": [
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1630,10 +1736,10 @@
    "posicaoPadrao": {
     "zona": "braco_e",
     "uv": [
-     0.5,
-     0.5
+     0.6,
+     0.6
     ],
-    "rot": 0
+    "rot": 90
    }
   },
   {
@@ -1653,7 +1759,11 @@
     "bochecha_d",
     "pescoco",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1693,7 +1803,11 @@
     "bochecha_d",
     "pescoco",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1733,7 +1847,11 @@
     "bochecha_d",
     "pescoco",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1773,7 +1891,11 @@
     "bochecha_d",
     "pescoco",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1813,7 +1935,11 @@
     "bochecha_d",
     "pescoco",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1853,7 +1979,11 @@
     "bochecha_d",
     "pescoco",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1893,7 +2023,11 @@
     "bochecha_d",
     "pescoco",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1933,7 +2067,11 @@
     "bochecha_d",
     "pescoco",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -1972,7 +2110,11 @@
     "bochecha_d",
     "pescoco",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -2007,11 +2149,15 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
     "canela_d",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -2045,7 +2191,11 @@
     "bochecha_d",
     "pescoco",
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -2080,7 +2230,9 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
@@ -2110,6 +2262,8 @@
    "zonas": [
     "mao_e",
     "mao_d",
+    "ombro_e",
+    "ombro_d",
     "braco_e",
     "braco_d",
     "antebraco_e",
@@ -2121,7 +2275,7 @@
     "zona": "mao_d",
     "uv": [
      0.5,
-     0.55
+     0.5
     ],
     "rot": 0
    }
@@ -2145,7 +2299,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.48
+     0.4471
     ],
     "rot": 0
    }
@@ -2162,7 +2316,9 @@
    ],
    "zonas": [
     "peito",
+    "abdomen",
     "costas",
+    "costas_baixa",
     "coxa_e",
     "coxa_d",
     "canela_e",
@@ -2269,7 +2425,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.2955
+     0.2941
     ],
     "rot": 0
    }
@@ -2292,7 +2448,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.2955
+     0.2941
     ],
     "rot": 0
    }
@@ -2315,7 +2471,7 @@
     "zona": "rosto",
     "uv": [
      0.5,
-     0.2955
+     0.2941
     ],
     "rot": 0
    }

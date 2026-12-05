@@ -1,0 +1,186 @@
+{
+  "id": "cal_linho_larga_v01",
+  "nome": "Calça larga de linho",
+  "categoria": "calca",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:linho": "linho",
+    "mat:costura": "costura"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [
+    8,
+    15,
+    16,
+    17,
+    18,
+    26,
+    27,
+    28,
+    29
+  ],
+  "regioesOcultasNomes": [
+    "pelve",
+    "coxa_alta_e",
+    "coxa_baixa_e",
+    "canela_alta_e",
+    "canela_baixa_e",
+    "coxa_alta_d",
+    "coxa_baixa_d",
+    "canela_alta_d",
+    "canela_baixa_d"
+  ],
+  "coberturaParcial": {
+    "abdomen": {
+      "fracao": 0.172,
+      "faltam": [
+        [
+          -0.0,
+          -0.102,
+          1.143
+        ],
+        [
+          -0.103,
+          -0.083,
+          1.117
+        ],
+        [
+          -0.109,
+          0.058,
+          1.009
+        ],
+        [
+          -0.113,
+          -0.07,
+          1.123
+        ]
+      ]
+    },
+    "costas_baixa": {
+      "fracao": 0.256,
+      "faltam": [
+        [
+          -0.052,
+          0.095,
+          1.024
+        ],
+        [
+          -0.093,
+          0.076,
+          1.016
+        ],
+        [
+          -0.109,
+          0.058,
+          1.009
+        ],
+        [
+          -0.121,
+          -0.033,
+          1.009
+        ]
+      ]
+    },
+    "pe_e": {
+      "fracao": 0.424,
+      "faltam": [
+        [
+          0.114,
+          0.072,
+          0.001
+        ],
+        [
+          0.117,
+          -0.012,
+          0.002
+        ],
+        [
+          0.118,
+          -0.091,
+          0.062
+        ],
+        [
+          0.119,
+          0.121,
+          0.006
+        ]
+      ]
+    },
+    "pe_d": {
+      "fracao": 0.424,
+      "faltam": [
+        [
+          -0.114,
+          0.072,
+          0.001
+        ],
+        [
+          -0.117,
+          -0.012,
+          0.002
+        ],
+        [
+          -0.118,
+          -0.091,
+          0.062
+        ],
+        [
+          -0.119,
+          0.121,
+          0.006
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "perna:longa",
+    "volume:largo"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "cal_linho_larga_v01_lod0.glb",
+    "sha256": "e2dc6a20dccb43024988c893babf8a6284d734c87473f289c16b315318753717",
+    "bytes": 117496,
+    "triangulos": 476,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "cal_linho_larga_v01_lod1.glb",
+    "sha256": "f0c22c56036a6af1759b853d0cf3556aaccbf3be670123e9dbc1d1045d339e8d",
+    "bytes": 77280,
+    "triangulos": 238,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

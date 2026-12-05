@@ -6,3 +6,22 @@
 - 2026-12-05: F2, Base Paramétrica V01 gerada do zero por `ferramentas/gerar_base.sh`: 1.242 triângulos, fechada, simétrica, desvio médio de 1,8 mm do V05, rosto a 779 px/m e corpo a 260 px/m. São 37 morphs com `jointDeltas`, LOD0/1/2 aprovados no portão técnico. Duas gerações deram os mesmos SHA-256.
 - 2026-12-05: agente 07 (gerador): 10 testes verdes; o dourado é igual no Node e no Chromium. Agente 05 (decalques): 85 carimbos, adaptação à UV real em curso. Agente 04/06D: em produção. Agente 08A (montador): em produção.
 - 2026-12-05: commits saem com o autor "Claude (Hunters V01)" <noreply@anthropic.com>. O uso da identidade do dono da conta foi negado pelo modo automático.
+- 2026-12-05: correções na origem, todas achadas por agentes ou por testes:
+  - O morph `macas` era nulo, porque o marco caía fora do rosto.
+  - `wh.importar` deixava `slider_min = 0` e prendia os pesos negativos dos renders. A lâmina dos rostos e a referência de montagem foram regeradas.
+  - `glb.mjs` não lia accessors sparse.
+  - As zonas de decalque passaram para a v1.1. O rosto ficou distorcido no ajuste por triângulo único.
+  - O exportador glTF inverte v e gravava o canal de `TEXCOORD_1.y` como 1 − canal.
+  - A base foi regerada duas vezes. Geometria, pesos e UV ficaram iguais.
+- 2026-12-05: F4, 40 roupas geradas por `ferramentas/bpy/roupas_gerar.py` sobre `roupas_lib.py`:
+  - Cada peça é uma casca das regiões do corpo com cortes, folga, dobras, bainhas e detalhes.
+  - As regiões ocultas são medidas.
+  - Atravessamento nos extremos de morph: ≤ 0,16% (portão de 1%, 5 mm).
+  - 80 dos 263 pares viraram conflitos medidos no catálogo.
+  - O teste do atravessamento usa paridade de raio. O morph `corpo_m_magro` dobra a malha da base na cintura (lado −x); isso fica para a F10.
+- 2026-12-05: agente 08A produziu o montador: 12 testes, 1 draw call, núcleo em 1,1 ms. Spikes e fases em paralelo:
+  - S1 (ossos auxiliares);
+  - F5 (índice real, agente 07);
+  - F6 (interface e bench S2, agente 08B);
+  - F7 (armaduras, agente 09);
+  - F3 (cabelos e barbas, agente 03) segue em produção.

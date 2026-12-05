@@ -4,46 +4,208 @@
  "catalogVersion": "1.0.0",
  "generatorVersion": "1.0.0",
  "natural": {
-  "sexo": "masculino", "idade": 52,
-  "corpo": { "tipo": "robusto", "massa": 0.3, "gordura": 0.1 },
+  "sexo": "masculino",
+  "idade": 52,
+  "corpo": {
+   "tipo": "robusto",
+   "massa": 0.3,
+   "gordura": 0.1
+  },
   "altura_m": 1.76,
-  "proporcoes": { "pernas": 1.0, "bracos": 1.01, "ombros": 1.04, "cabeca": 1.0 },
-  "rosto": { "preset": "M12", "ajustes": {} },
-  "pele": { "tom": "pele_08", "subtom": "quente" },
+  "proporcoes": {
+   "pernas": 1,
+   "bracos": 1.01,
+   "ombros": 1.04,
+   "cabeca": 1
+  },
+  "rosto": {
+   "preset": "M12",
+   "ajustes": {}
+  },
+  "pele": {
+   "tom": "pele_08",
+   "subtom": "quente"
+  },
   "olhos": "olho_avela",
-  "cabelo": { "textura": "ondulado", "eumelanina": 0.7, "feomelanina": 0.25, "grisalho": 0.45 },
+  "cabelo": {
+   "textura": "ondulado",
+   "eumelanina": 0.7,
+   "feomelanina": 0.25,
+   "grisalho": 0.45
+  },
   "marcas": [
-   { "tipo": "idade_linhas_02", "intensidade": 0.9 },
-   { "tipo": "sardas_03", "intensidade": 0.6 },
-   { "tipo": "pinta_02", "intensidade": 1, "zona": "pescoco", "uv": [0.7, 0.6], "rot": 0 }
+   {
+    "tipo": "idade_linhas_02",
+    "intensidade": 0.9
+   },
+   {
+    "tipo": "sardas_03",
+    "intensidade": 0.6
+   },
+   {
+    "tipo": "pinta_02",
+    "intensidade": 1,
+    "zona": "pescoco",
+    "uv": [
+     0.7,
+     0.6
+    ],
+    "rot": 0
+   }
   ]
  },
  "adquirido": {
   "cicatrizes": [
-   { "id": "cic_garra_01", "zona": "rosto", "uv": [0.3, 0.45], "rot": 0 },
-   { "id": "cic_corte_03", "zona": "pescoco", "uv": [0.45, 0.4], "rot": -6 },
-   { "id": "cic_garra_02", "zona": "peito", "uv": [0.5, 0.5], "rot": 0 },
-   { "id": "cic_corte_04", "zona": "costas", "uv": [0.5, 0.45], "rot": 35 },
-   { "id": "cic_perfuracao_02", "zona": "costas", "uv": [0.28, 0.78], "rot": 0 },
-   { "id": "cic_mordida_01", "zona": "braco_e", "uv": [0.5, 0.45], "rot": 90 },
-   { "id": "cic_garra_03", "zona": "antebraco_e", "uv": [0.41, 0.62], "rot": 12 },
-   { "id": "cic_queimadura_02", "zona": "mao_d", "uv": [0.5, 0.45], "rot": 0 },
-   { "id": "cic_mordida_02", "zona": "canela_d", "uv": [0.5, 0.6], "rot": 90 }
+   {
+    "id": "cic_garra_01",
+    "zona": "rosto",
+    "uv": [
+     0.2692,
+     0.4412
+    ],
+    "rot": 0
+   },
+   {
+    "id": "cic_corte_03",
+    "zona": "pescoco",
+    "uv": [
+     0.45,
+     0.4
+    ],
+    "rot": -6
+   },
+   {
+    "id": "cic_garra_02",
+    "zona": "peito",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   },
+   {
+    "id": "cic_corte_04",
+    "zona": "costas",
+    "uv": [
+     0.5,
+     0.45
+    ],
+    "rot": 35
+   },
+   {
+    "id": "cic_perfuracao_02",
+    "zona": "costas",
+    "uv": [
+     0.25,
+     0.8
+    ],
+    "rot": 0
+   },
+   {
+    "id": "cic_mordida_01",
+    "zona": "braco_e",
+    "uv": [
+     0.6,
+     0.6
+    ],
+    "rot": 0
+   },
+   {
+    "id": "cic_garra_03",
+    "zona": "antebraco_e",
+    "uv": [
+     0.41,
+     0.62
+    ],
+    "rot": 12
+   },
+   {
+    "id": "cic_queimadura_02",
+    "zona": "mao_d",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 0
+   },
+   {
+    "id": "cic_mordida_02",
+    "zona": "canela_d",
+    "uv": [
+     0.5,
+     0.6
+    ],
+    "rot": 90
+   }
   ],
   "tatuagens": [
-   { "id": "tat_faixa_espinhos_01", "zona": "braco_d", "uv": [0.5, 0.78], "rot": 0 },
-   { "id": "tat_samambaia_01", "zona": "antebraco_d", "uv": [0.5, 0.45], "rot": 0 },
-   { "id": "tat_exp_contagem_01", "zona": "antebraco_e", "uv": [0.5, 0.15], "rot": 90 },
-   { "id": "tat_constelacao_01", "zona": "costas", "uv": [0.7, 0.85], "rot": 0 },
-   { "id": "tat_galhada_01", "zona": "coxa_e", "uv": [0.5, 0.7], "rot": 0 }
+   {
+    "id": "tat_faixa_espinhos_01",
+    "zona": "braco_d",
+    "uv": [
+     0.85,
+     0.5
+    ],
+    "rot": 90
+   },
+   {
+    "id": "tat_samambaia_01",
+    "zona": "antebraco_d",
+    "uv": [
+     0.5,
+     0.5
+    ],
+    "rot": 90
+   },
+   {
+    "id": "tat_exp_contagem_01",
+    "zona": "coxa_d",
+    "uv": [
+     0.5,
+     0.75
+    ],
+    "rot": 0
+   },
+   {
+    "id": "tat_constelacao_01",
+    "zona": "costas",
+    "uv": [
+     0.7,
+     0.85
+    ],
+    "rot": 0
+   },
+   {
+    "id": "tat_galhada_01",
+    "zona": "coxa_e",
+    "uv": [
+     0.5,
+     0.6
+    ],
+    "rot": 0
+   }
   ]
  },
  "cosmetico": {
-  "penteado": null, "barba": null,
-  "sombraBarba": 0.8, "sombraBarbaId": "bsb_sombra_cerrada",
-  "sobrancelha": "sob_cerrada", "sobrancelhaDensidade": 0.85,
+  "penteado": null,
+  "barba": null,
+  "sombraBarba": 0.8,
+  "sombraBarbaId": "bsb_sombra_cerrada",
+  "sobrancelha": "sob_cerrada",
+  "sobrancelhaDensidade": 0.85,
   "tintura": null,
-  "pinturas": [ { "id": "pin_olheiras", "zona": "rosto", "uv": [0.5, 0.53], "rot": 0, "intensidade": 0.9 } ],
+  "pinturas": [
+   {
+    "id": "pin_olheiras",
+    "zona": "rosto",
+    "uv": [
+     0.5,
+     0.5429
+    ],
+    "rot": 0,
+    "intensidade": 0.9
+   }
+  ],
   "roupas": {}
  },
  "travas": []

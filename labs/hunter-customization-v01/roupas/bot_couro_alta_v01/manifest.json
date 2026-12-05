@@ -1,0 +1,129 @@
+{
+  "id": "bot_couro_alta_v01",
+  "nome": "Bota alta de couro",
+  "categoria": "botas",
+  "camada": 2,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_curtido": "couro_curtido",
+    "mat:couro_escuro": "couro_escuro"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [
+    17,
+    18,
+    19,
+    28,
+    29,
+    30
+  ],
+  "regioesOcultasNomes": [
+    "canela_alta_e",
+    "canela_baixa_e",
+    "pe_e",
+    "canela_alta_d",
+    "canela_baixa_d",
+    "pe_d"
+  ],
+  "coberturaParcial": {
+    "coxa_baixa_e": {
+      "fracao": 0.333,
+      "faltam": [
+        [
+          0.035,
+          -0.056,
+          0.622
+        ],
+        [
+          0.041,
+          0.065,
+          0.618
+        ],
+        [
+          0.045,
+          -0.046,
+          0.583
+        ],
+        [
+          0.062,
+          -0.03,
+          0.531
+        ]
+      ]
+    },
+    "coxa_baixa_d": {
+      "fracao": 0.375,
+      "faltam": [
+        [
+          -0.035,
+          -0.056,
+          0.622
+        ],
+        [
+          -0.041,
+          0.065,
+          0.618
+        ],
+        [
+          -0.045,
+          -0.046,
+          0.583
+        ],
+        [
+          -0.062,
+          -0.03,
+          0.531
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "cano:alto"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "bot_couro_alta_v01_lod0.glb",
+    "sha256": "a9c8d814308dea17c1e2237b4b76f6590fed507d71df301f267c26e538a9d702",
+    "bytes": 65660,
+    "triangulos": 256,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "bot_couro_alta_v01_lod1.glb",
+    "sha256": "d3337b6285c8d35230f87d5b8a0be186d812bb631550f766235fedf789f1ceea",
+    "bytes": 45732,
+    "triangulos": 128,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

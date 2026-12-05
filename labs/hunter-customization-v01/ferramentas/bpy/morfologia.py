@@ -44,8 +44,12 @@ class Contexto:
         return np.interp(z, self._zs, self._ys)
 
     def _frente(self, P, x, z, raio=0.015):
-        m = (self.cabeca > 0.5) & (np.abs(P[:, 0] - x) < raio) & (np.abs(P[:, 2] - z) < raio)
-        return P[m, 1].min() if m.any() else self.cab_c[1] - 0.1
+        # a cabeça tem poucos vértices: alarga a janela até achar pele (antes caía num ponto fora do rosto)
+        for r in (raio, raio * 1.5, raio * 2.2, raio * 3.2):
+            m = (self.cabeca > 0.5) & (np.abs(P[:, 0] - x) < r) & (np.abs(P[:, 2] - z) < r)
+            if m.any():
+                return P[m, 1].min()
+        raise ValueError(f'sem pele perto de x={x} z={z}')
 
     def _marcos_cabeca(self, P):
         M = {}
@@ -240,7 +244,7 @@ ROSTO = {
     'queixo_projecao': lambda c, P: _f(c, P, M(c)['queixo'], 0.03, np.array([0, -0.009, 0])),
     'testa_altura': lambda c, P: _f(c, P, M(c)['testa'] + [0, 0.02, 0.02], 0.06, np.array([0, 0, 0.010])),
     'testa_inclinacao': lambda c, P: _f(c, P, M(c)['testa'] + [0, 0, 0.015], 0.045, np.array([0, 0.010, 0])),
-    'macas': lambda c, P: _f(c, P, M(c)['maca_e'], 0.028, np.array([0.006, -0.006, 0.001]), True),
+    'macas': lambda c, P: _f(c, P, M(c)['maca_e'], 0.036, np.array([0.006, -0.006, 0.001]), True),
     'arcada': lambda c, P: _f(c, P, M(c)['arcada'], 0.05, np.array([0, -0.006, 0.001])),
     'labios_volume': lambda c, P: _f(c, P, M(c)['boca'], 0.018, np.array([0, -0.004, 0])),
     'boca_largura': lambda c, P: _f(c, P, M(c)['boca'] + [0.022, 0, 0], 0.016, np.array([0.006, 0.001, 0]), True),

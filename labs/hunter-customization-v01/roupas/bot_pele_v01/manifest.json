@@ -1,0 +1,192 @@
+{
+  "id": "bot_pele_v01",
+  "nome": "Bota de pele",
+  "categoria": "botas",
+  "camada": 2,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:pelagem_longa": "pelagem_longa",
+    "mat:couro_cru": "couro_cru"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [
+    19,
+    30
+  ],
+  "regioesOcultasNomes": [
+    "pe_e",
+    "pe_d"
+  ],
+  "coberturaParcial": {
+    "coxa_baixa_e": {
+      "fracao": 0.042,
+      "faltam": [
+        [
+          0.035,
+          -0.056,
+          0.622
+        ],
+        [
+          0.041,
+          0.065,
+          0.618
+        ],
+        [
+          0.045,
+          -0.046,
+          0.583
+        ],
+        [
+          0.062,
+          -0.03,
+          0.531
+        ]
+      ]
+    },
+    "canela_alta_e": {
+      "fracao": 0.6,
+      "faltam": [
+        [
+          0.079,
+          0.023,
+          0.398
+        ],
+        [
+          0.083,
+          0.009,
+          0.453
+        ],
+        [
+          0.084,
+          0.116,
+          0.429
+        ],
+        [
+          0.087,
+          0.095,
+          0.469
+        ]
+      ]
+    },
+    "canela_baixa_e": {
+      "fracao": 0.952,
+      "faltam": [
+        [
+          0.139,
+          0.146,
+          0.39
+        ]
+      ]
+    },
+    "coxa_baixa_d": {
+      "fracao": 0.042,
+      "faltam": [
+        [
+          -0.035,
+          -0.056,
+          0.622
+        ],
+        [
+          -0.041,
+          0.065,
+          0.618
+        ],
+        [
+          -0.045,
+          -0.046,
+          0.583
+        ],
+        [
+          -0.062,
+          -0.03,
+          0.531
+        ]
+      ]
+    },
+    "canela_alta_d": {
+      "fracao": 0.6,
+      "faltam": [
+        [
+          -0.079,
+          0.023,
+          0.398
+        ],
+        [
+          -0.083,
+          0.009,
+          0.453
+        ],
+        [
+          -0.084,
+          0.116,
+          0.429
+        ],
+        [
+          -0.087,
+          0.095,
+          0.469
+        ]
+      ]
+    },
+    "canela_baixa_d": {
+      "fracao": 0.952,
+      "faltam": [
+        [
+          -0.139,
+          0.146,
+          0.39
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "cano:medio",
+    "volume:pelagem"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "bot_pele_v01_lod0.glb",
+    "sha256": "fb7618ba8d87d91e6bc6435f45bed4ce723b123690b637ce42128c77059e0abf",
+    "bytes": 101772,
+    "triangulos": 336,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "bot_pele_v01_lod1.glb",
+    "sha256": "822adfdd602f3d0612ab8c95f9e9459b1d38f1686a316346fb2010ba34732ed3",
+    "bytes": 66112,
+    "triangulos": 168,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

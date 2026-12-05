@@ -17,16 +17,16 @@ Versão 1.0, F1, 2026-12-05. Vale para todo asset, código e relatório do labor
 
 - A Base Paramétrica é uma malha fechada, simétrica em X (tolerância de 0,1 mm) e de face única, com teto de 1.400 triângulos.
 - Os laços de corte ficam em planos fixos (em `regioes.json`, em metros, no espaço do bind): base do pescoço, peito, cintura, virilha, meia coxa, joelho, meia canela, tornozelo, ombro, meia manga, cotovelo, meio antebraço e punho.
-- **Região** de um triângulo: um inteiro de 0 a 26 em `TEXCOORD_1.x`, que é constante nos 3 vértices. Peças também levam região, para serem ocultadas por camadas superiores.
+- **Região** de um triângulo: um inteiro de 0 a 30 (31 regiões de `regioes.json`) em `TEXCOORD_1.x`, que é constante nos 3 vértices. Peças também levam região, para serem ocultadas por camadas superiores.
 - Toda peça declara `regioesOcultas` (ids) e cobre cada linha de corte que esconde com sobreposição de pelo menos 2 cm.
 
 ## 3. Atributos de vértice
 
 | Atributo | Uso |
 |---|---|
-| `TEXCOORD_0` | UV na camada do atlas do material |
-| `TEXCOORD_1.x` | região (0–26) |
-| `TEXCOORD_1.y` | canal de cor da peça: 0 = A, 1 = B, 2 = C |
+| `TEXCOORD_0` | corpo: UV da textura 512² (sem escala). Peças: UV em unidades de 2 m (1,0 = 2 m, 256 px/m); o shader multiplica por `escalaUV` da camada (`materiais/biblioteca.json`); em camadas `cabelo`, só u é multiplicado e v vai de 0 (raiz) a 1 (ponta) |
+| `TEXCOORD_1.x` | região (0–30) |
+| `TEXCOORD_1.y` | canal de cor da peça: 0 = A, 1 = B, 2 = C (no GLB; no Blender grava-se 1 − canal, porque o exportador glTF inverte v). Corpo: 0 |
 | `JOINTS_0`/`WEIGHTS_0` | no máximo 4 influências normalizadas, ossos do contrato |
 | morph targets | só nomes de `morphs.json`. O exportador omite morphs com delta < 0,5 mm na peça |
 
@@ -57,7 +57,7 @@ Regra de culling: um triângulo de camada `c` e região `r` some se alguma peça
 - Material único `HunterMaterial` (extensão de `MeshStandardMaterial` por `onBeforeCompile`).
 - A paleta por Hunter é uma `DataTexture` RGBA8 de 32×24: cada linha é um slot de cor e cada coluna, um tom (rampa de luminância). O alfa da linha guarda o desgaste da peça (0–1).
 - A cor final é `rampa[linha](R da textura)`. Linha = `cor.json.linhas[slot] + TEXCOORD_1.y`.
-- Pele: a textura do corpo (512², UV nova) traz R = luminância, G = variação e B = máscara de sub-slot (0 pele, 1/3 lábio, 2/3 íris, 1 roupa íntima).
+- Pele: a textura do corpo (512², UV nova) traz R = luminância, G = variação e B = sub-slot em quartos (0 pele, 0,25 lábios, 0,5 olhos — esclera onde R > 0,9 —, 0,75 roupa íntima, 1,0 faixa peitoral, que só vale como roupa íntima no feminino). Ver `cor.json`.
 - Decalques por Hunter: uma `CanvasTexture` de 512² sobre a UV do corpo, só para os 16 Hunters mais próximos.
 
 ## 7. Orçamentos (`orcamentos.json`)
@@ -76,3 +76,9 @@ São os critérios de 1 a 5 da seção 13 do plano: identidade com o V05, silhue
 
 - `<categoria>/<id>/<id>_lod0.glb`, `<id>_lod1.glb`, `manifest.json`. Os ids são versionados (`cam_tunica_linho_v01`).
 - Toda geração é determinística: a mesma fonte e a mesma semente produzem os mesmos SHA-256 (verificado em duas execuções no portão G1).
+
+## 9. Revisões do contrato (registro)
+
+- 2026-12-05: zonas de decalque `uv-zonas.json` v1.1 (ajuste afim por mínimos quadrados na ilha da âncora; o rosto é ajustado exatamente pelos marcos dos olhos e da boca; zonas mal condicionadas usam o jacobiano do triângulo). Gerado por `ferramentas/bpy/zonas.py`.
+- 2026-12-05: canal em `TEXCOORD_1.y` corrigido na origem (o exportador grava 1 − v); regiões 0–30; UV das peças em unidades de 2 m.
+- 2026-12-05: `regioesOcultas` das peças são **medidas** (todos os vértices da região sob a peça na pose de bind), não declaradas; pares de peças que se cruzam nos extremos de morph viram `conflitos` por tag `id:<id>` (`relatorios/tecnico/06-encaixe.json`).

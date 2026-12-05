@@ -19,7 +19,12 @@ def limpar():
 def importar(caminho):
     antes = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=caminho)
-    return [o for o in bpy.data.objects if o not in antes]
+    novos = [o for o in bpy.data.objects if o not in antes]
+    for o in novos:  # o importador deixa slider_min = 0 e prende pesos negativos (morphs de rosto são -1..1)
+        if o.type == 'MESH' and o.data.shape_keys:
+            for k in o.data.shape_keys.key_blocks[1:]:
+                k.slider_min = -1.0
+    return novos
 
 
 def exportar(caminho, objetos=None, animacoes=False, morphs=True, extras=False):

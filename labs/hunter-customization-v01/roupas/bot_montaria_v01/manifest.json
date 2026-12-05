@@ -1,0 +1,204 @@
+{
+  "id": "bot_montaria_v01",
+  "nome": "Bota de montaria",
+  "categoria": "botas",
+  "camada": 2,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_escuro": "couro_escuro",
+    "mat:couro_curtido": "couro_curtido",
+    "mat:metal_fosco": "metal_fosco"
+  },
+  "canaisCor": [
+    "A",
+    "B",
+    "C"
+  ],
+  "regioesOcultas": [
+    19,
+    30
+  ],
+  "regioesOcultasNomes": [
+    "pe_e",
+    "pe_d"
+  ],
+  "coberturaParcial": {
+    "coxa_baixa_e": {
+      "fracao": 0.208,
+      "faltam": [
+        [
+          0.035,
+          -0.056,
+          0.622
+        ],
+        [
+          0.041,
+          0.065,
+          0.618
+        ],
+        [
+          0.045,
+          -0.046,
+          0.583
+        ],
+        [
+          0.062,
+          -0.03,
+          0.531
+        ]
+      ]
+    },
+    "canela_alta_e": {
+      "fracao": 0.75,
+      "faltam": [
+        [
+          0.084,
+          0.116,
+          0.429
+        ],
+        [
+          0.087,
+          0.095,
+          0.469
+        ],
+        [
+          0.139,
+          0.146,
+          0.39
+        ],
+        [
+          0.188,
+          0.119,
+          0.449
+        ]
+      ]
+    },
+    "canela_baixa_e": {
+      "fracao": 0.905,
+      "faltam": [
+        [
+          0.139,
+          0.146,
+          0.39
+        ],
+        [
+          0.2,
+          0.144,
+          0.388
+        ]
+      ]
+    },
+    "coxa_baixa_d": {
+      "fracao": 0.208,
+      "faltam": [
+        [
+          -0.035,
+          -0.056,
+          0.622
+        ],
+        [
+          -0.041,
+          0.065,
+          0.618
+        ],
+        [
+          -0.045,
+          -0.046,
+          0.583
+        ],
+        [
+          -0.062,
+          -0.03,
+          0.531
+        ]
+      ]
+    },
+    "canela_alta_d": {
+      "fracao": 0.75,
+      "faltam": [
+        [
+          -0.084,
+          0.116,
+          0.429
+        ],
+        [
+          -0.087,
+          0.095,
+          0.469
+        ],
+        [
+          -0.139,
+          0.146,
+          0.39
+        ],
+        [
+          -0.188,
+          0.119,
+          0.449
+        ]
+      ]
+    },
+    "canela_baixa_d": {
+      "fracao": 0.905,
+      "faltam": [
+        [
+          -0.139,
+          0.146,
+          0.39
+        ],
+        [
+          -0.2,
+          0.144,
+          0.388
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "cano:alto",
+    "bota:montaria"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "bot_montaria_v01_lod0.glb",
+    "sha256": "88ee0f750db4ce7056f0c8949740826ce0f5e18eb66ce90da630f53d121ca036",
+    "bytes": 97324,
+    "triangulos": 350,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "bot_montaria_v01_lod1.glb",
+    "sha256": "6fc0ea4605a2b179cc95a1cd372e5649fba89acadde46138dbd730662679936a",
+    "bytes": 64460,
+    "triangulos": 175,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

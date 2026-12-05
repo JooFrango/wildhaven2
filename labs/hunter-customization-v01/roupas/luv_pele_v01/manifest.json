@@ -1,0 +1,176 @@
+{
+  "id": "luv_pele_v01",
+  "nome": "Luva de pele",
+  "categoria": "luvas",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:pelagem_longa": "pelagem_longa",
+    "mat:couro_cru": "couro_cru"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [
+    14,
+    25
+  ],
+  "regioesOcultasNomes": [
+    "mao_e",
+    "mao_d"
+  ],
+  "coberturaParcial": {
+    "antebraco_alto_e": {
+      "fracao": 0.062,
+      "faltam": [
+        [
+          0.388,
+          0.034,
+          1.215
+        ],
+        [
+          0.391,
+          0.072,
+          1.311
+        ],
+        [
+          0.401,
+          0.017,
+          1.233
+        ],
+        [
+          0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "antebraco_baixo_e": {
+      "fracao": 0.588,
+      "faltam": [
+        [
+          0.448,
+          0.077,
+          1.318
+        ],
+        [
+          0.479,
+          0.061,
+          1.198
+        ],
+        [
+          0.496,
+          0.007,
+          1.218
+        ],
+        [
+          0.514,
+          0.133,
+          1.229
+        ]
+      ]
+    },
+    "antebraco_alto_d": {
+      "fracao": 0.062,
+      "faltam": [
+        [
+          -0.388,
+          0.034,
+          1.215
+        ],
+        [
+          -0.391,
+          0.072,
+          1.311
+        ],
+        [
+          -0.401,
+          0.017,
+          1.233
+        ],
+        [
+          -0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "antebraco_baixo_d": {
+      "fracao": 0.588,
+      "faltam": [
+        [
+          -0.448,
+          0.077,
+          1.318
+        ],
+        [
+          -0.479,
+          0.061,
+          1.198
+        ],
+        [
+          -0.496,
+          0.007,
+          1.218
+        ],
+        [
+          -0.514,
+          0.133,
+          1.229
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "punho:longo",
+    "dedos:cobertos",
+    "volume:pelagem",
+    "luva:sobre-manga"
+  ],
+  "conflitos": [
+    "manga:larga",
+    "volume:acolchoado",
+    "manga:enrolada"
+  ],
+  "lod0": {
+    "arquivo": "luv_pele_v01_lod0.glb",
+    "sha256": "bf6bbedcce15affe8767a0c47ba5eb79d94c52443ff99a7d67eef2cf52b04325",
+    "bytes": 62444,
+    "triangulos": 244,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa"
+    ]
+  },
+  "lod1": {
+    "arquivo": "luv_pele_v01_lod1.glb",
+    "sha256": "1267a50f4a470a37ac3e16c1ce14a9361bcff56bd9dfd80b89bd4802e8a99c78",
+    "bytes": 41264,
+    "triangulos": 122,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa"
+    ]
+  }
+}

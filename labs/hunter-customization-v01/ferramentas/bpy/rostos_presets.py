@@ -61,7 +61,7 @@ wh.salvar_json(out_cat, {'categoria': 'rostos', 'versao': '1.0.0',
 
 # lâmina: cabeças de frente e a três-quartos, 5 por linha
 wh.previa_sexo(False)
-tmp = out_lam + '.t.png'
+tmp = os.path.abspath(out_lam) + '.t.png'
 tiles = []
 for p in presets:
     for k in kb:

@@ -74,7 +74,7 @@ uvr = me.uv_layers.new(name='REGIAO')
 reg = me.attributes['regiao']
 for f in me.polygons:
     for li in f.loop_indices:
-        uvr.data[li].uv = (float(reg.data[f.index].value), 0.0)
+        uvr.data[li].uv = (float(reg.data[f.index].value), 1.0)  # canal 0 no GLB: o exportador grava 1 - v
 me.uv_layers.active = me.uv_layers['UV']
 me.uv_layers['UV'].active_render = True
 

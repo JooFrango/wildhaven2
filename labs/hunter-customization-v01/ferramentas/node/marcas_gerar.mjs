@@ -1,5 +1,5 @@
 // Gera o atlas de decalques (cicatrizes, tatuagens, pinturas, marcas naturais, sobrancelhas e sombras de barba),
-// o JSON do atlas, os catálogos e a UV simulada. Determinístico: sem relógio, sem Math.random.
+// o JSON do atlas e os catálogos. Determinístico: sem relógio, sem Math.random.
 // Uso: node ferramentas/node/marcas_gerar.mjs [--saida <pasta raiz do laboratório>]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -124,10 +124,10 @@ class Tela {
   }
   /** Preenche tudo com k(x, y) (lavagem de tom). */
   lavar(k, g = null) { this.campo([-this.wcm, -this.hcm, this.wcm, this.hcm], () => -1, k, 1, 'max', g); }
-  /** Zera as margens: 2 px nulos e rampa de 6 px. Garante que nenhum carimbo deixa costura na zona. */
+  /** Zera as margens: 2 px nulos e rampa de 3 px. Garante que nenhum carimbo deixa costura na zona. */
   janela() {
     for (let j = 0; j < this.h; j++) for (let i = 0; i < this.w; i++) {
-      const f = clamp((Math.min(i, j, this.w - 1 - i, this.h - 1 - j) - 2) / 6, 0, 1), idx = j * this.w + i;
+      const f = clamp((Math.min(i, j, this.w - 1 - i, this.h - 1 - j) - 2) / 3, 0, 1), idx = j * this.w + i;
       this.R[idx] *= f; if (f === 0) this.G[idx] = 0;
     }
   }
@@ -218,15 +218,15 @@ const gauss = (x, y, cx, cy, sx, sy) => Math.exp(-(((x - cx) / sx) ** 2 + ((y - 
 /** Linha de expressão fina e suave. */
 const ruga = (t, pts, r0, k) => { const r = r0 * 1.6; // fina, mas com pelo menos ~1 px no atlas (10 px/cm)
   t.traco(pts, (u) => r * 2.2 * Math.sin(Math.PI * u) ** 0.5, k * 0.35, 3); t.traco(pts, (u) => r * Math.sin(Math.PI * u) ** 0.7, k, 1.8); };
-function idade(t, nivel) {
-  const k = [0, 0.55, 0.72, 0.9][nivel];
+function idade(t, nivel) { // coordenadas locais do rosto (cm), a partir dos marcos reais (MR)
+  const k = [0, 0.55, 0.72, 0.9][nivel], ox = MR.olhoX, oy = MR.olhoT, b = MR.bocaT;
   for (const s of [-1, 1]) {
     const pes = nivel === 3 ? [-30, -12, 8, 26] : nivel === 2 ? [-22, 0, 22] : [-15, 12];
-    for (const a of pes) { const d = rot([s * 1.3, 0], s * a * grau); ruga(t, [[s * 6.0, 1.5], [s * 6.0 + d[0], 1.5 + d[1]]], 0.06, k); }
-    if (nivel >= 2) { ruga(t, bezier([s * 1.6, -1.5], [s * 2.7, -2.4], [s * 2.9, -3.6], [s * 2.7, -4.9], 16), 0.08, k); ruga(t, [[s * 0.45, 3.3], [s * 0.35, 4.6]], 0.05, k * 0.8); }
-    if (nivel === 3) { ruga(t, curva([s * 1.9, 0.6], [s * 4.6, 0.7], s * 0.08), 0.06, k * 0.8); ruga(t, curva([s * 2.6, -5.6], [s * 3.0, -7.4], 0), 0.06, k * 0.8); }
+    for (const a of pes) { const d = rot([s * 0.6, 0], s * a * grau); ruga(t, [[s * (ox + 0.9), oy], [s * (ox + 0.9) + d[0], oy + d[1]]], 0.06, k); }
+    if (nivel >= 2) { ruga(t, bezier([s * 1.5, b + 2.5], [s * 2.4, b + 1.8], [s * 2.6, b + 0.8], [s * 2.5, b - 0.6], 16), 0.08, k); ruga(t, [[s * 0.45, MR.sobT - 1.1], [s * 0.35, MR.sobT - 0.1]], 0.05, k * 0.8); }
+    if (nivel === 3) { ruga(t, curva([s * (ox - 1.3), oy - 1.0], [s * (ox + 0.9), oy - 0.9], s * 0.08), 0.06, k * 0.8); ruga(t, curva([s * 2.3, b - 0.5], [s * 2.6, b - 2.4], 0), 0.06, k * 0.8); }
   }
-  const testa = nivel === 1 ? [6.4] : nivel === 2 ? [5.6, 6.5, 7.4] : [5.4, 6.2, 7.0, 7.8];
+  const testa = nivel === 1 ? [6.6] : nivel === 2 ? [5.9, 6.8, 7.6] : [5.7, 6.4, 7.1, 7.8];
   for (const y of testa) {
     const quebra = (t.r() - 0.5) * 2;
     ruga(t, curva([-4.2, y - 0.2], [quebra - 0.3, y + 0.15], -0.03), 0.06, k * 0.85);
@@ -247,7 +247,7 @@ const FORMAS_SOB = {
 };
 function sobrancelha(t, f) {
   t.lavar((x, y) => {
-    const tt = (Math.abs(x) - 0.9) / 5.2;
+    const tt = (Math.abs(x) - 1.1) / 4.8;
     if (tt < 0 || tt > 1) return 0;
     const d = Math.abs(y - (f.y(tt) - 0.35)) / (f.th(tt) / 2);
     return 0.16 * (1 - sstep(0.6, 1.1, d)) * (f.falha && tt > f.falha[0] && tt < f.falha[1] ? 0.2 : 1);
@@ -257,24 +257,24 @@ function sobrancelha(t, f) {
     const tt = t.r() ** 1.15;
     if (f.falha && tt > f.falha[0] && tt < f.falha[1]) { t.r(); t.r(); t.r(); t.r(); continue; }
     const o = (t.r() + t.r() - 1) * 0.5 * f.th(tt), yc = f.y(tt) - 0.35;
-    const dt = 0.01, tang = Math.atan2(f.y(Math.min(1, tt + dt)) - f.y(tt), 5.2 * dt);
+    const dt = 0.01, tang = Math.atan2(f.y(Math.min(1, tt + dt)) - f.y(tt), 4.8 * dt);
     let ang = tt < 0.22 ? (78 - 120 * tt) * grau : tang + (o > 0 ? -14 : 12) * grau;
     ang += ((t.r() - 0.5) * 22 * (1 + (f.bagunca || 0)) * grau);
-    const len = (0.32 + 0.28 * t.r()) * (f.extra ? 1.2 : 1), p = [s * (0.9 + 5.2 * tt), yc + o];
+    const len = (0.32 + 0.28 * t.r()) * (f.extra ? 1.2 : 1), p = [s * (1.1 + 4.8 * tt), yc + o]; // cabeça a 1,1 cm do centro, cauda a 5,9 cm (olhos a ±4,7 cm)
     const d = [s * Math.cos(ang) * len, Math.sin(ang) * len];
     t.seg([p[0] - d[0] * 0.3, p[1] - d[1] * 0.3], [p[0] + d[0] * 0.7, p[1] + d[1] * 0.7], 0.034, 0.014, 0.72 + 0.28 * t.r(), 1.2, 'max', 0.05 + 0.9 * t.r());
   }
 }
-function mascaraBarba(x, y) {
-  const fy = y - 4.5, ax = Math.abs(x);
-  const queixo = 1 - sstep(0.82, 1.0, (x / 7.6) ** 2 + ((fy + 2.6) / 8.0) ** 2);
-  const topo = ax < 2.6 ? -2.6 : -4.2 + 1.05 * (ax - 2.6); // bigode sob o nariz; linha da bochecha desce do costeleta ao canto da boca
+function mascaraBarba(x, y) { // maxilar, queixo e buço; fy em cm locais do rosto (marcos reais)
+  const fy = y + BARBA_T, ax = Math.abs(x), b = MR.bocaT;
+  const queixo = 1 - sstep(0.82, 1.0, (x / 6.7) ** 2 + ((fy - b - 2.5) / 7.4) ** 2);
+  const topo = ax < 2.2 ? b + 1.9 : b + 0.5 + 1.07 * (ax - 2.2); // buço sob o nariz; linha da bochecha sobe do canto da boca à costeleta
   const sob = 1 - sstep(topo - 0.7, topo + 0.3, fy);
-  const boca = sstep(0.8, 1.5, (x / 2.3) ** 2 + ((fy + 5) / 0.6) ** 2);
+  const boca = sstep(0.8, 1.5, (x / 2.1) ** 2 + ((fy - b) / 0.55) ** 2);
   return queixo * sob * boca;
 }
 function barba(t, tipo) {
-  const p = { bsb_por_fazer: [0.2, 6000, 0, 0.035, 0.7], bsb_sombra_rala: [0.1, 1800, 0.16, 0.03, 0.8], bsb_sombra_cerrada: [0.36, 5200, 0.24, 0.032, 0.92] }[tipo];
+  const p = { bsb_por_fazer: [0.2, 3800, 0, 0.035, 0.7], bsb_sombra_rala: [0.1, 1150, 0.16, 0.03, 0.8], bsb_sombra_cerrada: [0.36, 3300, 0.24, 0.032, 0.92] }[tipo];
   t.lavar((x, y) => p[0] * mascaraBarba(x, y), 0.05);
   let feitos = 0, tent = 0;
   while (feitos < p[1] && tent < p[1] * 20) {
@@ -288,43 +288,55 @@ function barba(t, tipo) {
 }
 
 // ---------- definição dos itens ----------
+// Zonas e marcos reais (contratos/uv-zonas.json; marcos 3D do rosto em metros, Blender: X = esquerda do personagem, Z = cima).
+const ZONA_ROSTO = { ancoraX: 0, ancoraZ: 1.53, meiaL: 6.5, meiaA: 8.5 }; // cm
+const MARCOS = { olho_e: [4.79, 155.32], olho_d: [-4.69, 155.34], boca: 148.9, testa: 161.0, queixo: 144.2, sobrancelha: 157.5 }; // X e Z em cm
+const tR = (zcm) => zcm - ZONA_ROSTO.ancoraZ * 100; // Z -> t local do rosto (cm)
+/** Marcos no sistema local do rosto, em cm (x = esquerda do personagem, y = cima), relativos à âncora da zona. */
+const MR = { olhoX: (MARCOS.olho_e[0] - MARCOS.olho_d[0]) / 2, olhoT: tR((MARCOS.olho_e[1] + MARCOS.olho_d[1]) / 2), bocaT: tR(MARCOS.boca), testaT: tR(MARCOS.testa), queixoT: tR(MARCOS.queixo), sobT: tR(MARCOS.sobrancelha) };
+/** cm locais -> uv 0..1 da zona rosto. */
+const BARBA_T = -ZONA_ROSTO.meiaA + 5; // carimbo de barba (10 cm) encostado no fim da zona do rosto
+const uvR = (x, y) => [+(0.5 + x / (2 * ZONA_ROSTO.meiaL)).toFixed(4), +(0.5 + y / (2 * ZONA_ROSTO.meiaA)).toFixed(4)];
 const Z = {
   rosto: ['rosto', 'testa', 'bochecha_e', 'bochecha_d'],
-  bracos: ['braco_e', 'braco_d', 'antebraco_e', 'antebraco_d'],
+  bracos: ['ombro_e', 'ombro_d', 'braco_e', 'braco_d', 'antebraco_e', 'antebraco_d'],
+  // braco_e passa da borda de baixo da textura no canto (s < 0, t < 0): as posições padrão nela usam uv local >= 0,6
   maos: ['mao_e', 'mao_d'],
   pernas: ['coxa_e', 'coxa_d', 'canela_e', 'canela_d'],
-  tronco: ['peito', 'costas'],
+  tronco: ['peito', 'abdomen', 'costas', 'costas_baixa'],
 };
 const P = (zona, uv, rotacao = 0) => ({ zona, uv, rot: rotacao });
 const C = []; // [id, categoria, nome, cm, zonas, padrao, desenho, extras]
 const add = (id, cat, nome, cm, zonas, padrao, desenho, extras = {}) => C.push({ id, cat, nome, cm, zonas, padrao, desenho, ...extras });
+// Nos braços a largura da zona (eixoU) corre ao longo do membro e a altura (eixoV, ~6-7 cm) contorna a frente do braço:
+// desenhos "ao longo do membro" usam rot 90 nas zonas de braço; faixas que contornam o braço também.
 
 // cicatrizes: rosto 6, pescoço 1, peito 3, costas 3, braços 3, mãos 2, pernas 2
 const cic = (id, nome, regiao, cm, zonas, padrao, d, tipo) => add(id, 'cicatriz', nome, cm, zonas, padrao, d, { regiao, tipo });
-cic('cic_corte_01', 'Corte na sobrancelha', 'rosto', [3, 1.2], Z.rosto, P('rosto', [0.7, 0.66], 70), (t) => linhaCicatriz(t, curva([-1.2, -0.25], [1.2, 0.25], 0.08), 0.09), 'corte');
-cic('cic_corte_02', 'Corte na bochecha', 'rosto', [5, 1.6], Z.rosto, P('bochecha_e', [0.5, 0.5], -20), (t) => linhaCicatriz(t, curva([-2.1, -0.4], [2.1, 0.4], -0.1), 0.11), 'corte');
-cic('cic_garra_01', 'Garra no rosto', 'rosto', [6, 5], Z.rosto, P('rosto', [0.32, 0.5], 0), (t) => garra(t, 5.0, 0.65, 0.12), 'garra');
+cic('cic_corte_01', 'Corte na sobrancelha', 'rosto', [3, 1.2], Z.rosto, P('rosto', uvR(4.4, MR.sobT + 0.1), 70), (t) => linhaCicatriz(t, curva([-1.2, -0.25], [1.2, 0.25], 0.08), 0.09), 'corte');
+cic('cic_corte_02', 'Corte na bochecha', 'rosto', [4.2, 1.4], Z.rosto, P('bochecha_e', [0.5, 0.5], -20), (t) => linhaCicatriz(t, curva([-1.75, -0.33], [1.75, 0.33], -0.1), 0.1), 'corte');
+cic('cic_garra_01', 'Garra no rosto', 'rosto', [6, 5], Z.rosto, P('rosto', uvR(-3.0, -1.0)), (t) => garra(t, 5.0, 0.65, 0.12), 'garra');
 cic('cic_perfuracao_01', 'Perfuração pequena no rosto', 'rosto', [1.2, 1.2], Z.rosto, P('bochecha_d', [0.5, 0.4]), (t) => perfuracao(t, 1.2), 'perfuracao');
 cic('cic_sutura_01', 'Sutura na testa', 'rosto', [5, 1.6], Z.rosto, P('testa', [0.55, 0.5], 8), (t) => sutura(t, curva([-2, -0.15], [2, 0.15], 0.04), 0.1, 7), 'sutura');
-cic('cic_raspao_01', 'Raspão no queixo', 'rosto', [4, 2.5], Z.rosto, P('rosto', [0.5, 0.12]), (t) => raspao(t, 4, 2.5, 45), 'raspao');
-cic('cic_corte_03', 'Corte no pescoço', 'pescoco', [9, 2], ['pescoco'], P('pescoco', [0.5, 0.5], -6), (t) => linhaCicatriz(t, curva([-4, 0.2], [4, -0.1], 0.06), 0.13), 'corte');
-cic('cic_garra_02', 'Garra larga no peito', 'peito', [18, 14], ['peito'], P('peito', [0.5, 0.5]), (t) => garra(t, 16, 2.2, 0.35), 'garra');
-cic('cic_queimadura_01', 'Queimadura no peito', 'peito', [12, 10], ['peito', 'costas'], P('peito', [0.35, 0.6]), (t) => queimadura(t, 12, 10), 'queimadura');
-cic('cic_sutura_02', 'Sutura longa no peito', 'peito', [14, 4], ['peito', 'costas'], P('peito', [0.6, 0.35], -15), (t) => sutura(t, curva([-6, -0.6], [6, 0.6], 0.05), 0.16, 14), 'sutura');
+cic('cic_raspao_01', 'Raspão no queixo', 'rosto', [4, 2.5], Z.rosto, P('rosto', uvR(0, MR.queixoT + 1.2)), (t) => raspao(t, 4, 2.5, 45), 'raspao');
+cic('cic_corte_03', 'Corte no pescoço', 'pescoco', [7.5, 1.8], ['pescoco'], P('pescoco', [0.5, 0.5], -6), (t) => linhaCicatriz(t, curva([-3.3, 0.18], [3.3, -0.1], 0.06), 0.12), 'corte');
+cic('cic_garra_02', 'Garra larga no peito', 'peito', [18, 14], ['peito', 'abdomen'], P('peito', [0.5, 0.5]), (t) => garra(t, 16, 2.2, 0.35), 'garra');
+cic('cic_queimadura_01', 'Queimadura no peito', 'peito', [12, 10], Z.tronco, P('peito', [0.35, 0.6]), (t) => queimadura(t, 12, 10), 'queimadura');
+cic('cic_sutura_02', 'Sutura longa no peito', 'peito', [14, 4], Z.tronco, P('peito', [0.6, 0.35], -15), (t) => sutura(t, curva([-6, -0.6], [6, 0.6], 0.05), 0.16, 14), 'sutura');
 cic('cic_corte_04', 'Corte longo nas costas', 'costas', [26, 3.2], ['costas'], P('costas', [0.5, 0.5], 35), (t) => linhaCicatriz(t, curva([-12, -0.6], [12, 0.8], 0.04, 30), 0.22), 'corte');
 cic('cic_garra_04', 'Garra nas costas', 'costas', [22, 16], ['costas'], P('costas', [0.5, 0.55]), (t) => garra(t, 18, 2.6, 0.4), 'garra');
-cic('cic_perfuracao_02', 'Perfuração de flecha', 'costas', [3, 3], ['costas', 'peito', 'coxa_e', 'coxa_d'], P('costas', [0.3, 0.7]), (t) => perfuracao(t, 3), 'perfuracao');
-cic('cic_mordida_01', 'Mordida no braço', 'bracos', [7, 5], Z.bracos, P('braco_e', [0.5, 0.5], 90), (t) => mordida(t, 7, 5), 'mordida');
-cic('cic_garra_03', 'Garra no antebraço', 'bracos', [8, 6], Z.bracos, P('antebraco_e', [0.41, 0.62], 12), (t) => garra(t, 6.6, 0.9, 0.16), 'garra');
-cic('cic_raspao_03', 'Raspão no cotovelo', 'bracos', [8, 5], Z.bracos, P('antebraco_d', [0.5, 0.85], 90), (t) => raspao(t, 8, 5, 70), 'raspao');
-cic('cic_queimadura_02', 'Queimadura na mão', 'maos', [6, 5], Z.maos, P('mao_d', [0.5, 0.45]), (t) => queimadura(t, 6, 5), 'queimadura');
-cic('cic_raspao_02', 'Raspão nos nós dos dedos', 'maos', [5, 3.5], Z.maos, P('mao_e', [0.5, 0.6]), (t) => raspao(t, 5, 3.5, 55), 'raspao');
+cic('cic_perfuracao_02', 'Perfuração de flecha', 'costas', [3, 3], [...Z.tronco, 'coxa_e', 'coxa_d', 'ombro_e', 'ombro_d'], P('costas', [0.3, 0.7]), (t) => perfuracao(t, 3), 'perfuracao');
+cic('cic_mordida_01', 'Mordida no braço', 'bracos', [7, 5], Z.bracos, P('braco_e', [0.6, 0.6]), (t) => mordida(t, 7, 5), 'mordida');
+cic('cic_garra_03', 'Garra no antebraço', 'bracos', [8, 6], Z.bracos, P('antebraco_e', [0.5, 0.5]), (t) => garra(t, 6.6, 0.9, 0.16), 'garra');
+cic('cic_raspao_03', 'Raspão no cotovelo', 'bracos', [8, 5], Z.bracos, P('antebraco_d', [0.2, 0.5]), (t) => raspao(t, 8, 5, 70), 'raspao');
+cic('cic_queimadura_02', 'Queimadura na mão', 'maos', [6, 5], Z.maos, P('mao_d', [0.5, 0.5]), (t) => queimadura(t, 6, 5), 'queimadura');
+cic('cic_raspao_02', 'Raspão nos nós dos dedos', 'maos', [5, 3.5], Z.maos, P('mao_e', [0.5, 0.5]), (t) => raspao(t, 5, 3.5, 55), 'raspao');
 cic('cic_mordida_02', 'Mordida na canela', 'pernas', [9, 6], Z.pernas, P('canela_d', [0.5, 0.6], 90), (t) => mordida(t, 9, 6), 'mordida');
 cic('cic_perfuracao_03', 'Perfuração com rasgo de saída', 'pernas', [3, 3], Z.pernas, P('coxa_e', [0.5, 0.55]), (t) => perfuracao(t, 3, true), 'perfuracao');
 
 // tatuagens: motivos originais de fauna e flora, faixas, constelações e marcas de expedição
 const tat = (id, nome, tipo, cm, zonas, padrao, d) => add(id, 'tatuagem', nome, cm, zonas, padrao, d, { tipo });
-tat('tat_samambaia_01', 'Fronde de samambaia', 'flora', [6, 14], [...Z.bracos, ...Z.tronco, ...Z.pernas], P('antebraco_d', [0.5, 0.5]), (t) => {
+tat('tat_samambaia_01', 'Fronde de samambaia', 'flora', [6, 14], [...Z.bracos, ...Z.tronco, ...Z.pernas], P('antebraco_d', [0.5, 0.5], 90), (t) => {
   const caule = bezier([0, -6.3], [-0.9, -2], [-0.6, 3], [0.6, 6.3], 40);
   tinta(t, caule, (u) => 0.12 - 0.07 * u);
   for (let i = 0; i < 14; i++) {
@@ -333,7 +345,7 @@ tat('tat_samambaia_01', 'Fronde de samambaia', 'flora', [6, 14], [...Z.bracos, .
     for (const s of [-1, 1]) { const a = ta + s * 62 * grau, c = [p[0] + Math.cos(a) * L / 2, p[1] + Math.sin(a) * L / 2]; t.elipse(c, L / 2, 0.17 * L + 0.04, a, 1, 1.1); }
   }
 });
-tat('tat_pena_01', 'Pena de ave', 'fauna', [4, 13], [...Z.bracos, ...Z.tronco, ...Z.pernas, 'pescoco'], P('braco_d', [0.5, 0.5]), (t) => {
+tat('tat_pena_01', 'Pena de ave', 'fauna', [4, 13], [...Z.bracos, ...Z.tronco, ...Z.pernas, 'pescoco'], P('braco_d', [0.5, 0.5], 90), (t) => {
   const eixo = (y) => 0.25 * Math.sin((y + 6) / 12 * Math.PI);
   tinta(t, Array.from({ length: 25 }, (_, i) => [eixo(-6 + i / 2), -6 + i / 2]), (u) => 0.12 - 0.08 * u);
   for (let y = -4.2; y < 5.6; y += 0.34) {
@@ -342,7 +354,7 @@ tat('tat_pena_01', 'Pena de ave', 'fauna', [4, 13], [...Z.bracos, ...Z.tronco, .
     for (const s of [-1, 1]) tinta(t, [[eixo(y), y], [eixo(y) + s * w, y + 0.55 * w + 0.2]], 0.045);
   }
 });
-tat('tat_peixe_01', 'Peixe de rio', 'fauna', [12, 6], [...Z.bracos, ...Z.tronco, ...Z.pernas], P('antebraco_e', [0.5, 0.5], 90), (t) => {
+tat('tat_peixe_01', 'Peixe de rio', 'fauna', [12, 6], [...Z.bracos, ...Z.tronco, ...Z.pernas], P('antebraco_e', [0.5, 0.5]), (t) => {
   tinta(t, bezier([-5, 0], [-2.5, 3.4], [1.5, 2.2], [3.2, 0]), 0.1);
   tinta(t, bezier([-5, 0], [-2.5, -3.0], [1.5, -2.0], [3.2, 0]), 0.1);
   tinta(t, [[3.2, 0], [5.5, 1.8], [5.0, 0], [5.5, -1.8], [3.2, 0]], 0.1);
@@ -356,7 +368,7 @@ tat('tat_pegadas_01', 'Rastro de pegadas', 'fauna', [6, 14], [...Z.bracos, ...Z.
     [[-0.95, 0.5], [-0.35, 1.05], [0.35, 1.05], [0.95, 0.5]].forEach(([dx, dy]) => { t.elipse([x + dx, y + dy], 0.27, 0.36, dx * 0.4); t.seg([x + dx * 1.15, y + dy + 0.4], [x + dx * 1.3, y + dy + 0.75], 0.07, 0.02); });
   });
 });
-tat('tat_galhada_01', 'Galhada de cervo', 'fauna', [12, 10], [...Z.tronco, ...Z.bracos], P('peito', [0.5, 0.5]), (t) => {
+tat('tat_galhada_01', 'Galhada de cervo', 'fauna', [12, 10], [...Z.tronco, ...Z.bracos, ...Z.pernas], P('peito', [0.5, 0.5]), (t) => {
   for (const s of [-1, 1]) {
     const viga = bezier([s * 0.8, -4.2], [s * 4.8, -3.0], [s * 3.6, 1.0], [s * 5.2, 3.9], 32);
     tinta(t, viga, (u) => 0.24 - 0.15 * u);
@@ -364,7 +376,7 @@ tat('tat_galhada_01', 'Galhada de cervo', 'fauna', [12, 10], [...Z.tronco, ...Z.
     [[0.35, 2.0], [0.55, 2.3], [0.75, 1.7]].forEach(([u, L]) => { const p = viga[Math.round(u * 32)]; tinta(t, curva(p, [p[0] - s * 0.7, p[1] + L], s * -0.12, 10), (v) => 0.15 - 0.11 * v); });
   }
 });
-tat('tat_ramo_bagas_01', 'Ramo com bagas', 'flora', [10, 8], [...Z.bracos, ...Z.tronco, ...Z.pernas, 'pescoco'], P('antebraco_d', [0.5, 0.5], 90), (t) => {
+tat('tat_ramo_bagas_01', 'Ramo com bagas', 'flora', [10, 8], [...Z.bracos, ...Z.tronco, ...Z.pernas, 'pescoco'], P('ombro_e', [0.5, 0.5]), (t) => {
   const ramo = bezier([-4.3, -2.8], [-1.5, -2.8], [0.5, 2.8], [4.2, 2.6], 30);
   tinta(t, ramo, (u) => 0.13 - 0.07 * u);
   for (let i = 1; i < 9; i++) {
@@ -385,30 +397,29 @@ tat('tat_cogumelos_01', 'Cogumelos do bosque', 'flora', [7, 7], [...Z.bracos, ..
   cog(-0.8, 0.9, 1); cog(2.0, -1.3, 0.55);
   tinta(t, curva([-3.2, -2.9], [3.2, -2.9], 0.02), 0.08);
 });
-tat('tat_libelula_01', 'Libélula', 'fauna', [10, 8], [...Z.bracos, ...Z.tronco, 'pescoco', ...Z.maos], P('braco_e', [0.5, 0.5]), (t) => {
+tat('tat_libelula_01', 'Libélula', 'fauna', [10, 8], [...Z.bracos, ...Z.tronco, 'pescoco', ...Z.maos], P('ombro_d', [0.5, 0.5]), (t) => {
   tinta(t, [[0, 1.0], [0, -3.4]], (u) => 0.16 - 0.08 * u);
   for (let y = 0.4; y > -3.2; y -= 0.5) tinta(t, [[-0.2, y], [0.2, y]], 0.04);
   t.elipse([0, 1.4], 0.35, 0.55); t.disco([0, 2.25], 0.36);
   for (const s of [-1, 1]) {
     for (const [cx, cy, rx, ry, a] of [[2.4, 1.95, 2.3, 0.55, 12], [2.2, 0.9, 2.0, 0.5, -10]]) {
       t.elipse([s * cx, cy], rx, ry, s * a * grau, 1, 1.1, 0.06);
-      const d = rot([rx * 0.8, 0], s * a * grau); tinta(t, [[s * cx - s * d[0] * s, cy - d[1]], [s * cx + s * d[0] * s, cy + d[1]]], 0.035);
+      const d = rot([rx * 0.8, 0], s * a * grau); tinta(t, [[s * cx - d[0], cy - d[1]], [s * cx + d[0], cy + d[1]]], 0.035);
     }
   }
 });
-tat('tat_faixa_espinhos_01', 'Faixa de espinhos', 'faixa', [11, 3], [...Z.bracos, ...Z.pernas, 'pescoco'], P('braco_d', [0.5, 0.75]), (t) => {
-  tinta(t, [[-5.6, -1.05], [5.6, -1.05]], 0.1); tinta(t, [[-5.6, 1.05], [5.6, 1.05]], 0.1);
-  for (let x = -5.4; x < 5.2; x += 0.9) { t.poli([[x, -0.95], [x + 0.7, -0.95], [x + 0.35, 0.75]]); t.poli([[x + 0.3, 0.95], [x + 0.75, 0.95], [x + 0.52, 0.35]]); }
-});
-tat('tat_faixa_ondas_01', 'Faixa de ondas do rio', 'faixa', [11, 3], [...Z.bracos, ...Z.pernas, 'pescoco'], P('antebraco_e', [0.5, 0.2]), (t) => {
-  tinta(t, [[-5.6, -1.1], [5.6, -1.1]], 0.08); tinta(t, [[-5.6, 1.1], [5.6, 1.1]], 0.08);
-  tinta(t, Array.from({ length: 81 }, (_, i) => { const x = -5.6 + i * 0.14; return [x, 0.48 * Math.sin((x / 2.2) * Math.PI * 2)]; }), 0.1);
-  for (let x = -5.0; x < 5.6; x += 1.1) t.disco([x, Math.sin((x / 2.2) * Math.PI * 2) > 0 ? -0.6 : 0.6], 0.13);
-});
-tat('tat_faixa_divisas_01', 'Faixa de divisas', 'faixa', [11, 3], [...Z.bracos, ...Z.pernas, 'pescoco'], P('coxa_d', [0.5, 0.8]), (t) => {
-  tinta(t, [[-5.6, -1.1], [5.6, -1.1]], 0.08); tinta(t, [[-5.6, 1.1], [5.6, 1.1]], 0.08);
-  for (let x = -5.4; x < 5.2; x += 0.85) tinta(t, [[x, -0.8], [x + 0.55, 0], [x, 0.8]], 0.09);
-});
+// faixas: 7 cm, o que cabe na frente do braço (a zona não dá a volta no membro); as pontas somem na janela
+const faixa = (t, desenho) => { const L = t.wcm / 2 + 0.3; tinta(t, [[-L, -1.0], [L, -1.0]], 0.09); tinta(t, [[-L, 1.0], [L, 1.0]], 0.09); desenho(L); };
+tat('tat_faixa_espinhos_01', 'Faixa de espinhos', 'faixa', [7, 2.6], [...Z.bracos, ...Z.pernas, 'pescoco'], P('braco_d', [0.85, 0.5], 90), (t) => faixa(t, (L) => {
+  for (let x = -L; x < L; x += 0.9) { t.poli([[x, -0.9], [x + 0.7, -0.9], [x + 0.35, 0.7]]); t.poli([[x + 0.3, 0.9], [x + 0.75, 0.9], [x + 0.52, 0.32]]); }
+}));
+tat('tat_faixa_ondas_01', 'Faixa de ondas do rio', 'faixa', [7, 2.6], [...Z.bracos, ...Z.pernas, 'pescoco'], P('antebraco_e', [0.85, 0.5], 90), (t) => faixa(t, (L) => {
+  tinta(t, Array.from({ length: 61 }, (_, i) => { const x = -L + (i * 2 * L) / 60; return [x, 0.45 * Math.sin((x / 2.2) * Math.PI * 2)]; }), 0.1);
+  for (let x = -L + 0.5; x < L; x += 1.1) t.disco([x, Math.sin((x / 2.2) * Math.PI * 2) > 0 ? -0.55 : 0.55], 0.12);
+}));
+tat('tat_faixa_divisas_01', 'Faixa de divisas', 'faixa', [7, 2.6], [...Z.bracos, ...Z.pernas, 'pescoco'], P('coxa_d', [0.5, 0.8]), (t) => faixa(t, (L) => {
+  for (let x = -L; x < L; x += 0.85) tinta(t, [[x, -0.72], [x + 0.5, 0], [x, 0.72]], 0.09);
+}));
 const constelacao = (t, n, w, h, orbita) => {
   const pts = [];
   for (let i = 0; i < n; i++) pts.push([(t.r() - 0.5) * 0.78 * w, (t.r() - 0.5) * 0.72 * h]);
@@ -420,14 +431,14 @@ const constelacao = (t, n, w, h, orbita) => {
 };
 tat('tat_constelacao_01', 'Constelação do caçador errante', 'constelacao', [10, 8], [...Z.tronco, ...Z.bracos, 'pescoco'], P('costas', [0.5, 0.75]), (t) => constelacao(t, 7, 10, 8, false));
 tat('tat_constelacao_02', 'Constelação com órbita', 'constelacao', [12, 10], [...Z.tronco, ...Z.bracos], P('peito', [0.7, 0.6]), (t) => constelacao(t, 9, 12, 10, true));
-tat('tat_exp_montanhas_01', 'Marca de expedição: serras', 'expedicao', [12, 5], [...Z.bracos, ...Z.tronco, ...Z.pernas], P('antebraco_d', [0.5, 0.3], 90), (t) => {
+tat('tat_exp_montanhas_01', 'Marca de expedição: serras', 'expedicao', [12, 5], [...Z.bracos, ...Z.tronco, ...Z.pernas], P('antebraco_d', [0.5, 0.5]), (t) => {
   tinta(t, [[-5.5, -1.6], [-3.6, 0.6], [-2.6, -0.4], [-0.6, 2.0], [1.0, 0.2], [2.4, 1.2], [4.0, -0.6], [5.5, -1.6]], 0.11);
   tinta(t, [[-1.2, 1.3], [-0.6, 2.0], [0.0, 1.35]], 0.06); tinta(t, [[-4.0, 0.15], [-3.6, 0.6], [-3.2, 0.15]], 0.06);
   tinta(t, [[-5.5, -1.6], [5.5, -1.6]], 0.07);
   for (let x = -5.2; x < 5.2; x += 0.8) tinta(t, [[x, -2.1], [x + 0.4, -2.1]], 0.06);
   t.elipse([3.6, 1.7], 0.45, 0.45, 0, 1, 1.1, 0.06);
 });
-tat('tat_exp_contagem_01', 'Marca de expedição: contagem de caçadas', 'expedicao', [10, 4], [...Z.bracos, ...Z.tronco, ...Z.maos, ...Z.pernas], P('antebraco_e', [0.5, 0.85], 90), (t) => {
+tat('tat_exp_contagem_01', 'Marca de expedição: contagem de caçadas', 'expedicao', [10, 4], [...Z.bracos, ...Z.tronco, ...Z.maos, ...Z.pernas], P('antebraco_e', [0.5, 0.5]), (t) => {
   tinta(t, [[-4.4, 1.4], [4.6, 1.4]], 0.07); tinta(t, [[-4.4, -1.4], [4.6, -1.4]], 0.07);
   t.poli([[-4.7, 0.7], [-3.7, 0], [-4.7, -0.7]]);
   for (let g = 0; g < 3; g++) {
@@ -439,48 +450,50 @@ tat('tat_exp_contagem_01', 'Marca de expedição: contagem de caçadas', 'expedi
 
 // pinturas: pigmentos sugeridos ocre, carvão, argila e índigo (a cor final vem da linha 21 da paleta)
 const pin = (id, nome, tipo, pigmento, cm, zonas, padrao, d) => add(id, 'pintura', nome, cm, zonas, padrao, d, { tipo, pigmento });
-pin('pin_mascara_olhos', 'Máscara dos olhos', 'mascara', 'carvao', [15, 4.5], ['rosto'], P('rosto', [0.5, 0.57]), (t) => pincel(t, curva([-7, 0.3], [7, 0.3], -0.02), (u) => 1.55 * (0.4 + 0.6 * Math.sin(Math.PI * u) ** 0.35)));
-pin('pin_listras_rosto', 'Listras nas bochechas', 'listras', 'ocre', [14, 6], ['rosto'], P('rosto', [0.5, 0.43]), (t) => { for (const s of [-1, 1]) for (const x of [3.6, 4.5, 5.4]) pincel(t, curva([s * x, 2.0], [s * (x - 0.2), -2.3], 0.02), (u) => 0.26 * (1 - 0.4 * u)); });
-pin('pin_pontos_rosto', 'Pontos nas maçãs do rosto', 'pontos', 'argila', [14, 3], ['rosto'], P('rosto', [0.5, 0.5]), (t) => { for (const s of [-1, 1]) for (let i = 0; i < 5; i++) for (let r = 0; r < 2; r++) pintar(t, [s * (2.8 + i * 0.75 + r * 0.37), 0.5 - r * 0.7 - i * 0.12], 0.2, 0.2); });
-pin('pin_queixo', 'Queixo tingido', 'mascara', 'carvao', [7, 5], ['rosto'], P('rosto', [0.5, 0.15]), (t) => { pintar(t, [0, 0.5], 1.9, 0.18, 0.86, [1.25, 0.8]); for (const x of [-1.2, 0, 1.2]) pincel(t, [[x, -0.5], [x + 0.05, -2.1]], (u) => 0.3 * (1 - 0.7 * u)); });
-pin('pin_faixa_testa', 'Faixa na testa', 'listras', 'indigo', [12, 3], ['testa', 'rosto'], P('testa', [0.5, 0.5]), (t) => pincel(t, curva([-5.6, 0], [5.6, 0], -0.02), (u) => 0.75 * (0.6 + 0.4 * Math.sin(Math.PI * u) ** 0.3)));
-pin('pin_olheiras', 'Traços sob os olhos', 'mascara', 'carvao', [12, 2.5], ['rosto'], P('rosto', [0.5, 0.53]), (t) => { for (const s of [-1, 1]) pincel(t, curva([s * 1.8, 0.2], [s * 4.8, 0.3], s * -0.05), (u) => 0.5 * (0.5 + 0.5 * Math.sin(Math.PI * u))); });
-pin('pin_mao_espalmada', 'Marca de mão espalmada', 'maos', 'ocre', [10, 12], [...Z.tronco, ...Z.pernas, ...Z.bracos], P('peito', [0.3, 0.55]), (t) => {
+const ox = MR.olhoX;
+pin('pin_mascara_olhos', 'Máscara dos olhos', 'mascara', 'carvao', [13, 4.5], ['rosto'], P('rosto', uvR(0, MR.olhoT)), (t) => pincel(t, curva([-6.1, 0.2], [6.1, 0.2], -0.02), (u) => 1.55 * (0.4 + 0.6 * Math.sin(Math.PI * u) ** 0.35)));
+pin('pin_listras_rosto', 'Listras nas bochechas', 'listras', 'ocre', [13, 6], ['rosto'], P('rosto', uvR(0, MR.olhoT - 3.1)), (t) => { for (const s of [-1, 1]) for (const x of [ox - 1.3, ox - 0.45, ox + 0.4]) pincel(t, curva([s * x, 2.0], [s * (x - 0.2), -2.3], 0.02), (u) => 0.26 * (1 - 0.4 * u)); });
+pin('pin_pontos_rosto', 'Pontos nas maçãs do rosto', 'pontos', 'argila', [13, 3], ['rosto'], P('rosto', uvR(0, MR.olhoT - 2.0)), (t) => { for (const s of [-1, 1]) for (let i = 0; i < 5; i++) for (let r = 0; r < 2; r++) pintar(t, [s * (2.6 + i * 0.7 + r * 0.35), 0.5 - r * 0.7 - i * 0.12], 0.2, 0.2); });
+pin('pin_queixo', 'Queixo tingido', 'mascara', 'carvao', [7, 5], ['rosto'], P('rosto', uvR(0, MR.queixoT + 2.6)), (t) => { pintar(t, [0, 0.5], 1.9, 0.18, 0.86, [1.25, 0.8]); for (const x of [-1.2, 0, 1.2]) pincel(t, [[x, -0.5], [x + 0.05, -2.1]], (u) => 0.3 * (1 - 0.7 * u)); });
+pin('pin_faixa_testa', 'Faixa na testa', 'listras', 'indigo', [9.6, 2.6], ['testa', 'rosto'], P('testa', [0.5, 0.5]), (t) => pincel(t, curva([-4.4, 0], [4.4, 0], -0.02), (u) => 0.7 * (0.6 + 0.4 * Math.sin(Math.PI * u) ** 0.3)));
+pin('pin_olheiras', 'Traços sob os olhos', 'mascara', 'carvao', [13, 2.5], ['rosto'], P('rosto', uvR(0, MR.olhoT - 1.6)), (t) => { for (const s of [-1, 1]) pincel(t, curva([s * (ox - 1.5), 0.2], [s * (ox + 1.3), 0.3], s * -0.05), (u) => 0.5 * (0.5 + 0.5 * Math.sin(Math.PI * u))); });
+pin('pin_mao_espalmada', 'Marca de mão espalmada', 'maos', 'ocre', [10, 12], [...Z.tronco, ...Z.pernas], P('peito', [0.3, 0.5]), (t) => {
   pintar(t, [0, -2.3], 2.4, 0.12, 0.88, [1, 1.15]);
   [[-1.85, 2.7], [-0.62, 4.2], [0.62, 4.0], [1.85, 3.0]].forEach(([x, y]) => pincel(t, [[x * 0.8, -0.5], [x, y]], 0.55, 0.9));
   pincel(t, [[2.0, -2.5], [3.9, 0.3]], 0.6, 0.9);
 });
-pin('pin_dedos_riscos', 'Riscos de dedos', 'listras', 'argila', [9, 18], [...Z.tronco, ...Z.pernas, ...Z.bracos], P('costas', [0.5, 0.5]), (t) => {
+pin('pin_dedos_riscos', 'Riscos de dedos', 'listras', 'argila', [9, 18], [...Z.tronco, ...Z.pernas], P('costas', [0.5, 0.5]), (t) => {
   for (let i = 0; i < 4; i++) { const x = -2.4 + i * 1.6, f = t.r() * 9; pincel(t, Array.from({ length: 21 }, (_, j) => [x + 0.35 * Math.sin(j * 0.6 + f), 7.4 - j * 0.74 - (i % 2) * 0.4]), (u) => 0.5 * (1 - 0.55 * u), 0.9); }
 });
-pin('pin_camuflagem_manchas', 'Camuflagem em manchas', 'camuflagem', 'carvao', [20, 20], [...Z.tronco, ...Z.pernas, ...Z.bracos], P('costas', [0.5, 0.5]), (t) => { for (let i = 0; i < 10; i++) pintar(t, [(t.r() - 0.5) * 13, (t.r() - 0.5) * 13], 1.4 + 1.6 * t.r(), 0.4, 0.82, [1 + 0.4 * t.r(), 1]); });
-pin('pin_camuflagem_listras', 'Camuflagem em listras partidas', 'camuflagem', 'indigo', [20, 20], [...Z.tronco, ...Z.pernas, ...Z.bracos], P('coxa_d', [0.5, 0.5]), (t) => {
+pin('pin_camuflagem_manchas', 'Camuflagem em manchas', 'camuflagem', 'carvao', [20, 20], [...Z.tronco, ...Z.pernas], P('costas', [0.5, 0.5]), (t) => { for (let i = 0; i < 10; i++) pintar(t, [(t.r() - 0.5) * 13, (t.r() - 0.5) * 13], 1.4 + 1.6 * t.r(), 0.4, 0.82, [1 + 0.4 * t.r(), 1]); });
+pin('pin_camuflagem_listras', 'Camuflagem em listras partidas', 'camuflagem', 'indigo', [20, 20], [...Z.tronco, ...Z.pernas], P('costas', [0.5, 0.5]), (t) => {
   for (let i = 0; i < 6; i++) {
     const y0 = -7.5 + i * 3, partes = 2 + (i % 2);
     for (let p = 0; p < partes; p++) { const x0 = -8 + p * (16 / partes) + t.r(), x1 = x0 + 16 / partes - 1.4; pincel(t, curva(rot([x0, y0], 30 * grau), rot([x1, y0 + 0.6], 30 * grau), 0.04), (u) => (0.7 + 0.4 * t.r()) * Math.sin(Math.PI * u) ** 0.4); }
   }
 });
-pin('pin_pontos_braco', 'Coluna de pontos', 'pontos', 'argila', [4, 18], [...Z.bracos, ...Z.pernas, 'peito'], P('braco_e', [0.5, 0.5]), (t) => { for (let i = 0; i < 9; i++) pintar(t, [(i % 2 ? 0.55 : -0.55), -7.2 + i * 1.8], 0.48, 0.18); });
-pin('pin_faixas_braco', 'Três faixas', 'listras', 'ocre', [11, 10], [...Z.bracos, ...Z.pernas], P('antebraco_d', [0.5, 0.5], 90), (t) => { for (const y of [-3, 0, 3]) pincel(t, curva([-5.2, y], [5.2, y + 0.2], 0.01), 0.8); });
-pin('pin_arco_peito', 'Arcos no peito', 'listras', 'ocre', [28, 10], ['peito', 'costas'], P('peito', [0.5, 0.55]), (t) => {
-  for (const [r, xm] of [[17, 12.4], [15.2, 11]]) pincel(t, Array.from({ length: 31 }, (_, i) => { const x = -xm + (2 * xm * i) / 30; return [x, -14 + Math.sqrt(r * r - x * x)]; }), (u) => 0.65 * (0.4 + 0.6 * Math.sin(Math.PI * u) ** 0.3));
+pin('pin_pontos_braco', 'Fileira de pontos', 'pontos', 'argila', [4, 13], [...Z.bracos, ...Z.pernas, 'peito'], P('braco_e', [0.6, 0.6], 90), (t) => { for (let i = 0; i < 7; i++) pintar(t, [(i % 2 ? 0.55 : -0.55), -5.4 + i * 1.8], 0.48, 0.18); });
+pin('pin_faixas_braco', 'Três faixas', 'listras', 'ocre', [7, 10], [...Z.bracos, ...Z.pernas], P('braco_d', [0.4, 0.5], 90), (t) => { for (const y of [-3, 0, 3]) pincel(t, curva([-3.8, y], [3.8, y + 0.15], 0.01), 0.8); });
+pin('pin_arco_peito', 'Arcos no peito', 'listras', 'ocre', [25, 10], ['peito', 'costas'], P('peito', [0.5, 0.55]), (t) => {
+  for (const [r, xm] of [[17, 11.2], [15.2, 10]]) pincel(t, Array.from({ length: 31 }, (_, i) => { const x = -xm + (2 * xm * i) / 30; return [x, -14 + Math.sqrt(r * r - x * x)]; }), (u) => 0.65 * (0.4 + 0.6 * Math.sin(Math.PI * u) ** 0.3));
 });
-pin('pin_borrao_argila', 'Borrão de argila', 'mascara', 'argila', [14, 8], [...Z.tronco, ...Z.pernas, ...Z.bracos, 'rosto'], P('coxa_e', [0.5, 0.4], 20), (t) => {
+pin('pin_borrao_argila', 'Borrão de argila', 'mascara', 'argila', [14, 8], [...Z.tronco, ...Z.pernas, ...Z.bracos], P('coxa_e', [0.5, 0.45], 70), (t) => {
   pincel(t, curva([-5, -1.5], [5, 1.5], 0.05), (u) => 1.8 * (0.5 + 0.5 * Math.sin(Math.PI * u) ** 0.5), 0.72);
   for (let i = 0; i < 9; i++) { const o = (t.r() - 0.5) * 3.2; pincel(t, curva([-5.5 + t.r(), -1.4 + o], [5.5 - t.r(), 1.6 + o], 0.05), 0.08, 0.85); }
 });
-pin('pin_maos_tingidas', 'Mão tingida até o punho', 'maos', 'indigo', [11, 19], Z.maos, P('mao_e', [0.5, 0.5]), (t) => {
+pin('pin_maos_tingidas', 'Dorso da mão tingido', 'maos', 'indigo', [7, 6], Z.maos, P('mao_e', [0.5, 0.5]), (t) => {
   const f = t.r() * 20;
-  t.campo([-5.5, -9.5, 5.5, 9.5], (x, y) => Math.max(Math.abs(x) - 4.8, -9.0 - y, y - (4.2 + 0.6 * t.n(x * 1.3 + f, f))), (x, y) => 0.86 * (0.75 + 0.25 * t.n(x * 2 + f, y * 2)), 3.5);
+  t.campo([-3.5, -3, 3.5, 3], (x, y) => Math.max(Math.abs(x) - 2.9, Math.abs(y) - 2.4) - 0.35 * t.n(x * 1.4 + f, y * 1.4), (x, y) => 0.86 * (0.75 + 0.25 * t.n(x * 2 + f, y * 2)), 3);
 });
 
 // marcas naturais: derivam da pele (linha 0)
 const nat = (id, nome, tipo, cm, zonas, padrao, d, mistura = 'escurecer', tom = 16, opacidade = 1) => add(id, 'natural', nome, cm, zonas, padrao, d, { tipo, mistura, tom, opacidade });
-const ROSTO_SARDAS = (sx, sy) => (x, y) => clamp(gauss(x, y, 0, 0.4, 1.1 * sx, 0.8 * sy) + gauss(x, y, -3.2, -0.4, 1.6 * sx, 1.1 * sy) + gauss(x, y, 3.2, -0.4, 1.6 * sx, 1.1 * sy), 0, 1);
-nat('sardas_01', 'Sardas leves no nariz e bochechas', 'sardas', [13, 6], ['rosto'], P('rosto', [0.5, 0.52]), (t) => sardas(t, 70, ROSTO_SARDAS(1, 1)), 'escurecer', 16, 0.7);
-nat('sardas_02', 'Sardas densas no rosto', 'sardas', [14, 7], ['rosto'], P('rosto', [0.5, 0.52]), (t) => sardas(t, 200, ROSTO_SARDAS(1.5, 1.4)), 'escurecer', 16, 0.75);
-nat('sardas_03', 'Sardas nos ombros', 'sardas', [30, 16], Z.tronco, P('costas', [0.5, 0.8]), (t) => sardas(t, 330, (x, y) => clamp(gauss(x, y, -9, 2, 5, 4) + gauss(x, y, 9, 2, 5, 4) + 0.3 * gauss(x, y, 0, 3, 6, 3), 0, 1), 0.08, 0.2), 'escurecer', 16, 0.7);
-nat('sardas_04', 'Sardas nos braços', 'sardas', [10, 24], Z.bracos, P('braco_e', [0.5, 0.5]), (t) => sardas(t, 220, (x, y) => 0.25 + 0.6 * sstep(-12, 10, y), 0.07, 0.17), 'escurecer', 16, 0.65);
+const SARDAS_T = 0.3; // centro do carimbo de sardas no rosto (cm, local): ponte do nariz entre os olhos, bochechas abaixo
+const ROSTO_SARDAS = (sx, sy) => (x, y) => clamp(gauss(x, y, 0, MR.olhoT - 1.0 - SARDAS_T, 1.1 * sx, 0.8 * sy) + gauss(x, y, -(ox - 1.0), MR.olhoT - 3.4 - SARDAS_T, 1.6 * sx, 1.1 * sy) + gauss(x, y, ox - 1.0, MR.olhoT - 3.4 - SARDAS_T, 1.6 * sx, 1.1 * sy), 0, 1);
+nat('sardas_01', 'Sardas leves no nariz e bochechas', 'sardas', [13, 6], ['rosto'], P('rosto', uvR(0, SARDAS_T)), (t) => sardas(t, 70, ROSTO_SARDAS(1, 1)), 'escurecer', 16, 0.7);
+nat('sardas_02', 'Sardas densas no rosto', 'sardas', [13, 7], ['rosto'], P('rosto', uvR(0, SARDAS_T)), (t) => sardas(t, 190, ROSTO_SARDAS(1.5, 1.4)), 'escurecer', 16, 0.75);
+nat('sardas_03', 'Sardas nos ombros', 'sardas', [27, 16], Z.tronco, P('costas', [0.5, 0.75]), (t) => sardas(t, 300, (x, y) => clamp(gauss(x, y, -8, 2, 5, 4) + gauss(x, y, 8, 2, 5, 4) + 0.3 * gauss(x, y, 0, 3, 6, 3), 0, 1), 0.08, 0.2), 'escurecer', 16, 0.7);
+nat('sardas_04', 'Sardas nos braços', 'sardas', [6, 14], Z.bracos, P('braco_e', [0.6, 0.6], 90), (t) => sardas(t, 110, (x, y) => 0.25 + 0.6 * sstep(-7, 6, y), 0.07, 0.17), 'escurecer', 16, 0.65);
 const pintas = [
   ['pinta_01', 'Pinta redonda', [1.2, 1.2], (t) => t.disco([0, 0], 0.17, 0.95, 2)],
   ['pinta_02', 'Pinta saliente', [1.6, 1.6], (t) => { t.disco([0, 0], 0.45, 0.25, 6); t.disco([0, 0], 0.28, 0.9, 2.4); }],
@@ -491,27 +504,28 @@ const pintas = [
   ['pinta_07', 'Pinta pequena escura', [1.2, 1.2], (t) => t.disco([0, 0], 0.1, 1, 1.6)],
   ['pinta_08', 'Trio de pintas', [1.6, 1.6], (t) => { t.disco([-0.4, -0.2], 0.12, 0.9, 2); t.disco([0.1, 0.35], 0.1, 0.85, 2); t.disco([0.45, -0.25], 0.14, 0.9, 2); }],
 ];
-const todas = ['rosto', 'testa', 'bochecha_e', 'bochecha_d', 'pescoco', ...Z.tronco, ...Z.bracos, ...Z.maos, ...Z.pernas];
+const todas = [...Z.rosto, 'pescoco', ...Z.tronco, ...Z.bracos, ...Z.maos, ...Z.pernas];
 pintas.forEach(([id, nome, cm, d], i) => nat(id, nome, 'pinta', cm, todas, P(['bochecha_e', 'pescoco', 'peito', 'rosto', 'costas', 'antebraco_d', 'bochecha_d', 'coxa_e'][i], [0.5, 0.5]), d, 'escurecer', 16 - (i % 3) * 2, 1));
 nat('mancha_nasc_01', 'Mancha café com leite', 'mancha_nascenca', [5, 4], todas.filter((z) => z !== 'rosto'), P('peito', [0.7, 0.4]), (t) => t.mancha([0, 0], 1.5, 0.25, 0.55, 5, 'max', [1.2, 1]), 'escurecer', 18, 0.8);
 nat('mancha_nasc_02', 'Mancha de nascença recortada', 'mancha_nascenca', [8, 6], [...Z.tronco, ...Z.pernas, ...Z.bracos], P('costas', [0.3, 0.3]), (t) => { for (let i = 0; i < 4; i++) t.mancha([(t.r() - 0.5) * 3.5, (t.r() - 0.5) * 2.4], 1.0 + 0.5 * t.r(), 0.35, 0.5, 4); }, 'escurecer', 18, 0.8);
 nat('mancha_nasc_03', 'Grupo de manchas pequenas', 'mancha_nascenca', [4, 4], todas, P('pescoco', [0.3, 0.5]), (t) => { for (let i = 0; i < 6; i++) t.mancha([(t.r() - 0.5) * 2.4, (t.r() - 0.5) * 2.4], 0.22 + 0.25 * t.r(), 0.3, 0.55, 3); }, 'escurecer', 18, 0.8);
 nat('mancha_nasc_04', 'Mancha ampla e tênue', 'mancha_nascenca', [12, 9], [...Z.tronco, ...Z.pernas], P('coxa_d', [0.5, 0.6]), (t) => t.mancha([0, 0], 3.4, 0.3, 0.42, 8, 'max', [1.25, 1]), 'escurecer', 20, 0.8);
 const vitiligo = (t, n, w, h, rmin, rmax) => { for (let i = 0; i < n; i++) t.mancha([(t.r() - 0.5) * 0.6 * w, (t.r() - 0.5) * 0.6 * h], rmin + (rmax - rmin) * t.r(), 0.45, 0.95, 2.5); };
-nat('vitiligo_01', 'Vitiligo nas mãos', 'vitiligo', [9, 12], [...Z.maos, ...Z.bracos], P('mao_d', [0.5, 0.55]), (t) => vitiligo(t, 6, 9, 12, 0.7, 1.6), 'clarear', 23, 0.9);
-nat('vitiligo_02', 'Vitiligo ao redor dos olhos e da boca', 'vitiligo', [14, 14], ['rosto'], P('rosto', [0.5, 0.48]), (t) => {
-  for (const s of [-1, 1]) t.mancha([s * 3.2, 1.6], 1.4, 0.4, 0.95, 2.5, 'max', [1.3, 1]);
-  t.mancha([0, -4.6], 1.5, 0.4, 0.95, 2.5, 'max', [1.4, 0.9]);
+nat('vitiligo_01', 'Vitiligo nas mãos', 'vitiligo', [7, 6], [...Z.maos, ...Z.bracos], P('mao_d', [0.5, 0.5]), (t) => vitiligo(t, 4, 7, 6, 0.6, 1.2), 'clarear', 23, 0.9);
+const VIT_T = -0.9; // centro do carimbo de vitiligo do rosto (cm, local)
+nat('vitiligo_02', 'Vitiligo ao redor dos olhos e da boca', 'vitiligo', [13, 14], ['rosto'], P('rosto', uvR(0, VIT_T)), (t) => {
+  for (const s of [-1, 1]) t.mancha([s * ox, MR.olhoT - VIT_T], 1.3, 0.4, 0.95, 2.5, 'max', [1.3, 1]);
+  t.mancha([0, MR.bocaT - VIT_T], 1.5, 0.4, 0.95, 2.5, 'max', [1.4, 0.9]);
 }, 'clarear', 23, 0.9);
-nat('vitiligo_03', 'Vitiligo no corpo', 'vitiligo', [24, 24], [...Z.tronco, ...Z.pernas], P('peito', [0.5, 0.5]), (t) => vitiligo(t, 7, 24, 24, 1.5, 3.8), 'clarear', 23, 0.9);
-for (const n of [1, 2, 3]) nat(`idade_linhas_0${n}`, `Linhas de idade, nível ${n}`, 'idade', [16, 20], ['rosto'], P('rosto', [0.5, 0.5]), (t) => idade(t, n), 'escurecer', 14, 0.9);
+nat('vitiligo_03', 'Vitiligo no corpo', 'vitiligo', [24, 17], [...Z.tronco, ...Z.pernas], P('peito', [0.5, 0.5]), (t) => vitiligo(t, 7, 24, 17, 1.4, 3.2), 'clarear', 23, 0.9);
+for (const n of [1, 2, 3]) nat(`idade_linhas_0${n}`, `Linhas de idade, nível ${n}`, 'idade', [13, 17], ['rosto'], P('rosto', uvR(0, 0)), (t) => idade(t, n), 'escurecer', 14, 0.9);
 
-// sobrancelhas: par, sobre a zona do rosto; G = posto do fio (densidade contínua)
+// sobrancelhas: par, sobre a zona do rosto, logo acima dos olhos; G = posto do fio (densidade contínua)
 const NOMES_SOB = { sob_reta: 'Reta', sob_arco_suave: 'Arco suave', sob_arco_alto: 'Arco alto', sob_angular: 'Angular', sob_grossa_reta: 'Grossa e reta', sob_fina: 'Fina', sob_cerrada: 'Cerrada', sob_descendente: 'Descendente', sob_ascendente: 'Ascendente', sob_falhada: 'Com falha' };
-for (const [id, f] of Object.entries(FORMAS_SOB)) add(id, 'sobrancelha', NOMES_SOB[id], [13, 3.6], ['rosto'], P('rosto', [0.5, 0.645]), (t) => sobrancelha(t, f), { mistura: 'tinta', tom: 12, opacidade: 1, densidade: true });
-// sombras de barba: sobre o maxilar, na zona do rosto
+for (const [id, f] of Object.entries(FORMAS_SOB)) add(id, 'sobrancelha', NOMES_SOB[id], [12.8, 3.6], ['rosto'], P('rosto', uvR(0, MR.sobT)), (t) => sobrancelha(t, f), { mistura: 'tinta', tom: 12, opacidade: 1, densidade: true });
+// sombras de barba: maxilar, queixo e buço, na zona do rosto (o queixo real, z = 1,442, fica 3 mm abaixo da zona)
 for (const [id, nome] of [['bsb_por_fazer', 'Barba por fazer'], ['bsb_sombra_rala', 'Sombra de barba rala'], ['bsb_sombra_cerrada', 'Sombra de barba cerrada']])
-  add(id, 'sombra_barba', nome, [16, 13], ['rosto'], P('rosto', [0.5, 0.2955]), (t) => barba(t, id), { mistura: 'tinta', tom: 12, opacidade: 1, densidade: true });
+  add(id, 'sombra_barba', nome, [13, 10], ['rosto'], P('rosto', uvR(0, BARBA_T)), (t) => barba(t, id), { mistura: 'tinta', tom: 12, opacidade: 1, densidade: true });
 
 // ---------- parâmetros de cor por categoria ----------
 const COR = {
@@ -523,27 +537,6 @@ const COR = {
   sombra_barba: { linhaCor: 4 },
 };
 const MISTURA_CIC = { queimadura: 'escurecer', perfuracao: 'escurecer', mordida: 'escurecer' };
-
-// ---------- zonas da UV simulada (substituída por contratos/uv-zonas.json do diretor) ----------
-function uvSimulada() {
-  const N = 512, FACE = 6, CORPO = 3; // px por cm na textura de 512²
-  const z = (cx, cy, cmW, cmH, dens, eixoU = [1, 0]) => ({
-    centro: [cx / N, cy / N], eixoU, eixoV: [-eixoU[1], eixoU[0]],
-    meiaLargura: +((cmW * dens) / N).toFixed(6), meiaAltura: +((cmH * dens) / N).toFixed(6), meiaLarguraCm: cmW, meiaAlturaCm: cmH,
-  });
-  return {
-    versao: 'simulada-1', tamanho: N,
-    convencao: 'UV 0..1 com v para cima (Blender). Pixel do canvas: x = u*tamanho, y = (1 - v)*tamanho (linha 0 = topo). Em three.js, com a UV glTF (t = 1 - v), use CanvasTexture com flipY = false. eixoU/eixoV: direções da zona na UV (u = largura, v = altura); meiaLargura/meiaAltura em UV; meiaLarguraCm/meiaAlturaCm: tamanho físico (opcional; sem eles vale pxPorCm).',
-    pxPorCm: CORPO,
-    zonas: {
-      rosto: z(60, 440, 8, 11, FACE), testa: z(60, 485, 6, 2.5, FACE), bochecha_e: z(85, 425, 3, 3, FACE), bochecha_d: z(35, 425, 3, 3, FACE),
-      pescoco: z(60, 340, 9, 5, CORPO), peito: z(185, 440, 18, 14, CORPO), costas: z(320, 430, 20, 25, CORPO),
-      braco_e: z(420, 440, 6, 14, CORPO), braco_d: z(465, 440, 6, 14, CORPO), antebraco_e: z(420, 340, 5, 13, CORPO), antebraco_d: z(470, 250, 5, 13, CORPO, [0, 1]),
-      mao_e: z(60, 250, 5, 9, CORPO), mao_d: z(110, 250, 5, 9, CORPO),
-      coxa_e: z(180, 180, 9, 22, CORPO), coxa_d: z(250, 180, 9, 22, CORPO), canela_e: z(320, 180, 6, 22, CORPO), canela_d: z(370, 180, 6, 22, CORPO),
-    },
-  };
-}
 
 // ---------- geração ----------
 const atlas = new Uint8Array(ATLAS * ATLAS * 3);
@@ -583,6 +576,10 @@ const catMarcas = {
   categoria: 'marcas', versao: '1.0.0', atlas: 'marcas/atlas_decalques.json',
   notas: 'Decalques sobre a UV do corpo. linhaCor: linha da paleta de cor.json; marcas naturais usam a linha 0 (pele). Pinturas: um pigmento por Hunter (linha 21); pigmentosSugeridos orienta o gerador. Ids estáveis: o catálogo só cresce.',
   pigmentosSugeridos: PIG,
+  marcosRosto: { // uv local 0..1 da zona rosto, calculado dos marcos 3D reais e da âncora/meias medidas da zona (não da UV)
+    olho_e: uvR(MARCOS.olho_e[0], MR.olhoT), olho_d: uvR(MARCOS.olho_d[0], MR.olhoT), boca: uvR(0, MR.bocaT), sobrancelhas: uvR(0, MR.sobT),
+    buco: uvR(0, MR.bocaT + 1.2), queixo: uvR(0, Math.max(MR.queixoT, -ZONA_ROSTO.meiaA)), testa: uvR(0, Math.min(MR.testaT, ZONA_ROSTO.meiaA)),
+  },
   itens: C.filter((it) => it.cat !== 'sobrancelha').map(itemCatalogo),
 };
 const catSob = {
@@ -594,7 +591,6 @@ const catSob = {
 const grava = (rel, dados) => { const p = join(SAIDA, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, dados); };
 grava('marcas/atlas_decalques.png', escreverPNG(ATLAS, ATLAS, atlas, 3));
 grava('marcas/atlas_decalques.json', JSON.stringify(jsonAtlas, null, 1) + '\n');
-grava('marcas/uv-zonas-simulada.json', JSON.stringify(uvSimulada(), null, 1) + '\n');
 grava('catalogos/marcas.json', JSON.stringify(catMarcas, null, 1) + '\n');
 grava('catalogos/sobrancelhas.json', JSON.stringify(catSob, null, 1) + '\n');
 const cont = {};

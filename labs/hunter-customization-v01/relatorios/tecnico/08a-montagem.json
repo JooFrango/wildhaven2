@@ -1,0 +1,177 @@
+{
+  "agente": "08a",
+  "data": "2026-12-05",
+  "maquina": {
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+    "threads": 8,
+    "node": "v24.21.0",
+    "nota": "Node na thread principal, sem Worker. A CPU estava em 100% de uso por outros processos durante a medida."
+  },
+  "identidades": {
+    "n": 100,
+    "lote": "gerarLote(100, \"WH-MEDE-0001\", catálogo simulado + catalogos/rostos.json)"
+  },
+  "nucleo": {
+    "corpoLod0_primeiraPassada": {
+      "ms": {
+        "media": 2.045,
+        "p95": 4.081,
+        "max": 25.911,
+        "n": 100
+      },
+      "triangulos": {
+        "media": 1242,
+        "p95": 1242,
+        "max": 1242,
+        "n": 100
+      },
+      "bytesGeometria": {
+        "media": 103060,
+        "p95": 103060,
+        "max": 103060,
+        "n": 100
+      }
+    },
+    "corpoLod0": {
+      "ms": {
+        "media": 1.074,
+        "p95": 1.618,
+        "max": 2.263,
+        "n": 100
+      },
+      "triangulos": {
+        "media": 1242,
+        "p95": 1242,
+        "max": 1242,
+        "n": 100
+      },
+      "bytesGeometria": {
+        "media": 103060,
+        "p95": 103060,
+        "max": 103060,
+        "n": 100
+      },
+      "mediasDasRodadas": [
+        1.467,
+        1.481,
+        1.357,
+        1.074,
+        1.29
+      ]
+    },
+    "corpoLod1": {
+      "ms": {
+        "media": 0.914,
+        "p95": 1.374,
+        "max": 2.793,
+        "n": 100
+      },
+      "triangulos": {
+        "media": 600,
+        "p95": 600,
+        "max": 600,
+        "n": 100
+      },
+      "bytesGeometria": {
+        "media": 59004,
+        "p95": 59004,
+        "max": 59004,
+        "n": 100
+      },
+      "mediasDasRodadas": [
+        1.07,
+        0.914,
+        1.138,
+        1.029,
+        1.24
+      ]
+    },
+    "corpoLod2": {
+      "ms": {
+        "media": 0.965,
+        "p95": 1.457,
+        "max": 3.012,
+        "n": 100
+      },
+      "triangulos": {
+        "media": 300,
+        "p95": 300,
+        "max": 300,
+        "n": 100
+      },
+      "bytesGeometria": {
+        "media": 37672,
+        "p95": 37672,
+        "max": 37672,
+        "n": 100
+      },
+      "mediasDasRodadas": [
+        0.965,
+        0.996,
+        1.005,
+        1.022,
+        1.256
+      ]
+    },
+    "corpoLod0_mais_cascaSintetica": {
+      "ms": {
+        "media": 2.388,
+        "p95": 2.822,
+        "max": 4.304,
+        "n": 100
+      },
+      "triangulos": {
+        "media": 1242,
+        "p95": 1242,
+        "max": 1242,
+        "n": 100
+      },
+      "bytesGeometria": {
+        "media": 103060,
+        "p95": 103060,
+        "max": 103060,
+        "n": 100
+      },
+      "mediasDasRodadas": [
+        3.068,
+        2.676,
+        2.388,
+        3.056,
+        2.77
+      ],
+      "nota": "casca do tronco deslocada 6 mm (camada 1) oculta as regiões 4–7; as peças reais ainda não existem"
+    }
+  },
+  "montarHunter": {
+    "semCache": {
+      "media": 3.034,
+      "p95": 4.377,
+      "max": 15.919,
+      "n": 100,
+      "mediasDasRodadas": [
+        5.278,
+        3.26,
+        3.322,
+        3.034,
+        4.345
+      ]
+    },
+    "comCache_ms": 0.626,
+    "bytesPorHunter": 108564,
+    "nota": "bytesPorHunter = geometria (compartilhada entre Hunters de identidade igual) + paleta 3 KiB + matrizes do esqueleto; texturas compartilhadas fora"
+  },
+  "portao": {
+    "limiteMs": 4,
+    "nucleoLod0": {
+      "media": 1.074,
+      "p95": 1.618,
+      "aprovado": true
+    },
+    "montarHunter": {
+      "media": 3.034,
+      "p95": 4.377,
+      "aprovado": false
+    },
+    "worker": "proposta (não implementada): mover o núcleo (1.074 ms de média) para um Worker com arrays transferíveis; na thread principal ficariam só a criação dos objetos do three e a paleta. Medir antes numa máquina ociosa."
+  }
+}

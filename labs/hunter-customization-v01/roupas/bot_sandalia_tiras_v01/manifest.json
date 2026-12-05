@@ -1,0 +1,111 @@
+{
+  "id": "bot_sandalia_tiras_v01",
+  "nome": "Sandália de tiras",
+  "categoria": "botas",
+  "camada": 2,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_cru": "couro_cru",
+    "mat:couro_curtido": "couro_curtido"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [],
+  "regioesOcultasNomes": [],
+  "coberturaParcial": {
+    "pe_e": {
+      "fracao": 0.424,
+      "faltam": [
+        [
+          0.118,
+          0.116,
+          0.088
+        ],
+        [
+          0.117,
+          0.039,
+          0.072
+        ],
+        [
+          0.118,
+          -0.091,
+          0.062
+        ],
+        [
+          0.124,
+          -0.125,
+          0.051
+        ]
+      ]
+    },
+    "pe_d": {
+      "fracao": 0.424,
+      "faltam": [
+        [
+          -0.118,
+          0.116,
+          0.088
+        ],
+        [
+          -0.117,
+          0.039,
+          0.072
+        ],
+        [
+          -0.118,
+          -0.091,
+          0.062
+        ],
+        [
+          -0.124,
+          -0.125,
+          0.051
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "cano:baixo",
+    "pe:exposto",
+    "sob-calca"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "bot_sandalia_tiras_v01_lod0.glb",
+    "sha256": "4a1d2c475fc6a16070a48a89b77562a10c30dbe276ca21aed7f5ffff30f6ea9f",
+    "bytes": 52144,
+    "triangulos": 256,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_robusto",
+      "corpo_f_pesado"
+    ]
+  },
+  "lod1": {
+    "arquivo": "bot_sandalia_tiras_v01_lod1.glb",
+    "sha256": "4fee593ab09dccaaa8f33490adf5f031f316fbc311e6c325decbcc9dbc941f6d",
+    "bytes": 38128,
+    "triangulos": 128,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_robusto",
+      "corpo_f_pesado"
+    ]
+  }
+}

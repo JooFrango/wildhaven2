@@ -1,0 +1,174 @@
+{
+  "id": "bot_perneira_v01",
+  "nome": "Bota com perneira",
+  "categoria": "botas",
+  "camada": 2,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_curtido": "couro_curtido",
+    "mat:linho": "linho",
+    "mat:canhamo": "canhamo"
+  },
+  "canaisCor": [
+    "A",
+    "B",
+    "C"
+  ],
+  "regioesOcultas": [
+    19,
+    30
+  ],
+  "regioesOcultasNomes": [
+    "pe_e",
+    "pe_d"
+  ],
+  "coberturaParcial": {
+    "coxa_baixa_e": {
+      "fracao": 0.333,
+      "faltam": [
+        [
+          0.035,
+          -0.056,
+          0.622
+        ],
+        [
+          0.041,
+          0.065,
+          0.618
+        ],
+        [
+          0.045,
+          -0.046,
+          0.583
+        ],
+        [
+          0.062,
+          -0.03,
+          0.531
+        ]
+      ]
+    },
+    "canela_alta_e": {
+      "fracao": 0.9,
+      "faltam": [
+        [
+          0.188,
+          0.119,
+          0.449
+        ],
+        [
+          0.2,
+          0.144,
+          0.388
+        ]
+      ]
+    },
+    "canela_baixa_e": {
+      "fracao": 0.952,
+      "faltam": [
+        [
+          0.2,
+          0.144,
+          0.388
+        ]
+      ]
+    },
+    "coxa_baixa_d": {
+      "fracao": 0.375,
+      "faltam": [
+        [
+          -0.035,
+          -0.056,
+          0.622
+        ],
+        [
+          -0.041,
+          0.065,
+          0.618
+        ],
+        [
+          -0.045,
+          -0.046,
+          0.583
+        ],
+        [
+          -0.062,
+          -0.03,
+          0.531
+        ]
+      ]
+    },
+    "canela_alta_d": {
+      "fracao": 0.9,
+      "faltam": [
+        [
+          -0.188,
+          0.119,
+          0.449
+        ],
+        [
+          -0.2,
+          0.144,
+          0.388
+        ]
+      ]
+    },
+    "canela_baixa_d": {
+      "fracao": 0.952,
+      "faltam": [
+        [
+          -0.2,
+          0.144,
+          0.388
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "cano:alto",
+    "barra:enrolada"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "bot_perneira_v01_lod0.glb",
+    "sha256": "40932c68e446997704849dd5914876c63f6c4df3de007c5cebd6fa182833ba9d",
+    "bytes": 99416,
+    "triangulos": 349,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "bot_perneira_v01_lod1.glb",
+    "sha256": "ecb5428b1dd45e39809cbe97fafeab63eba5358760a5936dce0771bbd8156e5b",
+    "bytes": 67308,
+    "triangulos": 173,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

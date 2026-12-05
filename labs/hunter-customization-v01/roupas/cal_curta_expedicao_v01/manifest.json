@@ -1,0 +1,204 @@
+{
+  "id": "cal_curta_expedicao_v01",
+  "nome": "Calça curta de expedição",
+  "categoria": "calca",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:algodao_grosso": "algodao_grosso",
+    "mat:couro_curtido": "couro_curtido"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [
+    8,
+    15,
+    26
+  ],
+  "regioesOcultasNomes": [
+    "pelve",
+    "coxa_alta_e",
+    "coxa_alta_d"
+  ],
+  "coberturaParcial": {
+    "abdomen": {
+      "fracao": 0.172,
+      "faltam": [
+        [
+          -0.0,
+          -0.102,
+          1.143
+        ],
+        [
+          -0.103,
+          -0.083,
+          1.117
+        ],
+        [
+          -0.109,
+          0.058,
+          1.009
+        ],
+        [
+          -0.113,
+          -0.07,
+          1.123
+        ]
+      ]
+    },
+    "costas_baixa": {
+      "fracao": 0.256,
+      "faltam": [
+        [
+          -0.052,
+          0.095,
+          1.024
+        ],
+        [
+          -0.093,
+          0.076,
+          1.016
+        ],
+        [
+          -0.109,
+          0.058,
+          1.009
+        ],
+        [
+          -0.121,
+          -0.033,
+          1.009
+        ]
+      ]
+    },
+    "coxa_baixa_e": {
+      "fracao": 0.917,
+      "faltam": [
+        [
+          0.139,
+          0.146,
+          0.39
+        ],
+        [
+          0.215,
+          0.084,
+          0.378
+        ]
+      ]
+    },
+    "canela_alta_e": {
+      "fracao": 0.35,
+      "faltam": [
+        [
+          0.078,
+          0.134,
+          0.371
+        ],
+        [
+          0.08,
+          0.062,
+          0.344
+        ],
+        [
+          0.091,
+          0.135,
+          0.298
+        ],
+        [
+          0.095,
+          0.029,
+          0.325
+        ]
+      ]
+    },
+    "coxa_baixa_d": {
+      "fracao": 0.917,
+      "faltam": [
+        [
+          -0.139,
+          0.146,
+          0.39
+        ],
+        [
+          -0.215,
+          0.084,
+          0.378
+        ]
+      ]
+    },
+    "canela_alta_d": {
+      "fracao": 0.35,
+      "faltam": [
+        [
+          -0.078,
+          0.134,
+          0.371
+        ],
+        [
+          -0.08,
+          0.062,
+          0.344
+        ],
+        [
+          -0.091,
+          0.135,
+          0.298
+        ],
+        [
+          -0.095,
+          0.029,
+          0.325
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "perna:curta",
+    "volume:medio"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "cal_curta_expedicao_v01_lod0.glb",
+    "sha256": "f810e301846f0e094ae0892633e4cafa6a356bbbf88c29267dd615a69a09f4d8",
+    "bytes": 95112,
+    "triangulos": 375,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "cal_curta_expedicao_v01_lod1.glb",
+    "sha256": "de2cb8d34a9e9c5b2bd8fdcf55edaa1989cd72829dbf5ac249d4653812652bad",
+    "bytes": 63840,
+    "triangulos": 186,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

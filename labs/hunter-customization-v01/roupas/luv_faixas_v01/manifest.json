@@ -1,0 +1,214 @@
+{
+  "id": "luv_faixas_v01",
+  "nome": "Faixas de mão",
+  "categoria": "luvas",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:linho": "linho",
+    "mat:faixas_borda": "faixas_borda"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [],
+  "regioesOcultasNomes": [],
+  "coberturaParcial": {
+    "antebraco_alto_e": {
+      "fracao": 0.062,
+      "faltam": [
+        [
+          0.388,
+          0.034,
+          1.215
+        ],
+        [
+          0.391,
+          0.072,
+          1.311
+        ],
+        [
+          0.401,
+          0.017,
+          1.233
+        ],
+        [
+          0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "antebraco_baixo_e": {
+      "fracao": 0.235,
+      "faltam": [
+        [
+          0.448,
+          0.077,
+          1.318
+        ],
+        [
+          0.479,
+          0.061,
+          1.198
+        ],
+        [
+          0.496,
+          0.007,
+          1.218
+        ],
+        [
+          0.514,
+          0.133,
+          1.229
+        ]
+      ]
+    },
+    "mao_e": {
+      "fracao": 0.25,
+      "faltam": [
+        [
+          0.634,
+          0.022,
+          1.23
+        ],
+        [
+          0.641,
+          0.116,
+          1.236
+        ],
+        [
+          0.655,
+          0.122,
+          1.273
+        ],
+        [
+          0.666,
+          -0.025,
+          1.228
+        ]
+      ]
+    },
+    "antebraco_alto_d": {
+      "fracao": 0.062,
+      "faltam": [
+        [
+          -0.388,
+          0.034,
+          1.215
+        ],
+        [
+          -0.391,
+          0.072,
+          1.311
+        ],
+        [
+          -0.401,
+          0.017,
+          1.233
+        ],
+        [
+          -0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "antebraco_baixo_d": {
+      "fracao": 0.235,
+      "faltam": [
+        [
+          -0.448,
+          0.077,
+          1.318
+        ],
+        [
+          -0.479,
+          0.061,
+          1.198
+        ],
+        [
+          -0.496,
+          0.007,
+          1.218
+        ],
+        [
+          -0.514,
+          0.133,
+          1.229
+        ]
+      ]
+    },
+    "mao_d": {
+      "fracao": 0.25,
+      "faltam": [
+        [
+          -0.634,
+          0.022,
+          1.23
+        ],
+        [
+          -0.641,
+          0.116,
+          1.236
+        ],
+        [
+          -0.655,
+          0.122,
+          1.273
+        ],
+        [
+          -0.666,
+          -0.025,
+          1.228
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "punho:curto",
+    "dedos:expostos"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "luv_faixas_v01_lod0.glb",
+    "sha256": "7605f69b7f6ed6d0883c13c1c40221ceb5c39b409a85c6652bd450ffee276605",
+    "bytes": 60112,
+    "triangulos": 200,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa"
+    ]
+  },
+  "lod1": {
+    "arquivo": "luv_faixas_v01_lod1.glb",
+    "sha256": "5c3d63c165553c110b7c777eb522f92a596e9f911b15b4e72a4f73141287b256",
+    "bytes": 41448,
+    "triangulos": 100,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa"
+    ]
+  }
+}

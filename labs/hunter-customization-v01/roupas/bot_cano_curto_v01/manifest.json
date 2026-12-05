@@ -1,0 +1,171 @@
+{
+  "id": "bot_cano_curto_v01",
+  "nome": "Bota de cano curto",
+  "categoria": "botas",
+  "camada": 2,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_escuro": "couro_escuro",
+    "mat:costura": "costura",
+    "mat:canhamo": "canhamo"
+  },
+  "canaisCor": [
+    "A",
+    "B",
+    "C"
+  ],
+  "regioesOcultas": [
+    19,
+    30
+  ],
+  "regioesOcultasNomes": [
+    "pe_e",
+    "pe_d"
+  ],
+  "coberturaParcial": {
+    "canela_alta_e": {
+      "fracao": 0.1,
+      "faltam": [
+        [
+          0.078,
+          0.134,
+          0.371
+        ],
+        [
+          0.079,
+          0.023,
+          0.398
+        ],
+        [
+          0.08,
+          0.062,
+          0.344
+        ],
+        [
+          0.083,
+          0.009,
+          0.453
+        ]
+      ]
+    },
+    "canela_baixa_e": {
+      "fracao": 0.524,
+      "faltam": [
+        [
+          0.078,
+          0.134,
+          0.371
+        ],
+        [
+          0.08,
+          0.062,
+          0.344
+        ],
+        [
+          0.091,
+          0.135,
+          0.298
+        ],
+        [
+          0.095,
+          0.029,
+          0.325
+        ]
+      ]
+    },
+    "canela_alta_d": {
+      "fracao": 0.1,
+      "faltam": [
+        [
+          -0.078,
+          0.134,
+          0.371
+        ],
+        [
+          -0.079,
+          0.023,
+          0.398
+        ],
+        [
+          -0.08,
+          0.062,
+          0.344
+        ],
+        [
+          -0.083,
+          0.009,
+          0.453
+        ]
+      ]
+    },
+    "canela_baixa_d": {
+      "fracao": 0.524,
+      "faltam": [
+        [
+          -0.078,
+          0.134,
+          0.371
+        ],
+        [
+          -0.08,
+          0.062,
+          0.344
+        ],
+        [
+          -0.091,
+          0.135,
+          0.298
+        ],
+        [
+          -0.095,
+          0.029,
+          0.325
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "cano:baixo"
+  ],
+  "conflitos": [],
+  "lod0": {
+    "arquivo": "bot_cano_curto_v01_lod0.glb",
+    "sha256": "5766fe3d65c13c72d7cdea06c588621a736a9e98319ec2365d6de93ed72042b2",
+    "bytes": 82724,
+    "triangulos": 350,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa"
+    ]
+  },
+  "lod1": {
+    "arquivo": "bot_cano_curto_v01_lod1.glb",
+    "sha256": "2a2651fea2a214f3052169fa439d90983bdff26052597c5421ac8e2f9995c4b8",
+    "bytes": 55692,
+    "triangulos": 167,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa"
+    ]
+  }
+}

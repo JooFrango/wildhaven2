@@ -2,11 +2,12 @@
 // numa textura RGBA (512² por padrão) sobre a UV do corpo. Módulo ES puro; roda no navegador e no Node.
 //
 // Convenções
-// - Zonas (contratos/uv-zonas.json): UV 0..1 com v para cima. Pixel: x = u·N, y = (1 − v)·N (linha 0 = topo).
-//   Em three.js, com a UV glTF (t = 1 − v), use a CanvasTexture com flipY = false.
-// - Posição de um decalque: `uv` local da zona, 0..1 (0,0 = canto inferior esquerdo da zona, no sistema eixoU/eixoV);
-//   `rot` em graus, anti-horário; `escala` (padrão 1) multiplica o tamanho físico do carimbo (cm do atlas).
-// - Tamanho físico da zona: meiaLarguraCm/meiaAlturaCm; sem eles, zonasUV.pxPorCm (texels de N por cm).
+// - Zonas (contratos/uv-zonas.json): UV 0..1 com origem embaixo à esquerda; pixel x = u·N, y = (1 − v)·N (linha 0 = topo).
+//   eixoU/eixoV = deslocamento em UV por METRO na superfície (direita/cima físicas), não necessariamente ortonormais;
+//   meiaLargura/meiaAltura em metros. Ponto local (s, t) em metros -> uv = centro + s·eixoU + t·eixoV.
+//   Em three.js, com a UV glTF, use a CanvasTexture com flipY = false.
+// - Posição de um decalque: `uv` local da zona, 0..1 (0,0 = canto inferior esquerdo: s = −meiaLargura, t = −meiaAltura);
+//   `rot` em graus, anti-horário no plano (s, t); `escala` (padrão 1) multiplica o tamanho físico do carimbo (cm do atlas).
 // - Saída: RGBA não pré-multiplicado; RGB = cor do decalque, A = cobertura. O shader faz mix(pele, rgb, a).
 
 const OFFSET_MISTURA = { tinta: 0, escurecer: -8, clarear: 8 };
@@ -71,30 +72,26 @@ export function comporDecalques(identidade, atlasImg, atlasJson, zonasUV, paleta
 function carimbar(acc, N, d, it, atlas, zonasUV, paleta) {
   const z = zonasUV.zonas[d.zona];
   if (!z) throw new Error(`zona desconhecida: ${d.zona} (${d.id})`);
-  const nu = Math.hypot(z.eixoU[0], z.eixoU[1]), nv = Math.hypot(z.eixoV[0], z.eixoV[1]);
-  const eU = [z.eixoU[0] / nu, z.eixoU[1] / nu], eV = [z.eixoV[0] / nv, z.eixoV[1] / nv];
-  const cmW = z.meiaLarguraCm ?? (z.meiaLargura * N) / zonasUV.pxPorCm, cmH = z.meiaAlturaCm ?? (z.meiaAltura * N) / zonasUV.pxPorCm;
-  if (!(cmW > 0 && cmH > 0)) throw new Error(`zona ${d.zona} sem tamanho físico (meiaLarguraCm/meiaAlturaCm ou pxPorCm)`);
+  const [ux, uy] = z.eixoU, [vx, vy] = z.eixoV, det = ux * vy - vx * uy;
+  const hw = z.meiaLargura, hh = z.meiaAltura; // metros
+  if (!(hw > 0 && hh > 0) || !det) throw new Error(`zona ${d.zona} degenerada`);
   const th = (d.rot * Math.PI) / 180, c = Math.cos(th), s = Math.sin(th);
-  let sw = it.cm[0] * d.escala, sh = it.cm[1] * d.escala;
+  let sw = (it.cm[0] / 100) * d.escala, sh = (it.cm[1] / 100) * d.escala; // metros
   // o carimbo girado cabe inteiro na zona: reduz se for maior e prende o centro (nada é cortado na borda)
   let ex = (Math.abs(c) * sw + Math.abs(s) * sh) / 2, ey = (Math.abs(s) * sw + Math.abs(c) * sh) / 2;
-  const red = Math.min(1, cmW / ex, cmH / ey);
+  const red = Math.min(1, hw / ex, hh / ey);
   sw *= red; sh *= red; ex *= red; ey *= red;
-  const cx = Math.min(Math.max((d.uv[0] - 0.5) * 2 * cmW, -cmW + ex), cmW - ex);
-  const cy = Math.min(Math.max((d.uv[1] - 0.5) * 2 * cmH, -cmH + ey), cmH - ey);
-  // UV por cm ao longo de cada eixo da zona
-  const ku = z.meiaLargura / cmW, kv = z.meiaAltura / cmH;
+  const cx = Math.min(Math.max((d.uv[0] - 0.5) * 2 * hw, -hw + ex), hw - ex);
+  const cy = Math.min(Math.max((d.uv[1] - 0.5) * 2 * hh, -hh + ey), hh - ey);
   const cantos = [[-ex, -ey], [ex, -ey], [ex, ey], [-ex, ey]].map(([x, y]) => {
-    const lx = cx + x, ly = cy + y;
-    const u = z.centro[0] + eU[0] * lx * ku + eV[0] * ly * kv, v = z.centro[1] + eU[1] * lx * ku + eV[1] * ly * kv;
-    return [u * N, (1 - v) * N];
+    const ls = cx + x, lt = cy + y;
+    return [(z.centro[0] + ls * ux + lt * vx) * N, (1 - (z.centro[1] + ls * uy + lt * vy)) * N];
   });
   const x0 = Math.max(0, Math.floor(Math.min(...cantos.map((p) => p[0])))), x1 = Math.min(N - 1, Math.ceil(Math.max(...cantos.map((p) => p[0]))));
   const y0 = Math.max(0, Math.floor(Math.min(...cantos.map((p) => p[1])))), y1 = Math.min(N - 1, Math.ceil(Math.max(...cantos.map((p) => p[1]))));
   const [rx, ry, rw, rh] = it.rect;
-  const pxOutPorCm = Math.min(z.meiaLargura / cmW, z.meiaAltura / cmH) * N;
-  const k = Math.max(1, Math.min(MAX_SUPER, Math.ceil(rw / sw / pxOutPorCm)));
+  const pxOutPorM = Math.min(Math.hypot(ux, uy), Math.hypot(vx, vy)) * N;
+  const k = Math.max(1, Math.min(MAX_SUPER, Math.ceil(rw / sw / pxOutPorM)));
   const coluna = Math.min(31, Math.max(0, (it.tom ?? 16) + (OFFSET_MISTURA[it.mistura] ?? 0)));
   const [cr, cg, cb] = corDaPaleta(paleta, it.linhaCor, coluna);
   const forca = (it.opacidade ?? 1) * d.intensidade, dens = d.densidade;
@@ -103,8 +100,8 @@ function carimbar(acc, N, d, it, atlas, zonasUV, paleta) {
     for (let sj = 0; sj < k; sj++) for (let si = 0; si < k; si++) {
       const u = (px + (si + 0.5) / k) / N, v = 1 - (py + (sj + 0.5) / k) / N;
       const du = u - z.centro[0], dv = v - z.centro[1];
-      const lx = (du * eU[0] + dv * eU[1]) / ku, ly = (du * eV[0] + dv * eV[1]) / kv;
-      if (Math.abs(lx) > cmW || Math.abs(ly) > cmH) continue;
+      const lx = (du * vy - dv * vx) / det, ly = (ux * dv - uy * du) / det; // inversa de uv = centro + s·eixoU + t·eixoV
+      if (Math.abs(lx) > hw || Math.abs(ly) > hh) continue;
       const qx = lx - cx, qy = ly - cy, sx = qx * c + qy * s, sy = -qx * s + qy * c;
       const tu = sx / sw + 0.5, tv = 0.5 - sy / sh;
       if (tu < 0 || tu > 1 || tv < 0 || tv > 1) continue;

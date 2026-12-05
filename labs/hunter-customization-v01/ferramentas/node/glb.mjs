@@ -22,16 +22,28 @@ export function accessor({ json, bin }, i) {
   const a = json.accessors[i];
   const n = COMP[a.type], T = TIPOS[a.componentType];
   const out = new Float64Array(a.count * n);
-  if (a.bufferView === undefined) return out;
-  const bv = json.bufferViews[a.bufferView];
-  const base = (bv.byteOffset || 0) + (a.byteOffset || 0);
-  const stride = bv.byteStride || n * T.BYTES_PER_ELEMENT;
   const dv = new DataView(bin.buffer, bin.byteOffset);
-  const ler = { 5120: 'getInt8', 5121: 'getUint8', 5122: 'getInt16', 5123: 'getUint16', 5125: 'getUint32', 5126: 'getFloat32' }[a.componentType];
+  const LER = { 5120: 'getInt8', 5121: 'getUint8', 5122: 'getInt16', 5123: 'getUint16', 5125: 'getUint32', 5126: 'getFloat32' };
+  const ler = LER[a.componentType];
   const div = a.normalized ? NORM[a.componentType] : 1;
-  for (let k = 0; k < a.count; k++)
-    for (let c = 0; c < n; c++)
-      out[k * n + c] = dv[ler](base + k * stride + c * T.BYTES_PER_ELEMENT, true) / div;
+  if (a.bufferView !== undefined) {
+    const bv = json.bufferViews[a.bufferView];
+    const base = (bv.byteOffset || 0) + (a.byteOffset || 0);
+    const stride = bv.byteStride || n * T.BYTES_PER_ELEMENT;
+    for (let k = 0; k < a.count; k++)
+      for (let c = 0; c < n; c++)
+        out[k * n + c] = dv[ler](base + k * stride + c * T.BYTES_PER_ELEMENT, true) / div;
+  }
+  if (a.sparse) { // o exportador do Blender grava a maioria dos morphs como sparse
+    const s = a.sparse, ix = s.indices, va = s.values;
+    const bi = json.bufferViews[ix.bufferView], bvv = json.bufferViews[va.bufferView];
+    const oi = (bi.byteOffset || 0) + (ix.byteOffset || 0), ov = (bvv.byteOffset || 0) + (va.byteOffset || 0);
+    const TI = TIPOS[ix.componentType];
+    for (let k = 0; k < s.count; k++) {
+      const j = dv[LER[ix.componentType]](oi + k * TI.BYTES_PER_ELEMENT, true);
+      for (let c = 0; c < n; c++) out[j * n + c] = dv[ler](ov + (k * n + c) * T.BYTES_PER_ELEMENT, true) / div;
+    }
+  }
   return out;
 }
 

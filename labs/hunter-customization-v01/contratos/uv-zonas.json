@@ -1,20 +1,20 @@
 {
-  "versao": "1.0",
+  "versao": "1.1",
   "tamanho": 512,
-  "convencao": "UV glTF (0..1, origem no canto inferior esquerdo como no Blender; o canvas usa y = (1 - v) * tamanho). eixoU/eixoV: deslocamento em UV por METRO na superfície (direita/cima físicas do carimbo). meiaLargura/meiaAltura em metros. Ponto local (s, t) em metros -> uv = centro + s*eixoU + t*eixoV.",
+  "convencao": "UV glTF (0..1, origem no canto inferior esquerdo como no Blender; o canvas usa y = (1 - v) * tamanho). eixoU/eixoV: deslocamento em UV por METRO na superfície (direita/cima físicas do carimbo). meiaLargura/meiaAltura em metros. Ponto local (s, t) em metros -> uv = centro + s*eixoU + t*eixoV. v1.1: ajuste afim por mínimos quadrados na ilha da âncora (v1.0 usava o triângulo da âncora e distorcia o rosto).",
   "zonas": {
     "rosto": {
       "centro": [
-        0.75134,
-        0.66373
+        0.73068,
+        0.65718
       ],
       "eixoU": [
-        0.68456,
-        -0.61796
+        1.76417,
+        -0.0
       ],
       "eixoV": [
-        -0.02071,
-        1.44863
+        0.00318,
+        1.45908
       ],
       "meiaLargura": 0.065,
       "meiaAltura": 0.085,
@@ -23,20 +23,21 @@
         -0.12,
         1.53
       ],
-      "regiao": "rosto"
+      "regiao": "rosto",
+      "amostras": 3
     },
     "testa": {
       "centro": [
-        0.73075,
-        0.79242
+        0.73077,
+        0.79441
       ],
       "eixoU": [
-        1.56857,
-        -0.11146
+        1.56109,
+        0.00776
       ],
       "eixoV": [
-        -0.00767,
-        1.57612
+        0.00263,
+        1.62963
       ],
       "meiaLargura": 0.05,
       "meiaAltura": 0.025,
@@ -45,7 +46,8 @@
         -0.11,
         1.61
       ],
-      "regiao": "rosto"
+      "regiao": "rosto",
+      "amostras": 64
     },
     "pescoco": {
       "centro": [
@@ -67,20 +69,21 @@
         -0.07,
         1.4
       ],
-      "regiao": "pescoco"
+      "regiao": "pescoco",
+      "amostras": 21
     },
     "peito": {
       "centro": [
-        0.12599,
-        0.26462
+        0.12469,
+        0.26248
       ],
       "eixoU": [
-        0.48906,
-        -0.01403
+        0.51197,
+        0.02621
       ],
       "eixoV": [
-        -0.02587,
-        0.48412
+        0.01025,
+        0.52722
       ],
       "meiaLargura": 0.13,
       "meiaAltura": 0.09,
@@ -89,20 +92,21 @@
         -0.13,
         1.22
       ],
-      "regiao": "peito"
+      "regiao": "peito",
+      "amostras": 342
     },
     "abdomen": {
       "centro": [
         0.12599,
-        0.17638
+        0.17634
       ],
       "eixoU": [
-        0.51588,
-        0.001
+        0.52079,
+        0.0
       ],
       "eixoV": [
         0.0,
-        0.51662
+        0.51888
       ],
       "meiaLargura": 0.11,
       "meiaAltura": 0.07,
@@ -111,20 +115,21 @@
         -0.12,
         1.04
       ],
-      "regiao": "abdomen"
+      "regiao": "abdomen",
+      "amostras": 118
     },
     "costas": {
       "centro": [
         0.34239,
-        0.21388
+        0.21308
       ],
       "eixoU": [
-        -0.55274,
-        0.00423
+        -0.50014,
+        0.00016
       ],
       "eixoV": [
-        -0.00017,
-        -0.53273
+        0.00012,
+        -0.50995
       ],
       "meiaLargura": 0.14,
       "meiaAltura": 0.12,
@@ -133,20 +138,21 @@
         0.14,
         1.2
       ],
-      "regiao": "costas_baixa"
+      "regiao": "costas_baixa",
+      "amostras": 46
     },
     "costas_baixa": {
       "centro": [
         0.34241,
-        0.30716
+        0.30584
       ],
       "eixoU": [
-        -0.55274,
-        0.00423
+        -0.56793,
+        0.00018
       ],
       "eixoV": [
-        -0.00017,
-        -0.53273
+        0.00023,
+        -0.60065
       ],
       "meiaLargura": 0.11,
       "meiaAltura": 0.06,
@@ -155,20 +161,21 @@
         0.13,
         1.02
       ],
-      "regiao": "costas_baixa"
+      "regiao": "costas_baixa",
+      "amostras": 48
     },
     "bochecha_e": {
       "centro": [
-        0.81248,
-        0.60778
+        0.81282,
+        0.60718
       ],
       "eixoU": [
-        1.68428,
-        -0.39209
+        1.61875,
+        -0.2474
       ],
       "eixoV": [
-        0.0557,
-        1.50339
+        0.00687,
+        1.55242
       ],
       "meiaLargura": 0.022,
       "meiaAltura": 0.03,
@@ -177,20 +184,21 @@
         -0.1,
         1.5
       ],
-      "regiao": "rosto"
+      "regiao": "rosto",
+      "amostras": 36
     },
     "ombro_e": {
       "centro": [
-        0.64854,
-        0.03149
+        0.64918,
+        0.03206
       ],
       "eixoU": [
-        0.49656,
-        0.04092
+        0.51726,
+        0.03414
       ],
       "eixoV": [
-        0.01681,
-        -0.49776
+        0.01929,
+        -0.5161
       ],
       "meiaLargura": 0.05,
       "meiaAltura": 0.05,
@@ -199,7 +207,8 @@
         0.0,
         1.36
       ],
-      "regiao": "ombro_e"
+      "regiao": "ombro_e",
+      "amostras": 10
     },
     "braco_e": {
       "centro": [
@@ -221,20 +230,21 @@
         -0.04,
         1.28
       ],
-      "regiao": "braco_baixo_e"
+      "regiao": "braco_baixo_e",
+      "amostras": 8
     },
     "antebraco_e": {
       "centro": [
-        0.83047,
-        0.05163
+        0.83008,
+        0.05219
       ],
       "eixoU": [
-        0.51174,
-        0.05217
+        0.51674,
+        0.02536
       ],
       "eixoV": [
-        0.00548,
-        -0.50261
+        0.05625,
+        -0.52756
       ],
       "meiaLargura": 0.07,
       "meiaAltura": 0.03,
@@ -243,20 +253,21 @@
         0.02,
         1.31
       ],
-      "regiao": "antebraco_alto_e"
+      "regiao": "antebraco_alto_e",
+      "amostras": 18
     },
     "mao_e": {
       "centro": [
-        0.65479,
-        0.90433
+        0.65396,
+        0.90439
       ],
       "eixoU": [
-        -0.00831,
-        -0.49561
+        0.01475,
+        -0.50424
       ],
       "eixoV": [
-        -0.48882,
-        -0.00286
+        -0.51103,
+        0.01178
       ],
       "meiaLargura": 0.035,
       "meiaAltura": 0.03,
@@ -265,7 +276,8 @@
         0.06,
         1.27
       ],
-      "regiao": "mao_e"
+      "regiao": "mao_e",
+      "amostras": 33
     },
     "coxa_e": {
       "centro": [
@@ -287,20 +299,21 @@
         -0.1,
         0.62
       ],
-      "regiao": "coxa_alta_e"
+      "regiao": "coxa_alta_e",
+      "amostras": 11
     },
     "canela_e": {
       "centro": [
-        0.63473,
-        0.40106
+        0.63509,
+        0.40174
       ],
       "eixoU": [
-        -0.50936,
-        -0.10879
+        -0.48297,
+        -0.10063
       ],
       "eixoV": [
-        0.09321,
-        -0.50205
+        0.0896,
+        -0.47461
       ],
       "meiaLargura": 0.04,
       "meiaAltura": 0.09,
@@ -309,20 +322,21 @@
         -0.05,
         0.3
       ],
-      "regiao": "canela_alta_e"
+      "regiao": "canela_alta_e",
+      "amostras": 17
     },
     "bochecha_d": {
       "centro": [
-        0.64902,
-        0.60778
+        0.64868,
+        0.60718
       ],
       "eixoU": [
-        -1.68428,
-        -0.3921
+        -1.61875,
+        -0.24739
       ],
       "eixoV": [
-        -0.05569,
-        1.50338
+        -0.00687,
+        1.55242
       ],
       "meiaLargura": 0.022,
       "meiaAltura": 0.03,
@@ -331,20 +345,21 @@
         -0.1,
         1.5
       ],
-      "regiao": "rosto"
+      "regiao": "rosto",
+      "amostras": 36
     },
     "ombro_d": {
       "centro": [
-        0.80483,
-        0.45471
+        0.80481,
+        0.45449
       ],
       "eixoU": [
-        -0.04092,
-        -0.49656
+        -0.02463,
+        -0.50962
       ],
       "eixoV": [
-        0.49776,
-        -0.01681
+        0.51508,
+        -0.02712
       ],
       "meiaLargura": 0.05,
       "meiaAltura": 0.05,
@@ -353,7 +368,8 @@
         0.0,
         1.36
       ],
-      "regiao": "ombro_d"
+      "regiao": "ombro_d",
+      "amostras": 11
     },
     "braco_d": {
       "centro": [
@@ -375,20 +391,21 @@
         -0.04,
         1.28
       ],
-      "regiao": "braco_baixo_d"
+      "regiao": "braco_baixo_d",
+      "amostras": 8
     },
     "antebraco_d": {
       "centro": [
-        0.78469,
-        0.27278
+        0.78413,
+        0.27317
       ],
       "eixoU": [
-        -0.05217,
-        -0.51174
+        -0.02536,
+        -0.51674
       ],
       "eixoV": [
-        0.50261,
-        -0.00548
+        0.52756,
+        -0.05625
       ],
       "meiaLargura": 0.07,
       "meiaAltura": 0.03,
@@ -397,20 +414,21 @@
         0.02,
         1.31
       ],
-      "regiao": "antebraco_alto_d"
+      "regiao": "antebraco_alto_d",
+      "amostras": 18
     },
     "mao_d": {
       "centro": [
-        0.90196,
-        0.60253
+        0.9019,
+        0.60336
       ],
       "eixoU": [
-        0.49561,
-        0.00831
+        0.50424,
+        -0.01475
       ],
       "eixoV": [
-        0.00286,
-        0.48882
+        -0.01178,
+        0.51103
       ],
       "meiaLargura": 0.035,
       "meiaAltura": 0.03,
@@ -419,20 +437,21 @@
         0.06,
         1.27
       ],
-      "regiao": "mao_d"
+      "regiao": "mao_d",
+      "amostras": 33
     },
     "coxa_d": {
       "centro": [
-        0.52123,
-        0.40176
+        0.52185,
+        0.40143
       ],
       "eixoU": [
-        0.51289,
-        -0.04977
+        0.59873,
+        -0.07611
       ],
       "eixoV": [
-        -0.02622,
-        -0.50028
+        -0.02389,
+        -0.51041
       ],
       "meiaLargura": 0.06,
       "meiaAltura": 0.09,
@@ -441,20 +460,21 @@
         -0.1,
         0.62
       ],
-      "regiao": "coxa_alta_d"
+      "regiao": "coxa_alta_d",
+      "amostras": 12
     },
     "canela_d": {
       "centro": [
-        0.55787,
-        0.56938
+        0.55807,
+        0.56986
       ],
       "eixoU": [
-        0.53096,
-        -0.04521
+        0.4975,
+        -0.05486
       ],
       "eixoV": [
-        -0.0698,
-        -0.49954
+        -0.06783,
+        -0.47935
       ],
       "meiaLargura": 0.04,
       "meiaAltura": 0.09,
@@ -463,7 +483,8 @@
         -0.05,
         0.3
       ],
-      "regiao": "canela_alta_d"
+      "regiao": "canela_alta_d",
+      "amostras": 17
     }
   }
 }

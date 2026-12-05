@@ -1,5 +1,5 @@
-// Lâminas das marcas: renders/marcas/atlas.png (atlas com ids) e renders/marcas/veterano.png
-// (composição de um Hunter veterano sobre a UV simulada). Determinístico.
+// Lâminas das marcas: renders/marcas/atlas.png (atlas com ids) e renders/marcas/veterano_uv_real.png
+// (Hunter veterano sobre a UV real e a prévia do corpo). Determinístico.
 // Uso: node ferramentas/node/marcas_laminas.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -45,7 +45,7 @@ const grava = (rel, buf) => { const p = join(LAB, rel); mkdirSync(dirname(p), { 
 
 const atlasJson = lerJSON('marcas/atlas_decalques.json');
 const atlas = lerPNG(readFileSync(join(LAB, 'marcas/atlas_decalques.png')));
-const zonas = lerJSON('marcas/uv-zonas-simulada.json');
+const zonas = lerJSON('contratos/uv-zonas.json');
 
 // ---------- lâmina do atlas ----------
 const CORES_CAT = { cicatriz: [176, 70, 60], tatuagem: [40, 90, 110], pintura: [190, 120, 40], natural: [120, 90, 70], sobrancelha: [80, 60, 50], sombra_barba: [60, 60, 60] };
@@ -67,7 +67,7 @@ const CORES_CAT = { cicatriz: [176, 70, 60], tatuagem: [40, 90, 110], pintura: [
   grava('renders/marcas/atlas.png', L.png());
 }
 
-// ---------- veterano ----------
+// ---------- veterano sobre a UV real ----------
 function rampa(base) {
   const out = [];
   for (let c = 0; c < 32; c++) {
@@ -77,45 +77,51 @@ function rampa(base) {
   return out;
 }
 const paleta = new Uint8Array(32 * 24 * 4).fill(255);
-for (const [linha, hex] of [[0, '#b07a55'], [4, '#3a2a20'], [5, '#2e221b'], [20, '#1f3a3a'], [21, '#2b2724'], [22, '#c99a86']]) {
+for (const [linha, hex] of [[0, '#e0a878'], [4, '#3a2a20'], [5, '#2e221b'], [20, '#1f3a3a'], [21, '#2b2724'], [22, '#c99a86']]) {
   const base = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   rampa(base).forEach((c, col) => paleta.set([...c, 255], (linha * 32 + col) * 4));
 }
-const veterano = lerJSON('marcas/exemplo_veterano.json');
-const N = zonas.tamanho, dec = comporDecalques(veterano, atlas, atlasJson, zonas, { width: 32, height: 24, data: paleta });
-grava('renders/marcas/veterano_decalques.png', escreverPNG(N, N, dec, 4));
+const PAL = { width: 32, height: 24, data: paleta };
+const previa = lerPNG(readFileSync(join(LAB, 'texturas/corpo/corpo_previa_v01.png')));
+const dados = lerPNG(readFileSync(join(LAB, 'texturas/corpo/corpo_dados_v01.png')));
+const N = zonas.tamanho;
 
-const pele = [paleta[16 * 4], paleta[16 * 4 + 1], paleta[16 * 4 + 2]];
-const base = new Uint8Array(N * N * 3).fill(40);
-const cantosZona = (z) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => {
-  const u = z.centro[0] + z.eixoU[0] * a * z.meiaLargura + z.eixoV[0] * b * z.meiaAltura, v = z.centro[1] + z.eixoU[1] * a * z.meiaLargura + z.eixoV[1] * b * z.meiaAltura;
-  return [u * N, (1 - v) * N];
-});
+// marcos medidos na textura (B: 0,25 lábios, 0,5 íris), só para conferência visual
+const grupos = { labios: [], iris: [] };
+for (let i = 0; i < N * N; i++) { const b = dados.data[i * 4 + 2]; if (b === 64) grupos.labios.push(i); else if (b === 128) grupos.iris.push(i); }
+const media = (idx) => [idx.reduce((a, i) => a + (i % N) + 0.5, 0) / idx.length, idx.reduce((a, i) => a + Math.floor(i / N) + 0.5, 0) / idx.length];
+const boca = media(grupos.labios), meio = boca[0];
+const olhoE = media(grupos.iris.filter((i) => i % N >= meio)), olhoD = media(grupos.iris.filter((i) => i % N < meio)); // X+ (esquerda do personagem) fica em u maior
+
+const veterano = lerJSON('marcas/exemplo_veterano.json');
+const decBruto = comporDecalques(veterano, atlas, atlasJson, zonas, PAL);
+const cor = (dec, x, y) => { const o = y * N + x, a = dec[o * 4 + 3] / 255; return [0, 1, 2].map((k) => Math.round(previa.data[o * 4 + k] * (1 - a) + dec[o * 4 + k] * a)); };
+const cantosZona = (z) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [
+  (z.centro[0] + a * z.meiaLargura * z.eixoU[0] + b * z.meiaAltura * z.eixoV[0]) * N, (1 - (z.centro[1] + a * z.meiaLargura * z.eixoU[1] + b * z.meiaAltura * z.eixoV[1])) * N]);
+function linha(img, ox, oy, esc, p, q, c) {
+  const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) * esc);
+  for (let i = 0; i <= n; i++) img.px(Math.round(ox + (p[0] + ((q[0] - p[0]) * i) / n) * esc), Math.round(oy + (p[1] + ((q[1] - p[1]) * i) / n) * esc), c);
+}
+const contorno = (img, ox, oy, esc, z, c) => { const k = cantosZona(z); for (let i = 0; i < 4; i++) linha(img, ox, oy, esc, k[i], k[(i + 1) % 4], c); };
+const cruz = (img, ox, oy, esc, [x, y], c) => { linha(img, ox, oy, esc, [x - 3, y], [x + 3, y], c); linha(img, ox, oy, esc, [x, y - 3], [x, y + 3], c); };
+
+const ESC = 2, ZOOM = 3, FX = 296, FY = 90, FW = 160, FH = 160, TOPO = 64;
+const V = new Img(16 + N * ESC + 32 + FW * ZOOM + 16, TOPO + N * ESC + 40, [24, 24, 26]);
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) V.ret(16 + x * ESC, TOPO + y * ESC, ESC, ESC, cor(decBruto, x, y));
 for (const [nome, z] of Object.entries(zonas.zonas)) {
-  if (['testa', 'bochecha_e', 'bochecha_d'].includes(nome)) continue; // subzonas dentro do rosto
-  const c = cantosZona(z), xs = c.map((p) => p[0]), ys = c.map((p) => p[1]);
-  for (let y = Math.floor(Math.min(...ys)); y < Math.ceil(Math.max(...ys)); y++) for (let x = Math.floor(Math.min(...xs)); x < Math.ceil(Math.max(...xs)); x++) {
-    const sh = 0.92 + 0.08 * Math.sin(x * 0.05) * Math.cos(y * 0.04);
-    base.set(pele.map((p) => Math.round(p * sh)), (y * N + x) * 3);
-  }
+  contorno(V, 16, TOPO, ESC, z, nome === 'rosto' ? [255, 80, 80] : [90, 200, 255]);
+  const k = cantosZona(z), lx = Math.min(...k.map((p) => p[0])), ly = Math.min(...k.map((p) => p[1])); // rótulo acima da caixa
+  V.texto(16 + Math.round(lx * ESC), TOPO + Math.max(0, Math.round(ly * ESC) - 9), nome, 1, [255, 255, 255]);
 }
-const ESC = 2, ZOOM = 4, z = zonas.zonas.rosto, cz = cantosZona(z);
-const fx0 = Math.floor(Math.min(...cz.map((p) => p[0]))), fy0 = Math.floor(Math.min(...cz.map((p) => p[1])));
-const fw = Math.ceil(Math.max(...cz.map((p) => p[0]))) - fx0, fh = Math.ceil(Math.max(...cz.map((p) => p[1]))) - fy0;
-const V = new Img(N * ESC + 48 + fw * ZOOM, N * ESC + 80, [24, 24, 26]);
-const corFinal = (x, y) => { const o = (y * N + x), a = dec[o * 4 + 3] / 255; return [0, 1, 2].map((k) => Math.round(base[o * 3 + k] * (1 - a) + dec[o * 4 + k] * a)); };
-for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) V.ret(16 + x * ESC, 64 + y * ESC, ESC, ESC, corFinal(x, y));
-for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) V.ret(32 + N * ESC + x * ZOOM, 64 + y * ZOOM, ZOOM, ZOOM, corFinal(fx0 + x, fy0 + y));
-for (const [nome, zz] of Object.entries(zonas.zonas)) {
-  const c = cantosZona(zz), xs = c.map((p) => p[0]), ys = c.map((p) => p[1]), x = Math.floor(Math.min(...xs)), y = Math.floor(Math.min(...ys));
-  V.borda(16 + x * ESC, 64 + y * ESC, Math.ceil(Math.max(...xs) - x) * ESC, Math.ceil(Math.max(...ys) - y) * ESC, nome.match(/testa|bochecha/) ? [90, 90, 60] : [120, 120, 120]);
-  if (!nome.match(/testa|bochecha/)) V.texto(16 + x * ESC + 2, 64 + y * ESC - 9, nome, 1, [200, 200, 200]);
-}
-V.texto(16, 14, 'HUNTER VETERANO - DECALQUES SOBRE A UV SIMULADA (512, AMPLIADA 2X)', 3, [235, 235, 235]);
-V.texto(16, 42, `${veterano.seed}  ${veterano.natural.sexo} ${veterano.natural.idade} ANOS  CICATRIZES ${veterano.adquirido.cicatrizes.length}  TATUAGENS ${veterano.adquirido.tatuagens.length}  PINTURAS ${veterano.cosmetico.pinturas.length}`, 2, [190, 190, 190]);
-V.texto(32 + N * ESC, 42, 'ROSTO AMPLIADO 4X (6 PX/CM)', 2, [190, 190, 190]);
-const leg = [...veterano.adquirido.cicatrizes.map((d) => `${d.id} ${d.zona}`), ...veterano.adquirido.tatuagens.map((d) => `${d.id} ${d.zona}`), ...veterano.cosmetico.pinturas.map((d) => `${d.id} ${d.zona}`),
-  ...veterano.natural.marcas.map((m) => `${m.tipo}`), `${veterano.cosmetico.sobrancelha}`, `${veterano.cosmetico.sombraBarbaId} ${veterano.cosmetico.sombraBarba}`];
-leg.forEach((s, i) => V.texto(32 + N * ESC, 80 + fh * ZOOM + i * 16, s, 2, [210, 210, 210]));
-grava('renders/marcas/veterano.png', V.png());
-console.log('laminas ok');
+const painel = (dec, zs, oy, titulo) => {
+  const ox = 16 + N * ESC + 32;
+  for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) V.ret(ox + x * ZOOM, oy + y * ZOOM, ZOOM, ZOOM, cor(dec, FX + x, FY + y));
+  for (const nome of ['rosto', 'testa', 'bochecha_e', 'bochecha_d']) contorno(V, ox - FX * ZOOM, oy - FY * ZOOM, ZOOM, zs.zonas[nome], nome === 'rosto' ? [255, 80, 80] : [90, 200, 255]);
+  for (const p of [olhoE, olhoD, boca]) cruz(V, ox - FX * ZOOM, oy - FY * ZOOM, ZOOM, p, [0, 255, 160]);
+  V.texto(ox, oy - 14, titulo, 2, [220, 220, 220]);
+};
+painel(decBruto, zonas, TOPO + 16, 'ROSTO 3X (CONTRATO ' + zonas.versao + ')');
+V.texto(16, 12, 'HUNTER VETERANO - DECALQUES NA UV REAL (CORPO_PREVIA_V01, 512 AMPLIADA 2X)', 3, [235, 235, 235]);
+V.texto(16, 40, 'ZONAS DE CONTRATOS/UV-ZONAS.JSON V' + zonas.versao + ' (VERMELHO = ROSTO).  CRUZES VERDES = IRIS E LABIOS MEDIDOS NO CANAL B.', 2, [190, 190, 190]);
+grava('renders/marcas/veterano_uv_real.png', V.png());
+console.log(JSON.stringify({ olhoE, olhoD, boca }));

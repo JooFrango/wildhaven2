@@ -1,0 +1,181 @@
+{
+  "id": "luv_manopla_couro_v01",
+  "nome": "Manopla de couro",
+  "categoria": "luvas",
+  "camada": 1,
+  "versao": "v01",
+  "gerador": "ferramentas/bpy/roupas_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_escuro": "couro_escuro",
+    "mat:couro_curtido": "couro_curtido"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [
+    13,
+    14,
+    24,
+    25
+  ],
+  "regioesOcultasNomes": [
+    "antebraco_baixo_e",
+    "mao_e",
+    "antebraco_baixo_d",
+    "mao_d"
+  ],
+  "coberturaParcial": {
+    "braco_baixo_e": {
+      "fracao": 0.238,
+      "faltam": [
+        [
+          0.192,
+          0.107,
+          1.203
+        ],
+        [
+          0.205,
+          -0.018,
+          1.228
+        ],
+        [
+          0.251,
+          0.056,
+          1.192
+        ],
+        [
+          0.29,
+          0.147,
+          1.309
+        ]
+      ]
+    },
+    "antebraco_alto_e": {
+      "fracao": 0.75,
+      "faltam": [
+        [
+          0.388,
+          0.034,
+          1.215
+        ],
+        [
+          0.391,
+          0.072,
+          1.311
+        ],
+        [
+          0.401,
+          0.017,
+          1.233
+        ],
+        [
+          0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    },
+    "braco_baixo_d": {
+      "fracao": 0.238,
+      "faltam": [
+        [
+          -0.192,
+          0.107,
+          1.203
+        ],
+        [
+          -0.205,
+          -0.018,
+          1.228
+        ],
+        [
+          -0.251,
+          0.056,
+          1.192
+        ],
+        [
+          -0.29,
+          0.147,
+          1.309
+        ]
+      ]
+    },
+    "antebraco_alto_d": {
+      "fracao": 0.75,
+      "faltam": [
+        [
+          -0.388,
+          0.034,
+          1.215
+        ],
+        [
+          -0.391,
+          0.072,
+          1.311
+        ],
+        [
+          -0.401,
+          0.017,
+          1.233
+        ],
+        [
+          -0.426,
+          0.15,
+          1.234
+        ]
+      ]
+    }
+  },
+  "tags": [
+    "punho:longo",
+    "dedos:cobertos",
+    "luva:sobre-manga"
+  ],
+  "conflitos": [
+    "manga:larga",
+    "volume:acolchoado",
+    "manga:enrolada"
+  ],
+  "lod0": {
+    "arquivo": "luv_manopla_couro_v01_lod0.glb",
+    "sha256": "0fe8ec740b4a83f84d73f4e8cdf5a6eff5d8568459ffdb4db0f4c770abe04d6e",
+    "bytes": 72512,
+    "triangulos": 294,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "luv_manopla_couro_v01_lod1.glb",
+    "sha256": "ea199625371c1d8bee0816cb42f22f2d487bf3c38058e1ffb6765aea722f7836",
+    "bytes": 46248,
+    "triangulos": 146,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

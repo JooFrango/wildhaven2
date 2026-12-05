@@ -112,7 +112,7 @@ def transferir(fonte, alvo, morphs=None, pesos=True, regiao=True, suavizar=0, li
             r = int(F.regiao[F.amostrar(f.center[:])[2]])
             attr.data[f.index].value = r
             for li in f.loop_indices:
-                uvr.data[li].uv = (float(r), canal)
+                uvr.data[li].uv = (float(r), 1.0 - canal)  # o exportador glTF grava v como 1 - v
         if 'UV' in me.uv_layers:
             me.uv_layers.active = me.uv_layers['UV']
             me.uv_layers['UV'].active_render = True
