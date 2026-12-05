@@ -220,3 +220,4 @@ Não corrigido, fica para a decisão artística do responsável:
 - Resultado: **0 GLBs diferentes**, incluindo os LODs da base, que usam DECIMATE.
 - Os geradores de roupa e de armadura reescrevem os catálogos sem os conflitos medidos. Rodando os testes de novo, eles voltam idênticos.
 - O `base/base-parametrica_v01_fonte.blend1` (backup automático do Blender) foi versionado por engano e saiu do repositório.
+- F11, publicação: `verificar_remoto.mjs` baixou os 229 GLBs pela URL raw do GitHub no commit `32bd197` e conferiu bytes e SHA-256: 229/229 iguais (`relatorios/tecnico/F11-verificacao-remota.json`). README final escrito.

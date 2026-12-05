@@ -46,7 +46,7 @@ As colunas seguem o plano:
 | Montador, interface e bench | — | sim | sim (montagem 14, ui 5) | — | sim | pendente | não |
 | População (100 Hunters) | — | sim | sim: 100 válidos | **reprovado** (F8: média 2,71) | sim | pendente | não |
 
-**Publicação:** a lista de GLBs com bytes e SHA-256 conferidos pela URL raw do GitHub está em [`relatorios/tecnico/F11-verificacao-remota.json`](relatorios/tecnico/F11-verificacao-remota.json).
+**Publicação:** os 229 GLBs (3 da base, 80 de roupas, 130 de cabelos e barbas, 16 de armaduras) tiveram bytes e SHA-256 conferidos pela URL raw do GitHub no commit `32bd197`: 229/229 iguais. Resultado em [`relatorios/tecnico/F11-verificacao-remota.json`](relatorios/tecnico/F11-verificacao-remota.json), gerado por `node ferramentas/node/verificar_remoto.mjs <commit> <saida>`.
 
 ## Evidências principais
 
