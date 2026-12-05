@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>body{margin:0;background:#ece8dd}</style></head><body>
+<script type="module">
+// Gerador de esboços do arsenal. Cenas: perfil | poses | camera | silhuetas.
+// Hunter: GLB real labs/hunters/assets/hunter-pve-v01/hunter_pve_v01.glb (clipes reais + poses provisórias do cliente V04.2).
+// Carroça: GLB real game/build-real-v02/assets/models/carroca/carroca_v02.glb, condutor em (0, 1.05, 1.25) como em actors.ts.
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { clone as skClone } from "three/addons/utils/SkeletonUtils.js";
+import * as A from "./armas.js";
+const { V } = A;
+
+const Q = new URLSearchParams(location.search);
+const ARMA = Q.get("arma") || "espadao", CENA = Q.get("cena") || "perfil";
+const W = +(Q.get("w") || 1800), H = +(Q.get("h") || 700);
+const OUT = { arma: ARMA, cena: CENA };
+const BG = 0xece8dd;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(BG);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const loader = new GLTFLoader();
+const gl = await loader.loadAsync("./assets/hunter_pve_v01.glb");
+const clipOf = n => gl.animations.find(a => a.name === n);
+const B = (o, n) => o.getObjectByName(n);
+const REST_HIPS_Y = B(gl.scene, "Hips").position.y;
+// poses provisórias do cliente (game/build-real-v04-2/client/src/actors.ts)
+const POSES = {
+  agachar: { hipsDrop: 0.32, bones: { LeftUpLeg: [-1.05, 0, 0], RightUpLeg: [-1.05, 0, 0], LeftLeg: [1.55, 0, 0], RightLeg: [1.55, 0, 0], LeftFoot: [-0.45, 0, 0], RightFoot: [-0.45, 0, 0], Spine: [0.38, 0, 0], Spine02: [0.22, 0, 0], neck: [-0.35, 0, 0] } },
+  sentar: { hipsDrop: 0.42, bones: { LeftUpLeg: [-1.5, 0, 0.08], RightUpLeg: [-1.5, 0, -0.08], LeftLeg: [1.5, 0, 0], RightLeg: [1.5, 0, 0], Spine: [0.05, 0, 0], LeftArm: [0, 0, 1.1], RightArm: [0, 0, -1.1], LeftForeArm: [0, -0.6, 0], RightForeArm: [0, 0.6, 0] } },
+};
+
+function hunter(scene, x = 0, y = 0, z = 0) {
+  const o = skClone(gl.scene); o.position.set(x, y, z);
+  o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; } });
+  B(o, "PvP12_OneHanded_Sword").visible = false;
+  scene.add(o); o.updateMatrixWorld(true); return o;
+}
+function clip(o, name, frac = 0) { const mx = new THREE.AnimationMixer(o); const c = clipOf(name); mx.clipAction(c).play(); mx.setTime(c.duration * frac); o.updateMatrixWorld(true); }
+function deltas(o, spec) {
+  o.traverse(b => { if (!b.isBone) return; if (b.name === "Hips") b.position.y -= REST_HIPS_Y * spec.hipsDrop; const d = spec.bones[b.name]; if (d) b.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...d))); });
+  o.updateMatrixWorld(true);
+}
+const wp = o => { o.updateWorldMatrix(true, false); return o.getWorldPosition(new THREE.Vector3()); };
+function aim(bone, childW, targetW) {
+  const p = wp(bone); const a = childW.clone().sub(p).normalize(), b = targetW.clone().sub(p).normalize();
+  const qd = new THREE.Quaternion().setFromUnitVectors(a, b);
+  const bw = bone.getWorldQuaternion(new THREE.Quaternion()), pw = bone.parent.getWorldQuaternion(new THREE.Quaternion());
+  bone.quaternion.copy(pw.invert().multiply(qd.multiply(bw))); bone.updateWorldMatrix(false, true);
+}
+function rotW(bone, axis, ang) {
+  bone.updateWorldMatrix(true, false); const qd = new THREE.Quaternion().setFromAxisAngle(axis, ang);
+  const bw = bone.getWorldQuaternion(new THREE.Quaternion()), pw = bone.parent.getWorldQuaternion(new THREE.Quaternion());
+  bone.quaternion.copy(pw.invert().multiply(qd.multiply(bw))); bone.updateWorldMatrix(false, true);
+}
+function ik(h, side, target, poleOff) {
+  const up = B(h, side + "Arm"), fo = B(h, side + "ForeArm"), ha = B(h, side + "Hand");
+  const a = wp(up), b = wp(fo), c = wp(ha); const l1 = a.distanceTo(b), l2 = b.distanceTo(c);
+  let d = a.distanceTo(target); d = Math.min(d, (l1 + l2) * 0.999); d = Math.max(d, Math.abs(l1 - l2) + 1e-3);
+  const dir = target.clone().sub(a).normalize(); const x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+  const pd = poleOff.clone(); pd.sub(dir.clone().multiplyScalar(pd.dot(dir))).normalize();
+  const elbow = a.clone().addScaledVector(dir, x).addScaledVector(pd, hh);
+  aim(up, wp(fo), elbow); aim(fo, wp(ha), a.clone().addScaledVector(dir, d));
+  return { l1, l2, erro: +wp(ha).distanceTo(target).toFixed(3) };
+}
+const armLen = (h, s) => wp(B(h, s + "Arm")).distanceTo(wp(B(h, s + "ForeArm"))) + wp(B(h, s + "ForeArm")).distanceTo(wp(B(h, s + "Hand")));
+// punho a ~7 cm da empunhadura, do lado do ombro (o osso da mão fica no punho)
+const pulso = (h, s, grip) => grip.clone().add(wp(B(h, s + "Arm")).sub(grip).normalize().multiplyScalar(0.07));
+function frame(zDir, xHint) { const z = zDir.clone().normalize(); const x = xHint.clone().sub(z.clone().multiplyScalar(xHint.dot(z))).normalize(); const y = z.clone().cross(x).normalize(); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); }
+const L2W = (pos, q, l) => l.clone().applyQuaternion(q).add(pos);
+function put(scene, obj, pos, q) { obj.position.copy(pos); obj.quaternion.copy(q); scene.add(obj); obj.updateMatrixWorld(true); return obj; }
+
+// ------------------------------------------------------------------ em uso
+const USO = {
+  espadao(s, h, R) {
+    clip(h, "guard_greatsword", 0); const { arma } = A.espadao();
+    const pos = R.clone().add(V(-0.05, 1.02, 0.34)), q = frame(V(0.05, 0.62, 0.78), V(0, -0.78, 0.62));
+    ik(h, "Right", pulso(h, "Right", L2W(pos, q, V(0, 0, -0.02))), V(-0.4, -0.6, 0.1)); ik(h, "Left", pulso(h, "Left", L2W(pos, q, V(0, 0, -0.21))), V(0.4, -0.6, 0.1));
+    put(s, arma, pos, q);
+  },
+  katana(s, h, R) {
+    clip(h, "guard_greatsword", 0); const { arma } = A.katana();
+    const pos = R.clone().add(V(-0.03, 1.06, 0.33)), q = frame(V(0.02, 0.58, 0.82), V(0, -0.82, 0.58));
+    ik(h, "Right", pulso(h, "Right", L2W(pos, q, V(0, 0, -0.04))), V(-0.4, -0.6, 0.1)); ik(h, "Left", pulso(h, "Left", L2W(pos, q, V(0, 0, -0.21))), V(0.4, -0.6, 0.1));
+    put(s, arma, pos, q);
+  },
+  espada_escudo(s, h, R) {
+    clip(h, "pve1_b_sword_guard", 0); const { arma } = A.espadaTorvardo(); B(h, "WeaponSocket_Right_PvP12").add(arma); h.updateMatrixWorld(true);
+    ik(h, "Left", R.clone().add(V(0.12, 1.12, 0.30)), V(0.7, -0.3, -0.1));
+    const sh = A.escudoTorvardo().arma; const fa = wp(B(h, "LeftForeArm")), hd = wp(B(h, "LeftHand"));
+    const n = V(0.3, 0.05, 1).normalize(); let x = hd.clone().sub(fa); x.sub(n.clone().multiplyScalar(x.dot(n))).normalize(); let y = n.clone().cross(x); if (y.y < 0) { x.negate(); y.negate(); }
+    const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, n));
+    put(s, sh, fa.clone().lerp(hd, 0.45).addScaledVector(n, 0.06), q); B(h, "LeftForeArm").attach(sh);
+  },
+  arco(s, h, R) {
+    clip(h, "combat_guard", 0);
+    rotW(B(h, "neck"), V(0, 1, 0), 0.7); rotW(B(h, "Head"), V(0, 1, 0), 0.55);
+    const sh = wp(B(h, "LeftArm")), l = armLen(h, "Left");
+    ik(h, "Left", sh.clone().add(V(0.95 * l, 0.03, 0.0)), V(0.0, -0.5, -0.4));
+    const grip = wp(B(h, "LeftHand")).add(V(0.06, 0, 0));
+    const b = A.arco(); b.arma.getObjectByName("corda_repouso").visible = false;
+    const q = frame(V(0.06, 1, 0), V(1, 0, 0)); put(s, b.arma, grip, q);
+    const hp = wp(B(h, "Head")); const nock = V(hp.x + 0.035, grip.y + 0.035, grip.z);
+    ik(h, "Right", nock.clone().add(V(-0.065, -0.01, -0.03)), V(-0.25, 0.15, -0.6));
+    s.add(A.between(L2W(grip, q, b.topo), nock, 0.0028, 0.0028, b.corda, 4)); s.add(A.between(L2W(grip, q, b.base), nock, 0.0028, 0.0028, b.corda, 4));
+    const f = A.flecha(); put(s, f, nock, new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), grip.clone().add(V(0, 0.035, 0)).sub(nock).normalize()));
+    OUT.puxada = +(grip.x - nock.x).toFixed(3);
+  },
+  besta(s, h, R) {
+    clip(h, "combat_guard", 0); const b = A.besta();
+    const butt = wp(B(h, "RightArm")).add(V(0.075, -0.04, 0.10)); const q = new THREE.Quaternion(); const pos = butt.clone().sub(b.coronha);
+    ik(h, "Right", pulso(h, "Right", L2W(pos, q, b.maoDireita)), V(-0.5, -0.5, 0)); ik(h, "Left", pulso(h, "Left", L2W(pos, q, b.maoEsquerda)), V(0.4, -0.6, 0));
+    rotW(B(h, "neck"), V(1, 0, 0), 0.12);
+    put(s, b.arma, pos, q);
+  },
+  canhao(s, h, R) {
+    deltas(h, POSES.agachar); const c = A.canhao(0.80);
+    const pos = R.clone().add(V(-0.12, 0.80, 0.42)), q = frame(V(0, 0.0, 1), V(1, 0, 0));
+    ik(h, "Right", pulso(h, "Right", L2W(pos, q, c.maoDireita)), V(-0.6, -0.4, -0.1)); ik(h, "Left", pulso(h, "Left", L2W(pos, q, c.maoEsquerda)), V(0.6, -0.2, 0));
+    put(s, c.arma, pos, q);
+  },
+};
+
+// ------------------------------------------------------------------ guardada (posições medidas no Hunter de referência em Walking; depois presas ao osso)
+const REF = (() => { const s = new THREE.Scene(); const h = hunter(s); clip(h, "Walking", 0.3); return h; })();
+function rel(boneName, pos, q) { const bone = B(REF, boneName); bone.updateWorldMatrix(true, false); const m = new THREE.Matrix4().compose(pos, q, V(1, 1, 1)); return { boneName, m: bone.matrixWorld.clone().invert().multiply(m) }; }
+function apply(s, h, obj, r) { const bone = B(h, r.boneName); bone.updateWorldMatrix(true, false); const m = new THREE.Matrix4().multiplyMatrices(bone.matrixWorld, r.m); m.decompose(obj.position, obj.quaternion, obj.scale); s.add(obj); obj.updateMatrixWorld(true); }
+const STOW = {
+  espadao: () => { const { arma } = A.espadao(); return [[arma, rel("Spine02", V(-0.16, 1.50, -0.20), frame(V(0.42, -1, 0), V(1, 0.42, 0)))]]; },
+  katana: () => { const k = A.katana(); const r = rel("Hips", V(0.19, 0.99, 0.17), frame(V(0.06, -0.40, -1), V(0, 1, 0))); return [[k.arma, r], [k.saya, r]]; },
+  espada_escudo: () => {
+    const e = A.espadaTorvardo(), sh = A.escudoTorvardo().arma; const r = rel("Hips", V(0.20, 0.99, 0.11), frame(V(0.10, -0.80, -0.55), V(0, 0.6, -0.8)));
+    return [[e.arma, r], [e.bainha, r], [sh, rel("Spine02", V(0, 1.22, -0.235), frame(V(0, 0, -1), V(-1, 0, 0)))]];
+  },
+  arco: () => { const b = A.arco(); return [[b.arma, rel("Spine02", V(0.0, 1.26, -0.215), frame(V(-0.6, 0.8, 0), V(0, 0, -1)))], [A.aljava(), rel("Spine02", V(-0.11, 0.93, -0.20), frame(V(-0.22, 1, -0.12), V(1, 0, 0)))]]; },
+  besta: () => { const b = A.besta(); return [[b.arma, rel("Spine02", V(0, 1.10, -0.255), frame(V(0, 1, 0), V(1, 0, 0)))]]; },
+  canhao: () => { const c = A.canhao(0.8, true); return [[c.arma, rel("Spine02", V(0, 1.0, -0.27), frame(V(0, 1, 0), V(1, 0, 0)))]]; },
+};
+function guardar(s, h) { for (const [obj, r] of STOW[ARMA_ATUAL]()) apply(s, h, obj, r); }
+let ARMA_ATUAL = ARMA;
+
+// ------------------------------------------------------------------ utilidades de cena
+function luzes(s, sombra = true) {
+  s.add(new THREE.HemisphereLight(0xffffff, 0x8a7d66, 1.55));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.1); sun.position.set(3, 6, 4); sun.castShadow = sombra;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 30 }); sun.shadow.bias = -0.0005;
+  s.add(sun); s.add(sun.target); return sun;
+}
+function chao(s, cor = 0xd9d3c2) {
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: cor, roughness: 1 })); p.rotation.x = -Math.PI / 2; p.receiveShadow = true; s.add(p);
+}
+function grade(s, cx, cz) { const g = new THREE.GridHelper(6, 12, 0xbdb5a0, 0xcdc6b2); g.position.set(cx, 0.002, cz); s.add(g); }
+function bbox(objs) { const b = new THREE.Box3(); objs.forEach(o => b.expandByObject(o)); return b; }
+
+// ================================================================== CENA: perfil
+if (CENA === "perfil") {
+  const PXM = 540, VW = 1180;
+  const s = new THREE.Scene(); luzes(s, false);
+  const hor = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 1, 0), V(0, 0, 1), V(1, 0, 0)));      // Z→+X, X→+Y (fio para cima), Y→câmera
+  const topo = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 1, 0), V(0, 0, 1), V(1, 0, 0)));
+  const lado = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, -1), V(0, 1, 0), V(1, 0, 0)));     // Y↑, Z→+X
+  const vistaTopo = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 1, 0), V(0, 0, 1), V(1, 0, 0)));
+  const itens = []; // [obj, quat, rotulo]
+  if (ARMA === "espadao") itens.push([A.espadao().arma, hor, "lâmina de perfil"]);
+  if (ARMA === "katana") { const k = A.katana(); itens.push([k.arma, hor, "lâmina de perfil"], [k.saya, hor, "saya"]); }
+  if (ARMA === "espada_escudo") { itens.push([A.espadaTorvardo().arma, hor, "espada"], [A.escudoTorvardo().arma, new THREE.Quaternion(), "escudo, frente"]); }
+  if (ARMA === "arco") { const b = A.arco(); itens.push([b.arma, hor, "arco encordoado (dorso para cima)"], [A.flecha(), hor, "flecha"]); }
+  if (ARMA === "besta") { itens.push([A.besta().arma, lado, "lateral"], [A.besta().arma, vistaTopo, "vista de cima"]); }
+  if (ARMA === "canhao") { itens.push([A.canhao(0.8, true).arma, lado, "lateral (bipé recolhido)"], [A.canhao(0.8, true).arma, vistaTopo, "vista de cima"]); }
+  // disposição: lado a lado se for escudo; senão empilhado
+  let cursorY = 0, cursorX = 0; const caixas = [];
+  for (const [obj, q, rot] of itens) {
+    obj.quaternion.copy(q); obj.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(obj);
+    if (ARMA === "espada_escudo") { obj.position.set(cursorX - b.min.x, -(b.min.y + b.max.y) / 2, 0); cursorX += b.max.x - b.min.x + 0.12; }
+    else { obj.position.set(-b.min.x, cursorY - b.max.y, 0); cursorY -= b.max.y - b.min.y + 0.10; }
+    s.add(obj); obj.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(obj); caixas.push({ rot, min: bb.min.toArray(), max: bb.max.toArray() });
+  }
+  const tot = bbox(itens.map(i => i[0])); const cx = (tot.min.x + tot.max.x) / 2, cy = (tot.min.y + tot.max.y) / 2 - 0.05;
+  const cam = new THREE.OrthographicCamera(-VW / 2 / PXM, VW / 2 / PXM, H / 2 / PXM, -H / 2 / PXM, -10, 10); cam.position.set(cx, cy, 5); cam.lookAt(cx, cy, 0);
+  renderer.setScissorTest(true); renderer.setViewport(0, 0, VW, H); renderer.setScissor(0, 0, VW, H); renderer.render(s, cam);
+  OUT.regua = { pxm: PXM, x0px: VW / 2 + (tot.min.x - cx) * PXM, comprimento: +(tot.max.x - tot.min.x).toFixed(3), altura: +(tot.max.y - tot.min.y).toFixed(3), ybasepx: H / 2 - (tot.min.y - 0.05 - cy) * PXM, caixas: caixas.map(c => ({ ...c, px: [VW / 2 + (c.min[0] - cx) * PXM, H / 2 - (c.max[1] - cy) * PXM, VW / 2 + (c.max[0] - cx) * PXM, H / 2 - (c.min[1] - cy) * PXM].map(Math.round) })) };
+  // 3/4 em perspectiva
+  const s2 = new THREE.Scene(); luzes(s2, false); let objs = [];
+  const em34 = { espadao: () => [A.espadao().arma], katana: () => [A.katana().arma], arco: () => [A.arco().arma], besta: () => [A.besta().arma], canhao: () => [A.canhao(0.8).arma], espada_escudo: () => [A.espadaTorvardo().arma, A.escudoTorvardo().arma] }[ARMA]();
+  const vert = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(1, 0, 0), V(0, 0, -1), V(0, 1, 0)));
+  em34.forEach((o, i) => {
+    if (["espadao", "katana", "arco"].includes(ARMA) || (ARMA === "espada_escudo" && i === 0)) o.quaternion.copy(vert);
+    if (ARMA === "espada_escudo" && i === 1) { o.position.set(0.42, 0.55, 0); o.rotation.y = 0.35; }
+    if (["besta", "canhao"].includes(ARMA)) o.rotation.y = -0.5;
+    s2.add(o); o.updateMatrixWorld(true); objs.push(o);
+  });
+  const b2 = bbox(objs), c2 = b2.getCenter(new THREE.Vector3()), r2 = b2.getBoundingSphere(new THREE.Sphere()).radius;
+  const cam2 = new THREE.PerspectiveCamera(28, (W - VW) / H, 0.05, 50); const d2 = V(0.9, 0.45, 1.3).normalize(); const asp = (W - VW) / H;
+  const dist = r2 / Math.sin(THREE.MathUtils.degToRad(Math.min(28, 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(14)) * asp))) / 2)) * 0.98;
+  cam2.position.copy(c2).addScaledVector(d2, dist); cam2.lookAt(c2);
+  renderer.setClearColor(0xe3dfd3); renderer.setViewport(VW, 0, W - VW, H); renderer.setScissor(VW, 0, W - VW, H); renderer.clear(); renderer.render(s2, cam2);
+  OUT.paleta = A.PAL;
+}
+
+// ================================================================== CENA: poses
+if (CENA === "poses") {
+  const carroca = await loader.loadAsync("./assets/carroca_v02.glb");
+  const PW = W / 5;
+  const dirs = {
+    espadao: [V(0.85, 0.22, 1), V(-1, 0.12, 0.04)], katana: [V(0.85, 0.22, 1), V(-1, 0.12, 0.04)], espada_escudo: [V(0.6, 0.2, 1), V(-1, 0.12, 0.04)],
+    arco: [V(0.2, 0.12, 1), V(1, 0.18, 0.45)], besta: [V(-0.75, 0.2, 1), V(-1, 0.12, 0.0)], canhao: [V(0.9, 0.3, 1), V(-1, 0.14, 0.0)],
+  }[ARMA];
+  const paineis = [
+    { modo: "uso", dir: dirs[0] }, { modo: "uso", dir: dirs[1] }, { modo: "guardada", dir: V(-0.55, 0.25, -1) }, { modo: "agachado", dir: V(-1, 0.32, -0.55) }, { modo: "sentado", dir: V(-0.62, 0.38, 1) },
+  ];
+  renderer.setScissorTest(true);
+  paineis.forEach((p, i) => {
+    const s = new THREE.Scene(); s.fog = new THREE.Fog(BG, 9, 26); const sun = luzes(s); chao(s); const R = V(0, 0, 0); let h, alvo, dist = 7.0, fov = 22;
+    if (p.modo === "sentado") {
+      const w = carroca.scene.clone(true); w.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); s.add(w); w.updateMatrixWorld(true);
+      h = hunter(s, 0, 1.05, 1.25); deltas(h, POSES.sentar); guardar(s, h); alvo = V(0, 1.72, 1.2); dist = 5.2; fov = 30;
+    } else {
+      h = hunter(s);
+      if (p.modo === "uso") USO[ARMA](s, h, R);
+      if (p.modo === "guardada") { clip(h, "Walking", 0.3); guardar(s, h); }
+      if (p.modo === "agachado") { clip(h, "Walking", 0.3); deltas(h, POSES.agachar); guardar(s, h); }
+      const b = new THREE.Box3(); s.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && o.geometry.type !== "PlaneGeometry") b.expandByObject(o); });
+      b.expandByPoint(V(-0.35, 0, -0.25)); b.expandByPoint(V(0.35, 1.78, 0.35)); alvo = b.getCenter(new THREE.Vector3()).setY(0.92);
+    }
+    const cam = new THREE.PerspectiveCamera(fov, PW / H, 0.1, 100);
+    cam.position.copy(alvo).addScaledVector(p.dir.clone().normalize(), dist); cam.lookAt(alvo);
+    sun.position.copy(alvo).add(V(2.5, 6, 3.5)); sun.target.position.copy(alvo); sun.target.updateMatrixWorld();
+    renderer.setViewport(i * PW, 0, PW, H); renderer.setScissor(i * PW, 0, PW, H); renderer.setClearColor(BG); renderer.clear(); renderer.render(s, cam);
+  });
+  OUT.paineis = paineis.map(p => p.modo);
+}
+
+// ================================================================== CENA: camera (leitura na câmera real do cliente) e silhuetas
+function fileira(s, modo, u, esp) {
+  const ordem = ["espadao", "katana", "espada_escudo", "arco", "besta", "canhao"]; const hs = [];
+  ordem.forEach((a, i) => {
+    ARMA_ATUAL = a; const R = u.clone().multiplyScalar((i - 2.5) * esp); const h = hunter(s, R.x, 0, R.z);
+    if (modo === "uso") USO[a](s, h, R); else { clip(h, "Walking", 0.3); guardar(s, h); }
+    hs.push(R);
+  });
+  return hs;
+}
+if (CENA === "camera") {
+  const d = +(Q.get("d") || 22); const s = new THREE.Scene(); s.background = new THREE.Color(0x9fb7c9); luzes(s); chao(s, 0xa39467);
+  const sun = s.children.find(c => c.isDirectionalLight); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); sun.shadow.camera.updateProjectionMatrix();
+  const u = V(Math.SQRT1_2, 0, -Math.SQRT1_2); const hs = fileira(s, "uso", u, 2.6);
+  const yaw = Math.PI * 0.25, pitch = 0.5; const alvo = V(0, 0, 0);
+  const cam = new THREE.PerspectiveCamera(50, W / H, 0.3, 2000);
+  cam.position.copy(alvo).add(V(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(d)); cam.lookAt(alvo.x, alvo.y + 1.2, alvo.z);
+  renderer.render(s, cam);
+  OUT.telas = hs.map(R => { const a = R.clone().project(cam), b = R.clone().add(V(0, 1.75, 0)).project(cam); return [Math.round((a.x + 1) / 2 * W), Math.round((1 - a.y) / 2 * H), Math.round((1 - b.y) / 2 * H)]; });
+}
+if (CENA === "silhuetas") {
+  const u = V(Math.SQRT1_2, 0, -Math.SQRT1_2), yaw = Math.PI * 0.25, pitch = 0.5, off = V(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+  renderer.setClearColor(0xffffff); renderer.setScissorTest(true);
+  ["uso", "guardada"].forEach((modo, k) => {
+    const s = new THREE.Scene(); s.overrideMaterial = new THREE.MeshBasicMaterial({ color: 0x1b1a18, side: THREE.DoubleSide }); fileira(s, modo, u, 2.3);
+    const half = 2.3 * 3.0, cam = new THREE.OrthographicCamera(-half, half, half * (H / 2) / W, -half * (H / 2) / W, -50, 50);
+    cam.position.copy(off).multiplyScalar(10).add(V(0, 0.85, 0)); cam.lookAt(0, 0.85, 0);
+    const y0 = k === 0 ? H / 2 : 0; renderer.setViewport(0, y0, W, H / 2); renderer.setScissor(0, y0, W, H / 2); renderer.clear(); renderer.render(s, cam);
+  });
+}
+window.__out = OUT; window.__done = true;
+</script></body></html>
