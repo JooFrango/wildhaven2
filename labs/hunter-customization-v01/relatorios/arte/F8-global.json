@@ -1,0 +1,573 @@
+{
+ "fase": "F8",
+ "data": "2026-12-05",
+ "avaliador": "agente independente (parecer; aprovação final é do responsável humano)",
+ "seedLote": "WH-F8-0001",
+ "n": 100,
+ "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "catalogo": "catalogos/indice.json",
+ "veredito": "reprovado",
+ "criterio_aprovacao": "média >= 3,8 e nenhum critério < 3",
+ "notas": {
+  "identidade_v05": 3,
+  "silhueta_camera_jogo": 2,
+  "variedade_real": 3,
+  "coerencia_conjunto": 3,
+  "naturalidade_pele_cabelo_olhos": 2,
+  "distribuicao": 4,
+  "defeitos_visiveis": 2
+ },
+ "media": 2.71,
+ "criterios_abaixo_de_3": [
+  "silhueta_camera_jogo",
+  "naturalidade_pele_cabelo_olhos",
+  "defeitos_visiveis"
+ ],
+ "distribuicao": {
+  "sexo": {
+   "masculino": 54,
+   "feminino": 46
+  },
+  "idade": {
+   "18-29": 23,
+   "30-44": 50,
+   "45-59": 17,
+   "60+": 10
+  },
+  "corpo": {
+   "atletico": 32,
+   "musculoso": 26,
+   "robusto": 21,
+   "magro": 13,
+   "pesado": 8
+  },
+  "tonsDePele": 16,
+  "peleEscura_11a16": 30,
+  "subtom": {
+   "oliva": 36,
+   "neutro": 23,
+   "quente": 22,
+   "frio": 19
+  },
+  "penteadosDistintos": 34,
+  "comBarba": 29,
+  "combinacoesDistintas": 100,
+  "comLuvas": 100,
+  "com4Slots": 100
+ },
+ "defeitos": {
+  "remendo_triangular_camisa": {
+   "descricao": "cam_canhamo_v01: remendos de cor B em triângulos chapados que leem como polígono solto (11 de 11 que vestem a peça)",
+   "seeds": [
+    {
+     "indice": 11,
+     "seed": "WH-DTWE-EV87"
+    },
+    {
+     "indice": 18,
+     "seed": "WH-LVTS-V21Y"
+    },
+    {
+     "indice": 19,
+     "seed": "WH-U409-TW48"
+    },
+    {
+     "indice": 30,
+     "seed": "WH-GUH9-2CBG"
+    },
+    {
+     "indice": 32,
+     "seed": "WH-A45J-2BZB"
+    },
+    {
+     "indice": 37,
+     "seed": "WH-EHIM-5SV2"
+    },
+    {
+     "indice": 40,
+     "seed": "WH-J3PT-03F3"
+    },
+    {
+     "indice": 83,
+     "seed": "WH-3G72-V2M7"
+    },
+    {
+     "indice": 87,
+     "seed": "WH-34VI-EARK"
+    },
+    {
+     "indice": 99,
+     "seed": "WH-T3SW-TA3V"
+    },
+    {
+     "indice": 100,
+     "seed": "WH-SOI4-AZ0Q"
+    }
+   ],
+   "n": 11
+  },
+  "remendo_triangular_calca": {
+   "descricao": "calças (cal_remendos, cal_canhamo_reforcada, cal_couro_justa, cal_curta_expedicao): remendos/reforços/rasgos em triângulos chapados, confirmados nas lâminas",
+   "seeds": [
+    {
+     "indice": 3,
+     "seed": "WH-E7QU-5DXL"
+    },
+    {
+     "indice": 5,
+     "seed": "WH-S721-B6CV"
+    },
+    {
+     "indice": 20,
+     "seed": "WH-YFRV-QT4T"
+    },
+    {
+     "indice": 24,
+     "seed": "WH-IOCI-SWLM"
+    },
+    {
+     "indice": 42,
+     "seed": "WH-7XFP-30I6"
+    },
+    {
+     "indice": 43,
+     "seed": "WH-AY4D-L4X3"
+    },
+    {
+     "indice": 57,
+     "seed": "WH-272X-MSGM"
+    },
+    {
+     "indice": 61,
+     "seed": "WH-0JY4-V1IU"
+    },
+    {
+     "indice": 71,
+     "seed": "WH-6S5F-J85M"
+    },
+    {
+     "indice": 73,
+     "seed": "WH-6AIJ-7C2G"
+    },
+    {
+     "indice": 80,
+     "seed": "WH-31K1-OCXY"
+    },
+    {
+     "indice": 87,
+     "seed": "WH-34VI-EARK"
+    },
+    {
+     "indice": 91,
+     "seed": "WH-1M8P-03KG"
+    },
+    {
+     "indice": 96,
+     "seed": "WH-OYWJ-8L2V"
+    },
+    {
+     "indice": 98,
+     "seed": "WH-WTTF-70U0"
+    }
+   ],
+   "n": 15
+  },
+  "laco_flutuante": {
+   "descricao": "cam_couro_laco_v01: barras do laço soltas à frente do peito/pescoço (7 confirmados; #28 provável)",
+   "seeds": [
+    {
+     "indice": 13,
+     "seed": "WH-VU6W-JQVA"
+    },
+    {
+     "indice": 22,
+     "seed": "WH-8E8M-SBTS"
+    },
+    {
+     "indice": 26,
+     "seed": "WH-6OMI-M2ZS"
+    },
+    {
+     "indice": 42,
+     "seed": "WH-7XFP-30I6"
+    },
+    {
+     "indice": 60,
+     "seed": "WH-5I51-LQZ5"
+    },
+    {
+     "indice": 79,
+     "seed": "WH-0WLD-37CM"
+    },
+    {
+     "indice": 98,
+     "seed": "WH-WTTF-70U0"
+    }
+   ],
+   "n": 7
+  },
+  "gola_destacada": {
+   "descricao": "cam_gibao_leve_v01: gola em faixa de outra cor que lê como anel separado do pescoço",
+   "seeds": [
+    {
+     "indice": 4,
+     "seed": "WH-6EKU-X8EW"
+    },
+    {
+     "indice": 31,
+     "seed": "WH-JHPK-OGUJ"
+    },
+    {
+     "indice": 49,
+     "seed": "WH-81P5-291Y"
+    },
+    {
+     "indice": 90,
+     "seed": "WH-Q4H3-AEV4"
+    }
+   ],
+   "n": 4
+  },
+  "luvas_garra": {
+   "descricao": "mão lida como garra/mitene pálida sem polegar; 100/100 usam luvas; confirmado nas 8 vistas próximas",
+   "seeds": [
+    {
+     "indice": 2,
+     "seed": "WH-0OE3-8135"
+    },
+    {
+     "indice": 11,
+     "seed": "WH-DTWE-EV87"
+    },
+    {
+     "indice": 19,
+     "seed": "WH-U409-TW48"
+    },
+    {
+     "indice": 24,
+     "seed": "WH-IOCI-SWLM"
+    },
+    {
+     "indice": 55,
+     "seed": "WH-Z5YP-37GY"
+    },
+    {
+     "indice": 72,
+     "seed": "WH-HRSY-BSMX"
+    },
+    {
+     "indice": 75,
+     "seed": "WH-799N-ANYG"
+    },
+    {
+     "indice": 89,
+     "seed": "WH-A67Q-SHSZ"
+    }
+   ],
+   "n": 8
+  },
+  "cabelo_flutuante": {
+   "descricao": "cab_m_calvicie_coroa_v01: tufo lateral lê como placa solta na têmpora (#100 usa a mesma peça; não confirmado)",
+   "seeds": [
+    {
+     "indice": 75,
+     "seed": "WH-799N-ANYG"
+    }
+   ],
+   "n": 1
+  },
+  "cabelo_pedra": {
+   "descricao": "black power / crespo volumoso / nós bantu em blocos que leem como pedras cinzentas",
+   "seeds": [
+    {
+     "indice": 24,
+     "seed": "WH-IOCI-SWLM"
+    },
+    {
+     "indice": 39,
+     "seed": "WH-UWUP-7ZBF"
+    },
+    {
+     "indice": 49,
+     "seed": "WH-81P5-291Y"
+    },
+    {
+     "indice": 51,
+     "seed": "WH-J2AT-WDR4"
+    },
+    {
+     "indice": 71,
+     "seed": "WH-6S5F-J85M"
+    },
+    {
+     "indice": 87,
+     "seed": "WH-34VI-EARK"
+    },
+    {
+     "indice": 99,
+     "seed": "WH-T3SW-TA3V"
+    }
+   ],
+   "n": 7
+  },
+  "barba_cones": {
+   "descricao": "barbas longas/lenhador/anéis em cones ou contas que leem como dentes ou colar",
+   "seeds": [
+    {
+     "indice": 11,
+     "seed": "WH-DTWE-EV87"
+    },
+    {
+     "indice": 14,
+     "seed": "WH-889O-PLIB"
+    },
+    {
+     "indice": 40,
+     "seed": "WH-J3PT-03F3"
+    },
+    {
+     "indice": 51,
+     "seed": "WH-J2AT-WDR4"
+    },
+    {
+     "indice": 72,
+     "seed": "WH-HRSY-BSMX"
+    },
+    {
+     "indice": 88,
+     "seed": "WH-VQNI-XLL1"
+    },
+    {
+     "indice": 91,
+     "seed": "WH-1M8P-03KG"
+    },
+    {
+     "indice": 96,
+     "seed": "WH-OYWJ-8L2V"
+    }
+   ],
+   "n": 8
+  },
+  "grisalho_precoce": {
+   "descricao": "menos de 45 anos com grisalho >= 0,15 (medido) e cabelo visivelmente cinza nas lâminas",
+   "seeds": [
+    {
+     "indice": 1,
+     "seed": "WH-FMT9-7QVF"
+    },
+    {
+     "indice": 10,
+     "seed": "WH-6P5I-TO6K"
+    },
+    {
+     "indice": 18,
+     "seed": "WH-LVTS-V21Y"
+    },
+    {
+     "indice": 23,
+     "seed": "WH-PX7U-VETQ"
+    },
+    {
+     "indice": 25,
+     "seed": "WH-IATH-MUQG"
+    },
+    {
+     "indice": 31,
+     "seed": "WH-JHPK-OGUJ"
+    },
+    {
+     "indice": 34,
+     "seed": "WH-3IRC-8UND"
+    },
+    {
+     "indice": 37,
+     "seed": "WH-EHIM-5SV2"
+    },
+    {
+     "indice": 39,
+     "seed": "WH-UWUP-7ZBF"
+    },
+    {
+     "indice": 44,
+     "seed": "WH-B53J-TCSH"
+    },
+    {
+     "indice": 47,
+     "seed": "WH-MGRP-MHFZ"
+    },
+    {
+     "indice": 48,
+     "seed": "WH-RL8M-LSAZ"
+    },
+    {
+     "indice": 51,
+     "seed": "WH-J2AT-WDR4"
+    },
+    {
+     "indice": 56,
+     "seed": "WH-FOKH-ZL1Q"
+    },
+    {
+     "indice": 61,
+     "seed": "WH-0JY4-V1IU"
+    },
+    {
+     "indice": 70,
+     "seed": "WH-ER12-SN7A"
+    },
+    {
+     "indice": 81,
+     "seed": "WH-PQ5N-72QL"
+    },
+    {
+     "indice": 83,
+     "seed": "WH-3G72-V2M7"
+    },
+    {
+     "indice": 96,
+     "seed": "WH-OYWJ-8L2V"
+    }
+   ],
+   "n": 19
+  },
+  "sobrancelha_invisivel": {
+   "descricao": "sobrancelha quase invisível no close (amostra de 8 vistas próximas)",
+   "seeds": [
+    {
+     "indice": 2,
+     "seed": "WH-0OE3-8135"
+    },
+    {
+     "indice": 24,
+     "seed": "WH-IOCI-SWLM"
+    },
+    {
+     "indice": 55,
+     "seed": "WH-Z5YP-37GY"
+    },
+    {
+     "indice": 75,
+     "seed": "WH-799N-ANYG"
+    }
+   ],
+   "n": 4
+  },
+  "pele_atravessando": {
+   "descricao": "nenhum caso confirmado na escala das lâminas",
+   "seeds": [],
+   "n": 0
+  },
+  "cabelo_atravessando_roupa": {
+   "descricao": "nenhum caso confirmado (cabelo longo apoia no ombro; não verificável em miniatura)",
+   "seeds": [],
+   "n": 0
+  },
+  "cores_estouradas": {
+   "descricao": "nenhum (sem branco/saturação clipados na luz neutra e dia)",
+   "seeds": [],
+   "n": 0
+  },
+  "peca_faltando": {
+   "descricao": "nenhuma: 0 pendentes sem GLB, 0 decalques fora do atlas, 100/100 válidas",
+   "seeds": [],
+   "n": 0
+  }
+ },
+ "hunters_com_defeito_de_geometria_ou_forma": {
+  "n": 40,
+  "indices": [
+   3,
+   4,
+   5,
+   11,
+   13,
+   14,
+   18,
+   19,
+   20,
+   22,
+   24,
+   26,
+   30,
+   31,
+   32,
+   37,
+   39,
+   40,
+   42,
+   43,
+   49,
+   51,
+   57,
+   60,
+   61,
+   71,
+   72,
+   73,
+   75,
+   79,
+   80,
+   83,
+   87,
+   88,
+   90,
+   91,
+   96,
+   98,
+   99,
+   100
+  ]
+ },
+ "tecnico": {
+  "validas": 100,
+  "pendentes": 0,
+  "foraDoAtlas": 0,
+  "excecoes": 0
+ },
+ "top5": [
+  {
+   "problema": "Silhueta única: as 10 camisas com a mesma malha, calças em legging/balão e luvas+botas em 100% fazem a câmera de jogo distinguir só cor e cabelo",
+   "sugestao": "3–4 malhas-base de camisa (justa, solta, túnica, colete sem manga); calça com volume real do joelho para baixo; luvas opcionais (~50%) e mãos nuas por arquétipo"
+  },
+  {
+   "problema": "Remendos/reforços em triângulo chapado (camisa 11/11, calças 15 confirmadas) e laço solto do cam_couro_laco (7) leem como polígonos quebrados",
+   "sugestao": "remendo como recorte retangular na textura da peça (ou geometria com espessura encostada); laço com ilhós colado ao tecido"
+  },
+  {
+   "problema": "Rostos: mesmo crânio facetado com nariz em cunha para todos, dimorfismo fraco, sobrancelhas quase invisíveis",
+   "sugestao": "ampliar morphs de mandíbula, maçã e nariz por preset; presets femininos menores e menos angulares; mais contraste e espessura no decalque de sobrancelha"
+  },
+  {
+   "problema": "Cabelo: grisalho precoce (19 abaixo de 45 anos), crespo volumoso como pedras cinzentas, barbas longas em cones/dentes",
+   "sugestao": "curva do grisalho no shader (g²) ou início médio >= 45 anos; crespo como massa contínua com recortes e cor por eumelanina; barbas em massa única"
+  },
+  {
+   "problema": "Textura de tricô de alta frequência em todas as roupas e estampas berrantes (girafa, escamas brancas, zigue-zague) fogem do V05 chapado e fazem ruído na câmera de jogo",
+   "sugestao": "blocos de cor com 2–3 tons e ruído leve como o V05; estampas <= 10% e só em peças/arquétipos compatíveis; paleta por arquétipo com no máx. 1 cor saturada"
+  }
+ ],
+ "funciona": [
+  "100/100 identidades válidas, 0 peças sem GLB, 0 decalques fora do atlas, 0 exceções; reprodutível pela seed",
+  "distribuição de sexo, idade e tom de pele equilibrada; 16 tons naturais, 30% escuros, sem cor estourada",
+  "34 penteados; coques, tranças, moicano e volume dão silhueta de cabeça legível na câmera de jogo",
+  "olhos com 12 cores legíveis no close; pele lê bem em luz dia e entardecer",
+  "magro, atlético e pesado se distinguem; base e rig do V05 animam sem quebra (Walking)",
+  "nenhuma combinação repetida em 100"
+ ],
+ "saidas": {
+  "laminas": [
+   "renders/f8/lamina-01.png",
+   "renders/f8/lamina-02.png",
+   "renders/f8/lamina-03.png",
+   "renders/f8/lamina-04.png"
+  ],
+  "proximas": [
+   "renders/f8/proximas-corpo-a.png",
+   "renders/f8/proximas-rosto-a.png",
+   "renders/f8/proximas-corpo-b.png",
+   "renders/f8/proximas-rosto-b.png"
+  ],
+  "identidades": "renders/f8/identidades.json",
+  "script": "testes/ui/f8-galeria.mjs"
+ }
+}

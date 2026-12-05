@@ -215,7 +215,7 @@ def _():
     bainhas(bm, esp=0.005, mat=1)
     punhos(bm, 0.64, 0.69, extra=0.003, folga=0.007, mat=1)  # F10: como a manga longa de lã; dobras no pulso cruzavam todas as luvas
     for i, z in enumerate((1.25, 1.29, 1.33, 1.37)):
-        q = sup(0.0, z); q[1] -= 0.012
+        q = sup(0.0, z); q[1] -= 0.009  # F10 (F8): mais rente ao decote, lia como solto a 12 mm
         L.caixa(bm, q, [(1, 0, 0), (0, 1, 0), (0, 0, 1)], (0.028 + 0.012 * i, 0.003, 0.003), mat=2)
     return bm
 

@@ -180,3 +180,43 @@
 - Spike S2: o fundido vence o multi-malha; fica o fundido.
 - Montagem: 4–8 ms por Hunter (um LOD), acima do gatilho de 4 ms do Worker. O Worker não foi implementado.
 - Detalhes: `relatorios/tecnico/F9-benchmark.md`.
+
+## 2026-12-05 — F8: avaliação artística global (100 Hunters)
+
+- Instância nova e independente, com o lote `WH-F8-0001` renderizado em GPU real.
+- **Veredito sugerido: reprovado.** Média 2,71; o plano pede ≥ 3,8 e nenhum critério < 3.
+  - Notas: identidade 3, silhueta 2, variedade 3, coerência 3, naturalidade 2, distribuição 4, defeitos 2.
+- Não houve pele nem cabelo atravessando roupa, peça faltando ou identidade inválida.
+- Defeitos principais:
+  - remendos em triângulo chapado (`cam_canhamo` 11/11, calças 15);
+  - laço da `couro_laco` solto (7);
+  - luvas sem polegar (todas);
+  - grisalho precoce (19 de 73 com menos de 45 anos);
+  - crespo volumoso parecendo pedra e barba longa em cones.
+- Relatório: `relatorios/arte/F8-global.md`.
+
+## 2026-12-05 — F10: correções automáticas pós-F8
+
+Só entraram as correções objetivas e baratas:
+
+- **Grisalho:** início 32 ± 5 → 40 ± 6 anos. Abaixo de 45 anos com grisalho ≥ 0,15: 22% → 7% em 1.000 Hunters (lote F8: 20 → 5). Acima de 60 anos, 69/72 seguem grisalhos.
+- **Laço da `cam_couro_laco`:** de 12 para 9 mm da pele.
+  - Só essa peça mudou.
+  - Portões iguais: roupas 46/263 pares; armaduras 41/320 e 0/110 com cabelo.
+  - Determinismo: 0/80.
+
+Não corrigido, fica para a decisão artística do responsável:
+
+- silhueta única: as camisas compartilham a mesma malha e as calças leem como legging;
+- remendos geométricos em triângulo: a revisão sugere decalque na textura;
+- luvas sem polegar;
+- rostos com o mesmo crânio;
+- crespo e barbas;
+- ruído do tricô e estampas berrantes.
+
+## 2026-12-05 — F11: auditoria de determinismo independente
+
+- Gerei de novo a base (em pasta temporária), os cabelos, as barbas, as armaduras e as roupas. Comparei com os bytes publicados no commit `75381eb`.
+- Resultado: **0 GLBs diferentes**, incluindo os LODs da base, que usam DECIMATE.
+- Os geradores de roupa e de armadura reescrevem os catálogos sem os conflitos medidos. Rodando os testes de novo, eles voltam idênticos.
+- O `base/base-parametrica_v01_fonte.blend1` (backup automático do Blender) foi versionado por engano e saiu do repositório.
