@@ -103,11 +103,14 @@ def('couro_escuro', 'base', 0.6, { roughness: 0.5 }, 0.07, (x, y) => {
   const ruga = 1 - sstep(0, 0.08, Math.abs(fbm(x, y, 3, 12, 3, 32) - 0.5));
   return [0.45 * sstep(0, 0.3, f2 - f1) + 0.35 * fbm(x, y, 6, 6, 4, 33) - 0.35 * ruga, fbm(x, y, 4, 4, 3, 34), 0, cl(PROP(x, y, 35) + 0.4 * ruga)];
 });
-def('couro_rustico', 'base', 0.8, { roughness: 0.75 }, 0.11, (x, y) => {
-  const [f1, f2] = worley(x, y, 24, 41);
-  const fenda = 1 - sstep(0, 0.06 + 0.05 * fbm(x, y, 16, 16, 2, 42), f2 - f1);
-  const arranhao = (1 - sstep(0, 0.025, Math.abs(fbm(x, y, 12, 12, 3, 43) - 0.5))) * sstep(0.5, 0.6, fbm(x, y, 4, 4, 2, 47));
-  return [0.55 * fbm(x, y, 4, 4, 5, 44) - 0.45 * fenda + 0.2 * arranhao + 0.1 * f1, fbm(x, y, 6, 6, 3, 45), 0, cl(PROP(x, y, 46) + 0.5 * fenda + 0.3 * arranhao)];
+def('couro_rustico', 'base', 0.8, { roughness: 0.75 }, 0.1, (x, y) => {
+  // F10: sem padrão celular. Variação suave + rugas finas + manchas escuras + arranhões claros.
+  const ruga = 1 - sstep(0, 0.03, Math.abs(fbm(x, y, 9, 12, 3, 41) - 0.5));
+  const ruga2 = 1 - sstep(0, 0.02, Math.abs(fbm(x, y, 10, 10, 3, 42) - 0.5));
+  const mancha = sstep(0.58, 0.75, fbm(x, y, 3, 3, 5, 48));
+  const arranhao = (1 - sstep(0, 0.02, Math.abs(fbm(x, y, 12, 12, 3, 43) - 0.5))) * sstep(0.55, 0.65, fbm(x, y, 4, 4, 2, 47));
+  return [0.6 * fbm(x, y, 4, 4, 5, 44) + 0.12 * fbm(x, y, 64, 64, 2, 49) - 0.14 * ruga - 0.08 * ruga2 - 0.2 * mancha + 0.12 * arranhao,
+    fbm(x, y, 6, 6, 3, 45), 0, cl(PROP(x, y, 46) + 0.35 * ruga + 0.3 * arranhao)];
 });
 
 // tecidos
@@ -118,10 +121,11 @@ def('linho', 'base', 0.4, { roughness: 0.85 }, 0.1, (x, y) => {
   const t = tecido(x, y, 4, tafeta, 51, 1.6);
   return [0.5 * t.perfil + t.var_ * 0.8 + 0.15 * fbm(x, y, 4, 4, 3, 52), 0.5 + t.var_, 0, PROP(x, y, 53)];
 });
-def('la', 'base', 0.5, { roughness: 0.95 }, 0.1, (x, y) => {
-  const t = tecido(x, y, 8, sarja, 61, 0.5);
-  const felpa = fbm(x, y, 128, 128, 2, 62);
-  return [0.4 * t.perfil + 0.35 * felpa + 0.2 * fbm(x, y, 6, 6, 3, 63) + t.var_ * 0.3, felpa, 0, PROP(x, y, 64)];
+def('la', 'base', 1.0, { roughness: 0.95 }, 0.065, (x, y) => {
+  // F10: ponto 2x maior (1,0 m/rep -> escalaUV 2) e menos contraste; a felpa domina a trama
+  const t = tecido(x, y, 8, sarja, 61, 0.4);
+  const felpa = fbm(x, y, 96, 96, 3, 62);
+  return [0.12 * t.perfil + 0.5 * felpa + 0.35 * fbm(x, y, 6, 6, 3, 63) + t.var_ * 0.15, felpa, 0, PROP(x, y, 64)];
 });
 def('algodao_grosso', 'base', 0.4, { roughness: 0.9 }, 0.09, (x, y) => {
   const t = tecido(x, y, 4, cesto, 71, 0.7);
@@ -130,9 +134,11 @@ def('algodao_grosso', 'base', 0.4, { roughness: 0.9 }, 0.09, (x, y) => {
 def('feltro', 'base', 0.6, { roughness: 0.97 }, 0.06, (x, y) => {
   return [0.5 * fbm(x, y, 64, 64, 3, 81) + 0.5 * fbm(x, y, 8, 8, 4, 82), fbm(x, y, 4, 4, 3, 83), 0, PROP(x, y, 84)];
 });
-def('canhamo', 'base', 0.5, { roughness: 0.9 }, 0.12, (x, y) => {
-  const t = tecido(x, y, 8, tafeta, 91, 1.4);
-  return [0.5 * t.perfil + t.var_ * 0.6 + 0.12 * fbm(x, y, 8, 8, 3, 92), 0.5 + t.var_, 0, PROP(x, y, 93)];
+def('canhamo', 'base', 0.5, { roughness: 0.9 }, 0.11, (x, y) => {
+  // F10: sarja grossa 2/2 (diagonal), fios de 8 px com nós e falhas
+  const t = tecido(x, y, 8, sarja, 91, 0.8);
+  const nervura = Math.cos((2 * Math.PI * (x - y)) / 32); // diagonal da sarja (período 32 px em x - y)
+  return [0.45 * t.perfil + 0.12 * nervura + t.var_ * 0.45 + 0.15 * fbm(x, y, 8, 8, 3, 92), 0.5 + t.var_, 0, PROP(x, y, 93)];
 });
 def('acolchoado', 'base', 0.8, { roughness: 0.88 }, 0.12, (x, y) => {
   const a = mod(x + y, 64), b = mod(x - y, 64);
@@ -143,20 +149,48 @@ def('acolchoado', 'base', 0.8, { roughness: 0.88 }, 0.12, (x, y) => {
   return [0.75 * fofo + 0.12 * t.perfil + ponto, 0.5 + t.var_, 0, cl(PROP(x, y, 102) * (0.4 + 0.6 * fofo))];
 });
 
-// pelagens (fios ao longo de v)
 const fiosPelo = (x, y, px, py, s) => 0.6 * ruido(x, y, px, py, s) + 0.4 * ruido(x, y, px * 2, py * 2, s + 1);
-def('pelagem_curta', 'base', 0.5, { roughness: 0.92 }, 0.12, (x, y) => {
-  return [0.65 * fiosPelo(x, y, 256, 8, 112) + 0.35 * ruido(x, y, 24, 6, 111), fbm(x, y, 4, 4, 3, 113), 0, PROP(x, y, 114)];
+
+// pelagens (F10): tufos em gota com fios que convergem para a ponta, sobrepostos em fileiras
+// (a de baixo cobre a de cima) e subpelo escuro entre eles. Direção dos fios ao longo de v.
+// nx x ny tufos por ladrilho; comp = comprimento relativo à altura da célula; giro em radianos; onda em px.
+function tufos(x, y, nx, ny, comp, giro, onda, s) {
+  const cw = N / nx, ch = N / ny, cx = Math.floor(x / cw), cy = Math.floor(y / ch);
+  const L = comp * ch, W = 0.85 * cw;
+  let melhor = null;
+  for (let j = cy - Math.ceil(comp) - 1; j <= cy + 1; j++) for (let i = cx - 2; i <= cx + 2; i++) {
+    const wi = mod(i, nx), wj = mod(j, ny);
+    const rx = (i + h32(wi, wj, s)) * cw, ry = (j + 0.5 * h32(wi, wj, s + 1)) * ch;
+    const a = giro * (h32(wi, wj, s + 2) - 0.5) * 2, ca = Math.cos(a), sa = Math.sin(a);
+    const dx = x - rx, dy = y - ry, v = dx * sa + dy * ca, t = v / L;
+    if (t < 0 || t > 1) continue;
+    const u = dx * ca - dy * sa + onda * Math.sin(Math.PI * 2 * t + 6.283 * h32(wi, wj, s + 3)) * t;
+    const hw = (W / 2) * (1 - t) * (0.45 + 0.55 * Math.min(1, t * 4));
+    if (Math.abs(u) >= hw) continue;
+    if (!melhor || ry > melhor.ry) melhor = { ry, t, sN: u / hw, id: h32(wi, wj, s + 4), wi, wj };
+  }
+  if (!melhor) return { lum: 0.22 + 0.1 * ruido(x, y, 128, 32, s + 5), id: 0, raiz: [x, y] };
+  const { t, sN, id } = melhor;
+  // fios: ruído na coordenada transversal normalizada (convergem na ponta)
+  const k = (sN + 1) * 7 + id * 50, f0 = Math.floor(k), fr = suave(k - f0);
+  const fio = lerp(h32(f0, melhor.wi, s + 6), h32(f0 + 1, melhor.wi, s + 6), fr);
+  const lum = 0.42 + 0.18 * (id - 0.5) + 0.22 * Math.min(1, t * 3) * (1 - 0.6 * t) + 0.16 * (fio - 0.5) - 0.22 * sN * sN - 0.12 * (t < 0.08 ? 1 - t / 0.08 : 0);
+  return { lum, id, raiz: [(mod(melhor.wi, nx) + 0.5) * cw, (mod(melhor.wj, ny) + 0.5) * ch] };
+}
+def('pelagem_curta', 'base', 0.5, { roughness: 0.92 }, 0.1, (x, y) => {
+  const p = tufos(x, y, 32, 20, 2.2, 0.25, 1.5, 112);
+  return [p.lum + 0.08 * fbm(x, y, 4, 4, 3, 111), p.id, 0, PROP(x, y, 114)];
 });
-def('pelagem_longa', 'base', 0.5, { roughness: 0.92 }, 0.15, (x, y) => {
-  const xd = x + 24 * (fbm(x, y, 4, 4, 2, 121) - 0.5);
-  const [f1] = worley(xd, y, 8, 122);
-  return [0.6 * fiosPelo(xd, y, 128, 4, 123) + 0.4 * (1 - f1), fbm(x, y, 4, 4, 3, 124), 0, PROP(x, y, 125)];
+def('pelagem_longa', 'base', 0.5, { roughness: 0.92 }, 0.12, (x, y) => {
+  const p = tufos(x, y, 16, 8, 2.4, 0.35, 5, 122);
+  return [p.lum + 0.08 * fbm(x, y, 4, 4, 3, 121), p.id, 0, PROP(x, y, 125)];
 });
-def('pelagem_malhada', 'base', 0.5, { roughness: 0.92 }, 0.15, (x, y) => {
-  const [m1] = worley(x, y, 6, 132);
-  const mancha = 1 - sstep(0.32, 0.42, m1 + 0.25 * (fbm(x, y, 12, 12, 3, 133) - 0.5));
-  return [0.45 * fiosPelo(x, y, 256, 8, 134) + 0.2 * ruido(x, y, 24, 6, 131) - 0.45 * mancha, mancha, 0, PROP(x, y, 135)];
+def('pelagem_malhada', 'base', 0.5, { roughness: 0.92 }, 0.13, (x, y) => {
+  const p = tufos(x, y, 32, 20, 2.2, 0.25, 1.5, 134);
+  // a mancha é decidida na raiz do tufo, então o contorno segue os tufos
+  const [m1] = worley(p.raiz[0], p.raiz[1], 6, 132);
+  const mancha = 1 - sstep(0.3, 0.42, m1 + 0.25 * (fbm(p.raiz[0], p.raiz[1], 12, 12, 3, 133) - 0.5));
+  return [p.lum - 0.3 * mancha, mancha, 0, PROP(x, y, 135)];
 });
 
 def('metal_fosco', 'base', 0.6, { roughness: 0.55, metalness: 0.6 }, 0.07, (x, y) => {

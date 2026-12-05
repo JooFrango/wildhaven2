@@ -8,6 +8,7 @@ import os, sys, json, math
 sys.path.insert(0, os.path.dirname(__file__))
 import bpy, bmesh
 import numpy as np
+from mathutils import Vector
 import wh
 import roupas_lib as L
 
@@ -29,16 +30,18 @@ def suave(a, b, x):
 
 
 # ---------- folgas (caimento) ----------
-def folga_camisa(base, sobre_calca=0.010, larga=0.0):
-    # mais folga embaixo (cai sobre a cintura da calça) e, nas largas, no tronco e nas mangas
-    return lambda p, n: base + sobre_calca * (1 - suave(1.04, 1.12, p[2])) + larga * (0.5 + 0.5 * suave(0.3, 0.6, abs(p[0])))
+def folga_camisa(base, sobre_calca=0.010, larga=0.0, punho=0.009):
+    # mais folga embaixo (cai sobre a cintura da calça) e, nas largas, no tronco e nas mangas;
+    # punho: a manga longa abre no pulso para a luva curta caber por baixo (F10)
+    return lambda p, n: (base + sobre_calca * (1 - suave(1.04, 1.12, p[2])) + larga * (0.5 + 0.5 * suave(0.3, 0.6, abs(p[0])))
+                         + punho * suave(0.58, 0.63, abs(p[0])))
 
 
 def folga_calca(base, larga=0.0, bombacha=0.0):
     def f(p, n):
         lado = 0.3 + 0.7 * max(0.0, n[0] * math.copysign(1, p[0]) + 0.3 - abs(n[1]) * 0.2)  # menos folga na parte interna
         z = p[2]
-        g = base + larga * lado * suave(0.25, 0.75, z) * (1 - suave(0.85, 1.0, z))
+        g = base + larga * lado * suave(0.25, 0.75, z) * (1 - suave(0.74, 0.84, z))  # justa no quadril, sob a barra da camisa (F10)
         if bombacha:
             g += bombacha * lado * math.sin(math.pi * min(max((z - 0.16) / (0.88 - 0.16), 0), 1))
         if z < 0.48 and not bombacha:
@@ -57,7 +60,7 @@ def folga_luva(base, punho=0.0, x_fim=0.70):
 
 
 # ---------- detalhes reutilizados ----------
-def saia(bm, ate, cresc=0.10, folga=0.030, passos=None, mat=None):  # folga > calça mais larga (bombacha ~2,4 cm)
+def saia(bm, ate, cresc=0.10, folga=0.046, passos=None, mat=None):  # folga > calça mais larga (bombacha ~4 cm, F10)
     """Prolonga a barra do tronco para baixo como saia (túnicas e gibões)."""
     alt = 0.865 - ate
     passos = passos or max(1, round(alt / 0.06))
@@ -197,7 +200,7 @@ def _():
 def _():
     bm = L.casca(C, TORSO + BRACO, [('z', 'min', 0.865), GOLA_REDONDA, ('ax', 'max', 0.69)])
     L.afastar(C, bm, folga_camisa(0.011, larga=0.003)); L.dobras(bm, C, 0.004, escala=0.035, semente=2.1)
-    saia(bm, 0.76, cresc=0.10, folga=0.034)
+    saia(bm, 0.76, cresc=0.10, folga=0.050)
     gola(bm, 0.025, 0.05, mat=1)
     bainhas(bm, esp=0.006, mat=1)
     laco_frontal(bm, 0.012, [0.95, 1.05, 1.15, 1.25, 1.35], 0.016, mat=2)
@@ -207,9 +210,9 @@ def _():
 @peca('cam_couro_laco_v01', 'camisa', 'Camisa de couro com laço', ['couro_escuro', 'costura', 'canhamo'], ['manga:longa', 'barra:cintura', 'gola:aberta'])
 def _():
     bm = L.casca(C, TORSO + BRACO, [('z', 'min', 0.865), GOLA_REDONDA, ('v', (1.22, 2.2), -0.02), ('ax', 'max', 0.69)])
-    L.afastar(C, bm, folga_camisa(0.007)); L.dobras(bm, C, 0.002, semente=0.7)
+    L.afastar(C, bm, folga_camisa(0.007)); L.dobras(bm, C, 0.002, semente=0.7, mascara=lambda p: 1 - suave(0.55, 0.60, abs(p[0])))
     bainhas(bm, esp=0.005, mat=1)
-    punhos(bm, 0.65, 0.69, extra=0.004, folga=0.008, mat=1)
+    punhos(bm, 0.64, 0.69, extra=0.003, folga=0.007, mat=1)  # F10: como a manga longa de lã; dobras no pulso cruzavam todas as luvas
     for i, z in enumerate((1.25, 1.29, 1.33, 1.37)):
         q = sup(0.0, z); q[1] -= 0.012
         L.caixa(bm, q, [(1, 0, 0), (0, 1, 0), (0, 0, 1)], (0.028 + 0.012 * i, 0.003, 0.003), mat=2)
@@ -220,7 +223,7 @@ def _():
 def _():
     bm = L.casca(C, TORSO + BRACO, [('z', 'min', 0.865), GOLA_REDONDA, ('ax', 'max', 0.36)])
     L.afastar(C, bm, folga_camisa(0.010, larga=0.002)); L.dobras(bm, C, 0.004, escala=0.05, semente=3.3)
-    saia(bm, 0.80, cresc=0.08, folga=0.032)
+    saia(bm, 0.80, cresc=0.08, folga=0.048)
     bainhas(bm, mat=1)
     pelos(bm, lambda c: True, comp=0.024, mat=0)
     return bm
@@ -229,10 +232,10 @@ def _():
 @peca('cam_tunica_longa_v01', 'camisa', 'Túnica longa', ['la', 'couro_curtido', 'faixas_borda'], ['manga:longa', 'barra:joelho', 'gola:redonda'], conflitos=['bota:montaria'])
 def _():
     bm = L.casca(C, TORSO + BRACO, [('z', 'min', 0.865), GOLA_REDONDA, ('ax', 'max', 0.69)])
-    L.afastar(C, bm, folga_camisa(0.007, larga=0.002)); L.dobras(bm, C, 0.0025)
+    L.afastar(C, bm, folga_camisa(0.007, sobre_calca=0.020, larga=0.002)); L.dobras(bm, C, 0.0025)
     saia(bm, 0.50, cresc=0.16)
     bainhas(bm, mat=2)
-    cintura(bm, 0.95, larg=0.04, folga=0.018, mat=1)
+    cintura(bm, 0.95, larg=0.04, folga=0.028, mat=1)  # F10: túnica e cinto por fora do cós de todas as calças
     return bm
 
 
@@ -264,7 +267,7 @@ CALCA_CORTES = [('z', 'max', 1.035), ('z', 'min', 0.085), ('p', (0, -0.05, 0.17)
 @peca('cal_linho_larga_v01', 'calca', 'Calça larga de linho', ['linho', 'costura'], ['perna:longa', 'volume:largo'])
 def _():
     bm = L.casca(C, PERNA, CALCA_CORTES)
-    L.afastar(C, bm, folga_calca(0.006, larga=0.012)); L.dobras(bm, C, 0.003, escala=0.07, mascara=MASC_CALCA)
+    L.afastar(C, bm, folga_calca(0.006, larga=0.028)); L.dobras(bm, C, 0.004, escala=0.07, mascara=MASC_CALCA)  # F10 (agente 10, B2): larga de verdade
     bainhas(bm, mat=1)
     return bm
 
@@ -275,14 +278,14 @@ def _():
     L.afastar(C, bm, folga_calca(0.004)); L.dobras(bm, C, 0.0012, mascara=MASC_CALCA)
     bainhas(bm, esp=0.005, mat=1)
     remendos_espelhados(bm, [(0.13, -0.07, 0.49)], 0.045, mat=1)  # joelheiras
-    laco_frontal(bm, 0.012, [0.86, 0.90, 0.94], 0.008, mat=2)
+    laco_frontal(bm, 0.012, [0.86, 0.90, 0.94], 0.004, mat=2)  # F10: laço rente, sob a barra das camisas
     return bm
 
 
 @peca('cal_bombacha_v01', 'calca', 'Bombacha', ['algodao_grosso', 'faixas_borda'], ['perna:longa', 'volume:bombacha', 'barra:presa'], conflitos=['cano:alto', 'cano:medio'])
 def _():
     bm = L.casca(C, PERNA, CALCA_CORTES)
-    L.afastar(C, bm, folga_calca(0.005, bombacha=0.024)); L.dobras(bm, C, 0.004, escala=0.06, semente=1.7, mascara=MASC_CALCA)
+    L.afastar(C, bm, folga_calca(0.005, bombacha=0.040)); L.dobras(bm, C, 0.004, escala=0.06, semente=1.7, mascara=MASC_CALCA)
     bainhas(bm, mat=1)
     faixas_canela(bm, [0.12], larg=0.045, extra=0.002, folga=0.007, mat=1)
     return bm
@@ -303,7 +306,7 @@ def _():
 @peca('cal_la_grossa_v01', 'calca', 'Calça de lã grossa', ['la', 'tear'], ['perna:longa', 'volume:medio'])
 def _():
     bm = L.casca(C, PERNA, CALCA_CORTES)
-    L.afastar(C, bm, folga_calca(0.008, larga=0.006)); L.dobras(bm, C, 0.0035, escala=0.05, semente=3.1, mascara=MASC_CALCA)
+    L.afastar(C, bm, folga_calca(0.008, larga=0.014)); L.dobras(bm, C, 0.0035, escala=0.05, semente=3.1, mascara=MASC_CALCA)
     bainhas(bm, esp=0.006, mat=1)
     return bm
 
@@ -343,7 +346,7 @@ def _():
     L.afastar(C, bm, folga_calca(0.007, larga=0.005)); L.dobras(bm, C, 0.0025, semente=8.1, mascara=MASC_CALCA)
     bainhas(bm, esp=0.005)
     for s in (1, -1):
-        L.remendo(bm, C, (s * 0.205, -0.01, 0.62), 0.055, esp=0.006, mat=0)   # bolso cargo
+        L.remendo(bm, C, (s * 0.205, -0.01, 0.62), 0.07, esp=0.008, mat=0)   # bolso cargo (F10: maior)
         L.remendo(bm, C, (s * 0.13, -0.075, 0.48), 0.04, esp=0.004, mat=1)   # reforço do joelho
         q = L.ponto_sup(C, 0, 0.64, y=-0.01, lado=s); q[0] += s * 0.016
         L.caixa(bm, q, [(0, 1, 0), (1, 0, 0), (0, 0, 1)], (0.008, 0.003, 0.006), mat=2)
@@ -401,9 +404,9 @@ def _():
 @peca('bot_mocassim_v01', 'botas', 'Mocassim', ['couro_rustico', 'costura', 'canhamo'], ['cano:baixo', 'sob-calca'])
 def _():
     bm = cano(0.11)
-    L.afastar(C, bm, lambda p, n: 0.004 + 0.003 * suave(0.10, 0.0, p[2]))  # sob a barra da calça (6 mm); L.dobras(bm, C, 0.002, escala=0.04); sola_chao(bm)
+    L.afastar(C, bm, lambda p, n: 0.0035 + 0.0015 * suave(0.10, 0.0, p[2]))  # sob a barra da calça (6 mm); F10: era 7 mm no chão; L.dobras(bm, C, 0.002, escala=0.04); sola_chao(bm)
     bainhas(bm, mat=1)
-    pelos(bm, lambda c: c[2] > 0.08, comp=0.018, mat=0)
+    # F10: sem pelagem no cano (ficava sob a barra das calças e cruzava todas)
     for s in (1, -1):
         L.remendo(bm, C, (s * 0.19, -0.10, 0.07), 0.035, esp=0.003, mat=1)
     return bm
@@ -424,7 +427,7 @@ def _():
     bm = cano(0.20)
     L.afastar(C, bm, folga_bota(0.012)); sola_chao(bm)
     bainhas(bm, esp=0.005)
-    faixas_canela(bm, [0.23, 0.275, 0.32, 0.365, 0.41, 0.455], larg=0.04, extra=0.003, folga=0.012, mat=1)
+    faixas_canela(bm, [0.23, 0.275, 0.32, 0.365], larg=0.04, extra=0.003, folga=0.018, mat=1)  # F10: abaixo da dobra do joelho (0,43 cruzava as calças)
     return bm
 
 
@@ -468,7 +471,7 @@ def _():
     for lado, s in LADOS:
         f = C.J[lado + 'Foot']
         pts = [(f[0] + s * 0.065 * math.cos(a), f[1] - 0.06 + 0.11 * math.sin(a), 0.03) for a in np.linspace(0, 2 * math.pi, 9)[:-1]]
-        L.cravos(bm, C, pts, alt=0.012, raio=0.006, mat=2)
+        L.cravos(bm, C, pts, alt=0.016, raio=0.008, mat=2)  # F10: legível na câmera de jogo
         L.cravos(bm, C, [(f[0] + s * 0.06, f[1] + 0.03, 0.26), (f[0] + s * 0.055, f[1] - 0.02, 0.20)], alt=0.01, mat=2)
     return bm
 
@@ -510,7 +513,7 @@ def _():
 
 @peca('luv_manopla_couro_v01', 'luvas', 'Manopla de couro', ['couro_escuro', 'couro_curtido'], ['punho:longo', 'dedos:cobertos', 'luva:sobre-manga'], conflitos=['manga:larga', 'volume:acolchoado', 'manga:enrolada'])
 def _():
-    bm = luva(0.47, base=0.004, punho=0.014)  # punho por cima da manga
+    bm = luva(0.47, base=0.004, punho=0.020)  # punho por cima da manga
     L.dobras(bm, C, 0.0015, escala=0.04)
     for s in (1, -1):
         L.estender(bm, C, lambda c, s=s: s * c[0] > 0 and abs(c[0]) < 0.5, (-s, 0, 0.05), 1, 0.03, cresc=0.5, folga=0.016, alcance=0.14, mat=1)
@@ -522,13 +525,13 @@ def _():
 def _():
     bm = bmesh.new()
     for i, x in enumerate((0.60, 0.635, 0.67, 0.705, 0.74)):
-        punhos(bm, x, x + 0.03, extra=0.0005, folga=0.003, mat=i % 2)
+        punhos(bm, x, x + 0.03, extra=0.002, folga=0.003, mat=i % 2)
     return bm
 
 
 @peca('luv_pele_v01', 'luvas', 'Luva de pele', ['pelagem_longa', 'couro_cru'], ['punho:longo', 'dedos:cobertos', 'volume:pelagem', 'luva:sobre-manga'], conflitos=['manga:larga', 'volume:acolchoado', 'manga:enrolada'])
 def _():
-    bm = luva(0.60, base=0.004, punho=0.015)  # punho por cima da manga
+    bm = luva(0.60, base=0.004, punho=0.021)  # punho por cima da manga
     L.dobras(bm, C, 0.003, escala=0.03, semente=4.1)
     bainhas(bm, mat=1)
     pelos(bm, lambda c: True, comp=0.02, mat=0)
@@ -609,6 +612,9 @@ def ocultas_medidas(obj, alcance=0.08):
                     hit = q is not None and dist < 0.02 and (np.array(q[:]) - p) @ n > -0.002
                 if not hit:  # vértice interno do corpo (fechado por outra parte a < 2 cm): não aparece
                     hit = C.bvh.ray_cast(Vector(p + n * 0.002), Vector(n), 0.02)[0] is not None
+                if not hit:  # lasca interna (normal sem sentido, ex. base do pescoço): fechado por corpo/peça em 26 direções
+                    hit = all(C.bvh.ray_cast(Vector(p + d * 0.001), Vector(d), 1.0)[0] is not None
+                              or bvh.ray_cast(Vector(p + d * 0.001), Vector(d), 1.0)[0] is not None for d in DIRS26)
                 coberto[i] = hit
             ok += coberto[i]
         if ok == len(vs):
@@ -619,6 +625,7 @@ def ocultas_medidas(obj, alcance=0.08):
     return out, parcial
 
 
+DIRS26 = [Vector((a, b, c)).normalized() for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1) if (a, b, c) != (0, 0, 0)]
 catalogos = {k: [] for k in CAT_ARQ.values()}
 relatorio = []
 for d in PECAS:

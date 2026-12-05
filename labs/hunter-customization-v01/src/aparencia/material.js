@@ -8,7 +8,8 @@ attribute float aSlot;
 attribute vec2 aCamada;
 varying float vHSlot;
 varying vec2 vHCamada;
-varying vec2 vHUv;`;
+varying vec2 vHUv;
+varying float vHX;`;
 
 const FRAG_DECL = /* glsl */`
 uniform sampler2D uPaleta;
@@ -21,6 +22,7 @@ uniform vec2 uEscalaUV[64]; // (u, v) por camada do atlas: escalaUV da bibliotec
 varying float vHSlot;
 varying vec2 vHCamada;
 varying vec2 vHUv;
+varying float vHX; // x de bind no objeto: o lado direito do Hunter é x < 0 (ombro_e em +x)
 // rampa da linha: u = luminância (filtro linear, borda presa), v no centro da linha (as linhas não se misturam)
 vec4 hPaleta(float linha, float lum) { return texture2D(uPaleta, vec2(clamp(lum, 0.0, 1.0), (linha + 0.5) / 24.0)); }`;
 
@@ -36,7 +38,7 @@ float hDesgaste = 0.0;
     // máscara de sub-slot sem filtro: o bilinear entre pele (0) e faixa (1) criaria lábios/olhos na borda
     ivec2 tam = textureSize(uCorpo, 0);
     float sub = floor(texelFetch(uCorpo, clamp(ivec2(vHUv * vec2(tam)), ivec2(0), tam - 1), 0).b * 4.0 + 0.5);
-    linha = sub < 0.5 ? 0.0 : sub < 1.5 ? 2.0 : sub < 2.5 ? 1.0 : sub < 3.5 ? 6.0 : (uFeminino > 0.5 ? 6.0 : 0.0);
+    linha = sub < 0.5 ? 0.0 : sub < 1.5 ? 2.0 : sub < 2.5 ? (vHX < 0.0 ? 23.0 : 1.0) : sub < 3.5 ? 6.0 : (uFeminino > 0.5 ? 6.0 : 0.0);
     cor = hPaleta(linha, d.r).rgb;
   } else {
     // peça: atlas de materiais; estampa = máscara B da camada de estampa, que troca o canal pelo seguinte
@@ -98,7 +100,7 @@ export function criarHunterMaterial({ paleta, corpo, materiais, escalasUV = [], 
     Object.assign(shader.uniforms, u);
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${VERT_DECL}`)
-      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvHSlot = aSlot; vHCamada = aCamada; vHUv = uv;');
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvHSlot = aSlot; vHCamada = aCamada; vHUv = uv; vHX = position.x;');
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${FRAG_DECL}`)
       .replace('#include <map_fragment>', FRAG_COR)

@@ -9,7 +9,7 @@ const J = Object.fromEntries(ESQUELETO.map((n, i) => [n, i]));
 
 /** Linhas da paleta (contratos/cor.json). */
 export const LINHAS = { pele: 0, olhos: 1, labios: 2, cabelo: 3, barba: 4, sobrancelha: 5, roupa_intima: 6,
-  camisa: 7, calca: 10, botas: 13, luvas: 15, armadura: 17, tatuagem: 20, pintura: 21, cicatriz: 22, reservado: 23 };
+  camisa: 7, calca: 10, botas: 13, luvas: 15, armadura: 17, tatuagem: 20, pintura: 21, cicatriz: 22, olho_direito: 23 };
 export const CANAIS_POR_SLOT = { camisa: 3, calca: 3, botas: 2, luvas: 2, armadura: 3, cabelo: 1, barba: 1 };
 
 // Cadeias das proporções: o osso cuja translação local é escalada.

@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gerarLote, migrar, validar } from '../../src/procedural/gerador.js';
-import { catalogoSimulado, catalogoAlterado } from './util.mjs';
+import { catalogoReal, catalogoAlterado } from './util.mjs';
 
 test('migração troca itens obsoletos pelo fallbackVariant (em cadeia) e o gerador não os escolhe', async () => {
-  const cat = await catalogoSimulado();
+  const cat = await catalogoReal();
   const lote = gerarLote(2000, 'MIGRACAO-V01', cat);
   const alvo = lote.find((h) => h.cosmetico.roupas.camisa.id === 'cam_tunica_linho_v01' && h.cosmetico.sobrancelha);
   const sob = alvo.cosmetico.sobrancelha;
-  const outraSob = sob === 'sob_reta_v01' ? 'sob_grossa_v01' : 'sob_reta_v01';
+  const outraSob = sob === 'sob_reta' ? 'sob_fina' : 'sob_reta';
   const cat2 = catalogoAlterado((indice, cats) => {
     indice.versao = '1.2.0';
     const it = (c, id) => cats[c].itens.find((x) => x.id === id);

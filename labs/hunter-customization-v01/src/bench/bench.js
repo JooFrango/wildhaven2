@@ -9,7 +9,7 @@ import { dividir } from '../ui/recursos.js';
 
 export const PADRAO = { ns: [1, 10, 25, 50, 100, 200], modos: ['fundido', 'multi'], aquecer: 3, medir: 10, lod: 'auto', seed: 'WH-BENC-0001' };
 const DIST_LOD = [10, 25]; // m: < 10 → LOD0, < 25 → LOD1, senão LOD2
-const CLIPES = ['Walking', 'Running', 'hunter_walk', 'jog', 'run', 'Idle'];
+const CLIPES = ['Walking', 'Running', 'hunter_walk', 'hunter_jog', 'hunter_run', 'combat_guard']; // variados, todos do V05
 
 const quadro = () => new Promise((r) => requestAnimationFrame(r));
 const pct = (ord, p) => ord[Math.min(ord.length - 1, Math.floor(p * ord.length))];
@@ -77,9 +77,13 @@ export async function rodarBench(renderer, R, opcoes = {}, aoProgresso = () => {
   const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(3, 6, 4); cena.add(sol);
   const [w, hgt] = ambiente.tamanho;
   const cam = new THREE.PerspectiveCamera(40, w / hgt, 0.1, 300);
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, w, hgt); // a interface pode ter deixado uma fatia (comparação)
   const autoReset = renderer.info.autoReset;
   renderer.info.autoReset = true;
   try {
+    aoProgresso('lendo as peças (fora da medida)');
+    const pre = await montarMultidao(Math.max(...P.ns), 'fundido', P.lod, R, P.seed); // GLBs das peças lidos antes: o 1º cenário não paga a leitura
+    for (const x of pre.hunters) x.niveis.forEach(descartar);
     for (const modo of P.modos) for (const n of P.ns) {
       aoProgresso(`${modo} × ${n}: montando`);
       limparCache(); // tempo de montagem sem cache, igual nos dois modos

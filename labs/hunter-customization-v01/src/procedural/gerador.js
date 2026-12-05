@@ -2,7 +2,7 @@
 // Um fluxo de números por traço (src/core/hash.js), itens por rendezvous (escolha.js), regras em config/procedural/.
 // Nenhuma função transcendental do JS entra nas decisões; arredondamentos usam só Math.round sobre * e /.
 
-import { fluxo } from '../core/hash.js';
+import { fluxo, cos } from '../core/hash.js';
 import { ativos, buscar } from '../core/catalogo.js';
 import { validarSchema } from '../core/schema.js';
 import { escolher } from './escolha.js';
@@ -18,8 +18,8 @@ const ALFABETO = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const MORPHS_AJUSTE = D.rosto.grupos.flatMap((g) => MORPHS[g]);
 const SLOTS = Object.keys(D.roupas.slots);
 
-const r2 = (x) => Math.round(x * 100) / 100;
-const r3 = (x) => Math.round(x * 1000) / 1000;
+const r2 = (x) => Math.round(x * 100) / 100 + 0; // + 0 troca -0 por 0 (o clone JSON não preserva -0)
+const r3 = (x) => Math.round(x * 1000) / 1000 + 0;
 const lim = (x, a, b) => (x < a ? a : x > b ? b : x);
 const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
 const ler = (o, caminho) => caminho.split('.').reduce((v, k) => (v == null ? undefined : v[k]), o);
@@ -40,6 +40,12 @@ const faixaDe = (idade) => D.faixasEtarias.findIndex((f) => idade >= f.min && id
 const casa = (item, c) => (!c.slot || item.slot === c.slot) && (!c.tag || (item.tags || []).includes(c.tag))
   && (!c.tags || c.tags.some((t) => (item.tags || []).includes(t)));
 const zonaRosto = (z) => D.marcas.zonasRosto.includes(z);
+/** Luminância OKLCH da pele no subtom escolhido (cai para o oklch do tom). */
+const lPele = (cat, pele) => { const it = buscar(cat, pele?.tom)?.item; return it?.oklchPorSubtom?.[pele.subtom]?.[0] ?? it?.oklch?.[0]; };
+/** Limite da soma dos quadrados dos pesos do rosto: o do catálogo de rostos, se houver. */
+const limiteRosto = (cat) => (cat.categorias.rostos?.meta?.raioPlausibilidade ?? D.rosto.limiteRaio2) + D.rosto.toleranciaRaio2;
+/** Distância OKLab entre duas cores OKLCH (h em graus), com o cos próprio. */
+const distOklab = ([L1, C1, h1], [L2, C2, h2]) => Math.sqrt((L1 - L2) * (L1 - L2) + C1 * C1 + C2 * C2 - 2 * C1 * C2 * cos(((h1 - h2) * 3.141592653589793) / 180));
 
 /** Nova seed no formato WH-XXXX-XXXX a partir de um PRNG (fluxo). */
 export function novaSeed(g) {
@@ -81,9 +87,13 @@ function multiplicador(item, ctx) {
   return m;
 }
 
-/** O item pode entrar ao lado das peças já escolhidas? (conflitos por tag, exclui e requer nos dois sentidos) */
-function compativel(item, escolhidos) {
+/** O item pode entrar ao lado das peças já escolhidas? (camada do slot, sobreposição na mesma camada, conflitos por tag, exclui e requer) */
+export function compativel(item, escolhidos) {
+  const camada = REGRAS.camadas[item.slot];
+  if (camada !== undefined && item.camada !== undefined && item.camada !== camada) return false;
+  const porCima = (x) => (x.tags || []).some((t) => REGRAS.sobreposicaoMesmaCamada.permitidaComTags.includes(t));
   for (const e of escolhidos) {
+    if (e.camada === item.camada && !porCima(e) && !porCima(item) && (item.regioesOcultas || []).some((r) => (e.regioesOcultas || []).includes(r))) return false;
     if ((item.conflitos || []).some((t) => (e.tags || []).includes(t))) return false;
     if ((e.conflitos || []).some((t) => (item.tags || []).includes(t))) return false;
   }
@@ -120,7 +130,7 @@ function errosRoupas(id, cat) {
     if (L(a) === undefined || L(b) === undefined || (trav(a) && trav(b))) continue;
     if (Math.abs(L(a) - L(b)) < D.roupas.contrasteMinL) erros.push(`roupas: contraste ${a}/${b} < ${D.roupas.contrasteMinL}`);
   }
-  const Lpele = buscar(cat, id.natural.pele?.tom)?.item.oklch?.[0];
+  const Lpele = lPele(cat, id.natural.pele);
   if (L('camisa') !== undefined && Lpele !== undefined && !trav('camisa') && Math.abs(L('camisa') - Lpele) < D.roupas.contrastePeleMinL) erros.push('roupas: contraste camisa/pele');
   let acentos = 0, acentoLivre = false;
   for (const [slot, p] of Object.entries(roupas)) for (const t of Object.values(p.cores || {})) {
@@ -200,9 +210,9 @@ export function gerar(seed, cat, { travas = [], base } = {}) {
     const n = g.int(D.rosto.ajustesMax + 1);
     for (let i = 0; i < n; i++) aj[livres.splice(g.int(livres.length), 1)[0]] = r2(lim(D.rosto.dp * g.normal(), -1, 1));
     let ajustes = aj;
-    for (let k = 0; k < 9 && raio2(preset, ajustes) > D.rosto.limiteRaio2; k++) {
+    for (let k = 0; k < 9 && raio2(preset, ajustes) > limiteRosto(cat); k++) {
       const s = k < 8 ? 1 / (2 << k) : 0; // metade, um quarto... e por fim zero
-      ajustes = Object.fromEntries(Object.entries(aj).map(([m, v]) => [m, r2(v * s)]));
+      ajustes = Object.fromEntries(Object.entries(aj).map(([m, v]) => [m, r2(v * s)]).filter(([, v]) => v !== 0));
     }
     return { preset: preset.id, ajustes };
   });
@@ -215,8 +225,10 @@ export function gerar(seed, cat, { travas = [], base } = {}) {
   }));
   passo('natural.olhos', () => escolher(seed, 'olhos', maior, ativos(cat, 'olhos'), (o) => o.peso * nucleo(o.pigmento, D.pigmento.nucleoOlhos, D.pigmento.pisoOlhos)).id);
   passo('natural.olhoDireito', () => {
-    if (!(f('olhos.heterocromia').u() < D.heterocromia)) return undefined;
-    return escolher(seed, 'olhos.direito', maior, ativos(cat, 'olhos').filter((o) => o.id !== N.olhos)).id;
+    const h = { ...D.heterocromia, ...cat.categorias.olhos?.meta?.heterocromia }, o1 = buscar(cat, N.olhos)?.item;
+    if (!(f('olhos.heterocromia').u() < h.probabilidade)) return undefined;
+    return escolher(seed, 'olhos.direito', maior, ativos(cat, 'olhos').filter((o) => o.id !== N.olhos
+      && !(o1?.oklch && o.oklch && distOklab(o1.oklch, o.oklch) < h.distanciaMinimaOklab)))?.id;
   });
   passo('natural.cabelo', () => {
     const g = f('cabelo'), pg = D.pigmento;
@@ -234,7 +246,11 @@ export function gerar(seed, cat, { travas = [], base } = {}) {
   const tipoBarba = ctx.sexo === 'masculino' ? rotulo(gB, probsBarba(faixa)) : 'sem';
   passo('cosmetico.barba', () => (tipoBarba === 'modelo' ? esc('barba', ativos(cat, 'barbas').filter((b) => b.sexo === sx || b.sexo === 'u'))?.id ?? null : null));
   passo('cosmetico.sombraBarba', () => (ctx.sexo === 'masculino' && tipoBarba === 'sombra' && C.barba === null ? r2(0.3 + 0.7 * gB.u()) : 0));
-  passo('cosmetico.sobrancelha', () => esc('sobrancelha', ativos(cat, 'sobrancelhas').filter((s) => s.sexo !== (sx === 'm' ? 'f' : 'm'))).id);
+  passo('cosmetico.sombraBarbaId', () => (C.sombraBarba > 0 ? esc('sombraBarbaId', ativos(cat, 'sombras_barba'))?.id : undefined));
+  const padraoSob = buscar(cat, N.rosto.preset)?.item.sobrancelhaPadrao;
+  passo('cosmetico.sobrancelha', () => escolher(seed, 'sobrancelha', maior, ativos(cat, 'sobrancelhas').filter((s) => s.sexo !== (sx === 'm' ? 'f' : 'm')),
+    (s) => s.peso * (s.id === padraoSob ? D.rosto.pesoSobrancelhaPadrao : 1)).id);
+  passo('cosmetico.sobrancelhaDensidade', () => r2(D.rosto.sobrancelhaDensidadeMin + (1 - D.rosto.sobrancelhaDensidadeMin) * f('sobrancelha.densidade').u()));
 
   // marcas naturais
   passo('natural.marcas', () => {
@@ -246,8 +262,9 @@ export function gerar(seed, cat, { travas = [], base } = {}) {
     sorteio(m.pinta, 'pinta', 'marcas.pinta');
     sorteio(m.manchaNascenca, 'mancha_nascenca', 'marcas.mancha');
     sorteio(m.vitiligo, 'vitiligo', 'marcas.vitiligo');
-    const idadeM = m.idade.filter((x) => ctx.idade >= x.idadeMin).pop();
-    if (idadeM && buscar(cat, idadeM.id)) out.push({ tipo: idadeM.id, intensidade: r2(lim((ctx.idade - idadeM.idadeMin) / 10, 0.2, 1)) });
+    // linhas de idade: nível k (idade >= m.idade[k]) usa o k-ésimo item com a tag "idade", em ordem de id
+    const nivel = m.idade.filter((min) => ctx.idade >= min).length - 1, itIdade = grupo('idade')[nivel];
+    if (nivel >= 0 && itIdade) out.push({ tipo: itIdade.id, intensidade: r2(lim((ctx.idade - m.idade[nivel]) / 10, 0.2, 1)) });
     return out;
   });
 
@@ -309,7 +326,7 @@ export function gerar(seed, cat, { travas = [], base } = {}) {
       }
       // cores: canal A com contraste entre vizinhos e com a pele; no máximo D.roupas.acentosMax acentos saturados
       const tint = (tid) => buscar(cat, tid)?.item;
-      const Lpele = tint(N.pele.tom)?.oklch?.[0];
+      const Lpele = lPele(cat, N.pele);
       const paleta = ARQ.arquetipos[ctx.arquetipo]?.paleta || {};
       let acentos = 0;
       for (const s of SLOTS) if (fixos[s] && roupas[s] === fixos[s]) for (const t of Object.values(fixos[s].cores || {})) if ((tint(t)?.oklch?.[1] ?? 0) >= D.roupas.acentoMinC) acentos++;
@@ -384,6 +401,7 @@ function referencias(id) {
   (C.pinturas || []).forEach((x, i) => ref(`cosmetico.pinturas[${i}]`, 'pinturas', x, 'id'));
   ref('cosmetico.penteado', 'penteados', C, 'penteado');
   ref('cosmetico.barba', 'barbas', C, 'barba');
+  ref('cosmetico.sombraBarbaId', 'sombras_barba', C, 'sombraBarbaId');
   ref('cosmetico.sobrancelha', 'sobrancelhas', C, 'sobrancelha');
   ref('cosmetico.tintura', 'tinturas', C.tintura, 'id');
   for (const [slot, p] of Object.entries(C.roupas || {})) {
@@ -408,8 +426,11 @@ export function validar(id, cat) {
   const preset = item(N.rosto.preset);
   if (preset.sexo !== sx) erros.push('rosto: preset de outro sexo');
   for (const m of Object.keys(N.rosto.ajustes)) if (!MORPHS_AJUSTE.includes(m)) erros.push(`rosto: morph desconhecido ${m}`);
-  if (raio2(preset, N.rosto.ajustes) > D.rosto.limiteRaio2 + 1e-9) erros.push('rosto: fora do raio de plausibilidade');
-  if (N.olhoDireito !== undefined && N.olhoDireito === N.olhos) erros.push('olhos: heterocromia com a mesma cor');
+  if (raio2(preset, N.rosto.ajustes) > limiteRosto(cat) + 1e-9) erros.push('rosto: fora do raio de plausibilidade');
+  if (N.olhoDireito !== undefined) {
+    const a = item(N.olhos).oklch, b = item(N.olhoDireito).oklch, h = { ...D.heterocromia, ...cat.categorias.olhos?.meta?.heterocromia };
+    if (N.olhoDireito === N.olhos || (a && b && distOklab(a, b) < h.distanciaMinimaOklab)) erros.push('olhos: heterocromia com cores próximas demais');
+  }
   if (C.penteado) {
     const p = item(C.penteado);
     if (p.sexo !== 'u' && p.sexo !== sx) erros.push('penteado: de outro sexo');

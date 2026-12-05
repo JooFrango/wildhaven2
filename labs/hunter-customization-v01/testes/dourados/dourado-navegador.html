@@ -17,7 +17,7 @@ const saida = document.getElementById('resultado');
 try {
   const t0 = performance.now();
   const [cat, esperado] = await Promise.all([
-    carregarCatalogo('../../catalogos/simulado/indice.json'),
+    carregarCatalogo('../../catalogos/indice.json'),
     fetch('./procedural-1000.json').then((r) => r.json()),
   ]);
   const r = await calcularDourado(cat, esperado.n);

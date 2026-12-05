@@ -1,11 +1,47 @@
 {
-  "versao": "1.0.0",
-  "descricao": "Arquétipos visuais de vestuário. Só ajustam pesos de peças (campo arquetipos de cada item e regras modificaPeso) e da paleta de tinturas (multiplicador por tag). Não definem atributos naturais e são sorteados independentemente do perfil de população.",
+  "versao": "1.1.0",
+  "descricao": "Arquétipos visuais de vestuário. Só ajustam pesos de peças (regras modificaPeso de regras.json, sobre tags reais e mat:<familia>; e o campo arquetipos de um item, se existir) e da paleta de tinturas (multiplicador por tag derivada do OKLCH em src/core/catalogo.js). Não definem atributos naturais e são sorteados independentemente do perfil de população.",
   "arquetipos": {
-    "rastreador": { "peso": 0.2, "paleta": { "terroso": 1.5, "verde": 1.5 }, "desgaste": 0.1 },
-    "montanhes": { "peso": 0.2, "paleta": { "escuro": 1.3, "terroso": 1.3 }, "desgaste": 0.15 },
-    "nomade_deserto": { "peso": 0.2, "paleta": { "claro": 1.8, "terroso": 1.4, "azul": 1.2 }, "desgaste": 0.1 },
-    "ribeirinho": { "peso": 0.2, "paleta": { "azul": 1.6, "verde": 1.3 }, "desgaste": 0.05 },
-    "veterano": { "peso": 0.2, "paleta": { "escuro": 1.6, "neutro": 1.4 }, "desgaste": 0.25 }
+    "rastreador": {
+      "peso": 0.2,
+      "paleta": {
+        "terroso": 1.5,
+        "verde": 1.5
+      },
+      "desgaste": 0.1
+    },
+    "montanhes": {
+      "peso": 0.2,
+      "paleta": {
+        "escuro": 1.3,
+        "terroso": 1.3
+      },
+      "desgaste": 0.15
+    },
+    "nomade_deserto": {
+      "peso": 0.2,
+      "paleta": {
+        "claro": 1.8,
+        "terroso": 1.4,
+        "azul": 1.2
+      },
+      "desgaste": 0.1
+    },
+    "ribeirinho": {
+      "peso": 0.2,
+      "paleta": {
+        "azul": 1.6,
+        "verde": 1.3
+      },
+      "desgaste": 0.05
+    },
+    "veterano": {
+      "peso": 0.2,
+      "paleta": {
+        "escuro": 1.6,
+        "neutro": 1.4
+      },
+      "desgaste": 0.25
+    }
   }
 }

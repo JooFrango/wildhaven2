@@ -211,4 +211,18 @@ test('paleta 32×24: linhas do contrato, esclera e desgaste no alfa', async () =
   assert.equal(px(7, 0)[3], Math.round(0.4 * 255));          // camisa A com desgaste
   assert.equal(px(8, 0)[3], Math.round(0.4 * 255));          // camisa B
   assert.deepEqual(px(9, 0), [0, 0, 0, 0]);                  // camisa C ausente
+  assert.deepEqual(px(23, 16), px(1, 16));                   // sem heterocromia: olho direito = olhos
+});
+
+test('heterocromia: linha 23 (olho_direito) com a cor de olhoDireito e esclera; shader escolhe pelo lado x < 0', async () => {
+  const { dadosPaleta } = await import('../../src/aparencia/paleta.js');
+  const id = ancora();
+  const outro = R.catalogo.categorias.olhos.itens.find((o) => o.id !== id.natural.olhos).id;
+  id.natural.olhoDireito = outro;
+  const p = dadosPaleta(id, R.catalogo);
+  const px = (y, x) => [...p.subarray((y * 32 + x) * 4, (y * 32 + x) * 4 + 4)];
+  assert.notDeepEqual(px(23, 16), px(1, 16));
+  assert.deepEqual(px(23, 31).slice(0, 3), [236, 228, 214]);
+  const src = readFileSync(join(RAIZ, 'src/aparencia/material.js'), 'utf8');
+  assert.match(src, /vHX < 0\.0 \? 23\.0 : 1\.0/);
 });

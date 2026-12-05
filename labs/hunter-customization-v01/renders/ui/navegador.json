@@ -1,0 +1,165 @@
+{
+  "navegador": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "url": "http://127.0.0.1:8718/hunter-customization-v01/index.html",
+  "console": [],
+  "excecoes": [],
+  "rede": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8718/favicon.ico"
+  ],
+  "passos": {
+    "lod0": {
+      "calls": 1,
+      "hunters": 1,
+      "lod": 0,
+      "tri": 2353
+    },
+    "capturaManual": "renders/ui/01-manual.png",
+    "manualDesfazer": {
+      "antes": 51,
+      "depois": 66,
+      "desfeito": 51,
+      "refeito": 66
+    },
+    "galeria": {
+      "n": 8,
+      "pngs": 8,
+      "seeds": [
+        "WH-PE4C-K1W4",
+        "WH-5USF-TJCQ",
+        "WH-LDNT-W8BR",
+        "WH-5UMC-CEME",
+        "WH-XY39-6LU8",
+        "WH-I25O-Z07H",
+        "WH-DM7F-OX35",
+        "WH-S52G-ZL0Z"
+      ]
+    },
+    "capturaGaleria": "renders/ui/02-galeria-8.png",
+    "comparacao": {
+      "hunters": 3,
+      "calls": 3,
+      "clipe": [
+        [
+          "Running"
+        ],
+        [
+          "Running"
+        ],
+        [
+          "Running"
+        ]
+      ]
+    },
+    "capturaComparacao": "renders/ui/03-comparacao-3-running.png",
+    "capturaVisualizador": "renders/ui/04-visualizador-entardecer.png",
+    "capturaRosto": "renders/ui/05-rosto-dia.png",
+    "diagnostico": {
+      "fps": 6.461737284224113,
+      "ms": 154.75714285714326,
+      "msCpu": 0.6857142874172756,
+      "calls": 2,
+      "triangulos": 2401,
+      "hunters": 1,
+      "pecas": [
+        [
+          "corpo",
+          636
+        ],
+        [
+          "camisa",
+          689
+        ],
+        [
+          "calca",
+          482
+        ],
+        [
+          "botas",
+          256
+        ],
+        [
+          "luvas",
+          290
+        ]
+      ],
+      "msDecalques": 62.900000005960464
+    },
+    "capturaDiagnostico": "renders/ui/06-diagnostico-regioes.png",
+    "capturaMultidao": "renders/ui/07-bench-10-multi.png",
+    "bench": {
+      "estado": "pronto",
+      "parametros": {
+        "ns": [
+          10
+        ],
+        "modos": [
+          "fundido",
+          "multi"
+        ],
+        "aquecer": 1,
+        "medir": 3,
+        "lod": "auto",
+        "seed": "WH-BENC-0001"
+      },
+      "ambiente": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "pixelRatio": 1,
+        "tamanho": [
+          986,
+          768
+        ],
+        "indiceCatalogo": "catalogos/indice.json"
+      },
+      "resultados": [
+        {
+          "modo": "fundido",
+          "n": 10,
+          "lod": "auto",
+          "quadros": 22,
+          "segundos": 3,
+          "fpsMedio": 7.33,
+          "msQuadroMedio": 136.37,
+          "msQuadroP95": 166.6,
+          "msQuadroP99": 183.3,
+          "msCpuMedio": 2.84,
+          "drawCalls": 10,
+          "triangulos": 9824,
+          "hunterPorLod": [
+            0,
+            10,
+            0
+          ],
+          "geometriasGPU": 10,
+          "memoriaJS": 170534870,
+          "msMontagemTotal": 146.5,
+          "msMontagemPorHunter": 14.65
+        },
+        {
+          "modo": "multi",
+          "n": 10,
+          "lod": "auto",
+          "quadros": 24,
+          "segundos": 3.08,
+          "fpsMedio": 7.78,
+          "msQuadroMedio": 128.48,
+          "msQuadroP95": 133.4,
+          "msQuadroP99": 166.7,
+          "msCpuMedio": 2.46,
+          "drawCalls": 50,
+          "triangulos": 9824,
+          "hunterPorLod": [
+            0,
+            10,
+            0
+          ],
+          "geometriasGPU": 50,
+          "memoriaJS": 184752258,
+          "msMontagemTotal": 180,
+          "msMontagemPorHunter": 18
+        }
+      ]
+    },
+    "capturaBench": "renders/ui/08-bench-resultado.png"
+  }
+}

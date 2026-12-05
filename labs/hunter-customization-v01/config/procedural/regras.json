@@ -1,26 +1,234 @@
 {
-  "versao": "1.0.0",
-  "descricao": "Regras declarativas de coerência das peças. 'se' e os alvos casam por tag, tags (qualquer uma) e slot; 'se' de modificaPeso também aceita arquetipo, sexo, idadeMin e idadeMax. As regras exclui e requer valem nos dois sentidos durante a montagem; a validação final reprova o que sobrar, e o reparo tenta de novo em fluxo próprio.",
+  "versao": "1.1.0",
+  "descricao": "Regras declarativas de coerência das peças, sobre as tags reais dos catálogos de roupas (F4) e as tags mat:<familia> derivadas do campo materiais. 'se' e os alvos casam por tag, tags (qualquer uma) e slot; 'se' de modificaPeso também aceita arquetipo, sexo, idadeMin e idadeMax. Os conflitos geométricos medidos (tags id:<id> e descritivas em 'conflitos') valem sempre, nos dois sentidos. exclui e requer também valem nos dois sentidos durante a montagem; a validação final reprova o que sobrar e o reparo tenta de novo em fluxo próprio.",
+  "camadas": {
+    "camisa": 1,
+    "calca": 1,
+    "luvas": 1,
+    "botas": 2
+  },
+  "sobreposicaoMesmaCamada": {
+    "descricao": "Duas peças da mesma camada não podem ocultar a mesma região (atravessariam uma à outra), salvo se uma delas declarar que veste por cima.",
+    "permitidaComTags": [
+      "luva:sobre-manga"
+    ]
+  },
   "exclui": [
-    { "id": "sandalia_sem_pelagem", "se": { "tag": "sandalia" }, "proibe": { "tag": "pelagem" } },
-    { "id": "deserto_sem_la", "se": { "tag": "deserto" }, "proibe": { "tag": "la" } }
+    {
+      "id": "pe_exposto_sem_pelagem",
+      "se": {
+        "tag": "pe:exposto"
+      },
+      "proibe": {
+        "tag": "volume:pelagem"
+      }
+    }
   ],
   "requer": [
-    { "id": "montaria_pede_calca_justa", "se": { "tag": "montaria" }, "exige": { "slot": "calca", "tags": ["justa", "couro", "perneira"] } },
-    { "id": "manopla_pede_manga_longa", "se": { "tag": "manopla" }, "exige": { "slot": "camisa", "tags": ["manga_longa", "acolchoado"] } }
+    {
+      "id": "montaria_pede_calca_justa",
+      "se": {
+        "tag": "bota:montaria"
+      },
+      "exige": {
+        "slot": "calca",
+        "tags": [
+          "volume:justo"
+        ]
+      }
+    }
   ],
   "modificaPeso": [
-    { "id": "deserto_leve", "se": { "arquetipo": "nomade_deserto" }, "alvo": { "tag": "leve" }, "fator": 2.0 },
-    { "id": "deserto_sem_pelagem", "se": { "arquetipo": "nomade_deserto" }, "alvo": { "tag": "pelagem" }, "fator": 0.2 },
-    { "id": "montanha_quente", "se": { "arquetipo": "montanhes" }, "alvo": { "tag": "quente" }, "fator": 2.0 },
-    { "id": "ribeira_leve", "se": { "arquetipo": "ribeirinho" }, "alvo": { "tag": "leve" }, "fator": 1.5 },
-    { "id": "veterano_couro", "se": { "arquetipo": "veterano" }, "alvo": { "tag": "couro" }, "fator": 1.5 }
+    {
+      "id": "deserto_linho",
+      "se": {
+        "arquetipo": "nomade_deserto"
+      },
+      "alvo": {
+        "tag": "mat:linho"
+      },
+      "fator": 1.8
+    },
+    {
+      "id": "deserto_sem_pelagem",
+      "se": {
+        "arquetipo": "nomade_deserto"
+      },
+      "alvo": {
+        "tag": "volume:pelagem"
+      },
+      "fator": 0.2
+    },
+    {
+      "id": "deserto_bota",
+      "se": {
+        "arquetipo": "nomade_deserto"
+      },
+      "alvo": {
+        "tag": "id:bot_deserto_faixa_v01"
+      },
+      "fator": 2.5
+    },
+    {
+      "id": "deserto_bombacha",
+      "se": {
+        "arquetipo": "nomade_deserto"
+      },
+      "alvo": {
+        "tag": "id:cal_bombacha_v01"
+      },
+      "fator": 2
+    },
+    {
+      "id": "deserto_tunica_longa",
+      "se": {
+        "arquetipo": "nomade_deserto"
+      },
+      "alvo": {
+        "tag": "id:cam_tunica_longa_v01"
+      },
+      "fator": 2
+    },
+    {
+      "id": "montanha_pelagem",
+      "se": {
+        "arquetipo": "montanhes"
+      },
+      "alvo": {
+        "tag": "volume:pelagem"
+      },
+      "fator": 2.5
+    },
+    {
+      "id": "montanha_la",
+      "se": {
+        "arquetipo": "montanhes"
+      },
+      "alvo": {
+        "tag": "mat:la"
+      },
+      "fator": 2
+    },
+    {
+      "id": "montanha_cravos",
+      "se": {
+        "arquetipo": "montanhes"
+      },
+      "alvo": {
+        "tag": "id:bot_cravos_v01"
+      },
+      "fator": 2
+    },
+    {
+      "id": "montanha_sem_pe_exposto",
+      "se": {
+        "arquetipo": "montanhes"
+      },
+      "alvo": {
+        "tag": "pe:exposto"
+      },
+      "fator": 0.2
+    },
+    {
+      "id": "rastreador_arqueiro",
+      "se": {
+        "arquetipo": "rastreador"
+      },
+      "alvo": {
+        "tag": "id:luv_arqueiro_v01"
+      },
+      "fator": 2
+    },
+    {
+      "id": "rastreador_couro",
+      "se": {
+        "arquetipo": "rastreador"
+      },
+      "alvo": {
+        "tag": "mat:couro_curtido"
+      },
+      "fator": 1.3
+    },
+    {
+      "id": "ribeira_canhamo",
+      "se": {
+        "arquetipo": "ribeirinho"
+      },
+      "alvo": {
+        "tag": "mat:canhamo"
+      },
+      "fator": 1.8
+    },
+    {
+      "id": "ribeira_cano_baixo",
+      "se": {
+        "arquetipo": "ribeirinho"
+      },
+      "alvo": {
+        "tag": "cano:baixo"
+      },
+      "fator": 1.3
+    },
+    {
+      "id": "veterano_couro_escuro",
+      "se": {
+        "arquetipo": "veterano"
+      },
+      "alvo": {
+        "tag": "mat:couro_escuro"
+      },
+      "fator": 1.5
+    },
+    {
+      "id": "veterano_acolchoado",
+      "se": {
+        "arquetipo": "veterano"
+      },
+      "alvo": {
+        "tag": "volume:acolchoado"
+      },
+      "fator": 2
+    },
+    {
+      "id": "veterano_remendos",
+      "se": {
+        "arquetipo": "veterano"
+      },
+      "alvo": {
+        "tag": "desgaste:alto"
+      },
+      "fator": 2
+    },
+    {
+      "id": "veterano_manopla",
+      "se": {
+        "arquetipo": "veterano"
+      },
+      "alvo": {
+        "tag": "id:luv_manopla_couro_v01"
+      },
+      "fator": 2
+    }
   ],
   "dependenciasTrava": {
-    "cosmetico.penteado": ["natural.sexo", "natural.cabelo.textura"],
-    "cosmetico.barba": ["natural.sexo", "cosmetico.sombraBarba"],
-    "cosmetico.sombraBarba": ["natural.sexo"],
-    "natural.rosto": ["natural.sexo"],
-    "natural.olhos": ["natural.olhoDireito"]
+    "cosmetico.penteado": [
+      "natural.sexo",
+      "natural.cabelo.textura"
+    ],
+    "cosmetico.barba": [
+      "natural.sexo",
+      "cosmetico.sombraBarba",
+      "cosmetico.sombraBarbaId"
+    ],
+    "cosmetico.sombraBarba": [
+      "natural.sexo",
+      "cosmetico.sombraBarbaId"
+    ],
+    "natural.rosto": [
+      "natural.sexo"
+    ],
+    "natural.olhos": [
+      "natural.olhoDireito"
+    ]
   }
 }

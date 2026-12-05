@@ -1,0 +1,165 @@
+{
+  "agente": "10-revisor-artistico",
+  "lote": "F4 roupas (10 camisas, 10 calças, 10 botas, 10 luvas)",
+  "data": "2026-12-05",
+  "natureza": "parecer; a aprovação final é do responsável humano",
+  "fontes": {
+    "laminasExistentes": ["renders/roupas/itens_cam.png", "renders/roupas/itens_cal.png", "renders/roupas/itens_bot.png", "renders/roupas/itens_luv.png", "renders/roupas/corpos_conjunto1.png", "renders/roupas/corpos_conjunto2.png", "renders/roupas/corpos_conjunto3.png"],
+    "laminasNovas": {
+      "renders/revisao/10/jogo_A_costas_walk.png": "câmera de jogo (perspectiva, 50° vertical, 1920x1080, ~5 m, altura 2,4 m), 5 conjuntos, hunter_walk q10, costas",
+      "renders/revisao/10/jogo_A_frente_walk.png": "idem, frente",
+      "renders/revisao/10/jogo_B_costas_walk.png": "câmera de jogo, outros 5 conjuntos (as 40 peças aparecem uma vez nos lotes A+B), costas",
+      "renders/revisao/10/jogo_B_frente_walk.png": "idem, frente",
+      "renders/revisao/10/controle_v05_walk10.png": "controle: V05 original no mesmo quadro (a pose de braços à frente e a mão em pá vêm do clipe/V05, não das roupas)",
+      "renders/revisao/10/close_tunicas_walk.png": "saias/barras em caminhada: tunica_longa, tunica_linho, bata_cordao, gibao_leve",
+      "renders/revisao/10/close_calcas_cintura.png": "cintura das calças sem camisa (bind): bombacha, couro_justa, trabalho_bolsos",
+      "renders/revisao/10/close_botas1_walk.png": "botas em caminhada: cravos, deserto_faixa, sandalia_tiras, mocassim x2",
+      "renders/revisao/10/close_botas2_walk.png": "botas em caminhada: perneira, montaria, pele, couro_cru, cano_curto",
+      "renders/revisao/10/close_luvas1_walk.png": "luvas em pose: couro_curta, sem_dedos, arqueiro, manopla_couro, faixas",
+      "renders/revisao/10/close_luvas2_walk.png": "luvas em pose: pele, trabalho, bracadeira, punho_dobrado, mitene_la",
+      "renders/revisao/10/close_combate_greatsword.png": "extremo de combate greatsword_heavy_high 50%",
+      "renders/revisao/10/close_combate_knockdown.png": "extremo combat_knockdown 60%"
+    },
+    "medidas": "relatorios/arte/10-roupas-medidas.json (folga peça→pele no bind; fração de vértices da peça >5/10 mm dentro da pele visível em 6 clipes do V05; corpo m atlético)",
+    "ferramentas": ["ferramentas/bpy/revisao10_jogo.py", "ferramentas/bpy/revisao10_medir.py", "ferramentas/bpy/revisao10_v05pose.py", "ferramentas/bpy/revisao10_sonda.py"],
+    "glbs": "roupas/*/<id>_lod0.glb exportados, reimportados sobre base/base-parametrica_v01_lod0.glb, com o culling por camada/região de roupas_render.py"
+  },
+  "ressalvas": [
+    "Cores são as tintas de prévia por família de roupas_render.py (TINTA), não a tintura final da paleta; críticas de matiz valem para a cor padrão sugerida, críticas de padrão de textura valem para a camada da biblioteca.",
+    "Pose: clipes do V05 aplicados ao esqueleto da base (mesmos 19 ossos); o controle mostra que a pose de braços e a mão em pá são do próprio V05.",
+    "A métrica 'atravessa' é indicativa (sinal pela normal do triângulo mais próximo); nos ombros/axilas das camisas ela já dá 5–9% no bind, então para camisas vale o aumento em pose e as lâminas. Para calças, botas e luvas o bind dá 0 e o aumento em pose é real.",
+    "LOD1 não foi revisado visualmente; só LOD0. Medidas só no corpo m atlético."
+  ],
+  "rubrica": {
+    "escala": "1–5",
+    "criterios": ["identidadeV05", "silhuetaCameraJogo", "anatomia", "proporcao", "textura", "variedade", "naturalidade", "deformacao", "encaixe"],
+    "porCategoria": {
+      "camisas": {"identidadeV05": 3, "silhuetaCameraJogo": 3, "anatomia": 3, "proporcao": 3, "textura": 2, "variedade": 2, "naturalidade": 2, "deformacao": 1, "encaixe": 2, "media": 2.33},
+      "calcas": {"identidadeV05": 3, "silhuetaCameraJogo": 2, "anatomia": 3, "proporcao": 2, "textura": 2, "variedade": 2, "naturalidade": 2, "deformacao": 2, "encaixe": 2, "media": 2.22},
+      "botas": {"identidadeV05": 3, "silhuetaCameraJogo": 3, "anatomia": 3, "proporcao": 3, "textura": 2, "variedade": 3, "naturalidade": 3, "deformacao": 3, "encaixe": 3, "media": 2.89},
+      "luvas": {"identidadeV05": 3, "silhuetaCameraJogo": 2, "anatomia": 2, "proporcao": 2, "textura": 2, "variedade": 2, "naturalidade": 3, "deformacao": 3, "encaixe": 3, "media": 2.44}
+    },
+    "geral": {"identidadeV05": 3.0, "silhuetaCameraJogo": 2.5, "anatomia": 2.75, "proporcao": 2.5, "textura": 2.0, "variedade": 2.25, "naturalidade": 2.5, "deformacao": 2.25, "encaixe": 2.5},
+    "media": 2.47,
+    "minimo": 1,
+    "limiar": {"nenhumAbaixoDe": 3, "mediaMinima": 3.8, "bloqueantes": 0}
+  },
+  "justificativas": {
+    "identidadeV05": "Formas facetadas low-poly casam com o V05; destoam o brilho especular e as tramas de alta frequência (linho, lã, cânhamo) que o V05 não tem e que viram ruído/moiré a 5 m.",
+    "silhuetaCameraJogo": "Na câmera de jogo leem: comprimento de manga, regata, túnica longa, cano de bota, manopla e braçadeira. Não leem: diferença entre 8 das 10 calças, cravos, faixas, sandália, bolsos, pelagem (sem quebra de contorno), acolchoado do gibão (só textura).",
+    "anatomia": "Peças seguem a base sem erro grosseiro; luvas de dedos cobertos viram luva de boxe (sem polegar nem dedos); cós das calças em V até o púbis.",
+    "proporcao": "Calças 'largas' com a espessura de uma legging; manopla dobra a espessura do antebraço; cós em V.",
+    "textura": "pelagem_curta/pelagem_longa leem como veio de madeira; lã lê como cota de malha; cânhamo lê como escama de réptil; couro_rustico do mocassim lê como calçamento de pedra; feltro vermelho na bota 'do deserto'.",
+    "variedade": "Todas as camisas usam a mesma casca (688–690 tri) e diferem quase só por cor, manga e barra; 8 calças têm a mesma silhueta; 5 luvas de dedos cobertos têm a mesma forma. Só 3.894 de 10.000 combinações (38,9%) são válidas pelos conflitos declarados (tunica_longa 13 conflitos, tunica_linho 11, mocassim 9, perneira 9, cal_perneiras 9).",
+    "naturalidade": "Barras de tunica_linho e gibao_leve contornam as nádegas e a coxa (sem caimento); calças sem folga parecem pintadas; saia da túnica longa abre com a perna como se fosse dela.",
+    "deformacao": "Camisas: pele atravessa peito/abdômen em caminhada e abre buracos grandes no extremo de combate (todas, ver close_luvas*_walk e close_combate_greatsword). Causa: peito e costas_alta não entram em regioesOcultas (cobertura 0,965–0,988 por 1–2 vértices na gola). Calças: 1,4–6,5% dos vértices >5 mm dentro da pele visível em walk/run (portão: ≤1%). bot_couro_alta 13% em walk (dobra do joelho); luv_manopla_couro 14% em walk (cotovelo).",
+    "encaixe": "Bind passa no portão técnico, mas o portão 06 só mediu a pose de bind; em pose a calça atravessa a saia da túnica longa e o bico do mocassim; perneiras vermelhas atravessam o cano da cano_curto; 61% das combinações bloqueadas por conflito."
+  },
+  "bloqueantes": [
+    {"id": "B1", "pecas": ["cam_tunica_linho_v01", "cam_manga_longa_la_v01", "cam_bata_cordao_v01", "cam_regata_couro_v01", "cam_gibao_leve_v01", "cam_couro_laco_v01", "cam_pelagem_curta_v01", "cam_tunica_longa_v01", "cam_mangas_enroladas_v01", "cam_canhamo_v01"], "defeito": "Pele do peito/abdômen atravessa a camisa em locomoção (manchas de pele em hunter_walk) e abre buracos grandes no extremo de combate; falha o portão de clipping em locomoção (≤5 mm em ≤1%), que o 06 não mediu em pose.", "laminas": ["renders/revisao/10/close_luvas1_walk.png", "renders/revisao/10/close_luvas2_walk.png", "renders/revisao/10/close_combate_greatsword.png", "renders/revisao/10/close_tunicas_walk.png"], "correcao": "Incluir peito e costas_alta em regioesOcultas das camisas de gola fechada (dividir a região na linha da gola ou aceitar cobertura ≥95% quando a gola sela o pescoço); aumentar a folga do peito para 12–15 mm; transferir pesos do tronco (Spine/Spine02) com o mesmo perfil da base; medir de novo em hunter_walk, hunter_run e nos extremos de combate."},
+    {"id": "B2", "pecas": ["cal_linho_larga_v01", "cal_bombacha_v01", "cal_la_grossa_v01"], "defeito": "Roupa que parece pintada no corpo (bloqueante da seção 13): folga mediana 5,6–5,9 mm, mesma silhueta da cal_couro_justa; o nome 'larga'/'bombacha' não se vê.", "laminas": ["renders/roupas/itens_cal.png", "renders/revisao/10/close_botas1_walk.png"], "correcao": "linho_larga: +25–35 mm de folga do joelho à barra, perna reta com barra de 22–26 cm de largura; bombacha: +40–60 mm no joelho/canela com punho preso de 3 cm no tornozelo; la_grossa: +10–15 mm e barra de 2 cm de espessura."},
+    {"id": "B3", "pecas": ["cam_tunica_longa_v01"], "defeito": "A calça atravessa a saia ao caminhar (cinza e faixas vermelhas da bombacha aparecem através da saia na frente e atrás); a saia é cortada pela perna e abre como se fosse a coxa; 13 conflitos declarados.", "laminas": ["renders/revisao/10/close_tunicas_walk.png", "renders/revisao/10/close_combate_greatsword.png", "renders/revisao/10/jogo_A_costas_walk.png"], "correcao": "Saia em 2 painéis (frente/trás) com fenda lateral, pesos majoritários no Hips (≥70%) e só 15–30% na coxa, folga de 40–60 mm sobre o quadril/coxa; ocultar coxa_alta (regiões 15/26) da calça sob a saia ou subir a calça para camada 1 com a saia em camada 2."},
+    {"id": "B4", "pecas": ["todas as calças"], "defeito": "Clipping em locomoção acima do portão: 1,4–6,5% dos vértices >5 mm dentro da pele visível em hunter_walk/hunter_run (portão ≤1%), medida indicativa.", "laminas": ["renders/revisao/10/close_combate_greatsword.png"], "correcao": "Agente técnico deve medir roupas_teste.py também em locomoção e nos extremos de combate; corrigir com +4–6 mm de folga atrás do joelho e na virilha e pesos da calça copiados da base vizinha."}
+  ],
+  "problemasPorPeca": [
+    {"id": "cam_tunica_linho_v01", "problemas": [
+      {"onde": "barra/nádegas (costas)", "severidade": "importante", "descricao": "barra contorna nádegas e coxas, sem caimento; parece pintada no quadril em corpo pesado", "correcao": "afastar a barra 25–35 mm do quadril e fazer a barra reta (cilindro), pesos 70% Hips"},
+      {"onde": "peito em pose", "severidade": "bloqueante", "descricao": "ver B1", "correcao": "ver B1"},
+      {"onde": "conjunto", "severidade": "importante", "descricao": "11 conflitos (7 calças, 4 luvas); com linho_larga vira macacão bege único na câmera de jogo", "correcao": "barra em camada sobre a calça; cor padrão em tom diferente do linho da calça"}]},
+    {"id": "cam_manga_longa_la_v01", "problemas": [
+      {"onde": "superfície", "severidade": "importante", "descricao": "lã azul com trama de grade lê como cota de malha a 5 m", "correcao": "escalaUV da lã 4→1,5–2 e contraste da trama -50%"},
+      {"onde": "gola", "severidade": "menor", "descricao": "interior da gola roxo (família tear) destoa", "correcao": "gola na cor da lã ou couro"},
+      {"onde": "abdômen em pose", "severidade": "bloqueante", "descricao": "manchas de pele (B1)", "correcao": "ver B1"}]},
+    {"id": "cam_bata_cordao_v01", "problemas": [
+      {"onde": "cordão da gola", "severidade": "menor", "descricao": "cordão some na câmera de jogo", "correcao": "cordão com 8–10 mm de espessura e pontas pendentes de 6 cm"},
+      {"onde": "manga larga", "severidade": "importante", "descricao": "'manga:larga' não lê (folga p90 33 mm só no punho)", "correcao": "manga em sino +30 mm no antebraço"},
+      {"onde": "peito em pose", "severidade": "bloqueante", "descricao": "B1", "correcao": "ver B1"}]},
+    {"id": "cam_regata_couro_v01", "problemas": [
+      {"onde": "peito em combate", "severidade": "bloqueante", "descricao": "estilhaços de pele no peito em greatsword_heavy_high (B1)", "correcao": "ver B1"},
+      {"onde": "rebites", "severidade": "menor", "descricao": "rebites metal_fosco de 3–4 mm invisíveis na câmera de jogo", "correcao": "rebites ≥10 mm ou trocar por costura grossa contrastante"}]},
+    {"id": "cam_gibao_leve_v01", "problemas": [
+      {"onde": "volume", "severidade": "importante", "descricao": "'acolchoado' só na textura; silhueta igual às outras camisas", "correcao": "+8–12 mm de volume no tronco e ombros, gomos com relevo geométrico (3–4 faixas horizontais)"},
+      {"onde": "barra", "severidade": "importante", "descricao": "barra contorna as nádegas (costas, pose)", "correcao": "barra reta, afastada 20–30 mm"},
+      {"onde": "gola alta", "severidade": "menor", "descricao": "gola encosta no queixo (cobertura parcial do rosto 6,5% medida no 06)", "correcao": "baixar a gola 1 cm ou abrir 5 mm"}]},
+    {"id": "cam_couro_laco_v01", "problemas": [
+      {"onde": "peito/abdômen em pose", "severidade": "bloqueante", "descricao": "buracos de pele grandes no peito em combate e no abdômen em walk (B1)", "correcao": "ver B1"},
+      {"onde": "cor", "severidade": "menor", "descricao": "couro_escuro quase preto e muito brilhante; funde com cal_couro_justa e luv_manopla_couro", "correcao": "cor padrão couro_curtido médio e rugosidade maior"},
+      {"onde": "laço", "severidade": "menor", "descricao": "laço fino demais (≈3 mm)", "correcao": "cordões de 6–8 mm e abertura em V mais funda (+3 cm)"}]},
+    {"id": "cam_pelagem_curta_v01", "problemas": [
+      {"onde": "textura", "severidade": "importante", "descricao": "pelagem lê como veio de madeira (listras verticais)", "correcao": "trocar a camada por tufos de baixa frequência sem listras contínuas"},
+      {"onde": "silhueta", "severidade": "importante", "descricao": "franja de pelos (triângulos pequenos) invisível a 5 m; contorno liso", "correcao": "franja geométrica de 3–5 cm na gola, punhos e barra"}]},
+    {"id": "cam_tunica_longa_v01", "problemas": [
+      {"onde": "saia em caminhada", "severidade": "bloqueante", "descricao": "B3", "correcao": "ver B3"},
+      {"onde": "superfície", "severidade": "importante", "descricao": "lã lê como cota de malha (mesma da manga_longa_la)", "correcao": "como manga_longa_la"},
+      {"onde": "faixa da barra", "severidade": "menor", "descricao": "faixas_borda vermelha da barra só aparece como fio", "correcao": "faixa de 4–5 cm"}]},
+    {"id": "cam_mangas_enroladas_v01", "problemas": [
+      {"onde": "rolo da manga", "severidade": "menor", "descricao": "rolo pouco espesso; lê como manga curta comum", "correcao": "rolo com 12–15 mm de espessura e 5 cm de altura"},
+      {"onde": "abdômen em pose", "severidade": "bloqueante", "descricao": "fendas escuras/pele no abdômen em walk (B1)", "correcao": "ver B1"}]},
+    {"id": "cam_canhamo_v01", "problemas": [
+      {"onde": "textura", "severidade": "importante", "descricao": "cânhamo lê como escama de réptil/couro de cobra", "correcao": "trama diagonal grossa de baixa frequência"},
+      {"onde": "gola", "severidade": "menor", "descricao": "borda superior da gola serrilhada em perfil", "correcao": "aparar a borda e fechar com uma volta de 6 mm"},
+      {"onde": "corpo", "severidade": "bloqueante", "descricao": "maior atravessamento entre camisas (7,5–9,4% em todas as poses) e 0,16% no portão 06", "correcao": "ver B1; +4 mm de folga no peito"}]},
+    {"id": "cal_linho_larga_v01", "problemas": [{"onde": "perna", "severidade": "bloqueante", "descricao": "B2 (pintada no corpo)", "correcao": "ver B2"}]},
+    {"id": "cal_bombacha_v01", "problemas": [
+      {"onde": "perna", "severidade": "bloqueante", "descricao": "B2", "correcao": "ver B2"},
+      {"onde": "punho vermelho", "severidade": "importante", "descricao": "punho (faixas_borda) atravessa o mocassim e aparece sob a tunica_longa", "correcao": "punho por cima do calçado (camada 2) ou ocultar com 'sob-calca'"}]},
+    {"id": "cal_couro_justa_v01", "problemas": [
+      {"onde": "cintura", "severidade": "importante", "descricao": "cós em V até o púbis; traço escuro na frente", "correcao": "cós horizontal 2–3 cm abaixo do umbigo, faixa de 3–4 cm"},
+      {"onde": "conjunto", "severidade": "importante", "descricao": "8 conflitos com camisas (barra cruza o cós)", "correcao": "cós em camada sob a barra da camisa"}]},
+    {"id": "cal_remendos_v01", "problemas": [
+      {"onde": "remendos", "severidade": "menor", "descricao": "remendos legíveis, mas em triângulos escuros pequenos", "correcao": "2–3 remendos retangulares de 8–12 cm com cor contrastante e borda costurada"}]},
+    {"id": "cal_la_grossa_v01", "problemas": [
+      {"onde": "perna", "severidade": "bloqueante", "descricao": "B2 ('grossa' sem volume)", "correcao": "ver B2"},
+      {"onde": "superfície", "severidade": "importante", "descricao": "lã lê como malha metálica", "correcao": "como cam_manga_longa_la"}]},
+    {"id": "cal_curta_expedicao_v01", "problemas": [
+      {"onde": "coxa em pose", "severidade": "importante", "descricao": "6,7% (walk) e 8,4% (dodge) >5 mm; pele aparece na parte de trás da coxa no combate", "correcao": "+5 mm na coxa posterior; ocultar coxa_baixa (cobertura 0,917)"},
+      {"onde": "conflitos", "severidade": "importante", "descricao": "8 conflitos, incluindo 3 botas altas (perneira 17%)", "correcao": "barra a 3 cm acima do cano mais alto ou cano por cima (camada 2) com folga"}]},
+    {"id": "cal_perneiras_v01", "problemas": [
+      {"onde": "faixas no cano", "severidade": "importante", "descricao": "faixas vermelhas atravessam o cano da bot_cano_curto (triângulos vermelhos sobre a bota)", "correcao": "terminar as faixas 2 cm acima do cano baixo ou ocultá-las sob bota (região canela_baixa)"},
+      {"onde": "conflitos", "severidade": "importante", "descricao": "9 conflitos", "correcao": "faixas como camada 2 só na canela"}]},
+    {"id": "cal_pele_v01", "problemas": [{"onde": "textura", "severidade": "importante", "descricao": "pelagem_longa lê como madeira/listras de zebra; silhueta lisa", "correcao": "nova camada de pelagem + franja geométrica de 3–4 cm na barra e na lateral"}]},
+    {"id": "cal_trabalho_bolsos_v01", "problemas": [{"onde": "bolsos", "severidade": "importante", "descricao": "bolsos ilegíveis (só um triângulo marrom)", "correcao": "bolsos laterais 3D de 14x18 cm com +15 mm de volume e aba"}]},
+    {"id": "cal_canhamo_reforcada_v01", "problemas": [
+      {"onde": "textura", "severidade": "importante", "descricao": "cânhamo lê como escama", "correcao": "como cam_canhamo"},
+      {"onde": "reforço", "severidade": "menor", "descricao": "reforço do joelho é só um triângulo de cor", "correcao": "joelheira de couro 12x14 cm com +6 mm"}]},
+    {"id": "bot_couro_alta_v01", "problemas": [{"onde": "borda traseira do cano", "severidade": "importante", "descricao": "13% dos vértices >5 mm na pele em walk e 15% em dodge (dobra do joelho)", "correcao": "recorte posterior de 3–4 cm no cano e pesos do topo 100% LeftLeg/RightLeg"}]},
+    {"id": "bot_cano_curto_v01", "problemas": [{"onde": "forma", "severidade": "menor", "descricao": "quase igual à cravos e à couro_cru na câmera de jogo", "correcao": "dobra de 3 cm no cano ou biqueira marcada"}]},
+    {"id": "bot_sandalia_tiras_v01", "problemas": [{"onde": "tiras", "severidade": "importante", "descricao": "lê como sapato cor de pele com tracinhos; as tiras somem a 5 m", "correcao": "tiras de ≥12 mm, cor escura contrastante, 2 tiras subindo 8 cm no tornozelo; solado de 15 mm"}]},
+    {"id": "bot_mocassim_v01", "problemas": [
+      {"onde": "textura", "severidade": "importante", "descricao": "couro_rustico lê como calçamento de pedra/mosaico", "correcao": "trocar a camada ou reduzir contraste das rachaduras em 70%"},
+      {"onde": "encaixe", "severidade": "importante", "descricao": "9 conflitos com calças; a barra atravessa o peito do pé e mostra pele no tornozelo", "correcao": "ocultar canela_baixa/peito do pé da calça quando 'sob-calca' ou subir o mocassim 2 cm no tornozelo"}]},
+    {"id": "bot_pele_v01", "problemas": [{"onde": "textura/silhueta", "severidade": "importante", "descricao": "pelagem como madeira; franja não aparece", "correcao": "como cal_pele; boca do cano com franja de 3–4 cm"}]},
+    {"id": "bot_perneira_v01", "problemas": [{"onde": "conflitos", "severidade": "importante", "descricao": "9 conflitos com calças (10–17%)", "correcao": "perneira como camada 2 sobre a calça com +8 mm de folga"}]},
+    {"id": "bot_montaria_v01", "problemas": [{"onde": "fivela", "severidade": "menor", "descricao": "fivela de metal invisível (≈5 mm)", "correcao": "fivela de 15–20 mm"}]},
+    {"id": "bot_couro_cru_v01", "problemas": [{"onde": "diferenciação", "severidade": "menor", "descricao": "boa; amarração de cânhamo pouco visível", "correcao": "cordões de 8 mm"}]},
+    {"id": "bot_deserto_faixa_v01", "problemas": [{"onde": "cor/material", "severidade": "importante", "descricao": "feltro vermelho-vinho não lê como bota do deserto", "correcao": "corpo em couro_cru/linho areia e faixa em faixas_borda; faixas já legíveis"}]},
+    {"id": "bot_cravos_v01", "problemas": [{"onde": "cravos", "severidade": "importante", "descricao": "cravos invisíveis mesmo em close (pontos de 2–3 mm no solado); a bota lê como cano_curto", "correcao": "6–8 cravos por bota com 12–15 mm, em fileira no cano e na biqueira, metal claro"}]},
+    {"id": "luv_couro_curta_v01", "problemas": [{"onde": "mão", "severidade": "importante", "descricao": "pá sem polegar: lê como luva de boxe", "correcao": "polegar separado e bloco de dedos com dobra (2–3 segmentos), espessura 2 mm"}]},
+    {"id": "luv_sem_dedos_v01", "problemas": [{"onde": "legibilidade", "severidade": "menor", "descricao": "lê como pulseira escura; ok", "correcao": "aba do dorso mais alta (+1 cm)"}]},
+    {"id": "luv_arqueiro_v01", "problemas": [{"onde": "antebraço em pose", "severidade": "menor", "descricao": "4% >5 mm em walk/run", "correcao": "+3 mm na braçadeira"}]},
+    {"id": "luv_manopla_couro_v01", "problemas": [
+      {"onde": "proporção", "severidade": "importante", "descricao": "manopla dobra a espessura do antebraço (folga p90 33 mm) e vai até o cotovelo; 14% >5 mm em walk", "correcao": "encurtar 4–5 cm abaixo do cotovelo e reduzir o evasê para 15–18 mm"},
+      {"onde": "cor", "severidade": "menor", "descricao": "couro_escuro funde com couro_laco", "correcao": "couro_curtido"}]},
+    {"id": "luv_faixas_v01", "problemas": [{"onde": "faixas", "severidade": "importante", "descricao": "invisível na câmera de jogo (só um fio vermelho no punho)", "correcao": "faixas de 15–20 mm cobrindo palma e punho, linho claro com 1 faixa colorida"}]},
+    {"id": "luv_pele_v01", "problemas": [{"onde": "textura/forma", "severidade": "importante", "descricao": "pá de pelo com veio de madeira; boxe", "correcao": "como luv_couro_curta + nova pelagem + punho com franja"}]},
+    {"id": "luv_trabalho_v01", "problemas": [{"onde": "forma", "severidade": "importante", "descricao": "almofada cinza oval; lê como luva de boxe", "correcao": "polegar, punho reto alto de 5 cm, costura de reforço na palma"}]},
+    {"id": "luv_bracadeira_v01", "problemas": [{"onde": "antebraço em pose", "severidade": "menor", "descricao": "4–6,5% >5 mm em pose", "correcao": "+3 mm na braçadeira"}]},
+    {"id": "luv_punho_dobrado_v01", "problemas": [{"onde": "forma", "severidade": "importante", "descricao": "igual à couro_curta + aba; boxe", "correcao": "punho evasê de 3 cm dobrado com espessura de 8 mm, mais polegar"}]},
+    {"id": "luv_mitene_la_v01", "problemas": [
+      {"onde": "cor", "severidade": "importante", "descricao": "lã azul igual à cam_manga_longa_la: a mão some na manga", "correcao": "cor padrão creme/cinza claro"},
+      {"onde": "forma", "severidade": "menor", "descricao": "'volume:grosso' sem volume (folga 3,4 mm)", "correcao": "+6 mm e punho canelado de 3 cm"}]}
+  ],
+  "top10Correcoes": [
+    "1. Camisas: ocultar peito e costas_alta (dividir a região na gola ou aceitar ≥95% com gola selada), +12–15 mm de folga no peito; refazer a medição em pose (B1).",
+    "2. Portão de encaixe (roupas_teste.py) também em hunter_walk, hunter_run e 4 extremos de combate; hoje só o bind foi medido.",
+    "3. Calças: folga real na linho_larga (+25–35 mm), bombacha (+40–60 mm com punho preso) e la_grossa (+10–15 mm) (B2).",
+    "4. tunica_longa: saia em painéis com fenda, 70% Hips, +40–60 mm, calça oculta na coxa alta (B3); tunica_linho e gibao com barra reta afastada 25–35 mm.",
+    "5. Barra da camisa em camada sobre o cós da calça (ou cós recolhido 5–8 mm) para zerar conflitos camisa x calça; meta ≥80% de combinações válidas (hoje 38,9%).",
+    "6. Cós das calças horizontal, 2–3 cm abaixo do umbigo, com faixa de 3–4 cm (hoje V até o púbis).",
+    "7. Texturas: pelagem nova sem veio de madeira + franja geométrica de 3–5 cm; lã com escalaUV 1,5–2 e menos contraste (cota de malha); cânhamo com trama diagonal (escama); couro_rustico sem mosaico de pedra.",
+    "8. Luvas de dedos cobertos: polegar separado, dedos com dobra, 2 mm de espessura; diferenciar punhos (dobrado 3 cm evasê, trabalho reto 5 cm, mitene canelado).",
+    "9. Detalhes legíveis a 5 m: cravos 12–15 mm (6–8 por bota), faixas da luv_faixas 15–20 mm, tiras da sandália ≥12 mm escuras, bolsos 3D 14x18 cm, cordão da bata 8–10 mm.",
+    "10. Cores padrão: bot_deserto_faixa areia (não feltro vermelho), mitene creme, manopla couro_curtido, gola da manga_longa sem roxo; botas couro_alta com recorte posterior 3–4 cm; manopla 4–5 cm mais curta."
+  ],
+  "vereditoSugerido": "reprovado (retrabalho): média 2,47 < 3,8, critério mínimo 1 (deformação das camisas), 4 bloqueantes. Botas ficam mais perto (2,89) e podem seguir com ressalvas após as correções 7, 9 e 10."
+}

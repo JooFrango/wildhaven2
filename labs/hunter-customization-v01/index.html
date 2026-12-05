@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Hunters V01 · laboratório de personalização</title>
+<!-- Servir labs/ com: node testes/montagem/servir.mjs  →  http://127.0.0.1:8708/hunter-customization-v01/index.html
+     Bench: …/index.html?bench=1[&ns=1,10,25,50,100,200&modos=fundido,multi&aquecer=3&medir=10&lod=auto&seed=WH-BENC-0001] -->
+<script type="importmap">{ "imports": {
+  "three": "./ferramentas/node/node_modules/three/build/three.module.js",
+  "three/addons/": "./ferramentas/node/node_modules/three/examples/jsm/" } }</script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; background: #1d2024; color: #dde; font: 12px system-ui, sans-serif; overflow: hidden; }
+  aside { width: 380px; min-width: 380px; display: flex; flex-direction: column; border-right: 1px solid #333; }
+  main { flex: 1; position: relative; min-width: 0; }
+  canvas#vista { display: block; width: 100%; height: 100%; }
+  #barra { padding: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; border-bottom: 1px solid #333; }
+  #abas { display: flex; gap: 2px; padding: 4px 6px 0; }
+  #abas button.ativa { background: #4a6a8a; }
+  #conteudo { flex: 1; overflow-y: auto; padding: 6px; }
+  #status { position: absolute; left: 8px; bottom: 8px; right: 8px; padding: 4px 6px; background: #000a; border-radius: 3px; pointer-events: none; }
+  #status.erro { color: #ffb0a0; }
+  button { background: #333a42; color: #dde; border: 1px solid #556; border-radius: 3px; padding: 3px 7px; cursor: pointer; font: inherit; }
+  button:disabled { opacity: .45; cursor: default; }
+  input, select { background: #262a30; color: #dde; border: 1px solid #445; font: inherit; }
+  fieldset { border: 1px solid #3a3f46; margin: 0 0 6px; padding: 4px 6px; }
+  legend { font-weight: 600; }
+  .campo { display: grid; grid-template-columns: 118px 1fr auto; gap: 4px; align-items: center; margin: 2px 0; }
+  .campo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .campo output { width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
+  .trava { margin-right: 8px; white-space: nowrap; font-weight: normal; }
+  .travas { display: flex; flex-wrap: wrap; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0; }
+  .linha { display: flex; justify-content: space-between; }
+  .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .galeria figure { margin: 0; text-align: center; }
+  .galeria img { width: 100%; cursor: pointer; display: block; }
+  .galeria figcaption { font: 10px monospace; }
+  pre { white-space: pre-wrap; font: 11px monospace; margin: 4px 0; }
+  .nota { color: #aab; }
+</style>
+</head>
+<body>
+<aside>
+  <div id="barra">
+    <input id="seed" readonly size="13" title="seed da identidade atual (selecione para copiar)">
+    <button id="copiar" title="copiar a seed">copiar</button>
+    <button id="desfazer" title="Ctrl+Z">↶</button><button id="refazer" title="Ctrl+Y">↷</button>
+    <button id="exportar">JSON ↓</button>
+    <label><button onclick="this.nextElementSibling.click()">JSON ↑</button><input id="importar" type="file" accept=".json,application/json" hidden></label>
+    <button id="png">PNG ↓</button>
+  </div>
+  <nav id="abas"></nav>
+  <div id="conteudo"></div>
+</aside>
+<main><canvas id="vista"></canvas><div id="status"></div></main>
+<script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>

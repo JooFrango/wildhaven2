@@ -25,3 +25,71 @@
   - F6 (interface e bench S2, agente 08B);
   - F7 (armaduras, agente 09);
   - F3 (cabelos e barbas, agente 03) segue em produção.
+- 2026-12-05: S1 concluído (`spikes/s1/README.md`, `relatorios/tecnico/S1-ossos-auxiliares.json`). Decisão 2 confirmada: **19 ossos, sem auxiliares**.
+  - Nenhuma variante com até 4 auxiliares passa um portão que só o ajuste de pesos não passe. Ombro e torção reprovam em todas, inclusive no V05 aprovado.
+  - O joelho já passa sem auxiliar. O antebraço junto ao cotovelo passa com pesos axiais, mas eles concentram a torção; não adotados isolados.
+  - Opção medida e não adotada: `axialTorcao2` (21 ossos, torção do antebraço 61° máx./29° p99). Custo real: contrato v1.1, base e todas as peças retransferidas.
+  - Os limiares de deformação de `orcamentos.json` vêm do teste sintético da Rig v13. Nos 83 clipes reais nem o V05 os cumpre. Na auditoria F9 o portão técnico de deformação é lido como "não piorar em relação ao V05 no p01"; os limiares ficam como meta. `contratos/` não foi alterado.
+- 2026-12-05: commit `d29965b` (F4, zonas v1.1, 08A, S1) publicado na branch. Agente 10 iniciado na revisão artística independente das roupas.
+- 2026-12-05: F10 (adiantado, independente): a heterocromia gerada por 07 não tinha linha na paleta (achado do 08A). A linha 23 virou `olho_direito`, com 1 teste novo; a montagem passa 13/13. Falta a conferência visual no navegador na F9.
+- 2026-12-05: F5 concluída pelo agente 07 (`relatorios/tecnico/07-F5-indice.json`).
+  - O gerador lê o índice real `catalogos/indice.json`. Penteados e barbas continuam simulados até o 03 entregar.
+  - Testes: 11/11. Dourado de 1.000 seeds igual no Node e no Chromium (agregado `76bce7ea…`).
+  - Duas regras novas: camada por slot e "mesma camada não oculta a mesma região".
+  - Em 1.000 Hunters: 0 inválidos e 0 conflitos.
+  - Três roupas nunca saíam por causa dos conflitos medidos: `cam_couro_laco` (todas as luvas), `cam_tunica_longa` e `bot_perneira` (todas as calças). Vão para a F10.
+- 2026-12-05: F10, dobras da base (`ferramentas/bpy/base_dobras.py` → `relatorios/tecnico/F10-dobras-base.json`).
+  - Varredura: 180 combinações alcançáveis (sexo × tipo × massa × gordura × idosa), todas nos extremos.
+  - 164 combinações invertem alguma face. Quase todas são lascas do Basis: 100 das 1.242 faces têm menos de 60 mm² (mediana de 1.360 mm²) e 22 têm menos de 1 mm².
+  - 36 combinações invertem uma face visível, de até 332 mm², em dobras côncavas: axila (pesado/robusto com gordura +1), virilha e topo do ombro (magro com massa/gordura −1). A pior soma 1.507 mm², cerca de 0,1% da pele.
+  - Tentei relaxar os deltas nas faces dobradas, por média de deltas e depois por laplaciano da forma combinada. Nenhum dos dois convergiu: a lasca inverte com qualquer delta. Revertido.
+  - **Decisão:** não regerar a base na V01. Registrado como limitação. Axila e virilha ficam sob roupa obrigatória; o topo do ombro aparece com a regata nos magros extremos.
+  - Correção futura: colapsar as lascas na topologia da base (F2). Isso exige regerar tudo que deriva dela.
+- 2026-12-05: F10, encaixe das 3 roupas sem combinação (`roupas_gerar.py`). Sem `id:`; o portão decide.
+  - `cam_couro_laco`: punhos iguais aos da manga longa de lã e sem dobras no pulso.
+  - `cam_tunica_longa`: tronco baixo +1 cm e cinto a 2,8 cm, por fora do cós.
+  - `bot_perneira`: faixa mais alta em 0,40, abaixo da dobra do joelho.
+- 2026-12-05: F6 concluída pelo agente 08B (`relatorios/tecnico/08b-relatorio.json`).
+  - `index.html` traz as abas Manual, Procedural, Visualizador, Diagnóstico e Multidão; os testes de UI passam 5/5.
+  - Verificado só em SwiftShader: 1 draw call por Hunter fundido; 10 contra 50 calls no S2 (fundido × multi-malha); 200 Hunters sem erro.
+  - O bench real na Iris Xe fica para a F9.
+  - Corrigido o nome da estampa `espinha_peixe` → `espinha_de_peixe` em `config/procedural/distribuicoes.json`.
+- 2026-12-05: **revisão artística independente (agente 10) das 40 roupas F4: reprovar** (média 2,47 de 5; mínimo 3,8). Bloqueantes:
+  - **B1:** a pele do peito atravessa a camisa ao andar, porque `peito` e `costas_alta` não eram ocultadas.
+  - **B2:** as calças largas parecem pintadas.
+  - **B3:** a túnica longa.
+  - **B4:** atravessamento das calças em animação. O portão só media a pose de bind.
+
+  Relatório em `relatorios/arte/10-roupas.md`. A decisão artística final continua com o responsável.
+- 2026-12-05: F10, respostas à revisão (`roupas_gerar.py`, `roupas_lib.py`):
+  - **B1:** a cobertura passou a tratar como oculto o vértice fechado por corpo ou peça em 26 direções. Era uma lasca interna na base do pescoço, com normal sem sentido, que impedia ocultar `peito` e `costas_alta`. Agora 8 das 10 camisas ocultam peito e costas.
+  - **B2:** calças largas mais folgadas (`linho_larga` 2,8 cm, `bombacha` 4 cm, `la_grossa` 1,4 cm), justas no quadril sob a barra da camisa. Saias a 4,6–5 cm.
+  - Punho das mangas longas aberto em 6 mm no pulso, para a luva curta caber por baixo.
+  - Mocassim mais fino, perneira até a canela, cravos, faixas e bolsos maiores.
+  - Texturas (pelagem, lã, cânhamo, couro rústico) devolvidas ao agente 04.
+- 2026-12-05: **F10, determinismo das roupas corrigido.** A G1 exige o mesmo SHA-256 em duas execuções, e as 40 peças mudavam de SHA a cada execução, com a mesma geometria. Três causas:
+  1. Ordem dos elementos do BMesh, que varia com hash por ponteiro e lista livre do mempool. Agora `canonizar(bm)` roda antes do `to_mesh`.
+  2. O DECIMATE (COLLAPSE) do Blender 5.3 dava geometria diferente entre processos sobre a malha do `bm.to_mesh`. Agora `malha_limpa` recria a malha com `from_pydata` antes de decimar.
+  3. Laços de borda e centros somados a partir de `set`, cuja ordem altera o arredondamento em ponto flutuante.
+
+  Verificado com 3 execuções idênticas nas peças afetadas. O 03 (cabelos usam DECIMATE) foi avisado. A base usa DECIMATE nos LODs e será reconferida na auditoria F11.
+
+## 2026-12-05 — F10: encaixe das roupas, lote 2
+
+- Ajustes de folga em `roupas_gerar.py`:
+  - punho da camisa alargado;
+  - laço da calça justa com folga 0,004;
+  - pelo do mocassim removido;
+  - faixas da perneira com folga 0,018;
+  - punho da manopla 0,020 e da luva de pele 0,021.
+- Determinismo: duas gerações completas deram 0 diferenças de SHA-256 em 80 GLBs.
+- Portão de encaixe: 44 de 263 pares falham (antes 51). Penetração máxima no corpo 0,0031. Nenhuma falha de atributo.
+  - Por família: botas × calças 19, camisas × luvas 16, calças × camisas 9.
+  - Peças com mais conflitos: `cal_perneiras` e `bot_perneira`, 8 cada.
+  - Os conflitos restantes ficam como exclusões medidas (`id:`) nos catálogos; o gerador procedural já as respeita.
+- Combinações válidas (10.000 sorteios uniformes de camisa, calça, bota e luva): 62,1%, antes 33,1%.
+- Texturas F10 do agente 04: seis famílias refeitas (pelagens, lã, cânhamo, couro rústico), determinísticas.
+  - A lã passa a usar `escalaUV` 2.
+  - Lâmina antes/depois: `renders/materiais/F10-antes-depois.png`.
+- Dourado procedural regenerado: `dd101727…`.
+- Testes: procedural 11, montagem 13, decalques 10, ui 5, cor 9. Todos passam.

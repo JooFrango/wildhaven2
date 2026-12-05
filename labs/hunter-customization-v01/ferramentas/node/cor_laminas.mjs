@@ -12,9 +12,9 @@ const lin = (c) => cor.srgbParaLinear(c / 255);
 const srgb = (v) => Math.round(Math.min(1, Math.max(0, cor.linearParaSrgb(Math.max(0, v)))) * 255);
 
 // ---------- texturas com mip ----------
-function carregar(familia) {
+export function carregar(familia, arquivo) {
   const c = bib.camadas.find((x) => x.familia === familia);
-  const { w, rgba } = lerPng(fs.readFileSync(path.join(RAIZ, c.arquivo)));
+  const { w, rgba } = lerPng(fs.readFileSync(arquivo || path.join(RAIZ, c.arquivo)));
   const niveis = [];
   let n = w, canais = [0, 1, 2, 3].map((k) => Float32Array.from({ length: n * n }, (_, i) => rgba[i * 4 + k] / 255));
   niveis.push({ n, canais });
@@ -41,7 +41,7 @@ function amostrar(t, k, u, v, lod) {
 }
 
 // ---------- iluminação ----------
-const LUZES = {
+export const LUZES = {
   neutra:     { dir: [-0.45, 0.55, 0.7], cor: [1, 1, 1], int: 1.0, amb: [0.28, 0.28, 0.28] },
   dia:        { dir: [-0.35, 0.75, 0.55], cor: [1, 0.96, 0.88], int: 1.15, amb: [0.2, 0.25, 0.34] },
   entardecer: { dir: [-0.85, 0.2, 0.5], cor: [1, 0.6, 0.33], int: 1.05, amb: [0.16, 0.17, 0.27] },
@@ -52,7 +52,7 @@ const norm = (v) => { const l = Math.hypot(...v); return v.map((c) => c / l); };
  * Esfera de diâmetro `diam` metros desenhada com `px` pixels. albedo(u, v, lod) -> RGB linear, u e v em metros.
  * pintado(n) opcional: sombreamento pintado que modula a luminância (para a pele).
  */
-function esfera(tela, x0, y0, px, diam, albedo, luz = LUZES.neutra, rough = 0.8, metal = 0) {
+export function esfera(tela, x0, y0, px, diam, albedo, luz = LUZES.neutra, rough = 0.8, metal = 0) {
   const L = norm(luz.dir), H = norm([L[0], L[1], L[2] + 1]), ss = 2, P = px * ss;
   const mPorSub = (Math.PI * diam) / 2 / P; // metros por subpixel no centro
   for (let y = 0; y < px; y++) for (let x = 0; x < px; x++) {
@@ -77,7 +77,7 @@ function esfera(tela, x0, y0, px, diam, albedo, luz = LUZES.neutra, rough = 0.8,
 }
 
 /** Albedo de uma camada de material: rampa da tintura sobre R, com lod pela pegada em texels. */
-function albedoMaterial(t, ramp) {
+export function albedoMaterial(t, ramp) {
   const k = 512 / t.metrosPorRepeticao; // texels por metro
   return (u, v, mPorSub) => {
     const lod = Math.log2(Math.max(1e-6, mPorSub * k));
@@ -86,6 +86,9 @@ function albedoMaterial(t, ramp) {
   };
 }
 
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) principal();
+
+function principal() {
 // ---------- biblioteca.png ----------
 const TINTAS = ['cru', 'garanca', 'indigo_profundo'];
 const bases = bib.camadas.filter((c) => c.tipo === 'base');
@@ -190,3 +193,4 @@ fs.writeFileSync(path.join(RAIZ, 'renders/materiais/biblioteca.png'), tela.png()
   fs.writeFileSync(path.join(RAIZ, 'renders/materiais/tons-pele.png'), t2.png());
 }
 console.log('lâminas gravadas');
+}

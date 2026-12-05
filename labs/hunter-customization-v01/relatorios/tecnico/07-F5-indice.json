@@ -1,0 +1,630 @@
+{
+  "agente": "07",
+  "fase": "F5",
+  "tarefa": "índice real do catálogo",
+  "indice": "catalogos/indice.json",
+  "catalogVersion": "1.0.0",
+  "generatorVersion": "1.0.0",
+  "categorias": {
+    "rostos": {
+      "arquivo": "rostos.json",
+      "fonte": "real",
+      "itens": 40
+    },
+    "penteados": {
+      "arquivo": "simulado/penteados.json",
+      "fonte": "simulado",
+      "nota": "trocar por cabelos.json (agente 03) quando existir",
+      "itens": 40
+    },
+    "barbas": {
+      "arquivo": "simulado/barbas.json",
+      "fonte": "simulado",
+      "nota": "trocar por barbas.json (agente 03) quando existir",
+      "itens": 15
+    },
+    "sobrancelhas": {
+      "arquivo": "sobrancelhas.json",
+      "fonte": "real",
+      "itens": 10
+    },
+    "camisas": {
+      "arquivo": "camisas.json",
+      "fonte": "real",
+      "itens": 10
+    },
+    "calcas": {
+      "arquivo": "calcas.json",
+      "fonte": "real",
+      "itens": 10
+    },
+    "botas": {
+      "arquivo": "botas.json",
+      "fonte": "real",
+      "itens": 10
+    },
+    "luvas": {
+      "arquivo": "luvas.json",
+      "fonte": "real",
+      "itens": 10
+    },
+    "peles": {
+      "arquivo": "../pele/tons.json",
+      "formato": "tons",
+      "fonte": "real",
+      "itens": 16
+    },
+    "olhos": {
+      "arquivo": "../pele/olhos.json",
+      "formato": "olhos",
+      "fonte": "real",
+      "itens": 12
+    },
+    "tinturas": {
+      "arquivo": "../materiais/tinturas.json",
+      "formato": "tinturas",
+      "fonte": "real",
+      "itens": 28
+    },
+    "marcas_naturais": {
+      "arquivo": "marcas.json",
+      "filtro": {
+        "slot": "natural"
+      },
+      "fonte": "real",
+      "itens": 22
+    },
+    "cicatrizes": {
+      "arquivo": "marcas.json",
+      "filtro": {
+        "slot": "cicatriz"
+      },
+      "fonte": "real",
+      "itens": 20
+    },
+    "tatuagens": {
+      "arquivo": "marcas.json",
+      "filtro": {
+        "slot": "tatuagem"
+      },
+      "fonte": "real",
+      "itens": 15
+    },
+    "pinturas": {
+      "arquivo": "marcas.json",
+      "filtro": {
+        "slot": "pintura"
+      },
+      "fonte": "real",
+      "itens": 15
+    },
+    "sombras_barba": {
+      "arquivo": "marcas.json",
+      "filtro": {
+        "slot": "sombra_barba"
+      },
+      "fonte": "real",
+      "itens": 3
+    }
+  },
+  "fontes": {
+    "catalogos/botas.json": "f22ff7ee894d7600e248afae3a8fc16830860e685c9d791a78d2c4bc628b3233",
+    "catalogos/calcas.json": "dd56e1c98ed90e983478e30c2199babc91709a70fa4eb62b96f502a93b07ba3a",
+    "catalogos/camisas.json": "a5ac31e3265b2a4dbf0b3c1350014fa6d7ca349a5e49aae56513df8c18ee6c28",
+    "catalogos/indice.json": "4179223ec0f9bcdc23cde55d773d14ecfda2445536918902f501f52eeddbc855",
+    "catalogos/luvas.json": "6c2bcd68f320fa027be553b01023c92b5a1092c5f6b29ee2d5a0ed7e2c732a60",
+    "catalogos/marcas.json": "fc65ace5447814cc7f4839db86c3008cd9bd895589111880f61eb8a57952a0d7",
+    "catalogos/rostos.json": "16d67755247758241968bb13fe1f85c409509a81a5db6883de927a1eefb984ae",
+    "catalogos/simulado/barbas.json": "5f7d227d2cbc855b39b1ae70b3ddf5eadaf65c28f11ae4cbcc2d2780ed6deadf",
+    "catalogos/simulado/penteados.json": "adad79d06cd104b8ddd8c39bc4f2c36b4e27444c3cf74796f5bf2b76ba753fbc",
+    "catalogos/sobrancelhas.json": "3122f9dff8cd10f466103f24005827428c870072e47e1a9e4bc2fef1b58573df",
+    "config/procedural/arquetipos.json": "2e313ab06714a17cd1ad2d76777529343032bb80fa76531c8cbf7b44132cd084",
+    "config/procedural/distribuicoes.json": "bcd404bd271515fb9bea4cff403875440e9829f85a4e4136f588ed1916757fdd",
+    "config/procedural/perfis.json": "d863b513bea8373c8b81c6abcfd1474ef9a9600915a53763291695efacfc23af",
+    "config/procedural/regras.json": "e158ceeda5b20f62bb6c3d11d5bb826ee96f1a04f421805e1aea0b2590f0b1a0",
+    "contratos/identidade.schema.json": "f66c0663f77def08e109ef54ada9d18f990118ddbedbb08d11d56b1ae8916fc5",
+    "contratos/morphs.json": "5b2e7b84c0c7091a56dc1d24ab34148fd9fd4de64429952145b903ecebdb82fc",
+    "materiais/tinturas.json": "75fe9fa381146189c4a30143bdbbaed6bdfea5f264d8da2eabc718bf481336a5",
+    "pele/olhos.json": "764a5cd890037826d7cde8f4bf93a8f78a1cae2e89b2429488298124d01bf4e2",
+    "pele/tons.json": "2a4a353f1bb6ed0a6d9663057f30b4db0de542147760f0b01a655e314d978f69"
+  },
+  "dourado": {
+    "n": 1000,
+    "sementeLote": "DOURADO-V01",
+    "agregado": "dd101727fda13f592eec3d35a06a909fca257afadb8a149f08ffd99f1ad4d4b2"
+  },
+  "amostra": {
+    "n": 1000,
+    "sementeLote": "F5-INDICE-V01"
+  },
+  "coerencia": {
+    "invalidas": 0,
+    "paresEmConflito": 0,
+    "camadaForaDoContrato": 0,
+    "sobreposicaoMesmaCamada": 0,
+    "exemplosInvalidos": []
+  },
+  "distribuicao": {
+    "sexo": {
+      "feminino": 505,
+      "masculino": 495
+    },
+    "tipoCorporal": {
+      "atletico": 321,
+      "magro": 134,
+      "musculoso": 236,
+      "pesado": 144,
+      "robusto": 165
+    },
+    "faixaEtaria": {
+      "18-25": 228,
+      "26-40": 443,
+      "41-55": 234,
+      "56-70": 95
+    },
+    "rostoPreset": {
+      "f01": 21,
+      "f02": 28,
+      "f03": 21,
+      "f04": 21,
+      "f05": 20,
+      "f06": 27,
+      "f07": 31,
+      "f08": 21,
+      "f09": 29,
+      "f10": 20,
+      "f11": 31,
+      "f12": 32,
+      "f13": 20,
+      "f14": 20,
+      "f15": 35,
+      "f16": 21,
+      "f17": 28,
+      "f18": 20,
+      "f19": 34,
+      "f20": 25,
+      "m01": 37,
+      "m02": 22,
+      "m03": 32,
+      "m04": 30,
+      "m05": 20,
+      "m06": 19,
+      "m07": 19,
+      "m08": 24,
+      "m09": 26,
+      "m10": 30,
+      "m11": 19,
+      "m12": 22,
+      "m13": 27,
+      "m14": 30,
+      "m15": 23,
+      "m16": 23,
+      "m17": 27,
+      "m18": 15,
+      "m19": 24,
+      "m20": 26
+    },
+    "texturaCabelo": {
+      "cacheado": 195,
+      "crespo": 193,
+      "liso": 324,
+      "ondulado": 288
+    },
+    "penteado": {
+      "cab_f_cachos_volumosos_v01": 5,
+      "cab_f_chanel_v01": 11,
+      "cab_f_coque_baixo_v01": 30,
+      "cab_f_crespo_volume_v01": 6,
+      "cab_f_curto_pixie_v01": 37,
+      "cab_f_dois_coques_v01": 27,
+      "cab_f_franja_longa_v01": 28,
+      "cab_f_lateral_trancada_v01": 33,
+      "cab_f_longo_liso_v01": 15,
+      "cab_f_longo_ondulado_v01": 8,
+      "cab_f_nos_bantu_v01": 11,
+      "cab_f_ondas_soltas_v01": 14,
+      "cab_f_rabo_alto_v01": 31,
+      "cab_f_trancas_coroa_v01": 22,
+      "cab_f_trancas_finas_v01": 7,
+      "cab_f_trancas_longas_v01": 14,
+      "cab_m_cachos_curtos_v01": 19,
+      "cab_m_cachos_medios_v01": 9,
+      "cab_m_calvicie_coroa_v01": 31,
+      "cab_m_crespo_baixo_v01": 4,
+      "cab_m_desgrenhado_v01": 21,
+      "cab_m_entradas_v01": 35,
+      "cab_m_franja_reta_v01": 15,
+      "cab_m_lateral_raspada_v01": 29,
+      "cab_m_longo_solto_v01": 20,
+      "cab_m_militar_v01": 32,
+      "cab_m_moicano_curto_v01": 28,
+      "cab_m_nos_bantu_v01": 6,
+      "cab_m_ondas_curtas_v01": 15,
+      "cab_m_rabo_guerreiro_v01": 18,
+      "cab_m_topete_v01": 14,
+      "cab_m_trancas_nagou_v01": 12,
+      "cab_u_black_power_v01": 29,
+      "cab_u_coque_alto_v01": 69,
+      "cab_u_curto_simples_v01": 59,
+      "cab_u_dreads_medios_v01": 49,
+      "cab_u_meio_preso_v01": 48,
+      "cab_u_rabo_baixo_v01": 45,
+      "cab_u_raspado_v01": 73,
+      "cab_u_trancas_raiz_v01": 21
+    },
+    "barba": {
+      "bar_bifurcada_v01": 22,
+      "bar_bigode_ferradura_v01": 10,
+      "bar_bigode_grosso_v01": 17,
+      "bar_bigode_simples_v01": 12,
+      "bar_cavanhaque_v01": 19,
+      "bar_cheia_media_v01": 19,
+      "bar_costeletas_largas_v01": 18,
+      "bar_curta_bigode_separado_v01": 13,
+      "bar_curta_v01": 14,
+      "bar_lenhador_v01": 24,
+      "bar_longa_aneis_v01": 14,
+      "bar_longa_v01": 13,
+      "bar_queixo_v01": 23,
+      "bar_trancada_v01": 11,
+      "bar_van_dyke_v01": 21,
+      "sem": 648,
+      "sombra": 102
+    },
+    "sobrancelha": {
+      "sob_angular": 103,
+      "sob_arco_alto": 96,
+      "sob_arco_suave": 107,
+      "sob_ascendente": 92,
+      "sob_cerrada": 103,
+      "sob_descendente": 106,
+      "sob_falhada": 101,
+      "sob_fina": 84,
+      "sob_grossa_reta": 116,
+      "sob_reta": 92
+    },
+    "olhos": {
+      "olho_ambar": 83,
+      "olho_avela": 113,
+      "olho_azul": 72,
+      "olho_azul_acinzentado": 83,
+      "olho_azul_claro": 56,
+      "olho_castanho": 103,
+      "olho_castanho_escuro": 97,
+      "olho_cinza": 54,
+      "olho_mel": 104,
+      "olho_quase_preto": 88,
+      "olho_verde": 71,
+      "olho_verde_acinzentado": 84
+    },
+    "pele": {
+      "pele_01": 43,
+      "pele_02": 65,
+      "pele_03": 61,
+      "pele_04": 50,
+      "pele_05": 78,
+      "pele_06": 70,
+      "pele_07": 69,
+      "pele_08": 78,
+      "pele_09": 61,
+      "pele_10": 67,
+      "pele_11": 60,
+      "pele_12": 61,
+      "pele_13": 70,
+      "pele_14": 69,
+      "pele_15": 52,
+      "pele_16": 46
+    },
+    "arquetipo": {
+      "montanhes": 189,
+      "nomade_deserto": 212,
+      "rastreador": 197,
+      "ribeirinho": 197,
+      "veterano": 205
+    },
+    "camisa": {
+      "cam_bata_cordao_v01": 79,
+      "cam_canhamo_v01": 84,
+      "cam_couro_laco_v01": 119,
+      "cam_gibao_leve_v01": 112,
+      "cam_manga_longa_la_v01": 104,
+      "cam_mangas_enroladas_v01": 91,
+      "cam_pelagem_curta_v01": 85,
+      "cam_regata_couro_v01": 99,
+      "cam_tunica_linho_v01": 95,
+      "cam_tunica_longa_v01": 132
+    },
+    "calca": {
+      "cal_bombacha_v01": 97,
+      "cal_canhamo_reforcada_v01": 95,
+      "cal_couro_justa_v01": 78,
+      "cal_curta_expedicao_v01": 85,
+      "cal_la_grossa_v01": 105,
+      "cal_linho_larga_v01": 92,
+      "cal_pele_v01": 108,
+      "cal_perneiras_v01": 113,
+      "cal_remendos_v01": 139,
+      "cal_trabalho_bolsos_v01": 88
+    },
+    "botas": {
+      "bot_cano_curto_v01": 171,
+      "bot_couro_alta_v01": 145,
+      "bot_couro_cru_v01": 87,
+      "bot_cravos_v01": 117,
+      "bot_deserto_faixa_v01": 119,
+      "bot_mocassim_v01": 97,
+      "bot_montaria_v01": 7,
+      "bot_pele_v01": 92,
+      "bot_perneira_v01": 11,
+      "bot_sandalia_tiras_v01": 154
+    },
+    "luvas": {
+      "luv_arqueiro_v01": 22,
+      "luv_bracadeira_v01": 21,
+      "luv_couro_curta_v01": 114,
+      "luv_faixas_v01": 367,
+      "luv_manopla_couro_v01": 29,
+      "luv_mitene_la_v01": 134,
+      "luv_pele_v01": 26,
+      "luv_punho_dobrado_v01": 24,
+      "luv_sem_dedos_v01": 141,
+      "luv_trabalho_v01": 122
+    },
+    "tinturaRoupa": {
+      "alvejado_sol": 501,
+      "argila_vermelha": 455,
+      "carvao": 527,
+      "casca_carvalho": 409,
+      "casca_cebola": 109,
+      "castanha": 409,
+      "cinza_lenha": 392,
+      "cochonilha_fosca": 140,
+      "cru": 479,
+      "curcuma": 96,
+      "ferro_tanino": 463,
+      "ferrugem": 103,
+      "garanca": 98,
+      "garanca_rosada": 388,
+      "hena": 103,
+      "indigo_garanca": 420,
+      "indigo_gualda": 492,
+      "indigo_lavado": 455,
+      "indigo_profundo": 548,
+      "liquen": 329,
+      "musgo": 453,
+      "nogueira": 521,
+      "ocre": 107,
+      "pastel_isatis": 453,
+      "reseda": 136,
+      "sabugueiro": 396,
+      "urtiga": 404,
+      "urucum": 101
+    },
+    "marcasNaturais": {
+      "idade_linhas_01": 150,
+      "idade_linhas_02": 95,
+      "idade_linhas_03": 61,
+      "mancha_nasc_01": 9,
+      "mancha_nasc_02": 15,
+      "mancha_nasc_03": 13,
+      "mancha_nasc_04": 19,
+      "pinta_01": 32,
+      "pinta_02": 29,
+      "pinta_03": 37,
+      "pinta_04": 49,
+      "pinta_05": 32,
+      "pinta_06": 36,
+      "pinta_07": 24,
+      "pinta_08": 29,
+      "sardas_01": 36,
+      "sardas_02": 32,
+      "sardas_03": 26,
+      "sardas_04": 44,
+      "vitiligo_01": 5,
+      "vitiligo_02": 5,
+      "vitiligo_03": 3
+    },
+    "cicatrizes": {
+      "cic_corte_01": 44,
+      "cic_corte_02": 46,
+      "cic_corte_03": 39,
+      "cic_corte_04": 44,
+      "cic_garra_01": 41,
+      "cic_garra_02": 31,
+      "cic_garra_03": 41,
+      "cic_garra_04": 42,
+      "cic_mordida_01": 36,
+      "cic_mordida_02": 31,
+      "cic_perfuracao_01": 52,
+      "cic_perfuracao_02": 37,
+      "cic_perfuracao_03": 45,
+      "cic_queimadura_01": 43,
+      "cic_queimadura_02": 41,
+      "cic_raspao_01": 40,
+      "cic_raspao_02": 42,
+      "cic_raspao_03": 42,
+      "cic_sutura_01": 36,
+      "cic_sutura_02": 32
+    },
+    "tatuagens": {
+      "tat_cogumelos_01": 31,
+      "tat_constelacao_01": 25,
+      "tat_constelacao_02": 16,
+      "tat_exp_contagem_01": 31,
+      "tat_exp_montanhas_01": 27,
+      "tat_faixa_divisas_01": 27,
+      "tat_faixa_espinhos_01": 25,
+      "tat_faixa_ondas_01": 29,
+      "tat_galhada_01": 26,
+      "tat_libelula_01": 33,
+      "tat_pegadas_01": 22,
+      "tat_peixe_01": 30,
+      "tat_pena_01": 30,
+      "tat_ramo_bagas_01": 28,
+      "tat_samambaia_01": 17
+    },
+    "pinturas": {
+      "pin_arco_peito": 12,
+      "pin_borrao_argila": 8,
+      "pin_camuflagem_listras": 13,
+      "pin_camuflagem_manchas": 10,
+      "pin_dedos_riscos": 19,
+      "pin_faixa_testa": 12,
+      "pin_faixas_braco": 9,
+      "pin_listras_rosto": 10,
+      "pin_mao_espalmada": 13,
+      "pin_maos_tingidas": 18,
+      "pin_mascara_olhos": 11,
+      "pin_olheiras": 7,
+      "pin_pontos_braco": 11,
+      "pin_pontos_rosto": 13,
+      "pin_queixo": 5
+    },
+    "sombraBarba": {
+      "bsb_por_fazer": 38,
+      "bsb_sombra_cerrada": 32,
+      "bsb_sombra_rala": 32
+    },
+    "fracoes": {
+      "comCicatriz": 0.548,
+      "comTatuagem": 0.301,
+      "comPintura": 0.171,
+      "comMarcaNatural": 0.584
+    }
+  },
+  "cobertura": {
+    "barbas": {
+      "fonte": "simulado",
+      "itens": 15,
+      "usados": 15,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "botas": {
+      "fonte": "real",
+      "itens": 10,
+      "usados": 10,
+      "fracao": 1,
+      "nuncaUsados": [],
+      "inviaveisPorRegras": []
+    },
+    "calcas": {
+      "fonte": "real",
+      "itens": 10,
+      "usados": 10,
+      "fracao": 1,
+      "nuncaUsados": [],
+      "inviaveisPorRegras": []
+    },
+    "camisas": {
+      "fonte": "real",
+      "itens": 10,
+      "usados": 10,
+      "fracao": 1,
+      "nuncaUsados": [],
+      "inviaveisPorRegras": []
+    },
+    "cicatrizes": {
+      "fonte": "real",
+      "itens": 20,
+      "usados": 20,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "luvas": {
+      "fonte": "real",
+      "itens": 10,
+      "usados": 10,
+      "fracao": 1,
+      "nuncaUsados": [],
+      "inviaveisPorRegras": []
+    },
+    "marcas_naturais": {
+      "fonte": "real",
+      "itens": 22,
+      "usados": 22,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "olhos": {
+      "fonte": "real",
+      "itens": 12,
+      "usados": 12,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "peles": {
+      "fonte": "real",
+      "itens": 16,
+      "usados": 16,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "penteados": {
+      "fonte": "simulado",
+      "itens": 40,
+      "usados": 40,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "pinturas": {
+      "fonte": "real",
+      "itens": 15,
+      "usados": 15,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "rostos": {
+      "fonte": "real",
+      "itens": 40,
+      "usados": 40,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "sobrancelhas": {
+      "fonte": "real",
+      "itens": 10,
+      "usados": 10,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "sombras_barba": {
+      "fonte": "real",
+      "itens": 3,
+      "usados": 3,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "tatuagens": {
+      "fonte": "real",
+      "itens": 15,
+      "usados": 15,
+      "fracao": 1,
+      "nuncaUsados": []
+    },
+    "tinturas": {
+      "fonte": "real",
+      "itens": 28,
+      "usados": 28,
+      "fracao": 1,
+      "nuncaUsados": []
+    }
+  },
+  "testes": {
+    "comando": "node --test \"testes/procedural/*.test.mjs\"",
+    "passaram": 11,
+    "falharam": 0,
+    "execucoesSeguidas": 2,
+    "navegador": "Chromium 156 (painel do Claude): OK, mesmo agregado"
+  },
+  "pendencias": [
+    "penteados e barbas vêm de catalogos/simulado (fonte: simulado no índice); quando o agente 03 publicar catalogos/cabelos.json e barbas.json, basta trocar as duas entradas (precisam de sexo e texturas).",
+    "Roupas inviáveis só pelos conflitos medidos da F4 (relatorios/tecnico/06-encaixe.json): cam_couro_laco_v01 conflita com todas as luvas, cam_tunica_longa_v01 e bot_perneira_v01 com todas as calças. Com 4 slots obrigatórios elas nunca saem; decidir entre luvas opcionais ou revisão do encaixe.",
+    "A regra própria \"sobre-manga pede manga longa\" foi retirada: contradizia os conflitos medidos da luv_manopla_couro_v01 (só é compatível com camisas sem manga longa).",
+    "O dourado depende das fontes reais, que estão sendo regeneradas (F4). O teste compara os SHA-256 de fontes e avisa; depois da regeração rode testes/dourados/gerar-dourado.mjs e este script.",
+    "Campos derivados por fórmula no adaptador (src/core/catalogo.js): pigmento dos olhos (luminância e matiz), tags de paleta das tinturas (OKLCH), escuridao da pele (tom/15) e tags mat:<familia>. São heurísticas para revisão artística.",
+    "Heterocromia setorial (pele/olhos.json, tipos) não é representada: só a completa, em olhoDireito, com distância OKLab mínima.",
+    "Campos de identidade acrescentados e lidos por src/aparencia/decalques.js: cosmetico.sombraBarbaId e cosmetico.sobrancelhaDensidade; cosmetico.arquetipo continua.",
+    "Validação em Edge e num segundo Chromium fica com o diretor."
+  ]
+}

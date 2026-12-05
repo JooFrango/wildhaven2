@@ -1,0 +1,317 @@
+{
+  "agente": "08b",
+  "estado": "produzido",
+  "arquivos": [
+    {
+      "caminho": "index.html",
+      "sha256": "dc85a151c347f75aa7f8110775cf910c07f02c38419686cad57a7a006ab4d17b",
+      "bytes": 3478
+    },
+    {
+      "caminho": "src/ui/estado.js",
+      "sha256": "c8a90d7aba705e74927b47ed3d70b0577b1d08abea94393eed93f4662e1a3df3",
+      "bytes": 3993
+    },
+    {
+      "caminho": "src/ui/recursos.js",
+      "sha256": "e4003c8f8fafac89789fee7b84223d25bb6f98ae99f4f5097258f3ebe492c06b",
+      "bytes": 2879
+    },
+    {
+      "caminho": "src/ui/app.js",
+      "sha256": "577d9db52fe14dd440e0ac9d3b979bb313e8d746f3e304b039b8d48341403834",
+      "bytes": 29768
+    },
+    {
+      "caminho": "src/bench/bench.js",
+      "sha256": "3afcdef44684714c861ff2420ceebd762710dae3772e2aaf8df03f167790b49c",
+      "bytes": 8112
+    },
+    {
+      "caminho": "testes/ui/estado.test.mjs",
+      "sha256": "df330787b33432a036c19fdff18f0d7eed597382edc6db9a1b47340511e9638b",
+      "bytes": 4315
+    },
+    {
+      "caminho": "testes/ui/navegador.mjs",
+      "sha256": "807f5aface8d1ef1c83ea2450cd1650e5655a1f4b5923ddcbb9396e2560b2f8d",
+      "bytes": 8433
+    },
+    {
+      "caminho": "renders/ui/01-manual.png",
+      "sha256": "21580ec59222296427bc12828f3c125c992f56c7c8a40fb2b5959e7fa8f60c29",
+      "bytes": 172685
+    },
+    {
+      "caminho": "renders/ui/02-galeria-8.png",
+      "sha256": "6b91bbfbbd928c870b33f2cabaf6333687f46e7855f9c46f979d2723f5749ef8",
+      "bytes": 213776
+    },
+    {
+      "caminho": "renders/ui/03-comparacao-3-running.png",
+      "sha256": "8f52b3a94f8a5cd8195b4814437ed3cc09bb1eaff98973ea399306fb7ae3e5fa",
+      "bytes": 386169
+    },
+    {
+      "caminho": "renders/ui/04-visualizador-entardecer.png",
+      "sha256": "6e2853e68899f59b5897d8c7cd31f5088cf10b07a6a72126cd3cd26941ce8c8f",
+      "bytes": 122201
+    },
+    {
+      "caminho": "renders/ui/05-rosto-dia.png",
+      "sha256": "8fc8a4af98efbd3c38038f7583a12b2c7afe4613eb441fddec59c8900d13af6b",
+      "bytes": 358190
+    },
+    {
+      "caminho": "renders/ui/06-diagnostico-regioes.png",
+      "sha256": "f8a3d95dcd79ca07d7c8936cd7a014463ad7e22e14c7bb8862ae65b3726c1951",
+      "bytes": 58878
+    },
+    {
+      "caminho": "renders/ui/07-bench-10-multi.png",
+      "sha256": "e3c8b1a39f5f38aba21e191eed344929947c035ade2daddfb643a67a24e127c1",
+      "bytes": 125552
+    },
+    {
+      "caminho": "renders/ui/08-bench-resultado.png",
+      "sha256": "2218b7f488f981dd8c5f2855f75221ccedd6a5bc52491c1f195ba47dcd6a48d6",
+      "bytes": 156639
+    },
+    {
+      "caminho": "renders/ui/09-bench-200-multi.png",
+      "sha256": "07e6568affbdc8d1e03437afc1e3caf1e43966a7bf9a2abbfffc0d57a30892ef",
+      "bytes": 364982
+    },
+    {
+      "caminho": "renders/ui/10-bench-200-resultado.png",
+      "sha256": "688ed943249c0c3af959c38cf6c7552801ab77ca6e98ac9712dfb4f6fd084415",
+      "bytes": 157152
+    },
+    {
+      "caminho": "renders/ui/navegador-200.json",
+      "sha256": "538ab60bca01280eca5990271e0c7200e45e514235acc821dbc066cc2c3895f0",
+      "bytes": 3944
+    },
+    {
+      "caminho": "renders/ui/navegador.json",
+      "sha256": "b3172edd23f55a2c64aa3a1506436a0f08af90a514dc0e62565416ef8968e6f3",
+      "bytes": 3921
+    }
+  ],
+  "testes": {
+    "comando": "node --test \"testes/ui/*.test.mjs\"",
+    "execucoes": 2,
+    "passaram": 5,
+    "falharam": 0,
+    "casos": [
+      "aplicar/desfazer/refazer; arrastar o mesmo slider vira 1 passo até fechar(); nova edição apaga o futuro; base nunca é mutada",
+      "aplicar com undefined apaga a chave (tirar peça)",
+      "travas: alternarTrava + regerarResto preservam os traços travados; seed derivada determinística",
+      "exportar/importar JSON ida e volta; importar recusa JSON quebrado e identidade inválida (validar do gerador)",
+      "seed reproduzível; galeria de N reproduzível, seeds únicas, limitada a 1–64, respeita travas da base"
+    ],
+    "nota": "Testes usam o catálogo simulado (estável); a página usa catalogos/indice.json (real) quando existe."
+  },
+  "navegador": {
+    "script": "node testes/ui/navegador.mjs [chrome.exe|msedge.exe]  (DevTools Protocol pelo WebSocket do Node 24; sobe testes/montagem/servir.mjs na porta 8718)",
+    "navegador": "Chrome 158 headless, SwiftShader (ANGLE/Vulkan) — números NÃO valem como desempenho",
+    "resumoJSON": [
+      "renders/ui/navegador.json",
+      "renders/ui/navegador-200.json"
+    ],
+    "capturas": [
+      "renders/ui/01-manual.png",
+      "renders/ui/02-galeria-8.png",
+      "renders/ui/03-comparacao-3-running.png",
+      "renders/ui/04-visualizador-entardecer.png",
+      "renders/ui/05-rosto-dia.png",
+      "renders/ui/06-diagnostico-regioes.png",
+      "renders/ui/07-bench-10-multi.png",
+      "renders/ui/08-bench-resultado.png",
+      "renders/ui/09-bench-200-multi.png",
+      "renders/ui/10-bench-200-resultado.png"
+    ],
+    "conclusoes": [
+      "0 erros/avisos de console e 0 exceções; único erro de rede é /favicon.ico (404 do servidor de teste)",
+      "1 draw call por Hunter no LOD0 (Hunter equipado, 2353 tri); comparação de 3 = 3 calls, os 3 no clipe Running",
+      "galeria de 8 com 8 retratos PNG; modo manual pelo DOM: slider idade 51→66, desfazer→51, refazer→66",
+      "bench 10 Hunters nos dois modos S2: fundido 10 calls, multi-malha 50 calls (corpo + 4 roupas), mesmos triângulos",
+      "bench 200 Hunters nos dois modos roda sem erro (fundido 200 calls, multi 1000 calls; LOD 0/13/187)",
+      "decalques (sobrancelha, marcas) compostos no Hunter do visualizador: ~60–80 ms no headless carregado"
+    ],
+    "resultado": {
+      "consoleErros": [],
+      "excecoes": [],
+      "rede": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8718/favicon.ico"
+      ],
+      "lod0": {
+        "calls": 1,
+        "hunters": 1,
+        "lod": 0,
+        "tri": 2353
+      },
+      "manualDesfazer": {
+        "antes": 51,
+        "depois": 66,
+        "desfeito": 51,
+        "refeito": 66
+      },
+      "galeria": {
+        "n": 8,
+        "retratosPng": 8
+      },
+      "comparacao": {
+        "hunters": 3,
+        "calls": 3,
+        "clipe": [
+          [
+            "Running"
+          ],
+          [
+            "Running"
+          ],
+          [
+            "Running"
+          ]
+        ]
+      },
+      "trianguloPorPeca": [
+        [
+          "corpo",
+          636
+        ],
+        [
+          "camisa",
+          689
+        ],
+        [
+          "calca",
+          482
+        ],
+        [
+          "botas",
+          256
+        ],
+        [
+          "luvas",
+          290
+        ]
+      ],
+      "bench10": [
+        {
+          "modo": "fundido",
+          "n": 10,
+          "lod": "auto",
+          "quadros": 22,
+          "segundos": 3,
+          "fpsMedio": 7.33,
+          "msQuadroMedio": 136.37,
+          "msQuadroP95": 166.6,
+          "msQuadroP99": 183.3,
+          "msCpuMedio": 2.84,
+          "drawCalls": 10,
+          "triangulos": 9824,
+          "hunterPorLod": [
+            0,
+            10,
+            0
+          ],
+          "geometriasGPU": 10,
+          "memoriaJS": 170534870,
+          "msMontagemTotal": 146.5,
+          "msMontagemPorHunter": 14.65
+        },
+        {
+          "modo": "multi",
+          "n": 10,
+          "lod": "auto",
+          "quadros": 24,
+          "segundos": 3.08,
+          "fpsMedio": 7.78,
+          "msQuadroMedio": 128.48,
+          "msQuadroP95": 133.4,
+          "msQuadroP99": 166.7,
+          "msCpuMedio": 2.46,
+          "drawCalls": 50,
+          "triangulos": 9824,
+          "hunterPorLod": [
+            0,
+            10,
+            0
+          ],
+          "geometriasGPU": 50,
+          "memoriaJS": 184752258,
+          "msMontagemTotal": 180,
+          "msMontagemPorHunter": 18
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "bench200": {
+        "erro": null,
+        "excecoes": [],
+        "resultados": [
+          {
+            "modo": "fundido",
+            "n": 200,
+            "lod": "auto",
+            "quadros": 4,
+            "segundos": 2.15,
+            "fpsMedio": 1.86,
+            "msQuadroMedio": 537.57,
+            "msQuadroP95": 699.9,
+            "msQuadroP99": 699.9,
+            "msCpuMedio": 158.32,
+            "drawCalls": 200,
+            "triangulos": 185254,
+            "hunterPorLod": [
+              0,
+              13,
+              187
+            ],
+            "geometriasGPU": 200,
+            "memoriaJS": 317960454,
+            "msMontagemTotal": 2425.4,
+            "msMontagemPorHunter": 12.13
+          },
+          {
+            "modo": "multi",
+            "n": 200,
+            "lod": "auto",
+            "quadros": 4,
+            "segundos": 2.2,
+            "fpsMedio": 1.82,
+            "msQuadroMedio": 550,
+            "msQuadroP95": 783.3,
+            "msQuadroP99": 783.3,
+            "msCpuMedio": 33.62,
+            "drawCalls": 1000,
+            "triangulos": 185254,
+            "hunterPorLod": [
+              0,
+              13,
+              187
+            ],
+            "geometriasGPU": 1000,
+            "memoriaJS": 438686206,
+            "msMontagemTotal": 2692.4,
+            "msMontagemPorHunter": 13.46
+          }
+        ]
+      }
+    }
+  },
+  "comoRodarBench": "Na raiz do laboratório: `node testes/montagem/servir.mjs` (porta 8708, só 127.0.0.1) e abrir no Chrome/Edge normal (não headless) http://127.0.0.1:8708/hunter-customization-v01/index.html?bench=1 — padrão: ns=1,10,25,50,100,200, modos=fundido,multi, aquecer=3 s, medir=10 s, lod=auto (0/1/2 por distância: <10 m, <25 m), seed=WH-BENC-0001. Parâmetros opcionais na URL: &ns=50,200&modos=fundido&aquecer=3&medir=10&lod=0&seed=WH-XXXX-XXXX. Também há a aba Multidão com os mesmos campos e o botão 'Exportar resultado JSON'. Ao terminar, window.__bench.estado === 'pronto' e window.__bench tem { parametros, ambiente (userAgent, gpu, pixelRatio, tamanho, indiceCatalogo), resultados[] (modo, n, fpsMedio, msQuadroMedio/P95/P99, msCpuMedio, drawCalls, triangulos, hunterPorLod, geometriasGPU, memoriaJS, msMontagemTotal/PorHunter) }. Deixe a janela em primeiro plano e o carregador ligado; ~2,5 min com o padrão. Conferir em ambiente.gpu que é a Iris Xe (não SwiftShader).",
+  "pendencias": [
+    "Bench: câmera fixa (sem trajeto de 60 s), sem sombras, sem 1% low nem tarefas longas, sem animação por distância (60/30/15 Hz); o plano (seção 14) pede mais que o cartão — fica para a medição real se o diretor quiser.",
+    "S2 multi-malha usa os mesmos buffers de atributos e o mesmo material para todas as partes (só o índice muda): mede o custo de draw calls/skinning por parte, não o de geometrias/materiais separados de verdade.",
+    "msCpuMedio = atualizar + renderer.render (envio); não é tempo de GPU. memoriaJS só no Chromium (performance.memory).",
+    "Câmera de jogo é uma aproximação (0, 9, 9) sem contrato da Build; ajustar quando houver a câmera real.",
+    "Cabelos e barbas: o índice real ainda aponta penteados/barbas para o simulado (sem GLB); o status mostra 'sem GLB: …' e nada quebra.",
+    "O montador (08A) não lê o índice real (entradas com adaptador); src/ui/recursos.js carrega o montador com o simulado e troca R.catalogo pelo carregarCatalogo do núcleo. Se o 08A passar a aceitar o catálogo pronto, simplificar.",
+    "Estampa 'espinha_peixe' (config/procedural/distribuicoes.json) não existe em materiais/biblioteca.json ('espinha_de_peixe'): essa estampa não aparece (fora das minhas pastas).",
+    "Decalques só no Hunter do visualizador (retratos e multidão sem); recompõe ao soltar o slider, não durante o arrasto.",
+    "Não implementados (estão no plano §12, não no cartão): presets e 'antes e depois' do modo manual, mapa de UV, pesos por osso, destaque de clipping, valores de morph no diagnóstico. Marcas adquiridas/pinturas aparecem só para leitura (lista só de acréscimo).",
+    "Testes Playwright do plano substituídos por testes/ui/navegador.mjs (CDP sem dependência nova)."
+  ]
+}

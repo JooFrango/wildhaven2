@@ -1,16 +1,19 @@
 // Utilitários dos testes do gerador procedural (Node).
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { carregarCatalogo, criarCatalogo } from '../../src/core/catalogo.js';
 import { validar } from '../../src/procedural/gerador.js';
 
 export const RAIZ = new URL('../../', import.meta.url);
 export const lerJson = (rel) => JSON.parse(readFileSync(new URL(rel, RAIZ), 'utf8'));
-export const catalogoSimulado = () => carregarCatalogo('catalogos/simulado/indice.json', async (c) => lerJson(c));
+export const INDICE_REAL = 'catalogos/indice.json', INDICE_SIMULADO = 'catalogos/simulado/indice.json';
+export const catalogoSimulado = () => carregarCatalogo(INDICE_SIMULADO, async (c) => lerJson(c));
+export const catalogoReal = () => carregarCatalogo(INDICE_REAL, async (c) => lerJson(c));
 
-/** Cópia do catálogo simulado com uma alteração aplicada aos JSON crus: alterar(indice, categorias). */
-export function catalogoAlterado(alterar) {
-  const indice = lerJson('catalogos/simulado/indice.json');
-  const categorias = Object.fromEntries(Object.entries(indice.categorias).map(([k, a]) => [k, lerJson(`catalogos/simulado/${a}`)]));
+/** Cópia de um catálogo com uma alteração aplicada aos JSON crus (cópias independentes): alterar(indice, categorias). */
+export function catalogoAlterado(alterar, caminhoIndice = INDICE_REAL) {
+  const base = caminhoIndice.slice(0, caminhoIndice.lastIndexOf('/') + 1), indice = lerJson(caminhoIndice);
+  const categorias = Object.fromEntries(Object.entries(indice.categorias).map(([k, e]) => [k, lerJson(base + (typeof e === 'string' ? e : e.arquivo))]));
   alterar(indice, categorias);
   return criarCatalogo(indice, categorias);
 }
@@ -67,9 +70,18 @@ export function medir(lote, cat) {
       cicatrizPorFaixa: Object.fromEntries(D.faixasEtarias.map((f, i) => [f.id, { alvo: D.marcas.cicatrizPorFaixa[i], medido: pct(cicFaixa[f.id] || 0, nFaixa[f.id]) }])),
       tatuagem: { alvo: D.marcas.tatuagem, medido: pct(tat, n) },
       pintura: { alvo: D.marcas.pintura, medido: pct(pin, n) },
-      heterocromia: { alvo: D.heterocromia, medido: pct(hetero, n) },
+      heterocromia: { alvo: cat.categorias.olhos?.meta?.heterocromia?.probabilidade ?? D.heterocromia.probabilidade, medido: pct(hetero, n) },
       tinturaCabelo: { alvo: D.tinturaCabelo, medido: pct(tint, n) },
       maxMarcasNoRosto: { limite: D.marcas.rostoMax, medido: rostoMax },
     },
   };
+}
+
+/** SHA-256 dos arquivos de que a saída do gerador depende (índice, fontes, config e contratos), em ordem de caminho. */
+export function hashesFontes(caminhoIndice = INDICE_REAL) {
+  const base = caminhoIndice.slice(0, caminhoIndice.lastIndexOf('/') + 1), indice = lerJson(caminhoIndice);
+  const arquivos = new Set([caminhoIndice, 'config/procedural/distribuicoes.json', 'config/procedural/regras.json', 'config/procedural/perfis.json',
+    'config/procedural/arquetipos.json', 'contratos/morphs.json', 'contratos/identidade.schema.json']);
+  for (const e of Object.values(indice.categorias)) arquivos.add(new URL(base + (typeof e === 'string' ? e : e.arquivo), RAIZ).href.slice(RAIZ.href.length));
+  return Object.fromEntries([...arquivos].sort().map((a) => [a, createHash('sha256').update(readFileSync(new URL(a, RAIZ))).digest('hex')]));
 }

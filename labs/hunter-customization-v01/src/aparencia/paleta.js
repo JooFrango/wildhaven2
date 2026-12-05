@@ -32,6 +32,7 @@ export function linhasPaleta(identidade, cat) {
   const linhas = {
     pele: { cor: pele.srgb, tipo: 'pele' },
     olhos: { cor: corDoOlho(N.olhos), tipo: 'olho' },
+    olho_direito: { cor: corDoOlho(N.olhoDireito ?? N.olhos), tipo: 'olho' }, // heterocromia; sem ela, igual a olhos
     labios: { cor: oklchParaSrgb([L - 0.1, Ch + 0.035, 25]), tipo: 'pele' },
     cabelo: { cor: cabelo, tipo: 'cabelo' },
     barba: { cor: pigmentoCabelo(pig.barba), tipo: 'cabelo' },
@@ -65,8 +66,8 @@ export function dadosPaleta(identidade, cat) {
       return c;
     });
   const dados = montarPaleta(linhas);
-  const y = 1, W = PALETA.largura;
-  for (let x = W - 4; x < W; x++) dados.set(ESCLERA, (y * W + x) * 4);
+  const W = PALETA.largura;
+  for (const y of [1, 23]) for (let x = W - 4; x < W; x++) dados.set(ESCLERA, (y * W + x) * 4);
   return dados;
 }
 

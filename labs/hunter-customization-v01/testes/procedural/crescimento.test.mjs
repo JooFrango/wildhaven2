@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gerarLote } from '../../src/procedural/gerador.js';
-import { catalogoSimulado, catalogoAlterado } from './util.mjs';
+import { catalogoReal, catalogoAlterado } from './util.mjs';
 import { canonico } from '../../src/core/canonico.js';
 
 // Acrescenta 5 penteados unissex compatíveis com todas as texturas (peso 1). Uma seed só pode mudar de penteado
 // se um item novo vencer, com probabilidade (peso novo / peso total dos candidatos dela).
 test('acrescentar 5 itens muda no máximo a fração esperada, e só no traço afetado', async () => {
-  const cat = await catalogoSimulado();
+  const cat = await catalogoReal();
   const novos = Array.from({ length: 5 }, (_, i) => ({ id: `cab_u_teste_novo_${i}_v01`, nome: 'novo', peso: 1, sexo: 'u', texturas: ['liso', 'ondulado', 'cacheado', 'crespo'] }));
   const cat2 = catalogoAlterado((indice, cats) => { indice.versao = '1.1.0'; cats.penteados.itens.push(...novos); });
   const n = 4000, a = gerarLote(n, 'CRESCIMENTO-V01', cat), b = gerarLote(n, 'CRESCIMENTO-V01', cat2);

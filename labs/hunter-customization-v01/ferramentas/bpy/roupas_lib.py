@@ -125,7 +125,39 @@ def _remove(corte, p, eps=1e-5):
     return x > b + eps if a == 'max' else x < b - eps
 
 
+def canonizar(bm):
+    """Ordem canônica de vértices e faces (e início do laço de cada triângulo). Operadores do BMesh usam hash por
+    ponteiro e a lista livre do mempool, então a ordem dos elementos varia entre execuções com a mesma geometria."""
+    r = lambda v: tuple(round(c, 5) for c in v)
+    chave = lambda v: (r(v.co), tuple(sorted(r(e.other_vert(v).co) for e in v.link_edges)),
+                       tuple(sorted((f.material_index, r(f.calc_center_median())) for f in v.link_faces)))
+    ordem = sorted(bm.verts, key=chave)
+    pos = {v: i for i, v in enumerate(ordem)}
+    bm.verts.sort(key=lambda v: pos[v])  # sort() do BMesh só aceita chave numérica
+    bm.verts.index_update()
+    for f in list(bm.faces):  # triângulo começando pelo menor índice, sem mudar a orientação
+        vs = [v.index for v in f.verts]
+        k = vs.index(min(vs))
+        if k:
+            camadas = bm.loops.layers.uv.values()
+            uvs = [[l[u].uv.copy() for u in camadas] for l in f.loops]
+            novos_v, mat, liso = [f.verts[(k + i) % 3] for i in range(3)], f.material_index, f.smooth
+            bm.faces.remove(f)
+            novo = bm.faces.new(novos_v)
+            novo.material_index, novo.smooth = mat, liso
+            for i, l in enumerate(novo.loops):
+                for u, lay in enumerate(camadas):
+                    l[lay].uv = uvs[(k + i) % 3][u]
+    ordem = sorted(bm.faces, key=lambda f: (f.material_index, tuple(v.index for v in f.verts)))
+    pos = {f: i for i, f in enumerate(ordem)}
+    bm.faces.sort(key=lambda f: pos[f])
+    bm.faces.index_update()
+
+
 def _ilhas(bm):
+    # listas em ordem de índice: set de BMFace itera por endereço de memória, e apagar nessa ordem muda a ordem
+    # das faces criadas depois (lista livre do mempool) -> SHA-256 diferente a cada execução
+    bm.faces.index_update()
     vistos, out = set(), []
     for f in bm.faces:
         if f in vistos:
@@ -141,7 +173,7 @@ def _ilhas(bm):
                     if h not in ilha:
                         pilha.append(h)
         vistos |= ilha
-        out.append(ilha)
+        out.append(sorted(ilha, key=lambda f: f.index))
     return out
 
 
@@ -169,15 +201,18 @@ def dobras(bm, C, amp, escala=0.09, semente=0.0, mascara=None):
 
 def bordas(bm):
     """Laços de borda (arestas com uma face), ordenados."""
-    livres = [e for e in bm.edges if len(e.link_faces) == 1]
+    # ordem canônica (coordenadas): a ordem de bm.edges varia entre execuções e, em vértices com 3+ arestas livres,
+    # a escolha da próxima aresta mudaria a partição dos laços
+    ck = lambda e: tuple(sorted(tuple(round(c, 5) for c in v.co) for v in e.verts))
+    livres = sorted((e for e in bm.edges if len(e.link_faces) == 1), key=ck)
     laços, usados = [], set()
     for e0 in livres:
         if e0 in usados:
             continue
         laço = [e0]; usados.add(e0)
-        v = e0.verts[1]
+        v = max(e0.verts, key=lambda x: tuple(round(c, 5) for c in x.co))
         while True:
-            prox = [e for e in v.link_edges if e in livres and e not in usados]
+            prox = sorted((e for e in v.link_edges if len(e.link_faces) == 1 and e not in usados), key=ck)
             if not prox:
                 break
             e = prox[0]; usados.add(e); laço.append(e)
@@ -187,7 +222,7 @@ def bordas(bm):
 
 
 def centro_laço(laço):
-    vs = {v for e in laço for v in e.verts}
+    vs = list(dict.fromkeys(v for e in laço for v in e.verts))  # ordem do laço: soma em ponto flutuante reprodutível
     return sum((v.co for v in vs), Vector()) / len(vs), vs
 
 
@@ -357,6 +392,7 @@ def para_objeto(C, bm, nome, familias):
         voto = sum(Vector(C.normal_em(np.array(f.calc_center_median()[:]))[0]).dot(f.normal) * f.calc_area() for f in ilha)
         if voto < 0:
             bmesh.ops.reverse_faces(bm, faces=list(ilha))
+    canonizar(bm)
     bm.to_mesh(me); bm.free()
     for p in me.polygons:
         p.use_smooth = True
@@ -377,14 +413,8 @@ def lod1(C, obj, fracao=0.5, suavizar=2, ossos_fixos=None):
     o = obj.copy(); o.data = obj.data.copy(); o.name = obj.name + '_lod1'
     bpy.context.scene.collection.objects.link(o)
     o.shape_key_clear(); o.modifiers.clear()
-    bpy.context.view_layer.objects.active = o
-    for x in bpy.context.scene.objects:
-        x.select_set(x == o)
-    d = o.modifiers.new('dec', 'DECIMATE'); d.decimate_type = 'COLLAPSE'; d.ratio = fracao
-    d.use_symmetry = True; d.symmetry_axis = 'X'
-    bpy.ops.object.modifier_apply(modifier='dec')
-    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.mesh.quads_convert_to_tris(); bpy.ops.object.mode_set(mode='OBJECT')
+    o.vertex_groups.clear()  # transferir refaz os pesos
+    _decimar_limpo(o, fracao)
     transferir.transferir(C.fonte, o, morphs=MORPHS['corpo'], pesos=True, regiao=True, suavizar=suavizar, ossos_fixos=ossos_fixos)
     garantir_folga(C, o, 0.003)
     corrigir_morphs(C, o)
@@ -467,7 +497,32 @@ def decimar(obj, alvo):
     bpy.context.view_layer.objects.active = obj
     for x in bpy.context.scene.objects:
         x.select_set(x == obj)
-    d = obj.modifiers.new('dec', 'DECIMATE'); d.decimate_type = 'COLLAPSE'; d.ratio = alvo / n
+    _decimar_limpo(obj, alvo / n)
+
+
+def malha_limpa(obj):
+    """Recria a malha só com posição, faces, material, suavização e UVs. O DECIMATE (COLLAPSE) do Blender 5.3
+    dá resultados diferentes entre processos sobre a malha vinda do bm.to_mesh (mesma geometria e ordem),
+    e é estável sobre a malha recriada: medido em 5 execuções (F10, determinismo)."""
+    velho = obj.data
+    novo = bpy.data.meshes.new(velho.name)
+    novo.from_pydata([v.co[:] for v in velho.vertices], [], [p.vertices[:] for p in velho.polygons])
+    for m in velho.materials:
+        novo.materials.append(m)
+    novo.polygons.foreach_set('material_index', [p.material_index for p in velho.polygons])
+    novo.polygons.foreach_set('use_smooth', [p.use_smooth for p in velho.polygons])
+    for uv in velho.uv_layers:
+        dest = novo.uv_layers.new(name=uv.name)
+        dest.data.foreach_set('uv', [c for l in uv.data for c in l.uv])
+    obj.data = novo; bpy.data.meshes.remove(velho); novo.name = obj.name
+
+
+def _decimar_limpo(obj, razao):
+    malha_limpa(obj)
+    bpy.context.view_layer.objects.active = obj
+    for x in bpy.context.scene.objects:
+        x.select_set(x == obj)
+    d = obj.modifiers.new('dec', 'DECIMATE'); d.decimate_type = 'COLLAPSE'; d.ratio = razao
     d.use_symmetry = True; d.symmetry_axis = 'X'
     bpy.ops.object.modifier_apply(modifier='dec')
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')

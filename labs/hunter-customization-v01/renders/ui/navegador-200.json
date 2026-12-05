@@ -1,0 +1,165 @@
+{
+  "navegador": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "url": "http://127.0.0.1:8718/hunter-customization-v01/index.html",
+  "console": [],
+  "excecoes": [],
+  "rede": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8718/favicon.ico"
+  ],
+  "passos": {
+    "lod0": {
+      "calls": 1,
+      "hunters": 1,
+      "lod": 0,
+      "tri": 2353
+    },
+    "capturaManual": "renders/ui/01-manual.png",
+    "manualDesfazer": {
+      "antes": 51,
+      "depois": 66,
+      "desfeito": 51,
+      "refeito": 66
+    },
+    "galeria": {
+      "n": 8,
+      "pngs": 8,
+      "seeds": [
+        "WH-PE4C-K1W4",
+        "WH-5USF-TJCQ",
+        "WH-LDNT-W8BR",
+        "WH-5UMC-CEME",
+        "WH-XY39-6LU8",
+        "WH-I25O-Z07H",
+        "WH-DM7F-OX35",
+        "WH-S52G-ZL0Z"
+      ]
+    },
+    "capturaGaleria": "renders/ui/02-galeria-8.png",
+    "comparacao": {
+      "hunters": 3,
+      "calls": 3,
+      "clipe": [
+        [
+          "Running"
+        ],
+        [
+          "Running"
+        ],
+        [
+          "Running"
+        ]
+      ]
+    },
+    "capturaComparacao": "renders/ui/03-comparacao-3-running.png",
+    "capturaVisualizador": "renders/ui/04-visualizador-entardecer.png",
+    "capturaRosto": "renders/ui/05-rosto-dia.png",
+    "diagnostico": {
+      "fps": 7.742185231781676,
+      "ms": 129.1624999999999,
+      "msCpu": 0.6999999955296516,
+      "calls": 2,
+      "triangulos": 2401,
+      "hunters": 1,
+      "pecas": [
+        [
+          "corpo",
+          636
+        ],
+        [
+          "camisa",
+          689
+        ],
+        [
+          "calca",
+          482
+        ],
+        [
+          "botas",
+          256
+        ],
+        [
+          "luvas",
+          290
+        ]
+      ],
+      "msDecalques": 189.40000000596046
+    },
+    "capturaDiagnostico": "renders/ui/06-diagnostico-regioes.png",
+    "capturaMultidao": "renders/ui/07-bench-10-multi.png",
+    "bench": {
+      "estado": "pronto",
+      "parametros": {
+        "ns": [
+          200
+        ],
+        "modos": [
+          "fundido",
+          "multi"
+        ],
+        "aquecer": 1,
+        "medir": 2,
+        "lod": "auto",
+        "seed": "WH-BENC-0001"
+      },
+      "ambiente": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "pixelRatio": 1,
+        "tamanho": [
+          986,
+          768
+        ],
+        "indiceCatalogo": "catalogos/indice.json"
+      },
+      "resultados": [
+        {
+          "modo": "fundido",
+          "n": 200,
+          "lod": "auto",
+          "quadros": 4,
+          "segundos": 2.15,
+          "fpsMedio": 1.86,
+          "msQuadroMedio": 537.57,
+          "msQuadroP95": 699.9,
+          "msQuadroP99": 699.9,
+          "msCpuMedio": 158.32,
+          "drawCalls": 200,
+          "triangulos": 185254,
+          "hunterPorLod": [
+            0,
+            13,
+            187
+          ],
+          "geometriasGPU": 200,
+          "memoriaJS": 317960454,
+          "msMontagemTotal": 2425.4,
+          "msMontagemPorHunter": 12.13
+        },
+        {
+          "modo": "multi",
+          "n": 200,
+          "lod": "auto",
+          "quadros": 4,
+          "segundos": 2.2,
+          "fpsMedio": 1.82,
+          "msQuadroMedio": 550,
+          "msQuadroP95": 783.3,
+          "msQuadroP99": 783.3,
+          "msCpuMedio": 33.62,
+          "drawCalls": 1000,
+          "triangulos": 185254,
+          "hunterPorLod": [
+            0,
+            13,
+            187
+          ],
+          "geometriasGPU": 1000,
+          "memoriaJS": 438686206,
+          "msMontagemTotal": 2692.4,
+          "msMontagemPorHunter": 13.46
+        }
+      ]
+    },
+    "capturaBench": "renders/ui/08-bench-resultado.png"
+  }
+}

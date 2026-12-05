@@ -1,0 +1,22 @@
+{
+  "versao": "1.0.0",
+  "descricao": "Índice real do catálogo dos Hunters V01. Fixa a versão e aponta cada categoria do gerador para o arquivo-fonte. Caminhos relativos a este arquivo. 'formato' diferente de catalogo passa pelo adaptador de src/core/catalogo.js; 'filtro' separa categorias de um arquivo comum; 'fonte': 'simulado' marca o fallback explícito até o catálogo real existir (trocar = mudar só a entrada).",
+  "categorias": {
+    "rostos": "rostos.json",
+    "penteados": { "arquivo": "simulado/penteados.json", "fonte": "simulado", "nota": "trocar por cabelos.json (agente 03) quando existir" },
+    "barbas": { "arquivo": "simulado/barbas.json", "fonte": "simulado", "nota": "trocar por barbas.json (agente 03) quando existir" },
+    "sobrancelhas": "sobrancelhas.json",
+    "camisas": "camisas.json",
+    "calcas": "calcas.json",
+    "botas": "botas.json",
+    "luvas": "luvas.json",
+    "peles": { "arquivo": "../pele/tons.json", "formato": "tons" },
+    "olhos": { "arquivo": "../pele/olhos.json", "formato": "olhos" },
+    "tinturas": { "arquivo": "../materiais/tinturas.json", "formato": "tinturas" },
+    "marcas_naturais": { "arquivo": "marcas.json", "filtro": { "slot": "natural" } },
+    "cicatrizes": { "arquivo": "marcas.json", "filtro": { "slot": "cicatriz" } },
+    "tatuagens": { "arquivo": "marcas.json", "filtro": { "slot": "tatuagem" } },
+    "pinturas": { "arquivo": "marcas.json", "filtro": { "slot": "pintura" } },
+    "sombras_barba": { "arquivo": "marcas.json", "filtro": { "slot": "sombra_barba" } }
+  }
+}
