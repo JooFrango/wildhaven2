@@ -93,3 +93,34 @@
   - Lâmina antes/depois: `renders/materiais/F10-antes-depois.png`.
 - Dourado procedural regenerado: `dd101727…`.
 - Testes: procedural 11, montagem 13, decalques 10, ui 5, cor 9. Todos passam.
+
+## 2026-12-05 — F10: revisão artística r2 e calças
+
+- O agente 10 (instância nova) fez a revisão r2 das roupas.
+  - Veredito sugerido: reprovado. Média 2,47 → 2,58; o mínimo é 3,8.
+  - Status dos bloqueantes: B1 parcial, B2 aberto, B3 aberto, B4 aberto.
+  - Relatório: `relatorios/arte/10-roupas-r2.md`.
+- Calças, com uma rodada focada (Ponytail ultra: causa clara, custo baixo):
+  - folga interna maior (`lado` ≥ 0,45);
+  - cós com +4 mm;
+  - mais volume em `linho_larga` (0,045), `la_grossa` (0,024) e `bombacha` (0,055);
+  - transição suave do limite de 6 mm sob a bota (z 0,48–0,62);
+  - barra da `curta_expedicao` mais folgada;
+  - `sobre_calca` das camisas 0,010 → 0,014.
+- Cós horizontal: testado (pelve + abdômen + lombar, cortes em 0,96 e 1,02) e revertido.
+  - Com corte em 0,96 a pelve deixa de ser oculta.
+  - Com corte em 1,02, camisa × calça sobe de 9 para 33 pares no corpo pesado.
+  - O cós em V fica como limitação.
+- Portão em bind: 46/263 pares falham; 61,4% das combinações são válidas.
+- Determinismo: 0 diferenças em 80 GLBs.
+- Pose, com `gt5mmTotal` (fração sobre todos os vértices da peça, `relatorios/tecnico/F10-pose-medidas.json`), portão ≤ 1%:
+
+  | Peças | walk | run |
+  |---|---|---|
+  | Calças | 9/10 | 5/10 (pior 2,0%) |
+  | Botas | 9/10 | 10/10 |
+  | Luvas | 6/10 | 6/10 |
+
+  - O denominador antigo (só vértices perto de pele visível) inflava o percentual.
+  - Camisas: a métrica por sinal da normal dá 4–9% já em repouso, onde o portão por paridade de raio dá ≤ 0,31%. Ela erra em áreas côncavas (gola, ombro), então as camisas não têm portão de pose confiável. Limitação.
+- Processo: `roupas_gerar.py` reescreve os catálogos sem os conflitos medidos. O `roupas_teste.py` precisa rodar depois da última geração.

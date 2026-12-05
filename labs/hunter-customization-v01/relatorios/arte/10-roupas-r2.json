@@ -1,0 +1,231 @@
+{
+ "agente": "10-revisor-artistico",
+ "rodada": 2,
+ "lote": "F10 roupas (10 camisas, 10 calças, 10 botas, 10 luvas)",
+ "data": "2026-12-05",
+ "natureza": "parecer; a aprovação final é do responsável humano",
+ "veredito": "reprovado",
+ "mediaR1": 2.47,
+ "mediaR2": 2.58,
+ "minimoExigido": 3.8,
+ "notas": {
+  "camisas": {
+   "rodada1": {
+    "identidadeV05": 3,
+    "silhuetaJogo": 3,
+    "anatomia": 3,
+    "proporcao": 3,
+    "textura": 2,
+    "variedade": 2,
+    "naturalidade": 2,
+    "deformacao": 1,
+    "encaixe": 2
+   },
+   "rodada2": {
+    "identidadeV05": 3,
+    "silhuetaJogo": 3,
+    "anatomia": 3,
+    "proporcao": 3,
+    "textura": 3,
+    "variedade": 2,
+    "naturalidade": 2,
+    "deformacao": 2,
+    "encaixe": 2
+   },
+   "mediaR1": 2.33,
+   "mediaR2": 2.56
+  },
+  "calcas": {
+   "rodada1": {
+    "identidadeV05": 3,
+    "silhuetaJogo": 2,
+    "anatomia": 3,
+    "proporcao": 2,
+    "textura": 2,
+    "variedade": 2,
+    "naturalidade": 2,
+    "deformacao": 2,
+    "encaixe": 2
+   },
+   "rodada2": {
+    "identidadeV05": 3,
+    "silhuetaJogo": 2,
+    "anatomia": 3,
+    "proporcao": 2,
+    "textura": 3,
+    "variedade": 2,
+    "naturalidade": 2,
+    "deformacao": 2,
+    "encaixe": 2
+   },
+   "mediaR1": 2.22,
+   "mediaR2": 2.33
+  },
+  "botas": {
+   "rodada1": {
+    "identidadeV05": 3,
+    "silhuetaJogo": 3,
+    "anatomia": 3,
+    "proporcao": 3,
+    "textura": 2,
+    "variedade": 3,
+    "naturalidade": 3,
+    "deformacao": 3,
+    "encaixe": 3
+   },
+   "rodada2": {
+    "identidadeV05": 3,
+    "silhuetaJogo": 3,
+    "anatomia": 3,
+    "proporcao": 3,
+    "textura": 3,
+    "variedade": 3,
+    "naturalidade": 3,
+    "deformacao": 3,
+    "encaixe": 3
+   },
+   "mediaR1": 2.89,
+   "mediaR2": 3.0
+  },
+  "luvas": {
+   "rodada1": {
+    "identidadeV05": 3,
+    "silhuetaJogo": 2,
+    "anatomia": 2,
+    "proporcao": 2,
+    "textura": 2,
+    "variedade": 2,
+    "naturalidade": 3,
+    "deformacao": 3,
+    "encaixe": 3
+   },
+   "rodada2": {
+    "identidadeV05": 3,
+    "silhuetaJogo": 2,
+    "anatomia": 2,
+    "proporcao": 2,
+    "textura": 2,
+    "variedade": 2,
+    "naturalidade": 3,
+    "deformacao": 3,
+    "encaixe": 3
+   },
+   "mediaR1": 2.44,
+   "mediaR2": 2.44
+  }
+ },
+ "geralPorCriterio": {
+  "identidadeV05": {
+   "r1": 3.0,
+   "r2": 3.0
+  },
+  "silhuetaJogo": {
+   "r1": 2.5,
+   "r2": 2.5
+  },
+  "anatomia": {
+   "r1": 2.75,
+   "r2": 2.75
+  },
+  "proporcao": {
+   "r1": 2.5,
+   "r2": 2.5
+  },
+  "textura": {
+   "r1": 2.0,
+   "r2": 2.75
+  },
+  "variedade": {
+   "r1": 2.25,
+   "r2": 2.25
+  },
+  "naturalidade": {
+   "r1": 2.5,
+   "r2": 2.5
+  },
+  "deformacao": {
+   "r1": 2.25,
+   "r2": 2.5
+  },
+  "encaixe": {
+   "r1": 2.5,
+   "r2": 2.5
+  }
+ },
+ "justificativaMudancas": {
+  "textura(camisas,calcas,botas) 2->3": "lã já não lê como cota de malha; cânhamo em trama diagonal; couro_rustico sem mosaico; pelagem da camisa lê como pelo; faixas da bot_perneira legíveis",
+  "textura(luvas) 2": "luv_pele ainda lê como madeira/mármore; luv_mitene_la some sobre a camisa de lã",
+  "deformacao(camisas) 1->2": "buracos no peito sumiram em greatsword/knockdown/walk nas camisas que ocultam peito; restam couro_laco (buracos grandes em greatsword) e farpas na regata_couro; medida sobre pele visível inalterada"
+ },
+ "bloqueantes": [
+  {
+   "id": "B1",
+   "status": "parcial",
+   "descricao": "pele atravessa camisas em pose",
+   "evidencia": "peito limpo nas camisas com peito(4) e costas_alta(6) em regioesOcultas: 7/10 (não 8): tunica_linho, manga_longa_la, regata_couro, gibao_leve, pelagem_curta, tunica_longa, canhamo. bata_cordao só costas_alta; couro_laco e mangas_enroladas nenhuma. couro_laco com buracos grandes no peito em close_combate_greatsword. Medida em walk sobre pele visível 2,0–9,2% (igual à r1): resto fora do peito (gola/ombro/barra)."
+  },
+  {
+   "id": "B2",
+   "status": "aberto",
+   "descricao": "calças largas pintadas no corpo",
+   "evidencia": "folga mediana bind: linho_larga 5,9->5,9 mm, bombacha 5,6->6,4, la_grossa 5,9->6,0; p90 11,9->17,3, 14,6->20,6, 11,0->13,0. folga_calca aplica 'larga' só em z 0,25–0,84 ponderada pela normal lateral e limita a 6 mm abaixo de z 0,48 (exceto bombacha). Legging visível em close_botas1_walk e close_calcas_cintura."
+  },
+  {
+   "id": "B3",
+   "status": "aberto",
+   "descricao": "calça atravessa a saia da cam_tunica_longa",
+   "evidencia": "calça aparece pela saia nas vistas de costas de close_tunicas_walk, jogo_A_costas_walk e close_combate_greatsword; 8 conflitos no catálogo"
+  },
+  {
+   "id": "B4",
+   "status": "aberto",
+   "descricao": "calças em walk/run acima do portão (≤1% dos vértices >5 mm dentro da pele visível)",
+   "evidencia": "10/10 falham: walk 1,4–5,9%, run 1,4–6,8%; pioraram em run canhamo_reforcada 5,2->6,8, linho_larga 4,2->5,8, perneiras 4,1->5,5"
+  }
+ ],
+ "pontosEmAbertoConfirmados": {
+  "luvasSemPolegar": "confirmado: couro_curta, trabalho, mitene_la, pele, manopla_couro",
+  "cosEmV": "confirmado (close_calcas_cintura)",
+  "camisasMesmaMalha": "confirmado: 689–690 triângulos nas 10",
+  "coresPadraoPrevia": "confirmado: deserto_faixa vinho, mitene azul, gola roxa da manga_longa_la, tunica_linho+linho_larga lê como macacão"
+ },
+ "novosAchados": [
+  "melhorou: pelagem da camisa, punho_dobrado com evasê, faixas da bot_perneira, mocassim sem pelo e sem mosaico; luv_manopla_couro walk 14,0->11,2%, luv_pele 4,8->2,7%",
+  "cal_pele/bot_pele: pelagem agora em chevron de pena/folha; sem franja de contorno",
+  "bot_cravos: cravos ainda invisíveis (pontas de 2–3 mm na sola); lê como cano_curto",
+  "cal_trabalho_bolsos: bolsos ~5 cm, ilegíveis na câmera de jogo",
+  "sem mudança: bot_couro_alta 13,2% em walk e 14,9% em combate; joelho triangular escuro da cal_canhamo_reforcada; barras da tunica_linho e do gibao_leve contornando as nádegas",
+  "cal_perneiras: faixas ainda tocam a boca da bot_cano_curto na frente (menos que na r1)"
+ ],
+ "correcoesPriorizadas": [
+  "1. Calças (B2+B4): tirar o teto de 6 mm abaixo do joelho e aplicar folga 360° em linho_larga (mediana ≥20 mm) e la_grossa (≥12 mm); bombacha +40–60 mm com punho preso; pesos e folga de quadril e virilha nas 10 até walk e run ≤1%",
+  "2. cam_tunica_longa (B3): saia em painéis com fenda, 70% dos pesos no Hips, folga 40–60 mm, ocultar coxa_alta da calça sob a saia",
+  "3. B1 residual: ocultar o peito sob o decote em couro_laco, bata_cordao e mangas_enroladas (dividir região ou fechar decote); medir de novo em greatsword",
+  "4. Luvas: polegar separado nas 5 de dedos cobertos; textura da luv_pele; mitene em creme",
+  "5. Cós horizontal nas 10 calças; barra reta afastada 25–35 mm na tunica_linho e no gibao_leve",
+  "6. Detalhes legíveis: 6–8 cravos de 12–15 mm; bolsos 3D de 14×18 cm; deserto_faixa em areia; gola da manga_longa_la sem roxo",
+  "7. bot_couro_alta: recorte posterior de 3–4 cm no joelho",
+  "8. Camisas: 2–3 malhas base distintas"
+ ],
+ "fontes": {
+  "medidas": "relatorios/arte/10-roupas-r2-medidas.json (revisao10_medir.py inalterado; comparar com 10-roupas-medidas.json)",
+  "laminas": "renders/revisao/10r2/ (revisao10_jogo.py inalterado; GLBs atuais de roupas/*/<id>_lod0.glb)",
+  "paramsClose": {
+   "close_tunicas_walk": "hunter_walk 10, z 0.5–1.85, vistas 0,90,180,45: tunica_longa+bombacha+mocassim, tunica_linho+linho_larga+sandalia_tiras, bata_cordao+pele+pele, gibao_leve+la_grossa+couro_alta (m atlético)",
+   "close_calcas_cintura": "repouso, z 0–2, vistas 0,90,180: bombacha, couro_justa, trabalho_bolsos sem camisa",
+   "close_botas1_walk": "hunter_walk 10, z 0–0.75, 4 vistas: cravos/trabalho_bolsos, deserto_faixa/curta_expedicao, sandalia_tiras/linho_larga, mocassim/bombacha, mocassim/la_grossa",
+   "close_botas2_walk": "idem: perneira/remendos, montaria/la_grossa, pele/pele, couro_cru/canhamo_reforcada, cano_curto/perneiras",
+   "close_luvas1_walk": "hunter_walk 10, z 1.0–1.85, vistas 0,90,45: couro_curta/manga_longa_la, sem_dedos/canhamo, arqueiro/mangas_enroladas, manopla_couro/couro_laco, faixas/tunica_longa (sem calça)",
+   "close_luvas2_walk": "idem: pele/pelagem_curta, trabalho/canhamo, bracadeira/regata_couro, punho_dobrado/bata_cordao, mitene_la/manga_longa_la",
+   "close_combate_greatsword": "greatsword_heavy_high 0.5, z 0–2, 4 vistas: tunica_longa+couro_justa+montaria+manopla_couro, couro_laco+couro_justa+couro_alta, regata_couro+curta_expedicao+deserto_faixa+bracadeira, gibao_leve+la_grossa+pele",
+   "close_combate_knockdown": "combat_knockdown 0.6, z 0–2, 4 vistas: tunica_linho+trabalho_bolsos+couro_cru+trabalho, manga_longa_la+remendos+montaria+couro_curta, canhamo+canhamo_reforcada+couro_cru+faixas"
+  },
+  "notaParams": "parâmetros dos close-ups reconstruídos pela grade das lâminas da r1 (não registrados); controle_v05 não refeito (V05 inalterado)"
+ },
+ "ressalvas": [
+  "tintas de prévia de roupas_render.py, não a paleta final",
+  "só LOD0; medidas só no corpo m atlético",
+  "atravessamento indicativo; nas camisas inclui gola/ombro/barra e conta a pelve como visível sem calça",
+  "portão técnico em bind (44/263, 62,1%) informado pelo agente técnico, não remedido aqui"
+ ]
+}

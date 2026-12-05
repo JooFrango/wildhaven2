@@ -30,7 +30,7 @@ def suave(a, b, x):
 
 
 # ---------- folgas (caimento) ----------
-def folga_camisa(base, sobre_calca=0.010, larga=0.0, punho=0.009):
+def folga_camisa(base, sobre_calca=0.014, larga=0.0, punho=0.009):
     # mais folga embaixo (cai sobre a cintura da calça) e, nas largas, no tronco e nas mangas;
     # punho: a manga longa abre no pulso para a luva curta caber por baixo (F10)
     return lambda p, n: (base + sobre_calca * (1 - suave(1.04, 1.12, p[2])) + larga * (0.5 + 0.5 * suave(0.3, 0.6, abs(p[0])))
@@ -39,13 +39,14 @@ def folga_camisa(base, sobre_calca=0.010, larga=0.0, punho=0.009):
 
 def folga_calca(base, larga=0.0, bombacha=0.0):
     def f(p, n):
-        lado = 0.3 + 0.7 * max(0.0, n[0] * math.copysign(1, p[0]) + 0.3 - abs(n[1]) * 0.2)  # menos folga na parte interna
+        lado = 0.45 + 0.55 * max(0.0, n[0] * math.copysign(1, p[0]) + 0.3 - abs(n[1]) * 0.2)  # menos folga na parte interna
         z = p[2]
         g = base + larga * lado * suave(0.25, 0.75, z) * (1 - suave(0.74, 0.84, z))  # justa no quadril, sob a barra da camisa (F10)
         if bombacha:
             g += bombacha * lado * math.sin(math.pi * min(max((z - 0.16) / (0.88 - 0.16), 0), 1))
-        if z < 0.48 and not bombacha:
-            g = min(g, 0.006)  # embaixo de botas (camada 2 a 13 mm, dobras de até 5 mm)
+        g += 0.004 * suave(0.84, 0.92, z)  # F10 r2: cós afastado (abdômen/lombar dobram em walk/run)
+        if not bombacha:  # embaixo de botas (camada 2 a 13 mm, dobras de até 5 mm); sobe suave até o joelho (F10 r2)
+            g = min(g, 0.006) + max(g - 0.006, 0.0) * suave(0.48, 0.62, z)
         return g
     return f
 
@@ -261,20 +262,21 @@ def _():
 
 
 # ===== calças (camada 1) =====
+PERNA_CAL = PERNA  # F10 r2: cós horizontal (pelve + abdômen + lombar, corte em 1,02) testado e revertido: camisa x calça 9 -> 33 pares no corpo pesado
 CALCA_CORTES = [('z', 'max', 1.035), ('z', 'min', 0.085), ('p', (0, -0.05, 0.17), (0, -0.7071, -0.7071))]
 
 
 @peca('cal_linho_larga_v01', 'calca', 'Calça larga de linho', ['linho', 'costura'], ['perna:longa', 'volume:largo'])
 def _():
-    bm = L.casca(C, PERNA, CALCA_CORTES)
-    L.afastar(C, bm, folga_calca(0.006, larga=0.028)); L.dobras(bm, C, 0.004, escala=0.07, mascara=MASC_CALCA)  # F10 (agente 10, B2): larga de verdade
+    bm = L.casca(C, PERNA_CAL, CALCA_CORTES)
+    L.afastar(C, bm, folga_calca(0.006, larga=0.045)); L.dobras(bm, C, 0.004, escala=0.07, mascara=MASC_CALCA)  # F10 (agente 10, B2): larga de verdade
     bainhas(bm, mat=1)
     return bm
 
 
 @peca('cal_couro_justa_v01', 'calca', 'Calça justa de couro', ['couro_escuro', 'costura', 'canhamo'], ['perna:longa', 'volume:justo'])
 def _():
-    bm = L.casca(C, PERNA, CALCA_CORTES)
+    bm = L.casca(C, PERNA_CAL, CALCA_CORTES)
     L.afastar(C, bm, folga_calca(0.004)); L.dobras(bm, C, 0.0012, mascara=MASC_CALCA)
     bainhas(bm, esp=0.005, mat=1)
     remendos_espelhados(bm, [(0.13, -0.07, 0.49)], 0.045, mat=1)  # joelheiras
@@ -284,8 +286,8 @@ def _():
 
 @peca('cal_bombacha_v01', 'calca', 'Bombacha', ['algodao_grosso', 'faixas_borda'], ['perna:longa', 'volume:bombacha', 'barra:presa'], conflitos=['cano:alto', 'cano:medio'])
 def _():
-    bm = L.casca(C, PERNA, CALCA_CORTES)
-    L.afastar(C, bm, folga_calca(0.005, bombacha=0.040)); L.dobras(bm, C, 0.004, escala=0.06, semente=1.7, mascara=MASC_CALCA)
+    bm = L.casca(C, PERNA_CAL, CALCA_CORTES)
+    L.afastar(C, bm, folga_calca(0.005, bombacha=0.055)); L.dobras(bm, C, 0.004, escala=0.06, semente=1.7, mascara=MASC_CALCA)
     bainhas(bm, mat=1)
     faixas_canela(bm, [0.12], larg=0.045, extra=0.002, folga=0.007, mat=1)
     return bm
@@ -293,7 +295,7 @@ def _():
 
 @peca('cal_remendos_v01', 'calca', 'Calça com remendos', ['canhamo', 'remendo', 'costura'], ['perna:longa', 'volume:medio', 'desgaste:alto'])
 def _():
-    bm = L.casca(C, PERNA, CALCA_CORTES)
+    bm = L.casca(C, PERNA_CAL, CALCA_CORTES)
     L.afastar(C, bm, folga_calca(0.006, larga=0.006)); L.dobras(bm, C, 0.003, semente=2.9, mascara=MASC_CALCA)
     bainhas(bm)
     L.remendo(bm, C, (0.13, -0.07, 0.50), 0.05, mat=1)
@@ -305,16 +307,16 @@ def _():
 
 @peca('cal_la_grossa_v01', 'calca', 'Calça de lã grossa', ['la', 'tear'], ['perna:longa', 'volume:medio'])
 def _():
-    bm = L.casca(C, PERNA, CALCA_CORTES)
-    L.afastar(C, bm, folga_calca(0.008, larga=0.014)); L.dobras(bm, C, 0.0035, escala=0.05, semente=3.1, mascara=MASC_CALCA)
+    bm = L.casca(C, PERNA_CAL, CALCA_CORTES)
+    L.afastar(C, bm, folga_calca(0.008, larga=0.024)); L.dobras(bm, C, 0.0035, escala=0.05, semente=3.1, mascara=MASC_CALCA)
     bainhas(bm, esp=0.006, mat=1)
     return bm
 
 
 @peca('cal_curta_expedicao_v01', 'calca', 'Calça curta de expedição', ['algodao_grosso', 'couro_curtido'], ['perna:curta', 'volume:medio'])
 def _():
-    bm = L.casca(C, PERNA, [('z', 'max', 1.035), ('z', 'min', 0.42)])
-    L.afastar(C, bm, folga_calca(0.008, larga=0.008)); L.dobras(bm, C, 0.003, semente=0.4, mascara=MASC_CALCA)
+    bm = L.casca(C, PERNA_CAL, [('z', 'max', 1.035), ('z', 'min', 0.42)])
+    L.afastar(C, bm, folga_calca(0.011, larga=0.010)); L.dobras(bm, C, 0.003, semente=0.4, mascara=MASC_CALCA)
     bainhas(bm)
     faixas_canela(bm, [0.44], larg=0.035, extra=0.006, folga=0.012, mat=0)  # barra dobrada
     for s in (1, -1):  # bolsos laterais
@@ -324,7 +326,7 @@ def _():
 
 @peca('cal_perneiras_v01', 'calca', 'Calça com perneiras enroladas', ['linho', 'faixas_borda'], ['perna:longa', 'volume:justo', 'barra:enrolada'])
 def _():
-    bm = L.casca(C, PERNA, CALCA_CORTES)
+    bm = L.casca(C, PERNA_CAL, CALCA_CORTES)
     L.afastar(C, bm, folga_calca(0.006, larga=0.004)); L.dobras(bm, C, 0.0025, semente=6.2, mascara=MASC_CALCA)
     bainhas(bm)
     faixas_canela(bm, [0.14, 0.19, 0.24, 0.29, 0.34, 0.39], larg=0.04, extra=0.002, folga=0.009, mat=1)
@@ -333,7 +335,7 @@ def _():
 
 @peca('cal_pele_v01', 'calca', 'Calça de pele', ['pelagem_longa', 'couro_cru'], ['perna:longa', 'volume:pelagem'])
 def _():
-    bm = L.casca(C, PERNA, CALCA_CORTES)
+    bm = L.casca(C, PERNA_CAL, CALCA_CORTES)
     L.afastar(C, bm, folga_calca(0.008, larga=0.006)); L.dobras(bm, C, 0.004, escala=0.045, semente=7.7, mascara=MASC_CALCA)
     bainhas(bm, mat=1)
     pelos(bm, lambda c: c[2] < 0.3, comp=0.022, mat=0)
@@ -342,7 +344,7 @@ def _():
 
 @peca('cal_trabalho_bolsos_v01', 'calca', 'Calça de trabalho com bolsos', ['algodao_grosso', 'couro_curtido', 'metal_fosco'], ['perna:longa', 'volume:medio'])
 def _():
-    bm = L.casca(C, PERNA, CALCA_CORTES)
+    bm = L.casca(C, PERNA_CAL, CALCA_CORTES)
     L.afastar(C, bm, folga_calca(0.007, larga=0.005)); L.dobras(bm, C, 0.0025, semente=8.1, mascara=MASC_CALCA)
     bainhas(bm, esp=0.005)
     for s in (1, -1):
@@ -355,7 +357,7 @@ def _():
 
 @peca('cal_canhamo_reforcada_v01', 'calca', 'Calça de cânhamo reforçada', ['canhamo', 'couro_rustico'], ['perna:longa', 'volume:medio'])
 def _():
-    bm = L.casca(C, PERNA, CALCA_CORTES)
+    bm = L.casca(C, PERNA_CAL, CALCA_CORTES)
     L.afastar(C, bm, folga_calca(0.007, larga=0.004)); L.dobras(bm, C, 0.003, semente=9.2, mascara=MASC_CALCA)
     bainhas(bm, mat=1)
     remendos_espelhados(bm, [(0.13, -0.07, 0.49), (0.10, 0.11, 0.86)], 0.055, esp=0.004, mat=1)

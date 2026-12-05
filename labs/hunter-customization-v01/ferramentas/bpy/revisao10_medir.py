@@ -1,6 +1,6 @@
 """Agente 10: medidas de apoio à revisão artística das roupas F4 (GLBs exportados, corpo m atlético).
 folga: distância assinada vértice da peça -> pele (base inteira) no bind (mm: p10, mediana, p90).
-atravessa: fração dos vértices da peça (sobre pele visível: o ponto mais próximo não está em região oculta) mais de 5/10 mm dentro da pele, em clipes do V05.
+atravessa: fração (gt5mm/gt10mm: dos vértices sobre pele visível; gt5mmTotal: de todos os vértices da peça) dos vértices da peça (sobre pele visível: o ponto mais próximo não está em região oculta) mais de 5/10 mm dentro da pele, em clipes do V05.
 Uso: blender -b --factory-startup -P revisao10_medir.py -- <saida.json>"""
 import os, sys, json, glob
 sys.path.insert(0, os.path.dirname(__file__))
@@ -71,7 +71,8 @@ for g in sorted(glob.glob(os.path.join(wh.LAB, 'roupas', '*', '*_lod0.glb'))):
             sc.frame_set(f)
         t, bm = bvh(base); d = dist(t, verts(p), regioes(bm), oc); bm.free()
         n = max(len(d), 1)
-        r['atravessa'][clipe] = {'gt5mm': round(float((d < -0.005).sum()) / n, 4), 'gt10mm': round(float((d < -0.010).sum()) / n, 4)}
+        r['atravessa'][clipe] = {'gt5mm': round(float((d < -0.005).sum()) / n, 4), 'gt10mm': round(float((d < -0.010).sum()) / n, 4),
+                                 'gt5mmTotal': round(float((d < -0.005).sum()) / len(p.data.vertices), 4)}  # F10: sobre todos os vértices da peça
     res[pid] = r
     print('MED', pid, r['folgaMm'], {k: v['gt5mm'] for k, v in r['atravessa'].items()})
 wh.salvar_json(saida, res)
