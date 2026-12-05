@@ -163,3 +163,20 @@
   - Atalho registrado: `ocultar_coroa` e `manter_inferior` ainda não cortam por sub-região; nenhuma peça da V01 os usa.
 - O `indice.json` ganhou a categoria `armaduras` (só para a interface; o gerador não sorteia armaduras).
 - Dourado regenerado: as fontes `indice.json` e `armaduras.json` mudaram; o hash é o mesmo.
+
+## 2026-12-05 — F9: benchmark real na Iris Xe
+
+- O bench ganhou o tempo de GPU (`EXT_disjoint_timer_query_webgl2`) e o p95 de CPU.
+- Novo executor: `testes/bench/iris.mjs`. Roda o Chrome headless com GPU real (ANGLE D3D11), sem vsync e sem limite de quadros, e recusa SwiftShader.
+  - O pane do app não serve para medir: fora de vista, o rAF ficou limitado a 12,7 Hz.
+- 50 Hunters em LOD0: 116 FPS, GPU 5,8 ms, CPU 7,4 ms.
+- 200 Hunters em LOD automático: 34 FPS.
+- Metas:
+  - 60 FPS com 50 Hunters: atingida;
+  - 60 FPS com 200: não atingida;
+  - GPU ≤ 4 ms: não atingida;
+  - CPU ≤ 2 ms: não atingida.
+- O gargalo é a CPU (mixer e esqueleto por Hunter).
+- Spike S2: o fundido vence o multi-malha; fica o fundido.
+- Montagem: 4–8 ms por Hunter (um LOD), acima do gatilho de 4 ms do Worker. O Worker não foi implementado.
+- Detalhes: `relatorios/tecnico/F9-benchmark.md`.

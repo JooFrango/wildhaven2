@@ -67,7 +67,8 @@ function escolherLod(hs, cam, modo) {
 export async function rodarBench(renderer, R, opcoes = {}, aoProgresso = () => {}) {
   const P = { ...PADRAO, ...opcoes };
   const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
-  const ambiente = { userAgent: navigator.userAgent, gpu: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+  const tq = gl.getExtension('EXT_disjoint_timer_query_webgl2'); // tempo de GPU do render (F9); ausente => msGpu* = null
+  const ambiente = { userAgent: navigator.userAgent, gpu: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), timerGpu: !!tq,
     pixelRatio: renderer.getPixelRatio(), tamanho: renderer.getSize(new THREE.Vector2()).toArray(), indiceCatalogo: R.indice };
   const saida = { estado: 'rodando', parametros: P, ambiente, resultados: [] };
   globalThis.__bench = saida;
@@ -91,7 +92,14 @@ export async function rodarBench(renderer, R, opcoes = {}, aoProgresso = () => {
       for (const x of hunters) cena.add(x.grupo);
       const raio = Math.max(2, lado * 0.75 + 1.5); // câmera fixa enquadrando a grade
       cam.position.set(0, raio * 0.9 + 1, raio * 2.2); cam.lookAt(0, 0.9, 0);
-      const amostras = [], cpu = [];
+      const amostras = [], cpu = [], gpu = [], gpuPend = [];
+      const colherGpu = () => {
+        while (gpuPend.length && gl.getQueryParameter(gpuPend[0], gl.QUERY_RESULT_AVAILABLE)) {
+          const q = gpuPend.shift();
+          if (!gl.getParameter(tq.GPU_DISJOINT_EXT)) gpu.push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6);
+          gl.deleteQuery(q);
+        }
+      };
       let ant = await quadro(), inicio = ant, medindo = false, quadros = 0;
       for (;;) {
         const t = await quadro(), dt = t - ant; ant = t;
@@ -100,15 +108,23 @@ export async function rodarBench(renderer, R, opcoes = {}, aoProgresso = () => {
         const c0 = performance.now();
         escolherLod(hunters, cam, modo);
         for (const x of hunters) atualizar(x.h, dt / 1000);
+        const q = tq && medindo ? gl.createQuery() : null;
+        if (q) gl.beginQuery(tq.TIME_ELAPSED_EXT, q);
         renderer.render(cena, cam);
+        if (q) { gl.endQuery(tq.TIME_ELAPSED_EXT); gpuPend.push(q); }
         if (medindo) cpu.push(performance.now() - c0);
+        if (tq) colherGpu();
         if (medindo && t - inicio >= P.medir * 1000) break;
       }
+      for (let i = 0; i < 30 && gpuPend.length; i++) { await quadro(); colherGpu(); }
+      const ordG = gpu.slice().sort((a, b) => a - b);
       const ord = amostras.slice().sort((a, b) => a - b), soma = amostras.reduce((s, x) => s + x, 0);
       const niveis = [0, 0, 0]; for (const x of hunters) niveis[x.nivel]++;
       saida.resultados.push({ modo, n, lod: P.lod, quadros, segundos: r2(soma / 1000), fpsMedio: r2((quadros * 1000) / soma),
         msQuadroMedio: r2(soma / quadros), msQuadroP95: r2(pct(ord, 0.95)), msQuadroP99: r2(pct(ord, 0.99)),
         msCpuMedio: r2(cpu.reduce((s, x) => s + x, 0) / cpu.length), // atualizar + render (envio à GPU), sem a espera do quadro
+        msCpuP95: r2(pct(cpu.slice().sort((a, b) => a - b), 0.95)),
+        msGpuMedio: gpu.length ? r2(gpu.reduce((s, x) => s + x, 0) / gpu.length) : null, msGpuP95: gpu.length ? r2(pct(ordG, 0.95)) : null, amostrasGpu: gpu.length,
         drawCalls: renderer.info.render.calls, triangulos: renderer.info.render.triangles, hunterPorLod: niveis,
         geometriasGPU: renderer.info.memory.geometries, memoriaJS: performance.memory?.usedJSHeapSize ?? null,
         msMontagemTotal: r2(ms), msMontagemPorHunter: r2(ms / n) });
