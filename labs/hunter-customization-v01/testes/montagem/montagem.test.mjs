@@ -226,3 +226,14 @@ test('heterocromia: linha 23 (olho_direito) com a cor de olhoDireito e esclera; 
   const src = readFileSync(join(RAIZ, 'src/aparencia/material.js'), 'utf8');
   assert.match(src, /vHX < 0\.0 \? 23\.0 : 1\.0/);
 });
+
+test('capacete: ocultar_tudo tira o penteado, ocultar tira a barba, variante_sob_capacete troca o penteado', () => {
+  const cat = { aberto: { politicaCabelo: 'ocultar_tudo', politicaBarba: 'manter' }, fechado: { politicaCabelo: 'ocultar_tudo', politicaBarba: 'ocultar' },
+    sob: { politicaCabelo: 'variante_sob_capacete', politicaBarba: 'manter' }, cab: { varianteSobCapacete: 'cab_sob' }, peitoral: {} };
+  const item = (id) => cat[id];
+  assert.deepEqual(N.cabecaSobArmadura('cab', 'bar', [], item), { penteado: 'cab', barba: 'bar' });
+  assert.deepEqual(N.cabecaSobArmadura('cab', 'bar', ['peitoral'], item), { penteado: 'cab', barba: 'bar' });
+  assert.deepEqual(N.cabecaSobArmadura('cab', 'bar', ['aberto'], item), { penteado: null, barba: 'bar' });
+  assert.deepEqual(N.cabecaSobArmadura('cab', 'bar', ['fechado'], item), { penteado: null, barba: null });
+  assert.deepEqual(N.cabecaSobArmadura('cab', null, ['sob'], item), { penteado: 'cab_sob', barba: null });
+});

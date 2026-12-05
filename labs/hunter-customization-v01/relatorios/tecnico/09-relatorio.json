@@ -1,0 +1,149 @@
+{
+  "agente": "09",
+  "fase": "F7",
+  "titulo": "Armaduras de teste neutras (camada 3, rígido com ajuste)",
+  "data": "2026-12-05",
+  "estado": "entregue para revisão (não autoaprovado; sem commits)",
+  "contagens": {
+    "pecas": 8,
+    "glbs": 16,
+    "ids": [
+      "arm_capacete_aberto_v01",
+      "arm_capacete_fechado_v01",
+      "arm_peitoral_v01",
+      "arm_ombreiras_v01",
+      "arm_bracadeiras_v01",
+      "arm_manoplas_v01",
+      "arm_grevas_v01",
+      "arm_escarcelas_v01"
+    ],
+    "triangulosLod0": {
+      "C:\\Users\\jfran\\wildhaven2-hunters-v01\\labs\\hunter-customization-v01\\armaduras-teste\\arm_bracadeiras_v01\\arm_bracadeiras_v01_lod0.glb": 500,
+      "C:\\Users\\jfran\\wildhaven2-hunters-v01\\labs\\hunter-customization-v01\\armaduras-teste\\arm_capacete_aberto_v01\\arm_capacete_aberto_v01_lod0.glb": 480,
+      "C:\\Users\\jfran\\wildhaven2-hunters-v01\\labs\\hunter-customization-v01\\armaduras-teste\\arm_capacete_fechado_v01\\arm_capacete_fechado_v01_lod0.glb": 472,
+      "C:\\Users\\jfran\\wildhaven2-hunters-v01\\labs\\hunter-customization-v01\\armaduras-teste\\arm_escarcelas_v01\\arm_escarcelas_v01_lod0.glb": 600,
+      "C:\\Users\\jfran\\wildhaven2-hunters-v01\\labs\\hunter-customization-v01\\armaduras-teste\\arm_grevas_v01\\arm_grevas_v01_lod0.glb": 600,
+      "C:\\Users\\jfran\\wildhaven2-hunters-v01\\labs\\hunter-customization-v01\\armaduras-teste\\arm_manoplas_v01\\arm_manoplas_v01_lod0.glb": 500,
+      "C:\\Users\\jfran\\wildhaven2-hunters-v01\\labs\\hunter-customization-v01\\armaduras-teste\\arm_ombreiras_v01\\arm_ombreiras_v01_lod0.glb": 600,
+      "C:\\Users\\jfran\\wildhaven2-hunters-v01\\labs\\hunter-customization-v01\\armaduras-teste\\arm_peitoral_v01\\arm_peitoral_v01_lod0.glb": 689
+    }
+  },
+  "portao": {
+    "ferramenta": "ferramentas/node/portao.mjs armadura",
+    "aprovados": 16,
+    "total": 16,
+    "triangulos": [
+      500,
+      250,
+      480,
+      240,
+      472,
+      233,
+      600,
+      300,
+      600,
+      299,
+      500,
+      249,
+      600,
+      299,
+      690,
+      344
+    ]
+  },
+  "deterministico": {
+    "verificado": true,
+    "metodo": "duas gerações completas na rodada final, SHA-256 de todos os 16 GLBs idênticos"
+  },
+  "modo": {
+    "nome": "rígido com ajuste",
+    "resumo": "cada ilha de metal tem peso 1 num único osso; shape key por morph = translação + escala uniforme (mínimos quadrados sobre o delta do corpo) + empurrão para fora só em placas abertas; tiras de couro skinned por transferência",
+    "formula": "no manifesto de cada peça (ajusteRigido.formula) e no cabeçalho de ferramentas/bpy/armadura_gerar.py"
+  },
+  "testes": {
+    "atravessamentoCorpo": {
+      "portao": "<= 1 % dos vértices visíveis a > 5 mm (paridade)",
+      "aprovado": true,
+      "fracoes": {
+        "arm_bracadeiras_v01": 0.0052,
+        "arm_capacete_aberto_v01": 0,
+        "arm_capacete_fechado_v01": 0,
+        "arm_escarcelas_v01": 0.002,
+        "arm_grevas_v01": 0.002,
+        "arm_manoplas_v01": 0,
+        "arm_ombreiras_v01": 0,
+        "arm_peitoral_v01": 0
+      }
+    },
+    "placaNaoDobra": {
+      "aprovado": true,
+      "desvioMax": 0.00004
+    },
+    "matrizRoupas": {
+      "pares": 320,
+      "conflitosAcimaDe1pct": 41,
+      "porArmadura": {
+        "arm_capacete_aberto_v01": 0,
+        "arm_capacete_fechado_v01": 1,
+        "arm_peitoral_v01": 9,
+        "arm_ombreiras_v01": 5,
+        "arm_bracadeiras_v01": 9,
+        "arm_manoplas_v01": 5,
+        "arm_grevas_v01": 5,
+        "arm_escarcelas_v01": 7
+      },
+      "peitoralPorCamisa": {
+        "cam_bata_cordao_v01": 0.0125,
+        "cam_canhamo_v01": 0.019,
+        "cam_couro_laco_v01": 0.0124,
+        "cam_gibao_leve_v01": 0.0181,
+        "cam_manga_longa_la_v01": 0.0057,
+        "cam_mangas_enroladas_v01": 0.0128,
+        "cam_pelagem_curta_v01": 0.0109,
+        "cam_regata_couro_v01": 0.0142,
+        "cam_tunica_linho_v01": 0.0056,
+        "cam_tunica_longa_v01": 0.0237
+      },
+      "nota": "8 camisas acima de 1 % no peitoral (1,09-2,37 %), todas em massa+1/gordura+1 ou pesado: a chave linear (translação + escala) espelha no lado -1 qualquer empurrão extra, e a guarda de 18 mm desse lado limita a margem"
+    },
+    "capacetesCabelosBarbas": {
+      "estado": "testado",
+      "pares": 110,
+      "conflitos": 0,
+      "capaceteAberto": "ocultar_tudo/manter: 0 falhas (cabelo oculto; 15 barbas <= 1 %)",
+      "capaceteFechado": "ocultar_tudo/ocultar: 0 falhas"
+    },
+    "relatorio": "relatorios/tecnico/09-compatibilidade.json"
+  },
+  "renders": {
+    "itens": "renders/armaduras/itens_armaduras.png",
+    "conjunto": "renders/armaduras/conjunto_10_corpos.png",
+    "conjuntoComposicao": "capacete aberto + peitoral + ombreiras + braçadeiras + manoplas + escarcelas + grevas sobre cam_manga_longa_la_v01, cal_couro_justa_v01, bot_cano_curto_v01, luv_couro_curta_v01",
+    "conjuntoNota": "traje de menor conflito: peitoral 0,57 %; ombreiras x cam_manga_longa_la no limite (1,0 %, listado como conflito)",
+    "conferidoVisualmente": true
+  },
+  "arquivos": [
+    "armaduras-teste/<id>/{<id>_lod0.glb,<id>_lod1.glb,manifest.json} (8 ids)",
+    "catalogos/armaduras.json",
+    "ferramentas/bpy/armadura_gerar.py",
+    "ferramentas/bpy/armadura_teste.py",
+    "relatorios/tecnico/09-geracao.json",
+    "relatorios/tecnico/09-compatibilidade.json",
+    "relatorios/tecnico/09-portao.json",
+    "relatorios/tecnico/09-relatorio.json",
+    "renders/armaduras/itens_armaduras.png",
+    "renders/armaduras/conjunto_10_corpos.png"
+  ],
+  "pendencias": [
+    "Peitoral x 8 camisas (1,09-2,37 %) em massa/gordura +1 e pesado: limite do modo rígido com chave linear; ficam como conflito medido.",
+    "Braçadeiras x luvas longas e demais conflitos medidos registrados no catálogo (decisão: manter).",
+    "Validação técnica feita; aprovação artística, publicação e integração no jogo fora desta entrega."
+  ],
+  "rodada": "final (decisões do diretor)",
+  "decisoesAplicadas": [
+    "capacete aberto: politicaCabelo ocultar_tudo, politicaBarba manter; forma mantida; folga de volta a 24 mm (rente 18 mm)",
+    "peitoral: folga 35 mm em todas as placas, placas frontal-baixa e dorsal limitadas a |x| <= 0,14 m, dorsal começa em z 1,04; margem 20 mm no alvo de folga por morph (mantém a folga do bind) com guarda de 18 mm no lado -1",
+    "braçadeiras x luvas longas: mantido como conflito",
+    "roupas do commit 817f790, cabelos/barbas dos catálogos atuais"
+  ]
+}

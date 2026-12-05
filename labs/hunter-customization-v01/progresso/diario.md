@@ -143,3 +143,23 @@
   - sem morphs de tipo corporal no cabelo e na barba;
   - nenhum penteado oculta a região 1 (faltaria uma sub-região de calota);
   - sombra de barba e barba rala ficaram fora deste lote.
+
+## 2026-12-05 — F7: armaduras de teste (agente 09)
+
+- Entrega: 8 peças neutras, com LOD0 e LOD1 (16 GLBs).
+  - Modo rígido com ajuste: cada placa tem peso 1 em um osso; os morphs aplicam translação e escala uniforme. As tiras de couro usam skin transferido.
+- Portão: 16/16 (capacetes com 480 e 472 triângulos).
+- Determinismo: duas gerações idênticas.
+- Corpo: atravessamento ≤ 0,52%, placa sem dobrar.
+- Decisões do diretor:
+  - Capacete aberto: `ocultar_tudo` + barba mantida. 0 falhas com cabelos e barbas.
+  - Braçadeiras × luvas longas ficam como conflito, porque a exclusão é legítima.
+- Peitoral: folga de 35 mm, com margem de 20 mm por morph.
+  - Ainda passa de 1% com 8 das 10 camisas, sempre nos extremos massa/gordura +1 ou corpo pesado (pior: `tunica_longa`, 2,37%).
+  - O modo rígido só translada e escala; para passar, a placa teria de girar ou dobrar.
+  - Fica como conflito medido. O peitoral só combina com `manga_longa_la` e `tunica_linho`.
+- Total: 41 de 320 pares armadura × roupa acima de 1%; 0 de 110 capacete × cabelo/barba.
+- Runtime: `nucleo.cabecaSobArmadura` aplica `politicaCabelo`/`politicaBarba` no montador, com teste.
+  - Atalho registrado: `ocultar_coroa` e `manter_inferior` ainda não cortam por sub-região; nenhuma peça da V01 os usa.
+- O `indice.json` ganhou a categoria `armaduras` (só para a interface; o gerador não sorteia armaduras).
+- Dourado regenerado: as fontes `indice.json` e `armaduras.json` mudaram; o hash é o mesmo.

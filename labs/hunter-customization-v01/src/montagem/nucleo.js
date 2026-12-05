@@ -318,6 +318,16 @@ export function rebind(geom, bindAntigo, bindNovo, posicoes = geom.position) {
  * Máscara (31 bits, bit r = região r de regioes.json) das regiões ocultas para uma camada:
  * um triângulo de camada c some se alguma peça de camada > c oculta a região. itens: [{ camada, regioesOcultas }].
  */
+/** Penteado e barba efetivos sob as armaduras (politicaCabelo/politicaBarba do catálogo). item(id) -> item do catálogo.
+ * shortcut: 'ocultar_coroa' e 'manter_inferior' mantêm a peça inteira (nenhuma armadura da V01 as usa); cortar por sub-região quando usar. */
+export function cabecaSobArmadura(penteado, barba, armaduras, item) {
+  const pol = armaduras.map(item).filter(Boolean);
+  if (pol.some((a) => a.politicaCabelo === 'ocultar_tudo')) penteado = null;
+  else if (penteado && pol.some((a) => a.politicaCabelo === 'variante_sob_capacete')) penteado = item(penteado)?.varianteSobCapacete ?? penteado;
+  if (pol.some((a) => a.politicaBarba === 'ocultar')) barba = null;
+  return { penteado: penteado ?? null, barba: barba ?? null };
+}
+
 export function regioesOcultas(itens, camada = 0) {
   let m = 0;
   for (const it of itens) if ((it.camada ?? 0) > camada) for (const r of it.regioesOcultas || []) m |= 1 << r;

@@ -1,0 +1,541 @@
+{
+  "id": "arm_ombreiras_v01",
+  "nome": "Ombreiras de teste (par)",
+  "categoria": "armadura",
+  "slot": "ombreiras",
+  "camada": 3,
+  "versao": "v01",
+  "oficial": false,
+  "nota": "Peça neutra de validação técnica, sem identidade de facção.",
+  "gerador": "ferramentas/bpy/armadura_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "ossosPlacas": [
+    "LeftArm",
+    "RightArm"
+  ],
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:couro_escuro": "couro_escuro",
+    "mat:metal_fosco": "metal_fosco"
+  },
+  "canaisCor": [
+    "A",
+    "B"
+  ],
+  "regioesOcultas": [],
+  "regioesOcultasNomes": [],
+  "coberturaParcial": {
+    "pescoco": 0.162,
+    "peito": 0.118,
+    "costas_alta": 0.235,
+    "ombro_e": 0.562,
+    "braco_alto_e": 0.632,
+    "braco_baixo_e": 0.286,
+    "ombro_d": 0.562,
+    "braco_alto_d": 0.632,
+    "braco_baixo_d": 0.286
+  },
+  "tags": [
+    "armadura:teste",
+    "neutra",
+    "slot:ombreiras",
+    "modo:rigido-com-ajuste",
+    "id:arm_ombreiras_v01"
+  ],
+  "conflitos": [
+    "id:cam_canhamo_v01",
+    "id:cam_gibao_leve_v01",
+    "id:cam_manga_longa_la_v01",
+    "id:cam_mangas_enroladas_v01",
+    "id:cam_pelagem_curta_v01"
+  ],
+  "ajusteRigido": {
+    "modo": "rígido com ajuste",
+    "formula": "(sem mudar o runtime): cada ilha de faces de metal recebe peso 1 num único osso e, para cada morph,\no shape key da placa é só translação + escala uniforme, ajustados (mínimos quadrados) ao delta do corpo sob ela:\n  D_i = delta transferido do ponto do corpo mais próximo do vértice i (a \"região coberta\");\n  c = média(P_i); X_i = P_i - c; t = média(D_i); s = 1 + Σ X_i·(D_i - t) / Σ |X_i|²;  D'_i = t + (s - 1) X_i;\n  depois (corpo_f_* somado a corpo_sexo_feminino), enquanto algum vértice ficar perto demais do corpo deformado no lado +1\n  (alvo por vértice = min(12 mm, folga dele no bind - 2 mm); 18 mm + margem da peça em massa/gordura, que também incham a roupa de baixo;\n  margem: peitoral 20 mm, ou seja, mantém toda a folga do bind, também nos morphs de um lado; demais 0),\n  a placa aberta inteira anda 2 mm para fora, na direção (c - b)/|c - b|, b = média dos pontos do corpo sob a placa\n  (máx. 4 cm). Casca fechada (|c - b| < 1 cm: capacete, braçadeira) fica só com o ajuste. Nos morphs de -1..1 (massa,\n  gordura, rosto, crânio) o empurrão para antes de o lado -1 (D' negado) ficar a menos de 12 mm (18 mm nas peças com margem).\nCombinações lineares desses deltas continuam sendo translação + escala uniforme, então a placa nunca dobra.",
+    "minimoMm": 12.0,
+    "margemMm": 0.0,
+    "tiras": "material couro_escuro: skinned com ferramentas/bpy/transferir.py (pesos suavizados, morphs transferidos e corrigidos para fora do corpo)",
+    "lod1": "mesmo ajuste recalculado nas ilhas do LOD1",
+    "placasLod0": [
+      {
+        "osso": "RightArm",
+        "vertices": 76,
+        "centro": [
+          -0.3059,
+          0.0654,
+          1.2944
+        ],
+        "morphs": {
+          "corpo_sexo_feminino": {
+            "t_mm": [
+              19.72,
+              1.34,
+              1.34
+            ],
+            "escala": 0.89334,
+            "empurraoMm": 2
+          },
+          "corpo_m_magro": {
+            "t_mm": [
+              9.32,
+              1.31,
+              -0.28
+            ],
+            "escala": 0.88645,
+            "empurraoMm": 0
+          },
+          "corpo_m_musculoso": {
+            "t_mm": [
+              -18.22,
+              -2.86,
+              3.53
+            ],
+            "escala": 1.21288,
+            "empurraoMm": 4
+          },
+          "corpo_m_robusto": {
+            "t_mm": [
+              -28.26,
+              -3.08,
+              13.71
+            ],
+            "escala": 1.13602,
+            "empurraoMm": 16
+          },
+          "corpo_m_pesado": {
+            "t_mm": [
+              -12.71,
+              -1.14,
+              0.23
+            ],
+            "escala": 1.12909,
+            "empurraoMm": 0
+          },
+          "corpo_f_magro": {
+            "t_mm": [
+              0.87,
+              0.57,
+              0.17
+            ],
+            "escala": 0.93145,
+            "empurraoMm": 0
+          },
+          "corpo_f_musculoso": {
+            "t_mm": [
+              -17.47,
+              -1.97,
+              9.7
+            ],
+            "escala": 1.13068,
+            "empurraoMm": 12
+          },
+          "corpo_f_robusto": {
+            "t_mm": [
+              -21.69,
+              -2.47,
+              13.15
+            ],
+            "escala": 1.10327,
+            "empurraoMm": 16
+          },
+          "corpo_f_pesado": {
+            "t_mm": [
+              -6.47,
+              -1.88,
+              8.06
+            ],
+            "escala": 1.1175,
+            "empurraoMm": 10
+          },
+          "corpo_massa": {
+            "t_mm": [
+              -0.98,
+              -1.08,
+              0.07
+            ],
+            "escala": 1.09663,
+            "empurraoMm": 0
+          },
+          "corpo_gordura": {
+            "t_mm": [
+              -4.38,
+              -1.13,
+              6.75
+            ],
+            "escala": 1.04029,
+            "empurraoMm": 8
+          }
+        }
+      },
+      {
+        "osso": "RightArm",
+        "vertices": 102,
+        "centro": [
+          -0.2141,
+          0.0525,
+          1.3076
+        ],
+        "morphs": {
+          "corpo_sexo_feminino": {
+            "t_mm": [
+              10.14,
+              0.39,
+              11.1
+            ],
+            "escala": 0.89955,
+            "empurraoMm": 14
+          },
+          "corpo_m_magro": {
+            "t_mm": [
+              -11.17,
+              -0.05,
+              33.86
+            ],
+            "escala": 0.91559,
+            "empurraoMm": 40
+          },
+          "corpo_m_musculoso": {
+            "t_mm": [
+              -17.42,
+              -1.0,
+              8.69
+            ],
+            "escala": 1.15263,
+            "empurraoMm": 8
+          },
+          "corpo_m_robusto": {
+            "t_mm": [
+              -17.34,
+              -0.49,
+              1.18
+            ],
+            "escala": 1.11148,
+            "empurraoMm": 0
+          },
+          "corpo_m_pesado": {
+            "t_mm": [
+              -20.64,
+              -0.53,
+              16.46
+            ],
+            "escala": 1.07422,
+            "empurraoMm": 18
+          },
+          "corpo_f_magro": {
+            "t_mm": [
+              1.81,
+              0.39,
+              -0.28
+            ],
+            "escala": 0.96588,
+            "empurraoMm": 0
+          },
+          "corpo_f_musculoso": {
+            "t_mm": [
+              -8.78,
+              -0.05,
+              0.77
+            ],
+            "escala": 1.09047,
+            "empurraoMm": 0
+          },
+          "corpo_f_robusto": {
+            "t_mm": [
+              -16.43,
+              -0.24,
+              9.26
+            ],
+            "escala": 1.07425,
+            "empurraoMm": 10
+          },
+          "corpo_f_pesado": {
+            "t_mm": [
+              -19.5,
+              -1.06,
+              31.8
+            ],
+            "escala": 1.05935,
+            "empurraoMm": 36
+          },
+          "corpo_massa": {
+            "t_mm": [
+              -0.78,
+              -0.34,
+              0.75
+            ],
+            "escala": 1.06387,
+            "empurraoMm": 0
+          },
+          "corpo_gordura": {
+            "t_mm": [
+              0.22,
+              -0.07,
+              0.26
+            ],
+            "escala": 1.02048,
+            "empurraoMm": 0
+          }
+        }
+      },
+      {
+        "osso": "LeftArm",
+        "vertices": 101,
+        "centro": [
+          0.216,
+          0.055,
+          1.3081
+        ],
+        "morphs": {
+          "corpo_sexo_feminino": {
+            "t_mm": [
+              -17.11,
+              0.0,
+              -1.24
+            ],
+            "escala": 0.90248,
+            "empurraoMm": 0
+          },
+          "corpo_m_magro": {
+            "t_mm": [
+              4.85,
+              0.26,
+              23.52
+            ],
+            "escala": 0.91799,
+            "empurraoMm": 28
+          },
+          "corpo_m_musculoso": {
+            "t_mm": [
+              14.43,
+              0.25,
+              3.77
+            ],
+            "escala": 1.14905,
+            "empurraoMm": 2
+          },
+          "corpo_m_robusto": {
+            "t_mm": [
+              36.36,
+              0.77,
+              36.52
+            ],
+            "escala": 1.10843,
+            "empurraoMm": 40
+          },
+          "corpo_m_pesado": {
+            "t_mm": [
+              12.63,
+              0.42,
+              2.71
+            ],
+            "escala": 1.07306,
+            "empurraoMm": 2
+          },
+          "corpo_f_magro": {
+            "t_mm": [
+              -1.74,
+              0.02,
+              -0.36
+            ],
+            "escala": 0.96641,
+            "empurraoMm": 0
+          },
+          "corpo_f_musculoso": {
+            "t_mm": [
+              12.59,
+              0.75,
+              7.94
+            ],
+            "escala": 1.08862,
+            "empurraoMm": 8
+          },
+          "corpo_f_robusto": {
+            "t_mm": [
+              30.54,
+              0.99,
+              35.85
+            ],
+            "escala": 1.07261,
+            "empurraoMm": 40
+          },
+          "corpo_f_pesado": {
+            "t_mm": [
+              19.74,
+              0.57,
+              34.01
+            ],
+            "escala": 1.0586,
+            "empurraoMm": 38
+          },
+          "corpo_massa": {
+            "t_mm": [
+              0.66,
+              0.21,
+              0.84
+            ],
+            "escala": 1.06243,
+            "empurraoMm": 0
+          },
+          "corpo_gordura": {
+            "t_mm": [
+              -0.23,
+              0.15,
+              0.3
+            ],
+            "escala": 1.02031,
+            "empurraoMm": 0
+          }
+        }
+      },
+      {
+        "osso": "LeftArm",
+        "vertices": 73,
+        "centro": [
+          0.3043,
+          0.0702,
+          1.3
+        ],
+        "morphs": {
+          "corpo_sexo_feminino": {
+            "t_mm": [
+              -20.81,
+              1.15,
+              -1.01
+            ],
+            "escala": 0.89213,
+            "empurraoMm": 0
+          },
+          "corpo_m_magro": {
+            "t_mm": [
+              -9.27,
+              0.78,
+              -0.92
+            ],
+            "escala": 0.88598,
+            "empurraoMm": 0
+          },
+          "corpo_m_musculoso": {
+            "t_mm": [
+              16.05,
+              -1.45,
+              1.43
+            ],
+            "escala": 1.21352,
+            "empurraoMm": 0
+          },
+          "corpo_m_robusto": {
+            "t_mm": [
+              19.52,
+              -1.01,
+              1.15
+            ],
+            "escala": 1.13685,
+            "empurraoMm": 0
+          },
+          "corpo_m_pesado": {
+            "t_mm": [
+              12.63,
+              -0.39,
+              0.85
+            ],
+            "escala": 1.12861,
+            "empurraoMm": 0
+          },
+          "corpo_f_magro": {
+            "t_mm": [
+              -0.86,
+              0.15,
+              -0.16
+            ],
+            "escala": 0.93184,
+            "empurraoMm": 0
+          },
+          "corpo_f_musculoso": {
+            "t_mm": [
+              24.31,
+              0.25,
+              22.7
+            ],
+            "escala": 1.13079,
+            "empurraoMm": 26
+          },
+          "corpo_f_robusto": {
+            "t_mm": [
+              26.32,
+              0.02,
+              22.66
+            ],
+            "escala": 1.10316,
+            "empurraoMm": 26
+          },
+          "corpo_f_pesado": {
+            "t_mm": [
+              14.33,
+              0.22,
+              22.57
+            ],
+            "escala": 1.11695,
+            "empurraoMm": 26
+          },
+          "corpo_massa": {
+            "t_mm": [
+              1.02,
+              -0.58,
+              0.62
+            ],
+            "escala": 1.09669,
+            "empurraoMm": 0
+          },
+          "corpo_gordura": {
+            "t_mm": [
+              0.04,
+              -0.16,
+              0.27
+            ],
+            "escala": 1.04014,
+            "empurraoMm": 0
+          }
+        }
+      }
+    ]
+  },
+  "lod0": {
+    "arquivo": "arm_ombreiras_v01_lod0.glb",
+    "sha256": "1b4a59cc3a76dd0356973ab780d9592286fd94a78abdd6bb2a8886be4c7f06b7",
+    "bytes": 127788,
+    "triangulos": 600,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  },
+  "lod1": {
+    "arquivo": "arm_ombreiras_v01_lod1.glb",
+    "sha256": "86b26d80d36a0b5d54e6543a24975c25b28d3e7f667a90433bfa851b40533620",
+    "bytes": 84496,
+    "triangulos": 299,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_massa",
+      "corpo_gordura"
+    ]
+  }
+}

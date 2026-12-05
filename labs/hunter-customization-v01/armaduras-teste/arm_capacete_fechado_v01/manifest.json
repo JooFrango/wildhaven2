@@ -1,0 +1,468 @@
+{
+  "id": "arm_capacete_fechado_v01",
+  "nome": "Capacete fechado de teste",
+  "categoria": "armadura",
+  "slot": "capacete",
+  "camada": 3,
+  "versao": "v01",
+  "oficial": false,
+  "nota": "Peça neutra de validação técnica, sem identidade de facção.",
+  "gerador": "ferramentas/bpy/armadura_gerar.py",
+  "base": "base/base-parametrica_v01_lod0.glb",
+  "ossos": 19,
+  "ossosPlacas": [
+    "Head"
+  ],
+  "uv": "TEXCOORD_0 em unidades de 2 m (1,0 = 2 m); shader multiplica por escalaUV da camada",
+  "materiais": {
+    "mat:metal_fosco": "metal_fosco"
+  },
+  "canaisCor": [
+    "A"
+  ],
+  "regioesOcultas": [
+    2
+  ],
+  "regioesOcultasNomes": [
+    "orelhas"
+  ],
+  "coberturaParcial": {
+    "rosto": 0.935,
+    "couro_cabeludo": 0.971,
+    "pescoco": 0.351
+  },
+  "tags": [
+    "armadura:teste",
+    "neutra",
+    "slot:capacete",
+    "modo:rigido-com-ajuste",
+    "id:arm_capacete_fechado_v01"
+  ],
+  "conflitos": [
+    "id:cam_gibao_leve_v01"
+  ],
+  "politicaCabelo": "ocultar_tudo",
+  "politicaBarba": "ocultar",
+  "ajusteRigido": {
+    "modo": "rígido com ajuste",
+    "formula": "(sem mudar o runtime): cada ilha de faces de metal recebe peso 1 num único osso e, para cada morph,\no shape key da placa é só translação + escala uniforme, ajustados (mínimos quadrados) ao delta do corpo sob ela:\n  D_i = delta transferido do ponto do corpo mais próximo do vértice i (a \"região coberta\");\n  c = média(P_i); X_i = P_i - c; t = média(D_i); s = 1 + Σ X_i·(D_i - t) / Σ |X_i|²;  D'_i = t + (s - 1) X_i;\n  depois (corpo_f_* somado a corpo_sexo_feminino), enquanto algum vértice ficar perto demais do corpo deformado no lado +1\n  (alvo por vértice = min(12 mm, folga dele no bind - 2 mm); 18 mm + margem da peça em massa/gordura, que também incham a roupa de baixo;\n  margem: peitoral 20 mm, ou seja, mantém toda a folga do bind, também nos morphs de um lado; demais 0),\n  a placa aberta inteira anda 2 mm para fora, na direção (c - b)/|c - b|, b = média dos pontos do corpo sob a placa\n  (máx. 4 cm). Casca fechada (|c - b| < 1 cm: capacete, braçadeira) fica só com o ajuste. Nos morphs de -1..1 (massa,\n  gordura, rosto, crânio) o empurrão para antes de o lado -1 (D' negado) ficar a menos de 12 mm (18 mm nas peças com margem).\nCombinações lineares desses deltas continuam sendo translação + escala uniforme, então a placa nunca dobra.",
+    "minimoMm": 12.0,
+    "margemMm": 0.0,
+    "tiras": "material couro_escuro: skinned com ferramentas/bpy/transferir.py (pesos suavizados, morphs transferidos e corrigidos para fora do corpo)",
+    "lod1": "mesmo ajuste recalculado nas ilhas do LOD1",
+    "placasLod0": [
+      {
+        "osso": "Head",
+        "vertices": 250,
+        "centro": [
+          0.0,
+          -0.0088,
+          1.5767
+        ],
+        "morphs": {
+          "corpo_sexo_feminino": {
+            "t_mm": [
+              0.0,
+              0.0,
+              0.06
+            ],
+            "escala": 0.99726,
+            "empurraoMm": 0
+          },
+          "corpo_m_magro": {
+            "t_mm": [
+              -0.0,
+              0.03,
+              -0.03
+            ],
+            "escala": 0.99541,
+            "empurraoMm": 0
+          },
+          "corpo_m_musculoso": {
+            "t_mm": [
+              -0.0,
+              -0.03,
+              0.04
+            ],
+            "escala": 1.00166,
+            "empurraoMm": 0
+          },
+          "corpo_m_robusto": {
+            "t_mm": [
+              -0.0,
+              -0.04,
+              0.05
+            ],
+            "escala": 1.00617,
+            "empurraoMm": 0
+          },
+          "corpo_m_pesado": {
+            "t_mm": [
+              0.0,
+              0.06,
+              -0.12
+            ],
+            "escala": 1.00759,
+            "empurraoMm": 0
+          },
+          "corpo_f_magro": {
+            "t_mm": [
+              -0.11,
+              0.12,
+              0.05
+            ],
+            "escala": 0.99609,
+            "empurraoMm": 0
+          },
+          "corpo_f_musculoso": {
+            "t_mm": [
+              -0.11,
+              0.09,
+              0.08
+            ],
+            "escala": 0.99942,
+            "empurraoMm": 0
+          },
+          "corpo_f_robusto": {
+            "t_mm": [
+              0.0,
+              -0.03,
+              0.03
+            ],
+            "escala": 1.00456,
+            "empurraoMm": 0
+          },
+          "corpo_f_pesado": {
+            "t_mm": [
+              0.0,
+              -0.03,
+              0.04
+            ],
+            "escala": 1.00575,
+            "empurraoMm": 0
+          },
+          "corpo_gordura": {
+            "t_mm": [
+              0.0,
+              -0.02,
+              0.02
+            ],
+            "escala": 1.0029,
+            "empurraoMm": 0
+          },
+          "nariz_largura": {
+            "t_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "escala": 1.00006,
+            "empurraoMm": 0
+          },
+          "nariz_comprimento": {
+            "t_mm": [
+              0.0,
+              -0.13,
+              -0.19
+            ],
+            "escala": 1.00139,
+            "empurraoMm": 0
+          },
+          "nariz_dorso": {
+            "t_mm": [
+              0.0,
+              -0.09,
+              0.0
+            ],
+            "escala": 1.0006,
+            "empurraoMm": 0
+          },
+          "nariz_ponta": {
+            "t_mm": [
+              0.0,
+              -0.14,
+              0.07
+            ],
+            "escala": 1.00077,
+            "empurraoMm": 0
+          },
+          "mandibula_largura": {
+            "t_mm": [
+              -0.0,
+              0.0,
+              0.0
+            ],
+            "escala": 1.00345,
+            "empurraoMm": 0
+          },
+          "mandibula_angulo": {
+            "t_mm": [
+              -0.0,
+              0.34,
+              -0.61
+            ],
+            "escala": 1.00287,
+            "empurraoMm": 0
+          },
+          "queixo_comprimento": {
+            "t_mm": [
+              0.0,
+              0.0,
+              -0.13
+            ],
+            "escala": 1.00074,
+            "empurraoMm": 0
+          },
+          "queixo_projecao": {
+            "t_mm": [
+              0.0,
+              -0.09,
+              0.0
+            ],
+            "escala": 1.00048,
+            "empurraoMm": 0
+          },
+          "testa_altura": {
+            "t_mm": [
+              0.0,
+              0.0,
+              0.4
+            ],
+            "escala": 1.00139,
+            "empurraoMm": 0
+          },
+          "testa_inclinacao": {
+            "t_mm": [
+              0.0,
+              0.2,
+              0.0
+            ],
+            "escala": 0.99896,
+            "empurraoMm": 0
+          },
+          "macas": {
+            "t_mm": [
+              0.0,
+              -0.02,
+              0.0
+            ],
+            "escala": 1.00013,
+            "empurraoMm": 0
+          },
+          "arcada": {
+            "t_mm": [
+              0.0,
+              -0.21,
+              0.04
+            ],
+            "escala": 1.00127,
+            "empurraoMm": 0
+          },
+          "labios_volume": {
+            "t_mm": [
+              0.0,
+              -0.02,
+              0.0
+            ],
+            "escala": 1.00014,
+            "empurraoMm": 0
+          },
+          "boca_largura": {
+            "t_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "escala": 1.00002,
+            "empurraoMm": 0
+          },
+          "olhos_tamanho": {
+            "t_mm": [
+              0.0,
+              0.0,
+              -0.0
+            ],
+            "escala": 0.99995,
+            "empurraoMm": 0
+          },
+          "olhos_distancia": {
+            "t_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "escala": 1.0002,
+            "empurraoMm": 0
+          },
+          "orelhas_tamanho": {
+            "t_mm": [
+              0.0,
+              0.02,
+              -0.01
+            ],
+            "escala": 1.00043,
+            "empurraoMm": 0
+          },
+          "orelhas_abertura": {
+            "t_mm": [
+              0.0,
+              0.06,
+              0.0
+            ],
+            "escala": 1.0016,
+            "empurraoMm": 0
+          },
+          "rosto_largura": {
+            "t_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "escala": 1.0118,
+            "empurraoMm": 0
+          },
+          "rosto_comprimento": {
+            "t_mm": [
+              0.0,
+              0.0,
+              -2.18
+            ],
+            "escala": 1.00967,
+            "empurraoMm": 0
+          },
+          "cranio_largura": {
+            "t_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "escala": 1.01209,
+            "empurraoMm": 0
+          },
+          "cranio_comprimento": {
+            "t_mm": [
+              0.0,
+              0.93,
+              0.0
+            ],
+            "escala": 1.0183,
+            "empurraoMm": 0
+          },
+          "cranio_altura": {
+            "t_mm": [
+              0.0,
+              0.0,
+              3.64
+            ],
+            "escala": 1.01594,
+            "empurraoMm": 0
+          },
+          "idade_madura": {
+            "t_mm": [
+              -0.0,
+              -0.03,
+              -0.11
+            ],
+            "escala": 1.00066,
+            "empurraoMm": 0
+          },
+          "idade_idosa": {
+            "t_mm": [
+              -0.0,
+              -0.04,
+              -0.21
+            ],
+            "escala": 1.00129,
+            "empurraoMm": 0
+          }
+        }
+      }
+    ]
+  },
+  "lod0": {
+    "arquivo": "arm_capacete_fechado_v01_lod0.glb",
+    "sha256": "d66aa84cdfa664067cfb8662b68227bc8fa09cac3319b7920f7930b00e6669df",
+    "bytes": 199052,
+    "triangulos": 472,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_gordura",
+      "nariz_largura",
+      "nariz_comprimento",
+      "nariz_dorso",
+      "nariz_ponta",
+      "mandibula_largura",
+      "mandibula_angulo",
+      "queixo_comprimento",
+      "queixo_projecao",
+      "testa_altura",
+      "testa_inclinacao",
+      "macas",
+      "arcada",
+      "labios_volume",
+      "boca_largura",
+      "olhos_tamanho",
+      "olhos_distancia",
+      "orelhas_tamanho",
+      "orelhas_abertura",
+      "rosto_largura",
+      "rosto_comprimento",
+      "cranio_largura",
+      "cranio_comprimento",
+      "cranio_altura",
+      "idade_madura",
+      "idade_idosa"
+    ]
+  },
+  "lod1": {
+    "arquivo": "arm_capacete_fechado_v01_lod1.glb",
+    "sha256": "20b303713e39323cae15ae9250cf3d28ea8cae0cefd287ae79d06ce33f994e0e",
+    "bytes": 115052,
+    "triangulos": 233,
+    "morphs": [
+      "corpo_sexo_feminino",
+      "corpo_m_magro",
+      "corpo_m_musculoso",
+      "corpo_m_robusto",
+      "corpo_m_pesado",
+      "corpo_f_magro",
+      "corpo_f_musculoso",
+      "corpo_f_robusto",
+      "corpo_f_pesado",
+      "corpo_gordura",
+      "nariz_largura",
+      "nariz_comprimento",
+      "nariz_dorso",
+      "nariz_ponta",
+      "mandibula_largura",
+      "mandibula_angulo",
+      "queixo_comprimento",
+      "queixo_projecao",
+      "testa_altura",
+      "testa_inclinacao",
+      "macas",
+      "arcada",
+      "labios_volume",
+      "boca_largura",
+      "olhos_tamanho",
+      "olhos_distancia",
+      "orelhas_tamanho",
+      "orelhas_abertura",
+      "rosto_largura",
+      "rosto_comprimento",
+      "cranio_largura",
+      "cranio_comprimento",
+      "cranio_altura",
+      "idade_madura",
+      "idade_idosa"
+    ]
+  }
+}

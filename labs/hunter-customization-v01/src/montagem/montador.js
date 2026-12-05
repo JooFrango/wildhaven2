@@ -65,10 +65,12 @@ export async function carregarRecursos({ raiz = RAIZ, ler, texturas = true, v05 
 /** Peças da identidade que têm GLB no catálogo; as sem arquivo vão para `pendentes`. */
 async function resolverPecas(identidade, R, lod) {
   const C = identidade.cosmetico || {}, pecas = [], pendentes = [];
+  const armaduras = Object.values(C.armaduras || {}).map((p) => p.id ?? p);
+  const cab = N.cabecaSobArmadura(C.penteado, C.barba, armaduras, (id) => buscar(R.catalogo, id)?.item);
   const pedidos = [
     ...Object.entries(C.roupas || {}).map(([slot, p]) => [slot, p.id, p.estampa]),
-    ...Object.entries(C.armaduras || {}).map(([, p]) => ['armadura', p.id ?? p, null]),
-    ['cabelo', C.penteado, null], ['barba', C.barba, null],
+    ...armaduras.map((id) => ['armadura', id, null]),
+    ['cabelo', cab.penteado, null], ['barba', cab.barba, null],
   ];
   for (const [slot, id, estampa] of pedidos) {
     if (!id) continue;

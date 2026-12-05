@@ -1,0 +1,333 @@
+{
+  "categoria": "armaduras",
+  "versao": "1.0.0",
+  "notas": "Armaduras de TESTE, neutras e não oficiais (F7, agente 09). Gerado por ferramentas/bpy/armadura_gerar.py; regioesOcultas medidas no bind. Conflitos id:* medidos por ferramentas/bpy/armadura_teste.py.",
+  "itens": [
+    {
+      "id": "arm_capacete_aberto_v01",
+      "nome": "Capacete aberto de teste",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "capacete",
+      "camada": 3,
+      "lod0": "armaduras-teste/arm_capacete_aberto_v01/arm_capacete_aberto_v01_lod0.glb",
+      "lod1": "armaduras-teste/arm_capacete_aberto_v01/arm_capacete_aberto_v01_lod1.glb",
+      "sha256": {
+        "lod0": "cdc522ef7f001d9836947fd764ba67d5971afc325a02be72ca2da926f0a27264",
+        "lod1": "a39f7ee08a20989410bf374f1cdb49f8907dea8eafc78ecbf878caf5f86a1602"
+      },
+      "triangulos": {
+        "lod0": 480,
+        "lod1": 240
+      },
+      "regioesOcultas": [],
+      "materiais": {
+        "mat:metal_fosco": "metal_fosco"
+      },
+      "canaisCor": [
+        "A"
+      ],
+      "tags": [
+        "armadura:teste",
+        "neutra",
+        "slot:capacete",
+        "modo:rigido-com-ajuste",
+        "id:arm_capacete_aberto_v01"
+      ],
+      "conflitos": [],
+      "politicaCabelo": "ocultar_tudo",
+      "politicaBarba": "manter"
+    },
+    {
+      "id": "arm_capacete_fechado_v01",
+      "nome": "Capacete fechado de teste",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "capacete",
+      "camada": 3,
+      "lod0": "armaduras-teste/arm_capacete_fechado_v01/arm_capacete_fechado_v01_lod0.glb",
+      "lod1": "armaduras-teste/arm_capacete_fechado_v01/arm_capacete_fechado_v01_lod1.glb",
+      "sha256": {
+        "lod0": "d66aa84cdfa664067cfb8662b68227bc8fa09cac3319b7920f7930b00e6669df",
+        "lod1": "20b303713e39323cae15ae9250cf3d28ea8cae0cefd287ae79d06ce33f994e0e"
+      },
+      "triangulos": {
+        "lod0": 472,
+        "lod1": 233
+      },
+      "regioesOcultas": [
+        2
+      ],
+      "materiais": {
+        "mat:metal_fosco": "metal_fosco"
+      },
+      "canaisCor": [
+        "A"
+      ],
+      "tags": [
+        "armadura:teste",
+        "neutra",
+        "slot:capacete",
+        "modo:rigido-com-ajuste",
+        "id:arm_capacete_fechado_v01"
+      ],
+      "conflitos": [
+        "id:cam_gibao_leve_v01"
+      ],
+      "politicaCabelo": "ocultar_tudo",
+      "politicaBarba": "ocultar"
+    },
+    {
+      "id": "arm_peitoral_v01",
+      "nome": "Peitoral de teste",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "peitoral",
+      "camada": 3,
+      "lod0": "armaduras-teste/arm_peitoral_v01/arm_peitoral_v01_lod0.glb",
+      "lod1": "armaduras-teste/arm_peitoral_v01/arm_peitoral_v01_lod1.glb",
+      "sha256": {
+        "lod0": "ac2aec11256a400098c655764e6100f25421f13b984037c711b31ae028377cd2",
+        "lod1": "55a20527881c870ded99fca81bfbd24fea96a42e96defea1c1574256fcc079e8"
+      },
+      "triangulos": {
+        "lod0": 690,
+        "lod1": 344
+      },
+      "regioesOcultas": [],
+      "materiais": {
+        "mat:couro_escuro": "couro_escuro",
+        "mat:metal_fosco": "metal_fosco"
+      },
+      "canaisCor": [
+        "A",
+        "B"
+      ],
+      "tags": [
+        "armadura:teste",
+        "neutra",
+        "slot:peitoral",
+        "modo:rigido-com-ajuste",
+        "id:arm_peitoral_v01"
+      ],
+      "conflitos": [
+        "id:cal_curta_expedicao_v01",
+        "id:cam_bata_cordao_v01",
+        "id:cam_canhamo_v01",
+        "id:cam_couro_laco_v01",
+        "id:cam_gibao_leve_v01",
+        "id:cam_mangas_enroladas_v01",
+        "id:cam_pelagem_curta_v01",
+        "id:cam_regata_couro_v01",
+        "id:cam_tunica_longa_v01"
+      ]
+    },
+    {
+      "id": "arm_ombreiras_v01",
+      "nome": "Ombreiras de teste (par)",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "ombreiras",
+      "camada": 3,
+      "lod0": "armaduras-teste/arm_ombreiras_v01/arm_ombreiras_v01_lod0.glb",
+      "lod1": "armaduras-teste/arm_ombreiras_v01/arm_ombreiras_v01_lod1.glb",
+      "sha256": {
+        "lod0": "1b4a59cc3a76dd0356973ab780d9592286fd94a78abdd6bb2a8886be4c7f06b7",
+        "lod1": "86b26d80d36a0b5d54e6543a24975c25b28d3e7f667a90433bfa851b40533620"
+      },
+      "triangulos": {
+        "lod0": 600,
+        "lod1": 299
+      },
+      "regioesOcultas": [],
+      "materiais": {
+        "mat:couro_escuro": "couro_escuro",
+        "mat:metal_fosco": "metal_fosco"
+      },
+      "canaisCor": [
+        "A",
+        "B"
+      ],
+      "tags": [
+        "armadura:teste",
+        "neutra",
+        "slot:ombreiras",
+        "modo:rigido-com-ajuste",
+        "id:arm_ombreiras_v01"
+      ],
+      "conflitos": [
+        "id:cam_canhamo_v01",
+        "id:cam_gibao_leve_v01",
+        "id:cam_manga_longa_la_v01",
+        "id:cam_mangas_enroladas_v01",
+        "id:cam_pelagem_curta_v01"
+      ]
+    },
+    {
+      "id": "arm_bracadeiras_v01",
+      "nome": "Braçadeiras de teste (par)",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "bracadeiras",
+      "camada": 3,
+      "lod0": "armaduras-teste/arm_bracadeiras_v01/arm_bracadeiras_v01_lod0.glb",
+      "lod1": "armaduras-teste/arm_bracadeiras_v01/arm_bracadeiras_v01_lod1.glb",
+      "sha256": {
+        "lod0": "2b1c269c226226d9002adcea404e3e21e32177ba94bacaff057bfeba9730bca5",
+        "lod1": "981d648fdb0c6d7f64369ae2aacda4c0e4308d49f58bd63e864b3bb34978d56d"
+      },
+      "triangulos": {
+        "lod0": 500,
+        "lod1": 250
+      },
+      "regioesOcultas": [],
+      "materiais": {
+        "mat:metal_fosco": "metal_fosco"
+      },
+      "canaisCor": [
+        "A"
+      ],
+      "tags": [
+        "armadura:teste",
+        "neutra",
+        "slot:bracadeiras",
+        "modo:rigido-com-ajuste",
+        "id:arm_bracadeiras_v01"
+      ],
+      "conflitos": [
+        "id:cam_bata_cordao_v01",
+        "id:cam_canhamo_v01",
+        "id:cam_gibao_leve_v01",
+        "id:cam_mangas_enroladas_v01",
+        "id:cam_tunica_linho_v01",
+        "id:cam_tunica_longa_v01",
+        "id:luv_arqueiro_v01",
+        "id:luv_manopla_couro_v01",
+        "id:luv_pele_v01"
+      ]
+    },
+    {
+      "id": "arm_manoplas_v01",
+      "nome": "Manoplas de teste (par)",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "manoplas",
+      "camada": 3,
+      "lod0": "armaduras-teste/arm_manoplas_v01/arm_manoplas_v01_lod0.glb",
+      "lod1": "armaduras-teste/arm_manoplas_v01/arm_manoplas_v01_lod1.glb",
+      "sha256": {
+        "lod0": "f0071c1f0a4cdf9f6bef5e71f391b338a3710390f0ac19df78f41a48e2e0488c",
+        "lod1": "2e0821b1e1cc3c3753820d831c86b3c3a84d3b33ce9882e0e982ebf878e95d50"
+      },
+      "triangulos": {
+        "lod0": 500,
+        "lod1": 249
+      },
+      "regioesOcultas": [],
+      "materiais": {
+        "mat:metal_fosco": "metal_fosco"
+      },
+      "canaisCor": [
+        "A"
+      ],
+      "tags": [
+        "armadura:teste",
+        "neutra",
+        "slot:manoplas",
+        "modo:rigido-com-ajuste",
+        "id:arm_manoplas_v01"
+      ],
+      "conflitos": [
+        "id:cam_bata_cordao_v01",
+        "id:cam_gibao_leve_v01",
+        "id:luv_faixas_v01",
+        "id:luv_manopla_couro_v01",
+        "id:luv_pele_v01"
+      ]
+    },
+    {
+      "id": "arm_grevas_v01",
+      "nome": "Grevas de teste (par)",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "grevas",
+      "camada": 3,
+      "lod0": "armaduras-teste/arm_grevas_v01/arm_grevas_v01_lod0.glb",
+      "lod1": "armaduras-teste/arm_grevas_v01/arm_grevas_v01_lod1.glb",
+      "sha256": {
+        "lod0": "7c9c4e138c45b6614c549f88f298edacc40944229c30b7769f3e1f0e16038c0b",
+        "lod1": "40e06e132476fdd0afb73f759cdffd008bfbada4690787c40afb8838d64000b6"
+      },
+      "triangulos": {
+        "lod0": 600,
+        "lod1": 299
+      },
+      "regioesOcultas": [],
+      "materiais": {
+        "mat:couro_escuro": "couro_escuro",
+        "mat:metal_fosco": "metal_fosco"
+      },
+      "canaisCor": [
+        "A",
+        "B"
+      ],
+      "tags": [
+        "armadura:teste",
+        "neutra",
+        "slot:grevas",
+        "modo:rigido-com-ajuste",
+        "id:arm_grevas_v01"
+      ],
+      "conflitos": [
+        "id:bot_couro_alta_v01",
+        "id:bot_deserto_faixa_v01",
+        "id:bot_pele_v01",
+        "id:bot_perneira_v01",
+        "id:cal_bombacha_v01"
+      ]
+    },
+    {
+      "id": "arm_escarcelas_v01",
+      "nome": "Escarcelas de teste (par)",
+      "peso": 1,
+      "sexo": "u",
+      "slot": "saiote",
+      "camada": 3,
+      "lod0": "armaduras-teste/arm_escarcelas_v01/arm_escarcelas_v01_lod0.glb",
+      "lod1": "armaduras-teste/arm_escarcelas_v01/arm_escarcelas_v01_lod1.glb",
+      "sha256": {
+        "lod0": "46dd8e5185ce58192d8ed89839be3685d8a41d1a1fe2c603d63743db10e80ff3",
+        "lod1": "46f465307ce8c2b31722b772e883edf06e837df130d91a1ae58cc4baa2a11d06"
+      },
+      "triangulos": {
+        "lod0": 600,
+        "lod1": 300
+      },
+      "regioesOcultas": [],
+      "materiais": {
+        "mat:couro_escuro": "couro_escuro",
+        "mat:metal_fosco": "metal_fosco"
+      },
+      "canaisCor": [
+        "A",
+        "B"
+      ],
+      "tags": [
+        "armadura:teste",
+        "neutra",
+        "slot:saiote",
+        "modo:rigido-com-ajuste",
+        "id:arm_escarcelas_v01"
+      ],
+      "conflitos": [
+        "id:cal_linho_larga_v01",
+        "id:cam_bata_cordao_v01",
+        "id:cam_canhamo_v01",
+        "id:cam_gibao_leve_v01",
+        "id:cam_pelagem_curta_v01",
+        "id:cam_tunica_linho_v01",
+        "id:cam_tunica_longa_v01"
+      ]
+    }
+  ]
+}

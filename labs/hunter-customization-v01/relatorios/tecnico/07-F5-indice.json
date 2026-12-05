@@ -103,15 +103,22 @@
       },
       "fonte": "real",
       "itens": 3
+    },
+    "armaduras": {
+      "arquivo": "armaduras.json",
+      "fonte": "real",
+      "nota": "armaduras de teste (F7); o gerador procedural não sorteia armaduras",
+      "itens": 8
     }
   },
   "fontes": {
+    "catalogos/armaduras.json": "12ac6241a41cfb13630eaed30cdc76aeba3879b309c30ad60e0fd29a9cb3eb4b",
     "catalogos/barbas.json": "952a044c68c8868d99313c1be7463da14b16cfc5d2a99bac9853f4172e073b82",
     "catalogos/botas.json": "f22ff7ee894d7600e248afae3a8fc16830860e685c9d791a78d2c4bc628b3233",
     "catalogos/cabelos.json": "d9cc14768e4cf2ddd676a5409c1598b32c65f24cd2406aa98d4fb80b9f531304",
     "catalogos/calcas.json": "599183c1d00bf6417d10098b1160a8dd8875e956415cfde9f1bd7b5d1a45b1c7",
     "catalogos/camisas.json": "52bab98de828546fc15ad355dd243a6ada1a6448ed52b99dc21bb2047df23f1f",
-    "catalogos/indice.json": "f6ec7e5152f6c3dd93e622c4f66732833e514077079e83d6a404831700c9fd0d",
+    "catalogos/indice.json": "e71f17b711f5d878c682b39469b98ea7467e316f03b376fa3f2080701cdcbd2d",
     "catalogos/luvas.json": "6c2bcd68f320fa027be553b01023c92b5a1092c5f6b29ee2d5a0ed7e2c732a60",
     "catalogos/marcas.json": "fc65ace5447814cc7f4839db86c3008cd9bd895589111880f61eb8a57952a0d7",
     "catalogos/rostos.json": "16d67755247758241968bb13fe1f85c409509a81a5db6883de927a1eefb984ae",
@@ -491,6 +498,22 @@
     }
   },
   "cobertura": {
+    "armaduras": {
+      "fonte": "real",
+      "itens": 8,
+      "usados": 0,
+      "fracao": 0,
+      "nuncaUsados": [
+        "arm_bracadeiras_v01",
+        "arm_capacete_aberto_v01",
+        "arm_capacete_fechado_v01",
+        "arm_escarcelas_v01",
+        "arm_grevas_v01",
+        "arm_manoplas_v01",
+        "arm_ombreiras_v01",
+        "arm_peitoral_v01"
+      ]
+    },
     "barbas": {
       "fonte": "real",
       "itens": 15,
