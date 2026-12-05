@@ -1,0 +1,139 @@
+{
+  "id": "cab_m_longo_solto_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_longo_solto_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_longo_solto_v01_lod0.glb",
+      "sha256": "bdd2644b3c251d0b4dd9572854f10c45fa25e756b3ae3b0bd388dffee5bef889",
+      "bytes": 95400,
+      "triangulos": 536,
+      "vertices": 326,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "macas",
+        "arcada",
+        "olhos_distancia",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          89
+        ],
+        "franja": [
+          89,
+          71
+        ],
+        "laterais": [
+          160,
+          149
+        ],
+        "nuca": [
+          309,
+          145
+        ],
+        "caimento": [
+          454,
+          82
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_longo_solto_v01_lod1.glb",
+      "sha256": "ac42187b27e465bda2cee8bac55218b46b3080a73704932fb300eb5c6893176b",
+      "bytes": 64096,
+      "triangulos": 267,
+      "vertices": 184,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          62
+        ],
+        "franja": [
+          62,
+          38
+        ],
+        "laterais": [
+          100,
+          69
+        ],
+        "nuca": [
+          169,
+          66
+        ],
+        "caimento": [
+          235,
+          32
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 2.86,
+    "lod1": 2.86
+  },
+  "triangulos": {
+    "lod0": 536,
+    "lod1": 267
+  },
+  "nome": "Longo solto",
+  "sexo": "m",
+  "texturas": [
+    "liso",
+    "ondulado"
+  ],
+  "volume": "medio",
+  "enquadrar": [
+    1.5,
+    0.6
+  ]
+}

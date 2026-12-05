@@ -1,0 +1,132 @@
+{
+  "id": "cab_m_franja_reta_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_franja_reta_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_franja_reta_v01_lod0.glb",
+      "sha256": "d85efa387f23002adcd4e4488dda7ed76cf4179660b851c3bd6305d016866185",
+      "bytes": 78556,
+      "triangulos": 348,
+      "vertices": 298,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          57
+        ],
+        "franja": [
+          57,
+          62
+        ],
+        "laterais": [
+          119,
+          135
+        ],
+        "nuca": [
+          254,
+          85
+        ],
+        "caimento": [
+          339,
+          9
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_franja_reta_v01_lod1.glb",
+      "sha256": "677d218fcd4208694c21c98fbec3e0061780420c31c41ed0dda9486f34937662",
+      "bytes": 45448,
+      "triangulos": 174,
+      "vertices": 183,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          30
+        ],
+        "franja": [
+          30,
+          32
+        ],
+        "laterais": [
+          62,
+          63
+        ],
+        "nuca": [
+          125,
+          45
+        ],
+        "caimento": [
+          170,
+          4
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.75,
+    "lod1": 4.58
+  },
+  "triangulos": {
+    "lod0": 348,
+    "lod1": 174
+  },
+  "nome": "Franja reta",
+  "sexo": "m",
+  "texturas": [
+    "liso"
+  ],
+  "volume": "medio"
+}

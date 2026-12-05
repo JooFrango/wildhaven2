@@ -1,0 +1,129 @@
+{
+  "id": "cab_u_trancas_raiz_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_crespo",
+  "familia": "cabelo_crespo",
+  "texturaCapilar": "texturas/materiais/cabelo_crespo.png",
+  "metrosPorRepeticao": 0.4,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 5.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_u_trancas_raiz_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_u_trancas_raiz_v01_lod0.glb",
+      "sha256": "70e900b51dca09dd43668441869979418211404c51f64063ff638f4dbba07eb7",
+      "bytes": 234124,
+      "triangulos": 770,
+      "vertices": 528,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          75
+        ],
+        "franja": [
+          75,
+          28
+        ],
+        "laterais": [
+          103,
+          113
+        ],
+        "nuca": [
+          216,
+          147
+        ],
+        "caimento": [
+          363,
+          407
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_u_trancas_raiz_v01_lod1.glb",
+      "sha256": "46d06e2b29e062f1c4c285c1a8e3461e835d39ad5af9ba7eb263f3e540116966",
+      "bytes": 106792,
+      "triangulos": 385,
+      "vertices": 319,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          38
+        ],
+        "franja": [
+          38,
+          16
+        ],
+        "laterais": [
+          54,
+          49
+        ],
+        "nuca": [
+          103,
+          65
+        ],
+        "caimento": [
+          168,
+          217
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 2.01,
+    "lod1": 1.87
+  },
+  "triangulos": {
+    "lod0": 770,
+    "lod1": 385
+  },
+  "nome": "Tranças raiz",
+  "sexo": "u",
+  "texturas": [
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "medio",
+  "enquadrar": [
+    1.48,
+    0.6
+  ]
+}

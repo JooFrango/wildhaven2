@@ -1,0 +1,124 @@
+{
+  "id": "cab_m_moicano_curto_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_curto",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_moicano_curto_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_moicano_curto_v01_lod0.glb",
+      "sha256": "6d38b525c5fc52026773618bb6d51b5b31e3225c2ae2391a779088cc50e9e0fd",
+      "bytes": 49008,
+      "triangulos": 261,
+      "vertices": 163,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          181
+        ],
+        "franja": [
+          181,
+          17
+        ],
+        "laterais": [
+          198,
+          33
+        ],
+        "nuca": [
+          231,
+          30
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_moicano_curto_v01_lod1.glb",
+      "sha256": "471e0106de299975309f4e56b5af176ba052491afa1563a97ff8ca7b2292e186",
+      "bytes": 33840,
+      "triangulos": 130,
+      "vertices": 97,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          70
+        ],
+        "franja": [
+          70,
+          13
+        ],
+        "laterais": [
+          83,
+          24
+        ],
+        "nuca": [
+          107,
+          23
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 6.65,
+    "lod1": 6.6
+  },
+  "triangulos": {
+    "lod0": 261,
+    "lod1": 130
+  },
+  "nome": "Moicano curto",
+  "sexo": "m",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "grande",
+  "enquadrar": [
+    1.6,
+    0.46
+  ],
+  "varianteSobCapacete": "cab_m_moicano_curto_sob_capacete_v01"
+}

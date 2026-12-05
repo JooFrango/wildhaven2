@@ -1,0 +1,137 @@
+{
+  "id": "cab_f_lateral_trancada_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_ondulado",
+  "familia": "cabelo_ondulado",
+  "texturaCapilar": "texturas/materiais/cabelo_ondulado.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_lateral_trancada_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_lateral_trancada_v01_lod0.glb",
+      "sha256": "b9b3cb99ec1c88d8a522288941e0a58dcfdc457d42543a70ef362e3bd10964d4",
+      "bytes": 83764,
+      "triangulos": 368,
+      "vertices": 303,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          56
+        ],
+        "franja": [
+          56,
+          18
+        ],
+        "laterais": [
+          74,
+          132
+        ],
+        "nuca": [
+          206,
+          69
+        ],
+        "caimento": [
+          275,
+          93
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_lateral_trancada_v01_lod1.glb",
+      "sha256": "21a5acf62ea32a4a9a5d98d8715c471b35513e504f8a5dcf8fdbbaaa5636dc0d",
+      "bytes": 54572,
+      "triangulos": 184,
+      "vertices": 194,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          25
+        ],
+        "franja": [
+          25,
+          9
+        ],
+        "laterais": [
+          34,
+          71
+        ],
+        "nuca": [
+          105,
+          33
+        ],
+        "caimento": [
+          138,
+          46
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 2.58,
+    "lod1": 3.93
+  },
+  "triangulos": {
+    "lod0": 368,
+    "lod1": 184
+  },
+  "nome": "Lateral trançada",
+  "sexo": "f",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "medio",
+  "enquadrar": [
+    1.45,
+    0.7
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "cab_m_desgrenhado_sob_capacete_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_ondulado",
+  "familia": "cabelo_ondulado",
+  "texturaCapilar": "texturas/materiais/cabelo_ondulado.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_desgrenhado_sob_capacete_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_desgrenhado_sob_capacete_v01_lod0.glb",
+      "sha256": "2245abde72d4bbdf2f3f158841aa2c6ca7d2eef6956239df542d69123b50fb43",
+      "bytes": 71032,
+      "triangulos": 355,
+      "vertices": 326,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "macas",
+        "arcada",
+        "olhos_distancia",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          66
+        ],
+        "franja": [
+          66,
+          90
+        ],
+        "laterais": [
+          156,
+          113
+        ],
+        "nuca": [
+          269,
+          75
+        ],
+        "caimento": [
+          344,
+          11
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_desgrenhado_sob_capacete_v01_lod1.glb",
+      "sha256": "64a60131af55312530164579c9bd6f89281fd9aa73a01478b0dad529e0bc98a3",
+      "bytes": 48940,
+      "triangulos": 177,
+      "vertices": 214,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "macas",
+        "arcada",
+        "olhos_distancia",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          30
+        ],
+        "franja": [
+          30,
+          38
+        ],
+        "laterais": [
+          68,
+          59
+        ],
+        "nuca": [
+          127,
+          44
+        ],
+        "caimento": [
+          171,
+          6
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 5.06,
+    "lod1": 2.57
+  },
+  "triangulos": {
+    "lod0": 355,
+    "lod1": 177
+  },
+  "nome": "Desgrenhado (sob capacete)",
+  "sexo": "m",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado"
+  ],
+  "volume": "grande",
+  "base": "cab_m_desgrenhado_v01",
+  "sobCapacete": true,
+  "peso": 0
+}

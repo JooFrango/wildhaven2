@@ -1,0 +1,128 @@
+{
+  "id": "bar_van_dyke_v01",
+  "categoria": "barbas",
+  "orcamento": "barba_curta",
+  "material": "mat:barba",
+  "familia": "barba",
+  "texturaCapilar": "texturas/materiais/barba.png",
+  "metrosPorRepeticao": 0.25,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 8.0,
+  "regiao": {
+    "TEXCOORD_1.x": 0,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + barba_estilos.py",
+  "fonte": "bar_van_dyke_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "bar_van_dyke_v01_lod0.glb",
+      "sha256": "69acf86950767dd47dc5de43fca5f043bf37c040082263cebb7dc2e2cc838ea5",
+      "bytes": 41428,
+      "triangulos": 111,
+      "vertices": 76,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "macas",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "olhos_distancia",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          42
+        ],
+        "queixo": [
+          42,
+          24
+        ],
+        "caimento": [
+          66,
+          45
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "bar_van_dyke_v01_lod1.glb",
+      "sha256": "39b338c1c337fe35e179135bacab9ef9ff536b42436a1e13d931e3e78841f537",
+      "bytes": 32432,
+      "triangulos": 55,
+      "vertices": 46,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "macas",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "olhos_tamanho",
+        "olhos_distancia",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          22
+        ],
+        "queixo": [
+          22,
+          12
+        ],
+        "caimento": [
+          34,
+          21
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 0.74,
+    "lod1": 5.59
+  },
+  "triangulos": {
+    "lod0": 111,
+    "lod1": 55
+  },
+  "nome": "Van Dyke",
+  "sexo": "m",
+  "texturas": [
+    "barba"
+  ],
+  "hmin": 0.002,
+  "enquadrar": [
+    1.47,
+    0.3
+  ],
+  "comprimento": "curta"
+}

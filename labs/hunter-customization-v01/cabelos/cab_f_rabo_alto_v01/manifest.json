@@ -1,0 +1,138 @@
+{
+  "id": "cab_f_rabo_alto_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_rabo_alto_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_rabo_alto_v01_lod0.glb",
+      "sha256": "19a81deaa4a4bbbfa75c16c31c5fb774a658e4c4da8b1d1ba39796e420283176",
+      "bytes": 92996,
+      "triangulos": 493,
+      "vertices": 388,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          142
+        ],
+        "franja": [
+          142,
+          20
+        ],
+        "laterais": [
+          162,
+          69
+        ],
+        "nuca": [
+          231,
+          74
+        ],
+        "caimento": [
+          305,
+          188
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_rabo_alto_v01_lod1.glb",
+      "sha256": "a2d7b5ed399094b046e131edcf11f8d56abb7fbfce876561b039f33d06b8afc8",
+      "bytes": 56576,
+      "triangulos": 245,
+      "vertices": 242,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          79
+        ],
+        "franja": [
+          79,
+          12
+        ],
+        "laterais": [
+          91,
+          48
+        ],
+        "nuca": [
+          139,
+          42
+        ],
+        "caimento": [
+          181,
+          64
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.75,
+    "lod1": 3.49
+  },
+  "triangulos": {
+    "lod0": 493,
+    "lod1": 245
+  },
+  "nome": "Rabo alto",
+  "sexo": "f",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado"
+  ],
+  "volume": "grande",
+  "enquadrar": [
+    1.48,
+    0.66
+  ]
+}

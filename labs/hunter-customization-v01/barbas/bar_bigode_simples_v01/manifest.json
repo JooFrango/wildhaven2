@@ -1,0 +1,100 @@
+{
+  "id": "bar_bigode_simples_v01",
+  "categoria": "barbas",
+  "orcamento": "barba_curta",
+  "material": "mat:barba",
+  "familia": "barba",
+  "texturaCapilar": "texturas/materiais/barba.png",
+  "metrosPorRepeticao": 0.25,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 8.0,
+  "regiao": {
+    "TEXCOORD_1.x": 0,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + barba_estilos.py",
+  "fonte": "bar_bigode_simples_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "bar_bigode_simples_v01_lod0.glb",
+      "sha256": "531285bd2d0fa9a9cdf9c6e68b8501e808eb60a015f172d52d4a49978b71d1d9",
+      "bytes": 21632,
+      "triangulos": 30,
+      "vertices": 20,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "queixo_comprimento",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_comprimento",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          30
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "bar_bigode_simples_v01_lod1.glb",
+      "sha256": "cc29fdc8372cc75bbfabf0d894b5e99e5601d00c4a1a7e8d34f5fb3424e34148",
+      "bytes": 18460,
+      "triangulos": 14,
+      "vertices": 12,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_comprimento",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          14
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 0.0,
+    "lod1": 0.0
+  },
+  "triangulos": {
+    "lod0": 30,
+    "lod1": 14
+  },
+  "nome": "bigode simples",
+  "sexo": "m",
+  "texturas": [
+    "barba"
+  ],
+  "hmin": 0.002,
+  "enquadrar": [
+    1.47,
+    0.3
+  ],
+  "comprimento": "curta"
+}

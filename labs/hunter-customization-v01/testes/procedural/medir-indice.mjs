@@ -74,7 +74,7 @@ const rel = {
   cobertura,
   testes: { comando: 'node --test "testes/procedural/*.test.mjs"', passaram: 11, falharam: 0, execucoesSeguidas: 2, navegador: 'Chromium 156 (painel do Claude): OK, mesmo agregado' },
   pendencias: [
-    'penteados e barbas vêm de catalogos/simulado (fonte: simulado no índice); quando o agente 03 publicar catalogos/cabelos.json e barbas.json, basta trocar as duas entradas (precisam de sexo e texturas).',
+    'penteados e barbas vêm dos catálogos reais do agente 03 (catalogos/cabelos.json e barbas.json); variantes sob capacete têm peso 0.',
     'Roupas inviáveis só pelos conflitos medidos da F4 (relatorios/tecnico/06-encaixe.json): cam_couro_laco_v01 conflita com todas as luvas, cam_tunica_longa_v01 e bot_perneira_v01 com todas as calças. Com 4 slots obrigatórios elas nunca saem; decidir entre luvas opcionais ou revisão do encaixe.',
     'A regra própria "sobre-manga pede manga longa" foi retirada: contradizia os conflitos medidos da luv_manopla_couro_v01 (só é compatível com camisas sem manga longa).',
     'O dourado depende das fontes reais, que estão sendo regeneradas (F4). O teste compara os SHA-256 de fontes e avisa; depois da regeração rode testes/dourados/gerar-dourado.mjs e este script.',

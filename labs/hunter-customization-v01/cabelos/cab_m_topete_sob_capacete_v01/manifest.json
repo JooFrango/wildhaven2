@@ -1,0 +1,120 @@
+{
+  "id": "cab_m_topete_sob_capacete_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_topete_sob_capacete_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_topete_sob_capacete_v01_lod0.glb",
+      "sha256": "e4914274476aaa0d0ead771dbb40db3301b4ef9d0de93964af6e3a13c49cd6db",
+      "bytes": 66608,
+      "triangulos": 373,
+      "vertices": 280,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          158
+        ],
+        "franja": [
+          158,
+          46
+        ],
+        "laterais": [
+          204,
+          81
+        ],
+        "nuca": [
+          285,
+          88
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_topete_sob_capacete_v01_lod1.glb",
+      "sha256": "301b02e58a51c25ae2696b1123fc32b914a331283a85c3aa09b4e567dd592fb1",
+      "bytes": 44276,
+      "triangulos": 186,
+      "vertices": 181,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          48
+        ],
+        "franja": [
+          48,
+          37
+        ],
+        "laterais": [
+          85,
+          50
+        ],
+        "nuca": [
+          135,
+          51
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 5.17,
+    "lod1": 3.03
+  },
+  "triangulos": {
+    "lod0": 373,
+    "lod1": 186
+  },
+  "nome": "Topete (sob capacete)",
+  "sexo": "m",
+  "texturas": [
+    "liso",
+    "ondulado"
+  ],
+  "volume": "grande",
+  "base": "cab_m_topete_v01",
+  "sobCapacete": true,
+  "peso": 0
+}

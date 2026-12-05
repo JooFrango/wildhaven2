@@ -1,0 +1,147 @@
+{
+  "id": "bar_cheia_media_v01",
+  "categoria": "barbas",
+  "orcamento": "barba_longa",
+  "material": "mat:barba",
+  "familia": "barba",
+  "texturaCapilar": "texturas/materiais/barba.png",
+  "metrosPorRepeticao": 0.25,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 8.0,
+  "regiao": {
+    "TEXCOORD_1.x": 0,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + barba_estilos.py",
+  "fonte": "bar_cheia_media_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "bar_cheia_media_v01_lod0.glb",
+      "sha256": "39150bda128a0441bd9d90fc37916f4e09ab8cb1e65291615732756e3e541361",
+      "bytes": 64076,
+      "triangulos": 226,
+      "vertices": 151,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "macas",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "olhos_distancia",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          40
+        ],
+        "queixo": [
+          40,
+          38
+        ],
+        "bochechas": [
+          78,
+          53
+        ],
+        "costeletas": [
+          131,
+          5
+        ],
+        "caimento": [
+          136,
+          90
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "bar_cheia_media_v01_lod1.glb",
+      "sha256": "f38793a46dea296c42a8d72d68565a109821064c18b525133ba8202f053d062e",
+      "bytes": 46968,
+      "triangulos": 113,
+      "vertices": 92,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "macas",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "olhos_distancia",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          18
+        ],
+        "queixo": [
+          18,
+          24
+        ],
+        "bochechas": [
+          42,
+          26
+        ],
+        "costeletas": [
+          68,
+          3
+        ],
+        "caimento": [
+          71,
+          42
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.63,
+    "lod1": 1.59
+  },
+  "triangulos": {
+    "lod0": 226,
+    "lod1": 113
+  },
+  "nome": "cheia média",
+  "enquadrar": [
+    1.42,
+    0.4
+  ],
+  "sexo": "m",
+  "texturas": [
+    "barba"
+  ],
+  "hmin": 0.002,
+  "comprimento": "longa"
+}

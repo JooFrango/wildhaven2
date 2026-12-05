@@ -12,15 +12,13 @@
       "itens": 40
     },
     "penteados": {
-      "arquivo": "simulado/penteados.json",
-      "fonte": "simulado",
-      "nota": "trocar por cabelos.json (agente 03) quando existir",
-      "itens": 40
+      "arquivo": "cabelos.json",
+      "fonte": "real",
+      "itens": 50
     },
     "barbas": {
-      "arquivo": "simulado/barbas.json",
-      "fonte": "simulado",
-      "nota": "trocar por barbas.json (agente 03) quando existir",
+      "arquivo": "barbas.json",
+      "fonte": "real",
       "itens": 15
     },
     "sobrancelhas": {
@@ -108,15 +106,15 @@
     }
   },
   "fontes": {
+    "catalogos/barbas.json": "952a044c68c8868d99313c1be7463da14b16cfc5d2a99bac9853f4172e073b82",
     "catalogos/botas.json": "f22ff7ee894d7600e248afae3a8fc16830860e685c9d791a78d2c4bc628b3233",
+    "catalogos/cabelos.json": "d9cc14768e4cf2ddd676a5409c1598b32c65f24cd2406aa98d4fb80b9f531304",
     "catalogos/calcas.json": "599183c1d00bf6417d10098b1160a8dd8875e956415cfde9f1bd7b5d1a45b1c7",
     "catalogos/camisas.json": "52bab98de828546fc15ad355dd243a6ada1a6448ed52b99dc21bb2047df23f1f",
-    "catalogos/indice.json": "4179223ec0f9bcdc23cde55d773d14ecfda2445536918902f501f52eeddbc855",
+    "catalogos/indice.json": "f6ec7e5152f6c3dd93e622c4f66732833e514077079e83d6a404831700c9fd0d",
     "catalogos/luvas.json": "6c2bcd68f320fa027be553b01023c92b5a1092c5f6b29ee2d5a0ed7e2c732a60",
     "catalogos/marcas.json": "fc65ace5447814cc7f4839db86c3008cd9bd895589111880f61eb8a57952a0d7",
     "catalogos/rostos.json": "16d67755247758241968bb13fe1f85c409509a81a5db6883de927a1eefb984ae",
-    "catalogos/simulado/barbas.json": "5f7d227d2cbc855b39b1ae70b3ddf5eadaf65c28f11ae4cbcc2d2780ed6deadf",
-    "catalogos/simulado/penteados.json": "adad79d06cd104b8ddd8c39bc4f2c36b4e27444c3cf74796f5bf2b76ba753fbc",
     "catalogos/sobrancelhas.json": "3122f9dff8cd10f466103f24005827428c870072e47e1a9e4bc2fef1b58573df",
     "config/procedural/arquetipos.json": "2e313ab06714a17cd1ad2d76777529343032bb80fa76531c8cbf7b44132cd084",
     "config/procedural/distribuicoes.json": "bcd404bd271515fb9bea4cff403875440e9829f85a4e4136f588ed1916757fdd",
@@ -494,7 +492,7 @@
   },
   "cobertura": {
     "barbas": {
-      "fonte": "simulado",
+      "fonte": "real",
       "itens": 15,
       "usados": 15,
       "fracao": 1,
@@ -561,11 +559,22 @@
       "nuncaUsados": []
     },
     "penteados": {
-      "fonte": "simulado",
-      "itens": 40,
+      "fonte": "real",
+      "itens": 50,
       "usados": 40,
-      "fracao": 1,
-      "nuncaUsados": []
+      "fracao": 0.8,
+      "nuncaUsados": [
+        "cab_f_cachos_volumosos_sob_capacete_v01",
+        "cab_f_crespo_volume_sob_capacete_v01",
+        "cab_f_ondas_soltas_sob_capacete_v01",
+        "cab_m_cachos_curtos_sob_capacete_v01",
+        "cab_m_cachos_medios_sob_capacete_v01",
+        "cab_m_desgrenhado_sob_capacete_v01",
+        "cab_m_moicano_curto_sob_capacete_v01",
+        "cab_m_topete_sob_capacete_v01",
+        "cab_u_black_power_sob_capacete_v01",
+        "cab_u_dreads_medios_sob_capacete_v01"
+      ]
     },
     "pinturas": {
       "fonte": "real",
@@ -618,7 +627,7 @@
     "navegador": "Chromium 156 (painel do Claude): OK, mesmo agregado"
   },
   "pendencias": [
-    "penteados e barbas vêm de catalogos/simulado (fonte: simulado no índice); quando o agente 03 publicar catalogos/cabelos.json e barbas.json, basta trocar as duas entradas (precisam de sexo e texturas).",
+    "penteados e barbas vêm dos catálogos reais do agente 03 (catalogos/cabelos.json e barbas.json); variantes sob capacete têm peso 0.",
     "Roupas inviáveis só pelos conflitos medidos da F4 (relatorios/tecnico/06-encaixe.json): cam_couro_laco_v01 conflita com todas as luvas, cam_tunica_longa_v01 e bot_perneira_v01 com todas as calças. Com 4 slots obrigatórios elas nunca saem; decidir entre luvas opcionais ou revisão do encaixe.",
     "A regra própria \"sobre-manga pede manga longa\" foi retirada: contradizia os conflitos medidos da luv_manopla_couro_v01 (só é compatível com camisas sem manga longa).",
     "O dourado depende das fontes reais, que estão sendo regeneradas (F4). O teste compara os SHA-256 de fontes e avisa; depois da regeração rode testes/dourados/gerar-dourado.mjs e este script.",

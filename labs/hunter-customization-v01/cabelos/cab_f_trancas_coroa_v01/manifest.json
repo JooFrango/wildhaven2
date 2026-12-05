@@ -1,0 +1,121 @@
+{
+  "id": "cab_f_trancas_coroa_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_ondulado",
+  "familia": "cabelo_ondulado",
+  "texturaCapilar": "texturas/materiais/cabelo_ondulado.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_trancas_coroa_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_trancas_coroa_v01_lod0.glb",
+      "sha256": "942ffb509a80edbfb73863e6e98c7f08ed1199bce9eceffb6cfdd75ac7c36731",
+      "bytes": 61208,
+      "triangulos": 244,
+      "vertices": 215,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          119
+        ],
+        "franja": [
+          119,
+          26
+        ],
+        "laterais": [
+          145,
+          53
+        ],
+        "nuca": [
+          198,
+          46
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_trancas_coroa_v01_lod1.glb",
+      "sha256": "5dd729e153c633da842ef8e426867273ac2d0fd70f81d5fbb8cac6f69be33f4b",
+      "bytes": 37988,
+      "triangulos": 122,
+      "vertices": 141,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          60
+        ],
+        "franja": [
+          60,
+          11
+        ],
+        "laterais": [
+          71,
+          28
+        ],
+        "nuca": [
+          99,
+          23
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.75,
+    "lod1": 2.5
+  },
+  "triangulos": {
+    "lod0": 244,
+    "lod1": 122
+  },
+  "nome": "Tranças em coroa",
+  "sexo": "f",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "medio"
+}

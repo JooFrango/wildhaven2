@@ -1,0 +1,136 @@
+{
+  "id": "cab_u_rabo_baixo_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_u_rabo_baixo_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_u_rabo_baixo_v01_lod0.glb",
+      "sha256": "2f5d90763e1a427b087ce49edadf7c3fb0049a7c6ac9aa19e63da39135103d2b",
+      "bytes": 83468,
+      "triangulos": 405,
+      "vertices": 331,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          68
+        ],
+        "franja": [
+          68,
+          14
+        ],
+        "laterais": [
+          82,
+          83
+        ],
+        "nuca": [
+          165,
+          120
+        ],
+        "caimento": [
+          285,
+          120
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_u_rabo_baixo_v01_lod1.glb",
+      "sha256": "c9d59bbb984f4f1de37273f7cc7681b1ed21c5af4000588f78dd3610683c7fb0",
+      "bytes": 51776,
+      "triangulos": 202,
+      "vertices": 212,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          32
+        ],
+        "franja": [
+          32,
+          10
+        ],
+        "laterais": [
+          42,
+          47
+        ],
+        "nuca": [
+          89,
+          64
+        ],
+        "caimento": [
+          153,
+          49
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 2.85,
+    "lod1": 3.31
+  },
+  "triangulos": {
+    "lod0": 405,
+    "lod1": 202
+  },
+  "nome": "Rabo baixo",
+  "sexo": "u",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado"
+  ],
+  "volume": "medio",
+  "enquadrar": [
+    1.48,
+    0.6
+  ]
+}

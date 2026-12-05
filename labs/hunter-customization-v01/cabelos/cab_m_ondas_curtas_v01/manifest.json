@@ -1,0 +1,134 @@
+{
+  "id": "cab_m_ondas_curtas_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_ondulado",
+  "familia": "cabelo_ondulado",
+  "texturaCapilar": "texturas/materiais/cabelo_ondulado.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_ondas_curtas_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_ondas_curtas_v01_lod0.glb",
+      "sha256": "69eaf5f010a52a7aa1adc4760ec641837643a0edd0ad9304e45fa95cab63b1a5",
+      "bytes": 89380,
+      "triangulos": 397,
+      "vertices": 345,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_comprimento",
+        "nariz_dorso",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "macas",
+        "arcada",
+        "olhos_tamanho",
+        "olhos_distancia",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          79
+        ],
+        "franja": [
+          79,
+          90
+        ],
+        "laterais": [
+          169,
+          152
+        ],
+        "nuca": [
+          321,
+          76
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_ondas_curtas_v01_lod1.glb",
+      "sha256": "515c9cab8a84191e6f06feab67540b1ab69d7be3e0fefde8a30fb3b5407cf4f4",
+      "bytes": 56468,
+      "triangulos": 198,
+      "vertices": 220,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_dorso",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "macas",
+        "arcada",
+        "olhos_tamanho",
+        "olhos_distancia",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          34
+        ],
+        "franja": [
+          34,
+          43
+        ],
+        "laterais": [
+          77,
+          80
+        ],
+        "nuca": [
+          157,
+          41
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 2.49,
+    "lod1": 2.49
+  },
+  "triangulos": {
+    "lod0": 397,
+    "lod1": 198
+  },
+  "nome": "Ondas curtas",
+  "sexo": "m",
+  "texturas": [
+    "ondulado",
+    "cacheado"
+  ],
+  "volume": "medio"
+}

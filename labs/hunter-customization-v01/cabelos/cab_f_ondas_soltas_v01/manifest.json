@@ -1,0 +1,142 @@
+{
+  "id": "cab_f_ondas_soltas_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_ondulado",
+  "familia": "cabelo_ondulado",
+  "texturaCapilar": "texturas/materiais/cabelo_ondulado.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_ondas_soltas_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_ondas_soltas_v01_lod0.glb",
+      "sha256": "e274b44fafe4e39d25ed397a4e7ca787b1cfa777a0763fe693c7816b06cfa677",
+      "bytes": 112476,
+      "triangulos": 632,
+      "vertices": 374,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "macas",
+        "arcada",
+        "olhos_tamanho",
+        "olhos_distancia",
+        "olhos_inclinacao",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          86
+        ],
+        "franja": [
+          86,
+          71
+        ],
+        "laterais": [
+          157,
+          196
+        ],
+        "nuca": [
+          353,
+          163
+        ],
+        "caimento": [
+          516,
+          116
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_ondas_soltas_v01_lod1.glb",
+      "sha256": "751e2bd5272ea5f3cf883434f1ef4a2cc4069cffe4a354e821d51d4ab8a44787",
+      "bytes": 76152,
+      "triangulos": 315,
+      "vertices": 206,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          58
+        ],
+        "franja": [
+          58,
+          47
+        ],
+        "laterais": [
+          105,
+          92
+        ],
+        "nuca": [
+          197,
+          90
+        ],
+        "caimento": [
+          287,
+          28
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.73,
+    "lod1": 1.5
+  },
+  "triangulos": {
+    "lod0": 632,
+    "lod1": 315
+  },
+  "nome": "Ondas soltas",
+  "sexo": "f",
+  "texturas": [
+    "ondulado",
+    "cacheado"
+  ],
+  "volume": "grande",
+  "enquadrar": [
+    1.48,
+    0.66
+  ],
+  "varianteSobCapacete": "cab_f_ondas_soltas_sob_capacete_v01"
+}

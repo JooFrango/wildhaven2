@@ -1,0 +1,114 @@
+{
+  "id": "cab_u_curto_simples_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_curto",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_u_curto_simples_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_u_curto_simples_v01_lod0.glb",
+      "sha256": "b0ebddad22d8cc86d54fef550528dc61fff516e0405238ba1a81c92a02535b61",
+      "bytes": 51180,
+      "triangulos": 268,
+      "vertices": 237,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          88
+        ],
+        "franja": [
+          88,
+          69
+        ],
+        "laterais": [
+          157,
+          43
+        ],
+        "nuca": [
+          200,
+          68
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_u_curto_simples_v01_lod1.glb",
+      "sha256": "846492c602a28eb277fd036275b009aff780953a47af6ead572bd07503775979",
+      "bytes": 33968,
+      "triangulos": 134,
+      "vertices": 149,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          44
+        ],
+        "franja": [
+          44,
+          34
+        ],
+        "laterais": [
+          78,
+          23
+        ],
+        "nuca": [
+          101,
+          33
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 0.0,
+    "lod1": 0.0
+  },
+  "triangulos": {
+    "lod0": 268,
+    "lod1": 134
+  },
+  "nome": "Curto simples",
+  "sexo": "u",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "pequeno",
+  "rente": true
+}

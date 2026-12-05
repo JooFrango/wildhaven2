@@ -1,0 +1,103 @@
+{
+  "id": "cab_m_calvicie_coroa_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_curto",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_calvicie_coroa_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_calvicie_coroa_v01_lod0.glb",
+      "sha256": "c4488d357ac138600a7e03c26bf1f74c430102e1118c0348c5efe4540f4b1f2c",
+      "bytes": 32324,
+      "triangulos": 120,
+      "vertices": 123,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "laterais": [
+          0,
+          68
+        ],
+        "nuca": [
+          68,
+          52
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_calvicie_coroa_v01_lod1.glb",
+      "sha256": "eae90b16ce7590425476d8b22f95946bc056d48005ebd7b1a5f532b91734e066",
+      "bytes": 25020,
+      "triangulos": 60,
+      "vertices": 83,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "laterais": [
+          0,
+          30
+        ],
+        "nuca": [
+          30,
+          30
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 0.66,
+    "lod1": 0.76
+  },
+  "triangulos": {
+    "lod0": 120,
+    "lod1": 60
+  },
+  "nome": "Calvície na coroa",
+  "sexo": "m",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "pequeno"
+}

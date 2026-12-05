@@ -1,0 +1,125 @@
+{
+  "id": "cab_f_curto_pixie_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_curto",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_curto_pixie_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_curto_pixie_v01_lod0.glb",
+      "sha256": "6e07563ecac3bc697be153f02f5844104e17bddcc4d11efb5ef7a95f7c7a2dbd",
+      "bytes": 60352,
+      "triangulos": 289,
+      "vertices": 254,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          100
+        ],
+        "franja": [
+          100,
+          55
+        ],
+        "laterais": [
+          155,
+          78
+        ],
+        "nuca": [
+          233,
+          56
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_curto_pixie_v01_lod1.glb",
+      "sha256": "a1a57a9e8c9dd38eba393c698af43c94df66d60f258ee58d3ba57dc4de03c78d",
+      "bytes": 41248,
+      "triangulos": 143,
+      "vertices": 155,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          44
+        ],
+        "franja": [
+          44,
+          28
+        ],
+        "laterais": [
+          72,
+          40
+        ],
+        "nuca": [
+          112,
+          31
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 3.36,
+    "lod1": 3.36
+  },
+  "triangulos": {
+    "lod0": 289,
+    "lod1": 143
+  },
+  "nome": "Pixie",
+  "sexo": "f",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "pequeno"
+}

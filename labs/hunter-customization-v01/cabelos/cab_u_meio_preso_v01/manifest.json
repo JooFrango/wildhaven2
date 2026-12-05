@@ -1,0 +1,130 @@
+{
+  "id": "cab_u_meio_preso_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_ondulado",
+  "familia": "cabelo_ondulado",
+  "texturaCapilar": "texturas/materiais/cabelo_ondulado.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_u_meio_preso_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_u_meio_preso_v01_lod0.glb",
+      "sha256": "78374de81c30aa40ffd7c7c3db96883daa00042626eca7c8c1d85dee00d8247a",
+      "bytes": 91368,
+      "triangulos": 537,
+      "vertices": 398,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          112
+        ],
+        "franja": [
+          112,
+          8
+        ],
+        "laterais": [
+          120,
+          73
+        ],
+        "nuca": [
+          193,
+          142
+        ],
+        "caimento": [
+          335,
+          202
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_u_meio_preso_v01_lod1.glb",
+      "sha256": "921a51eed0dfb7635b2b6e0a77349a7f9a64516f8eeed62a9c420332dbcfb948",
+      "bytes": 56988,
+      "triangulos": 268,
+      "vertices": 243,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          73
+        ],
+        "franja": [
+          73,
+          6
+        ],
+        "laterais": [
+          79,
+          43
+        ],
+        "nuca": [
+          122,
+          82
+        ],
+        "caimento": [
+          204,
+          64
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 2.3,
+    "lod1": 4.34
+  },
+  "triangulos": {
+    "lod0": 537,
+    "lod1": 268
+  },
+  "nome": "Meio preso",
+  "sexo": "u",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado"
+  ],
+  "volume": "medio",
+  "enquadrar": [
+    1.48,
+    0.6
+  ]
+}

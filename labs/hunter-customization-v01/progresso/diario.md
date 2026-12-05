@@ -124,3 +124,22 @@
   - O denominador antigo (só vértices perto de pele visível) inflava o percentual.
   - Camisas: a métrica por sinal da normal dá 4–9% já em repouso, onde o portão por paridade de raio dá ≤ 0,31%. Ela erra em áreas côncavas (gola, ombro), então as camisas não têm portão de pose confiável. Limitação.
 - Processo: `roupas_gerar.py` reescreve os catálogos sem os conflitos medidos. O `roupas_teste.py` precisa rodar depois da última geração.
+
+## 2026-12-05 — F6: cabelos e barbas (agente 03)
+
+- Entrega: 40 penteados, 10 variantes sob capacete e 15 barbas, com LOD0 e LOD1 (130 GLBs).
+- Portão: 130/130.
+- Determinismo: duas gerações completas idênticas (hash da lista `1d97cdba…`).
+- Encaixe: 0 atravessamentos em 92 configurações de cabelo e 58 de barba.
+- `catalogos/indice.json`: penteados e barbas passam a usar os catálogos reais.
+  - Todos os 40 penteados são sorteados. As 10 variantes sob capacete têm peso 0 e nunca saem.
+- Decisão do diretor: o capacete aberto passa de `ocultar_coroa` para `ocultar_tudo` e mantém a barba.
+  - Com `ocultar_coroa`, 39 penteados atravessavam o capacete.
+  - As variantes sob capacete ficam no repositório sem uso na V01.
+  - 4 delas passam do limite de casca de 18 mm (18,9–23,1 mm).
+- Limitações:
+  - o cabelo é rígido em Head;
+  - o caimento longo pode atravessar o torso em animação;
+  - sem morphs de tipo corporal no cabelo e na barba;
+  - nenhum penteado oculta a região 1 (faltaria uma sub-região de calota);
+  - sombra de barba e barba rala ficaram fora deste lote.

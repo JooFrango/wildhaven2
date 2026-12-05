@@ -1,0 +1,103 @@
+{
+  "id": "bar_costeletas_largas_v01",
+  "categoria": "barbas",
+  "orcamento": "barba_curta",
+  "material": "mat:barba",
+  "familia": "barba",
+  "texturaCapilar": "texturas/materiais/barba.png",
+  "metrosPorRepeticao": 0.25,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 8.0,
+  "regiao": {
+    "TEXCOORD_1.x": 0,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + barba_estilos.py",
+  "fonte": "bar_costeletas_largas_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "bar_costeletas_largas_v01_lod0.glb",
+      "sha256": "4476bc9d6ef32a9823ccf2fef19af70a357de4e08690999d964635f7cafce50d",
+      "bytes": 24812,
+      "triangulos": 80,
+      "vertices": 60,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bochechas": [
+          0,
+          70
+        ],
+        "costeletas": [
+          70,
+          10
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "bar_costeletas_largas_v01_lod1.glb",
+      "sha256": "780a24f1c32f185c9a8013605f9613f672232e717e7d604790aaf5c0779e0563",
+      "bytes": 19172,
+      "triangulos": 39,
+      "vertices": 34,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bochechas": [
+          0,
+          33
+        ],
+        "costeletas": [
+          33,
+          6
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.73,
+    "lod1": 1.79
+  },
+  "triangulos": {
+    "lod0": 80,
+    "lod1": 39
+  },
+  "nome": "costeletas largas",
+  "sexo": "m",
+  "texturas": [
+    "barba"
+  ],
+  "hmin": 0.002,
+  "enquadrar": [
+    1.47,
+    0.3
+  ],
+  "comprimento": "curta"
+}

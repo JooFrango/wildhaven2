@@ -1,0 +1,121 @@
+{
+  "id": "cab_f_crespo_volume_sob_capacete_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_crespo",
+  "familia": "cabelo_crespo",
+  "texturaCapilar": "texturas/materiais/cabelo_crespo.png",
+  "metrosPorRepeticao": 0.4,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 5.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_crespo_volume_sob_capacete_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_crespo_volume_sob_capacete_v01_lod0.glb",
+      "sha256": "04c08f7d2964c5dfabf4eb6143eedb8feeeecb3efec450e6a754d58d96949112",
+      "bytes": 217744,
+      "triangulos": 789,
+      "vertices": 455,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          301
+        ],
+        "franja": [
+          301,
+          75
+        ],
+        "laterais": [
+          376,
+          222
+        ],
+        "nuca": [
+          598,
+          191
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_crespo_volume_sob_capacete_v01_lod1.glb",
+      "sha256": "108480d8c16d67b85e365e892621f2e06960a70ad8225be63c5c80e6f14e1d7f",
+      "bytes": 112236,
+      "triangulos": 393,
+      "vertices": 257,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          145
+        ],
+        "franja": [
+          145,
+          39
+        ],
+        "laterais": [
+          184,
+          110
+        ],
+        "nuca": [
+          294,
+          99
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 7.55,
+    "lod1": 4.17
+  },
+  "triangulos": {
+    "lod0": 789,
+    "lod1": 393
+  },
+  "nome": "Crespo volume (sob capacete)",
+  "sexo": "f",
+  "texturas": [
+    "crespo"
+  ],
+  "volume": "grande",
+  "enquadrar": [
+    1.56,
+    0.56
+  ],
+  "base": "cab_f_crespo_volume_v01",
+  "sobCapacete": true,
+  "peso": 0
+}

@@ -1,0 +1,139 @@
+{
+  "id": "bar_curta_v01",
+  "categoria": "barbas",
+  "orcamento": "barba_curta",
+  "material": "mat:barba",
+  "familia": "barba",
+  "texturaCapilar": "texturas/materiais/barba.png",
+  "metrosPorRepeticao": 0.25,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 8.0,
+  "regiao": {
+    "TEXCOORD_1.x": 0,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + barba_estilos.py",
+  "fonte": "bar_curta_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "bar_curta_v01_lod0.glb",
+      "sha256": "d299e9c5244a57d074f44df27a7d59204b0b1c8f1859803399e65978783baa43",
+      "bytes": 41776,
+      "triangulos": 126,
+      "vertices": 85,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "macas",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "olhos_distancia",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          30
+        ],
+        "queixo": [
+          30,
+          38
+        ],
+        "bochechas": [
+          68,
+          53
+        ],
+        "costeletas": [
+          121,
+          5
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "bar_curta_v01_lod1.glb",
+      "sha256": "140eafacd1eef780b429a82d89c6235b77dd9f449ca4fcbae9b686efa8263f5a",
+      "bytes": 33036,
+      "triangulos": 63,
+      "vertices": 52,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "macas",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "olhos_distancia",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          12
+        ],
+        "queixo": [
+          12,
+          20
+        ],
+        "bochechas": [
+          32,
+          26
+        ],
+        "costeletas": [
+          58,
+          5
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.28,
+    "lod1": 3.47
+  },
+  "triangulos": {
+    "lod0": 126,
+    "lod1": 63
+  },
+  "nome": "curta",
+  "sexo": "m",
+  "texturas": [
+    "barba"
+  ],
+  "hmin": 0.002,
+  "enquadrar": [
+    1.47,
+    0.3
+  ],
+  "comprimento": "curta"
+}

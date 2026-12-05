@@ -1,0 +1,117 @@
+{
+  "id": "bar_cavanhaque_v01",
+  "categoria": "barbas",
+  "orcamento": "barba_curta",
+  "material": "mat:barba",
+  "familia": "barba",
+  "texturaCapilar": "texturas/materiais/barba.png",
+  "metrosPorRepeticao": 0.25,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 8.0,
+  "regiao": {
+    "TEXCOORD_1.x": 0,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + barba_estilos.py",
+  "fonte": "bar_cavanhaque_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "bar_cavanhaque_v01_lod0.glb",
+      "sha256": "a3506839485de80aca021c7cabfe646ff79de1d8caa5beefce3888e9c6b5a96d",
+      "bytes": 33800,
+      "triangulos": 78,
+      "vertices": 55,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          30
+        ],
+        "queixo": [
+          30,
+          48
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "bar_cavanhaque_v01_lod1.glb",
+      "sha256": "08557e50754bd72017f1d837e6f8d783658853ca1156e287e7590eb3990b899b",
+      "bytes": 26744,
+      "triangulos": 39,
+      "vertices": 33,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          16
+        ],
+        "queixo": [
+          16,
+          23
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 0.0,
+    "lod1": 4.59
+  },
+  "triangulos": {
+    "lod0": 78,
+    "lod1": 39
+  },
+  "nome": "cavanhaque",
+  "sexo": "m",
+  "texturas": [
+    "barba"
+  ],
+  "hmin": 0.002,
+  "enquadrar": [
+    1.47,
+    0.3
+  ],
+  "comprimento": "curta"
+}

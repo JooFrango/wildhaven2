@@ -1,0 +1,132 @@
+{
+  "id": "cab_f_chanel_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_chanel_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_chanel_v01_lod0.glb",
+      "sha256": "318573fe79bc89ecf4e5629055adfe8515f430a63d26d0420b77ad6b64c54593",
+      "bytes": 90596,
+      "triangulos": 425,
+      "vertices": 286,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          48
+        ],
+        "franja": [
+          48,
+          53
+        ],
+        "laterais": [
+          101,
+          149
+        ],
+        "nuca": [
+          250,
+          88
+        ],
+        "caimento": [
+          338,
+          87
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_chanel_v01_lod1.glb",
+      "sha256": "d51c569a6bb9808b74189a233bd1f8b1047cbbd33af8a06282686a4b51f2c1bb",
+      "bytes": 54908,
+      "triangulos": 212,
+      "vertices": 178,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          33
+        ],
+        "franja": [
+          33,
+          32
+        ],
+        "laterais": [
+          65,
+          82
+        ],
+        "nuca": [
+          147,
+          21
+        ],
+        "caimento": [
+          168,
+          44
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.64,
+    "lod1": 4.8
+  },
+  "triangulos": {
+    "lod0": 425,
+    "lod1": 212
+  },
+  "nome": "Chanel",
+  "sexo": "f",
+  "texturas": [
+    "liso",
+    "ondulado"
+  ],
+  "volume": "medio"
+}

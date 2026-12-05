@@ -1,0 +1,125 @@
+{
+  "id": "cab_m_lateral_raspada_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_lateral_raspada_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_lateral_raspada_v01_lod0.glb",
+      "sha256": "92bff078893c068a8ca41030c218902418457645b23b4a3b0fdff9d865dd184f",
+      "bytes": 83768,
+      "triangulos": 483,
+      "vertices": 294,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          187
+        ],
+        "franja": [
+          187,
+          46
+        ],
+        "laterais": [
+          233,
+          166
+        ],
+        "nuca": [
+          399,
+          84
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_lateral_raspada_v01_lod1.glb",
+      "sha256": "992b8f08880c8b2a09c5329fae26ee2c40aab21272b8e7a8f095f1d19ee6bb49",
+      "bytes": 55776,
+      "triangulos": 241,
+      "vertices": 172,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          101
+        ],
+        "franja": [
+          101,
+          29
+        ],
+        "laterais": [
+          130,
+          65
+        ],
+        "nuca": [
+          195,
+          46
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.05,
+    "lod1": 3.02
+  },
+  "triangulos": {
+    "lod0": 483,
+    "lod1": 241
+  },
+  "nome": "Lateral raspada",
+  "sexo": "m",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "medio"
+}

@@ -1,0 +1,114 @@
+{
+  "id": "cab_m_militar_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_curto",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_militar_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_militar_v01_lod0.glb",
+      "sha256": "3c6ad4fc1073b47ecc2f47d0eb53bf4fece70d95a8d70e97ec53eb40fe94b08d",
+      "bytes": 36312,
+      "triangulos": 178,
+      "vertices": 165,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          102
+        ],
+        "franja": [
+          102,
+          12
+        ],
+        "laterais": [
+          114,
+          17
+        ],
+        "nuca": [
+          131,
+          47
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_militar_v01_lod1.glb",
+      "sha256": "2c20f35abfae0f0048eb0901ce89a427d067b92a8d65b479888c69e580ada4ed",
+      "bytes": 27896,
+      "triangulos": 89,
+      "vertices": 117,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          55
+        ],
+        "franja": [
+          55,
+          6
+        ],
+        "laterais": [
+          61,
+          13
+        ],
+        "nuca": [
+          74,
+          15
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 0.0,
+    "lod1": 1.46
+  },
+  "triangulos": {
+    "lod0": 178,
+    "lod1": 89
+  },
+  "nome": "Militar",
+  "sexo": "m",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "pequeno",
+  "rente": true
+}

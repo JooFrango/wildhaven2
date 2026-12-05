@@ -1,0 +1,119 @@
+{
+  "id": "cab_f_coque_baixo_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_coque_baixo_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_coque_baixo_v01_lod0.glb",
+      "sha256": "acdde9cb2f398bd7932a4e80fce42731a1970cb53ef545c1bc817a1f714a0d0f",
+      "bytes": 82784,
+      "triangulos": 349,
+      "vertices": 295,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          66
+        ],
+        "franja": [
+          66,
+          12
+        ],
+        "laterais": [
+          78,
+          87
+        ],
+        "nuca": [
+          165,
+          184
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_coque_baixo_v01_lod1.glb",
+      "sha256": "9118991dcc2647f2341e5a67086ba0d8c89a43f4ff4e121e4be896a9ea02c6fd",
+      "bytes": 49704,
+      "triangulos": 174,
+      "vertices": 191,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          32
+        ],
+        "franja": [
+          32,
+          7
+        ],
+        "laterais": [
+          39,
+          46
+        ],
+        "nuca": [
+          85,
+          89
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 2.31,
+    "lod1": 4.03
+  },
+  "triangulos": {
+    "lod0": 349,
+    "lod1": 174
+  },
+  "nome": "Coque baixo",
+  "sexo": "f",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "medio"
+}

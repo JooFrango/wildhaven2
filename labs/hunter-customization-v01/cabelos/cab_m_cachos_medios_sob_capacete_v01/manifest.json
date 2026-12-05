@@ -1,0 +1,135 @@
+{
+  "id": "cab_m_cachos_medios_sob_capacete_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_cacheado",
+  "familia": "cabelo_cacheado",
+  "texturaCapilar": "texturas/materiais/cabelo_cacheado.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_cachos_medios_sob_capacete_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_cachos_medios_sob_capacete_v01_lod0.glb",
+      "sha256": "9b77f88d203e28bdc5d5a3cd0e08f46f6453837d34e7286f07b1b43a856ccdb9",
+      "bytes": 100080,
+      "triangulos": 495,
+      "vertices": 306,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          63
+        ],
+        "franja": [
+          63,
+          114
+        ],
+        "laterais": [
+          177,
+          195
+        ],
+        "nuca": [
+          372,
+          93
+        ],
+        "caimento": [
+          465,
+          30
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_cachos_medios_sob_capacete_v01_lod1.glb",
+      "sha256": "263aa615b51cad3e3055eb6e1d39a4f407d8c88aaab2d2c12e1daafd172c2d3f",
+      "bytes": 62304,
+      "triangulos": 247,
+      "vertices": 182,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          43
+        ],
+        "franja": [
+          43,
+          35
+        ],
+        "laterais": [
+          78,
+          90
+        ],
+        "nuca": [
+          168,
+          57
+        ],
+        "caimento": [
+          225,
+          22
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 6.14,
+    "lod1": 5.7
+  },
+  "triangulos": {
+    "lod0": 495,
+    "lod1": 247
+  },
+  "nome": "Cachos médios (sob capacete)",
+  "sexo": "m",
+  "texturas": [
+    "cacheado"
+  ],
+  "volume": "grande",
+  "base": "cab_m_cachos_medios_v01",
+  "sobCapacete": true,
+  "peso": 0
+}

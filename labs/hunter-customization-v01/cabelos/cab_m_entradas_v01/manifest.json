@@ -1,0 +1,116 @@
+{
+  "id": "cab_m_entradas_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_curto",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_entradas_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_entradas_v01_lod0.glb",
+      "sha256": "1e898cee618629d738b7c31bff25b4aa97f122ef12d5ecd181d2900848411ea8",
+      "bytes": 45208,
+      "triangulos": 242,
+      "vertices": 214,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          83
+        ],
+        "franja": [
+          83,
+          6
+        ],
+        "laterais": [
+          89,
+          62
+        ],
+        "nuca": [
+          151,
+          91
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_entradas_v01_lod1.glb",
+      "sha256": "b06172232f3a02e4423251fb244374d993e32570c0ef94530109a8914ddc9695",
+      "bytes": 31396,
+      "triangulos": 121,
+      "vertices": 134,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          39
+        ],
+        "franja": [
+          39,
+          3
+        ],
+        "laterais": [
+          42,
+          32
+        ],
+        "nuca": [
+          74,
+          47
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 0.0,
+    "lod1": 0.0
+  },
+  "triangulos": {
+    "lod0": 242,
+    "lod1": 121
+  },
+  "nome": "Entradas",
+  "sexo": "m",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "pequeno",
+  "rente": true
+}

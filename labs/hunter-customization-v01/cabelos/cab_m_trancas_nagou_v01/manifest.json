@@ -1,0 +1,117 @@
+{
+  "id": "cab_m_trancas_nagou_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_crespo",
+  "familia": "cabelo_crespo",
+  "texturaCapilar": "texturas/materiais/cabelo_crespo.png",
+  "metrosPorRepeticao": 0.4,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 5.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_trancas_nagou_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_trancas_nagou_v01_lod0.glb",
+      "sha256": "0e228eb5ce853ac15234cb6bf64e65bb694bd0c47570795317a37d2ab35b976f",
+      "bytes": 118852,
+      "triangulos": 396,
+      "vertices": 324,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          86
+        ],
+        "franja": [
+          86,
+          32
+        ],
+        "laterais": [
+          118,
+          113
+        ],
+        "nuca": [
+          231,
+          165
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_trancas_nagou_v01_lod1.glb",
+      "sha256": "1918296f5f878d3fe74d295829094df2d89c34e835de83d443a5f52d4f686679",
+      "bytes": 50540,
+      "triangulos": 197,
+      "vertices": 210,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          49
+        ],
+        "franja": [
+          49,
+          19
+        ],
+        "laterais": [
+          68,
+          54
+        ],
+        "nuca": [
+          122,
+          75
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.89,
+    "lod1": 3.52
+  },
+  "triangulos": {
+    "lod0": 396,
+    "lod1": 197
+  },
+  "nome": "Tranças nagô",
+  "sexo": "m",
+  "texturas": [
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "pequeno"
+}

@@ -1,0 +1,136 @@
+{
+  "id": "cab_f_longo_ondulado_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_ondulado",
+  "familia": "cabelo_ondulado",
+  "texturaCapilar": "texturas/materiais/cabelo_ondulado.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_longo_ondulado_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_longo_ondulado_v01_lod0.glb",
+      "sha256": "e878c01773133b396cb4d4d7cbe6b89b3c5eedb94e8961b715ea1ea514747845",
+      "bytes": 120860,
+      "triangulos": 784,
+      "vertices": 450,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          112
+        ],
+        "franja": [
+          112,
+          51
+        ],
+        "laterais": [
+          163,
+          227
+        ],
+        "nuca": [
+          390,
+          166
+        ],
+        "caimento": [
+          556,
+          228
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_longo_ondulado_v01_lod1.glb",
+      "sha256": "1aecb891b771a5914551e399afe2075bd1c53542b151b0ad8826f2ad186b1c1d",
+      "bytes": 87444,
+      "triangulos": 392,
+      "vertices": 245,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          76
+        ],
+        "franja": [
+          76,
+          36
+        ],
+        "laterais": [
+          112,
+          113
+        ],
+        "nuca": [
+          225,
+          102
+        ],
+        "caimento": [
+          327,
+          65
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 2.65,
+    "lod1": 2.57
+  },
+  "triangulos": {
+    "lod0": 784,
+    "lod1": 392
+  },
+  "nome": "Longo ondulado",
+  "sexo": "f",
+  "texturas": [
+    "ondulado"
+  ],
+  "volume": "grande",
+  "enquadrar": [
+    1.42,
+    0.8
+  ]
+}

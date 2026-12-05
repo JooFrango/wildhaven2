@@ -1,0 +1,124 @@
+{
+  "id": "cab_m_cachos_curtos_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_cacheado",
+  "familia": "cabelo_cacheado",
+  "texturaCapilar": "texturas/materiais/cabelo_cacheado.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_cachos_curtos_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_cachos_curtos_v01_lod0.glb",
+      "sha256": "53db95959f273c51550fea253004d0e19ade4eecaae6e6ffbdf5df3dac1c059c",
+      "bytes": 111848,
+      "triangulos": 480,
+      "vertices": 316,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          102
+        ],
+        "franja": [
+          102,
+          85
+        ],
+        "laterais": [
+          187,
+          186
+        ],
+        "nuca": [
+          373,
+          107
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_cachos_curtos_v01_lod1.glb",
+      "sha256": "6dc92f83fc002d5ceecaf6f6a41747a57092e7a346a2ae9533d6b10ddd762134",
+      "bytes": 73280,
+      "triangulos": 240,
+      "vertices": 196,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          53
+        ],
+        "franja": [
+          53,
+          42
+        ],
+        "laterais": [
+          95,
+          88
+        ],
+        "nuca": [
+          183,
+          57
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 4.0,
+    "lod1": 4.0
+  },
+  "triangulos": {
+    "lod0": 480,
+    "lod1": 240
+  },
+  "nome": "Cachos curtos",
+  "sexo": "m",
+  "texturas": [
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "grande",
+  "varianteSobCapacete": "cab_m_cachos_curtos_sob_capacete_v01"
+}

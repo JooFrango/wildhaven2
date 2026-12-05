@@ -1,0 +1,125 @@
+{
+  "id": "cab_f_dois_coques_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_dois_coques_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_dois_coques_v01_lod0.glb",
+      "sha256": "60478c03c2d64c44e4e2424d9cf0f00324de587faeede83aa150e5268f51c3f7",
+      "bytes": 86340,
+      "triangulos": 395,
+      "vertices": 322,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          217
+        ],
+        "franja": [
+          217,
+          31
+        ],
+        "laterais": [
+          248,
+          103
+        ],
+        "nuca": [
+          351,
+          44
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_dois_coques_v01_lod1.glb",
+      "sha256": "b8cacbf1d7c14a71dc06098e386043e2bedefc60f0852bc6e77bee9084db509c",
+      "bytes": 52228,
+      "triangulos": 197,
+      "vertices": 196,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          107
+        ],
+        "franja": [
+          107,
+          15
+        ],
+        "laterais": [
+          122,
+          51
+        ],
+        "nuca": [
+          173,
+          24
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.75,
+    "lod1": 3.19
+  },
+  "triangulos": {
+    "lod0": 395,
+    "lod1": 197
+  },
+  "nome": "Dois coques",
+  "sexo": "f",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "grande",
+  "enquadrar": [
+    1.6,
+    0.46
+  ]
+}

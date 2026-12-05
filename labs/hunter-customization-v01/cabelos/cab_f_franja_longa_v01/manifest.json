@@ -1,0 +1,135 @@
+{
+  "id": "cab_f_franja_longa_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_franja_longa_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_franja_longa_v01_lod0.glb",
+      "sha256": "b5f543acf11d6e75bcb557688a450d1c00213ca8256281b306aa134f5ace96d3",
+      "bytes": 101512,
+      "triangulos": 630,
+      "vertices": 397,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          98
+        ],
+        "franja": [
+          98,
+          56
+        ],
+        "laterais": [
+          154,
+          182
+        ],
+        "nuca": [
+          336,
+          121
+        ],
+        "caimento": [
+          457,
+          173
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_franja_longa_v01_lod1.glb",
+      "sha256": "0004488c41c48f6520e44cb788a20715f3f246f409f3cd4339a054ee5825f701",
+      "bytes": 66956,
+      "triangulos": 314,
+      "vertices": 227,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          67
+        ],
+        "franja": [
+          67,
+          37
+        ],
+        "laterais": [
+          104,
+          92
+        ],
+        "nuca": [
+          196,
+          66
+        ],
+        "caimento": [
+          262,
+          52
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 3.11,
+    "lod1": 4.86
+  },
+  "triangulos": {
+    "lod0": 630,
+    "lod1": 314
+  },
+  "nome": "Franja longa",
+  "sexo": "f",
+  "texturas": [
+    "liso",
+    "ondulado"
+  ],
+  "volume": "medio",
+  "enquadrar": [
+    1.42,
+    0.8
+  ]
+}

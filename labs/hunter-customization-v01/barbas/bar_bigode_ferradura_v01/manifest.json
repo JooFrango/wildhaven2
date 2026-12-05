@@ -1,0 +1,107 @@
+{
+  "id": "bar_bigode_ferradura_v01",
+  "categoria": "barbas",
+  "orcamento": "barba_curta",
+  "material": "mat:barba",
+  "familia": "barba",
+  "texturaCapilar": "texturas/materiais/barba.png",
+  "metrosPorRepeticao": 0.25,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 8.0,
+  "regiao": {
+    "TEXCOORD_1.x": 0,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + barba_estilos.py",
+  "fonte": "bar_bigode_ferradura_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "bar_bigode_ferradura_v01_lod0.glb",
+      "sha256": "8e63ed6eaca0a8edf08130f08ba3c9091abe03b1feba479f865ea7bfc0026383",
+      "bytes": 34072,
+      "triangulos": 84,
+      "vertices": 48,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_comprimento",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          84
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "bar_bigode_ferradura_v01_lod1.glb",
+      "sha256": "7c1f42872228bcac0996cb681dc5fce563dbbedfba953d5201a207da717969b9",
+      "bytes": 27384,
+      "triangulos": 42,
+      "vertices": 26,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_comprimento",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "bigode": [
+          0,
+          42
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 0.0,
+    "lod1": 0.0
+  },
+  "triangulos": {
+    "lod0": 84,
+    "lod1": 42
+  },
+  "nome": "bigode ferradura",
+  "sexo": "m",
+  "texturas": [
+    "barba"
+  ],
+  "hmin": 0.002,
+  "enquadrar": [
+    1.47,
+    0.3
+  ],
+  "comprimento": "curta"
+}

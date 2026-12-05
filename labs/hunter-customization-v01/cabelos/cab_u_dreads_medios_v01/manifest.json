@@ -1,0 +1,155 @@
+{
+  "id": "cab_u_dreads_medios_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_crespo",
+  "familia": "cabelo_crespo",
+  "texturaCapilar": "texturas/materiais/cabelo_crespo.png",
+  "metrosPorRepeticao": 0.4,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 5.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_u_dreads_medios_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_u_dreads_medios_v01_lod0.glb",
+      "sha256": "89e749488b85dfe8035a0d005f16616465232c153fcbb4f6088a3f4368e5971f",
+      "bytes": 123740,
+      "triangulos": 673,
+      "vertices": 414,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_dorso",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          47
+        ],
+        "franja": [
+          47,
+          138
+        ],
+        "laterais": [
+          185,
+          163
+        ],
+        "nuca": [
+          348,
+          122
+        ],
+        "caimento": [
+          470,
+          203
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_u_dreads_medios_v01_lod1.glb",
+      "sha256": "220ab5ec2e997b9d35660494968cae75ea5fe0a24101915ebb5107bcb3503b85",
+      "bytes": 71556,
+      "triangulos": 335,
+      "vertices": 234,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "queixo_comprimento",
+        "queixo_projecao",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "labios_volume",
+        "boca_largura",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          28
+        ],
+        "franja": [
+          28,
+          73
+        ],
+        "laterais": [
+          101,
+          94
+        ],
+        "nuca": [
+          195,
+          61
+        ],
+        "caimento": [
+          256,
+          79
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 5.0,
+    "lod1": 8.01
+  },
+  "triangulos": {
+    "lod0": 673,
+    "lod1": 335
+  },
+  "nome": "Dreads médios",
+  "sexo": "u",
+  "texturas": [
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "grande",
+  "angulo": 80,
+  "enquadrar": [
+    1.48,
+    0.6
+  ],
+  "varianteSobCapacete": "cab_u_dreads_medios_sob_capacete_v01"
+}

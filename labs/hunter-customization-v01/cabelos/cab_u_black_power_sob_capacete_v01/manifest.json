@@ -1,0 +1,122 @@
+{
+  "id": "cab_u_black_power_sob_capacete_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_crespo",
+  "familia": "cabelo_crespo",
+  "texturaCapilar": "texturas/materiais/cabelo_crespo.png",
+  "metrosPorRepeticao": 0.4,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 5.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_u_black_power_sob_capacete_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_u_black_power_sob_capacete_v01_lod0.glb",
+      "sha256": "27a930955fd1810e8761bb3c4553ec0b7437d551f7f0d61b2cc5c6cb9c948af6",
+      "bytes": 217284,
+      "triangulos": 789,
+      "vertices": 455,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          307
+        ],
+        "franja": [
+          307,
+          75
+        ],
+        "laterais": [
+          382,
+          220
+        ],
+        "nuca": [
+          602,
+          187
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_u_black_power_sob_capacete_v01_lod1.glb",
+      "sha256": "0c5b7986c671897f3674e6f076b8148212299743241ad580bd10b576313a0a02",
+      "bytes": 111204,
+      "triangulos": 393,
+      "vertices": 257,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          151
+        ],
+        "franja": [
+          151,
+          30
+        ],
+        "laterais": [
+          181,
+          115
+        ],
+        "nuca": [
+          296,
+          97
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 7.5,
+    "lod1": 4.16
+  },
+  "triangulos": {
+    "lod0": 789,
+    "lod1": 393
+  },
+  "nome": "Black power (sob capacete)",
+  "sexo": "u",
+  "texturas": [
+    "crespo",
+    "cacheado"
+  ],
+  "volume": "grande",
+  "enquadrar": [
+    1.58,
+    0.5
+  ],
+  "base": "cab_u_black_power_v01",
+  "sobCapacete": true,
+  "peso": 0
+}

@@ -1,0 +1,130 @@
+{
+  "id": "cab_m_rabo_guerreiro_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_rabo_guerreiro_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_rabo_guerreiro_v01_lod0.glb",
+      "sha256": "10b9c3ecd9bbc21644bff16e9b100a58c4f2562f44879960019631300ecb442c",
+      "bytes": 78144,
+      "triangulos": 462,
+      "vertices": 352,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          167
+        ],
+        "franja": [
+          167,
+          17
+        ],
+        "laterais": [
+          184,
+          45
+        ],
+        "nuca": [
+          229,
+          77
+        ],
+        "caimento": [
+          306,
+          156
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_rabo_guerreiro_v01_lod1.glb",
+      "sha256": "d74c0c4fe86cab736fb3376d36111b0ca29a342cbf96ab66ae198481ca7b4f66",
+      "bytes": 46784,
+      "triangulos": 230,
+      "vertices": 214,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          95
+        ],
+        "franja": [
+          95,
+          9
+        ],
+        "laterais": [
+          104,
+          25
+        ],
+        "nuca": [
+          129,
+          45
+        ],
+        "caimento": [
+          174,
+          56
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.05,
+    "lod1": 3.49
+  },
+  "triangulos": {
+    "lod0": 462,
+    "lod1": 230
+  },
+  "nome": "Rabo guerreiro",
+  "sexo": "m",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado"
+  ],
+  "volume": "medio",
+  "enquadrar": [
+    1.5,
+    0.6
+  ]
+}

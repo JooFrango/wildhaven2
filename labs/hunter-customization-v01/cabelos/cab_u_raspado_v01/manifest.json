@@ -1,0 +1,114 @@
+{
+  "id": "cab_u_raspado_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_curto",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_u_raspado_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_u_raspado_v01_lod0.glb",
+      "sha256": "b8a239f952a72bb7447fce891e1d3bbd511ddf84d4aeadca67afdef287dcd2b3",
+      "bytes": 16884,
+      "triangulos": 78,
+      "vertices": 47,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          22
+        ],
+        "franja": [
+          22,
+          12
+        ],
+        "laterais": [
+          34,
+          6
+        ],
+        "nuca": [
+          40,
+          38
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_u_raspado_v01_lod1.glb",
+      "sha256": "b22d6a3e767c86098c65ff520ba609fcc6fb595915bc076499011219a1282140",
+      "bytes": 14604,
+      "triangulos": 38,
+      "vertices": 27,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          8
+        ],
+        "franja": [
+          8,
+          8
+        ],
+        "laterais": [
+          16,
+          6
+        ],
+        "nuca": [
+          22,
+          16
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 0.0,
+    "lod1": 1.07
+  },
+  "triangulos": {
+    "lod0": 78,
+    "lod1": 38
+  },
+  "nome": "Raspado",
+  "sexo": "u",
+  "texturas": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "pequeno",
+  "rente": true
+}

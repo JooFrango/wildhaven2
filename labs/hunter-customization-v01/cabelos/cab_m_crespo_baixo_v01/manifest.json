@@ -1,0 +1,114 @@
+{
+  "id": "cab_m_crespo_baixo_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_curto",
+  "material": "mat:cabelo_crespo",
+  "familia": "cabelo_crespo",
+  "texturaCapilar": "texturas/materiais/cabelo_crespo.png",
+  "metrosPorRepeticao": 0.4,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 5.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_crespo_baixo_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_crespo_baixo_v01_lod0.glb",
+      "sha256": "8bf36c1ff088b49c9a2e549ba0dca77f4da830c58441af5abfcc08d2e9c68f05",
+      "bytes": 76456,
+      "triangulos": 285,
+      "vertices": 181,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          106
+        ],
+        "franja": [
+          106,
+          46
+        ],
+        "laterais": [
+          152,
+          73
+        ],
+        "nuca": [
+          225,
+          60
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_crespo_baixo_v01_lod1.glb",
+      "sha256": "0ba27c900adcadc1c7e625954f028f711b2523ded069cd3a5605aab834981242",
+      "bytes": 48388,
+      "triangulos": 141,
+      "vertices": 109,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          46
+        ],
+        "franja": [
+          46,
+          21
+        ],
+        "laterais": [
+          67,
+          41
+        ],
+        "nuca": [
+          108,
+          33
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 3.99,
+    "lod1": 3.95
+  },
+  "triangulos": {
+    "lod0": 285,
+    "lod1": 141
+  },
+  "nome": "Crespo baixo",
+  "sexo": "m",
+  "texturas": [
+    "crespo"
+  ],
+  "volume": "pequeno"
+}

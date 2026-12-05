@@ -1,0 +1,137 @@
+{
+  "id": "cab_f_cachos_volumosos_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_cacheado",
+  "familia": "cabelo_cacheado",
+  "texturaCapilar": "texturas/materiais/cabelo_cacheado.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_cachos_volumosos_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_cachos_volumosos_v01_lod0.glb",
+      "sha256": "3adb2d6b75948c349f2dcd4ee2c3cdd7be23d0f89fe1cb5d6c29382af69ca05e",
+      "bytes": 138680,
+      "triangulos": 675,
+      "vertices": 396,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          51
+        ],
+        "franja": [
+          51,
+          16
+        ],
+        "laterais": [
+          67,
+          279
+        ],
+        "nuca": [
+          346,
+          101
+        ],
+        "caimento": [
+          447,
+          228
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_cachos_volumosos_v01_lod1.glb",
+      "sha256": "b3dc008035005c1caadccced8122037b4049a2408c854e9a4b49a8f7ef9d752e",
+      "bytes": 92344,
+      "triangulos": 337,
+      "vertices": 227,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          12
+        ],
+        "franja": [
+          12,
+          6
+        ],
+        "laterais": [
+          18,
+          158
+        ],
+        "nuca": [
+          176,
+          63
+        ],
+        "caimento": [
+          239,
+          98
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 3.99,
+    "lod1": 3.78
+  },
+  "triangulos": {
+    "lod0": 675,
+    "lod1": 337
+  },
+  "nome": "Cachos volumosos",
+  "sexo": "f",
+  "texturas": [
+    "cacheado"
+  ],
+  "volume": "grande",
+  "enquadrar": [
+    1.48,
+    0.66
+  ],
+  "varianteSobCapacete": "cab_f_cachos_volumosos_sob_capacete_v01"
+}

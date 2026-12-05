@@ -1,0 +1,146 @@
+{
+  "id": "cab_f_trancas_finas_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_crespo",
+  "familia": "cabelo_crespo",
+  "texturaCapilar": "texturas/materiais/cabelo_crespo.png",
+  "metrosPorRepeticao": 0.4,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 5.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_trancas_finas_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_trancas_finas_v01_lod0.glb",
+      "sha256": "860982b63501a5100c610582c6cdaaf1fdbd5e6a5ac21e1c86e7e27bf338933b",
+      "bytes": 112576,
+      "triangulos": 747,
+      "vertices": 430,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_dorso",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          44
+        ],
+        "franja": [
+          44,
+          91
+        ],
+        "laterais": [
+          135,
+          179
+        ],
+        "nuca": [
+          314,
+          103
+        ],
+        "caimento": [
+          417,
+          330
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_trancas_finas_v01_lod1.glb",
+      "sha256": "bce8b5d048c5808a564d24f0bd6918753014f74550fe6a5c7952b797061463ad",
+      "bytes": 86608,
+      "triangulos": 373,
+      "vertices": 234,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "nariz_largura",
+        "nariz_comprimento",
+        "nariz_dorso",
+        "nariz_ponta",
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          26
+        ],
+        "franja": [
+          26,
+          51
+        ],
+        "laterais": [
+          77,
+          100
+        ],
+        "nuca": [
+          177,
+          62
+        ],
+        "caimento": [
+          239,
+          134
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 2.06,
+    "lod1": 5.59
+  },
+  "triangulos": {
+    "lod0": 747,
+    "lod1": 373
+  },
+  "nome": "Tranças finas",
+  "sexo": "f",
+  "texturas": [
+    "cacheado",
+    "crespo"
+  ],
+  "volume": "grande",
+  "angulo": 80,
+  "enquadrar": [
+    1.42,
+    0.8
+  ]
+}

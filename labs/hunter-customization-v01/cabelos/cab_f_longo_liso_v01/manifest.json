@@ -1,0 +1,136 @@
+{
+  "id": "cab_f_longo_liso_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_longo",
+  "material": "mat:cabelo_liso",
+  "familia": "cabelo_liso",
+  "texturaCapilar": "texturas/materiais/cabelo_liso.png",
+  "metrosPorRepeticao": 0.5,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 4.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_f_longo_liso_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_f_longo_liso_v01_lod0.glb",
+      "sha256": "846454a6313e492b16def929e8486df0470dd2912d2d3332454dba0c6429539f",
+      "bytes": 117944,
+      "triangulos": 744,
+      "vertices": 436,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          74
+        ],
+        "franja": [
+          74,
+          76
+        ],
+        "laterais": [
+          150,
+          199
+        ],
+        "nuca": [
+          349,
+          98
+        ],
+        "caimento": [
+          447,
+          297
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_f_longo_liso_v01_lod1.glb",
+      "sha256": "ad522b40ac12302f21474370561145f88a382241907629565765eeb48d72815a",
+      "bytes": 80296,
+      "triangulos": 372,
+      "vertices": 240,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "mandibula_largura",
+        "mandibula_angulo",
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "orelhas_tamanho",
+        "orelhas_abertura",
+        "rosto_largura",
+        "rosto_comprimento",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "idade_madura",
+        "idade_idosa",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          50
+        ],
+        "franja": [
+          50,
+          49
+        ],
+        "laterais": [
+          99,
+          107
+        ],
+        "nuca": [
+          206,
+          62
+        ],
+        "caimento": [
+          268,
+          104
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 6.84,
+    "lod1": 3.2
+  },
+  "triangulos": {
+    "lod0": 744,
+    "lod1": 372
+  },
+  "nome": "Longo liso",
+  "sexo": "f",
+  "texturas": [
+    "liso"
+  ],
+  "volume": "medio",
+  "enquadrar": [
+    1.42,
+    0.8
+  ]
+}

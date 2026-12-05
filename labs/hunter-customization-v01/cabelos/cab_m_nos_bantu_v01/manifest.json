@@ -1,0 +1,110 @@
+{
+  "id": "cab_m_nos_bantu_v01",
+  "categoria": "cabelos",
+  "orcamento": "cabelo_medio",
+  "material": "mat:cabelo_crespo",
+  "familia": "cabelo_crespo",
+  "texturaCapilar": "texturas/materiais/cabelo_crespo.png",
+  "metrosPorRepeticao": 0.4,
+  "uv": "TEXCOORD_0: u = metros / 2 em torno da mecha (o runtime multiplica u por escalaUV); v = 0 na raiz -> 1 na ponta, sem escala",
+  "escalaUV": 5.0,
+  "regiao": {
+    "TEXCOORD_1.x": 1,
+    "TEXCOORD_1.y": 0
+  },
+  "ossos": {
+    "Head": 1.0
+  },
+  "gerador": "ferramentas/bpy/cabelo_gerar.py + cabelo_geo.py + cabelo_estilos.py",
+  "fonte": "cab_m_nos_bantu_v01_fonte.json",
+  "lods": {
+    "lod0": {
+      "arquivo": "cab_m_nos_bantu_v01_lod0.glb",
+      "sha256": "88170b45d85991d0240ede406eb19e88c3067faf0d4cdec887027ec0cb4edfcf",
+      "bytes": 115716,
+      "triangulos": 350,
+      "vertices": 222,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          108
+        ],
+        "franja": [
+          108,
+          62
+        ],
+        "laterais": [
+          170,
+          89
+        ],
+        "nuca": [
+          259,
+          91
+        ]
+      }
+    },
+    "lod1": {
+      "arquivo": "cab_m_nos_bantu_v01_lod1.glb",
+      "sha256": "ad40f18beb4bee385d9d3e9edf7876e34eac3a5be4a650f8aa498f8fedc94dd7",
+      "bytes": 59120,
+      "triangulos": 174,
+      "vertices": 133,
+      "ossos": 19,
+      "influencias": 1,
+      "morphs": [
+        "testa_altura",
+        "testa_inclinacao",
+        "arcada",
+        "rosto_largura",
+        "cranio_largura",
+        "cranio_comprimento",
+        "cranio_altura",
+        "corpo_sexo_feminino"
+      ],
+      "subregioes": {
+        "coroa": [
+          0,
+          54
+        ],
+        "franja": [
+          54,
+          31
+        ],
+        "laterais": [
+          85,
+          44
+        ],
+        "nuca": [
+          129,
+          45
+        ]
+      }
+    }
+  },
+  "folgaMorphs_mm": {
+    "lod0": 1.81,
+    "lod1": 4.48
+  },
+  "triangulos": {
+    "lod0": 350,
+    "lod1": 174
+  },
+  "nome": "Nós bantu",
+  "sexo": "m",
+  "texturas": [
+    "crespo"
+  ],
+  "volume": "medio"
+}
