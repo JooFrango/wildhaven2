@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano Hunters V01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: um documento de decisão para o diretor do Wildhaven e roteiro para agentes futuros
+   IDEA   a ficha de oficina de um curtidor: couro escuro, pele do Hunter, linha verde da mata
+   PICTURE um cronograma de fases × agentes mostrando o caminho crítico e o que corre em paralelo
+   COLOUR fundo branco/couro noturno; tinta de couro; tom de pele do Hunter; verde da mata
+   TYPE   Archivo 800 para títulos + Source Sans 3 para o texto
+   LAYOUT faixa de título em couro, conclusão e pedido, cronograma largo; seções calmas em uma coluna larga */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#1f1814,#efe6dd);--mut:light-dark(#5e534c,#b9ada3);--rule:light-dark(#e8e0d9,#30271f);--panel:light-dark(#faf6f2,#1d1713);--lea:light-dark(#3a2b26,#2a1f1a);--skin:light-dark(#d99a5b,#e3ad6f);--skinl:light-dark(#f3d9bb,#5a4130);--grn:light-dark(#2f6b45,#7cc492);--grnl:light-dark(#d6eadb,#22412d);--red:light-dark(#a3362a,#f08a7c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Source Sans 3",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin:0 0 14px;color:#fff}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:0 0 12px}
+h3{font-size:19px;font-weight:600;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:78ch}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:82ch}
+li{margin-bottom:4px}
+a{color:var(--grn)}
+code{font-size:.92em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px;font-size:13.5px;line-height:1.45;overflow-x:auto;margin:0 0 14px}
+pre code{background:none;padding:0}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--lea);color:#f4ebe3}
+.top p{color:#e9ddd2;font-size:18px}
+.status{display:inline-block;background:var(--skin);color:#22170f;font-weight:700;border-radius:6px;padding:4px 10px;margin-bottom:16px;font-size:15px}
+.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px 28px;margin-top:18px}
+.ask div{border-top:3px solid var(--skin);padding-top:10px}
+.ask b{color:#fff}
+.nav{display:flex;gap:6px 14px;flex-wrap:wrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.nav a{text-decoration:none;color:var(--ink);white-space:nowrap}
+.nav a:hover{color:var(--grn)}
+section{border-bottom:1px solid var(--rule)}
+.lead{font-size:18px;color:var(--mut);max-width:80ch}
+.scroll{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:700;background:var(--panel)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gantt{display:grid;grid-template-columns:13.5em repeat(12,minmax(46px,1fr));min-width:820px;font-size:14px;row-gap:3px}
+.gantt .h{font-weight:700;text-align:center;padding:4px 0;border-bottom:1px solid var(--rule)}
+.gantt .l{padding:3px 8px 3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gantt .b{height:22px;border-radius:4px;align-self:center;margin:0 2px}
+.gantt .crit{font-weight:700;color:var(--red)}
+.k-p{background:var(--lea)}
+:root .k-p{background:light-dark(#3a2b26,#c9a48f)}
+.k-a{background:var(--skinl);border:1px solid var(--skin)}
+.k-r{background:var(--grnl);border:1px solid var(--grn)}
+.k-c{background:repeating-linear-gradient(90deg,var(--rule) 0 6px,transparent 6px 10px)}
+.k-x{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:10px 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:3px}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px 22px;font-size:14.5px;color:var(--mut);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.card h3{margin-top:0}
+.card dl{margin:0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.card dt{font-weight:700;color:var(--mut)}
+.card dd{margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:10px 36px}
+.note{border-left:3px solid var(--skin);padding:4px 0 4px 14px;color:var(--mut);max-width:82ch;margin:0 0 14px}
+figure{margin:0 0 16px}
+figcaption{font-size:14.5px;color:var(--mut);margin-top:8px;max-width:90ch}
+.dag{min-width:900px}
+.dag svg{width:100%;height:auto;display:block;color:var(--ink)}
+.dag text{font:12.5px "Source Sans 3",system-ui,sans-serif;fill:currentColor}
+.dag .lbl{font-size:11.5px;fill:var(--mut)}
+.dag .box{fill:var(--panel);stroke:currentColor;stroke-width:1.2}
+.dag .hot{fill:var(--skinl);stroke:var(--skin);stroke-width:1.6}
+.dag .ln{stroke:currentColor;stroke-width:1.3;fill:none}
+.foot{background:var(--lea);color:#efe5dc}
+.foot h2{color:#fff}
+.foot li{color:#efe5dc}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mut);flex:none;max-width:42%}.card dl{grid-template-columns:1fr}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<span class="status">Somente planejamento · nada foi modelado, programado, commitado ou disparado</span>
+<h1>Laboratório de Personalização dos Hunters V01: plano técnico e artístico</h1>
+<p>Analisei o GLB real <code>hunter_combat_v05.glb</code>. Ele serve como âncora de silhueta, esqueleto e animações. Porém, a UV dele é uma projeção frente/costas que usa 20% da textura, e a malha é assimétrica. Por isso, rostos, cicatrizes, tatuagens e recoloração não funcionam sobre ela como está. Proponho derivar dele uma <b>Base Paramétrica V01</b>: mesma identidade, mesmos 19 ossos e os mesmos 83 clipes. O resto do sistema é montado sobre essa base.</p>
+<div class="ask">
+<div><b>Uma malha universal, não dezenas de personagens.</b> Sexo, tipo corporal, rosto e idade são morph targets da mesma topologia. Altura e proporções vêm do comprimento dos ossos de cada Hunter. As animações existentes valem para todos.</div>
+<div><b>Tudo é “assado” na montagem.</b> Morphs aplicados, superfícies cobertas removidas e peças fundidas em uma malha com 1 material e 1 draw call por Hunter. Os morphs custam zero por quadro.</div>
+<div><b>Cor sem novos GLBs.</b> Rampas de cor (gradient map) com máscaras recolorem pele, olhos, cabelo, barba e roupas e preservam sombras, mechas e costuras.</div>
+<div><b>Identidade = seed + versão do catálogo + registro resolvido.</b> Cada traço tem seu próprio fluxo de números aleatórios e o catálogo só cresce, então Hunters antigos nunca mudam.</div>
+<div><b>19 papéis de agente.</b> São os 12 pedidos, 4 divisões (03, 06, 08) e 2 novos (pipeline técnico; rig e animação). O diretor é a sessão principal, porque subagentes do Claude Code não criam outros subagentes.</div>
+<div><b>Antes de começar, preciso da sua decisão</b> sobre 6 pontos listados no fim da página. O principal é autorizar a Base Paramétrica derivada do V05, com UV nova e cerca de 1.200 triângulos.</div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Seções">
+<a href="#cronograma">Cronograma</a><a href="#s1">1 Diagnóstico</a><a href="#s2">2 Arquitetura</a><a href="#s3">3 Procedural</a><a href="#s4">4 Agentes</a><a href="#s5">5 Instruções</a><a href="#s6">6 Dependências</a><a href="#s7">7 Ordem</a><a href="#s8">8 Paralelismo</a><a href="#s9">9 Quantidades</a><a href="#s10">10 Orçamentos</a><a href="#s11">11 Compatibilidade</a><a href="#s12">12 Interface</a><a href="#s13">13 Critérios</a><a href="#s14">14 Otimização</a><a href="#s15">15 Recursos</a><a href="#s16">16 Riscos</a><a href="#s17">17 Arquivos</a><a href="#s18">18 Auditoria final</a><a href="#decisoes">Decisões</a>
+</nav>
+
+<section class="band" id="cronograma">
+<div class="wrap">
+<h2>O caminho crítico passa pelo corpo base e pelas roupas; quase todo o resto corre em paralelo</h2>
+<p class="lead">As 12 fases seguem a ordem pedida (F0 a F11). Gerador e interface começam cedo, com catálogo simulado, para não alongarem o caminho crítico. Avaliação artística e auditoria técnica acontecem a cada lote, não apenas no fim.</p>
+<div class="legend"><span><i class="k-p"></i>produção</span><span><i class="k-a"></i>contrato ou apoio</span><span><i class="k-r"></i>revisão ou auditoria por lote</span><span><i class="k-c"></i>coordenação</span><span><i class="k-x"></i>caminho crítico</span></div>
+<div class="scroll"><div class="gantt" id="gantt" role="img" aria-label="Cronograma de fases F0 a F11 por agente; caminho crítico F0, F1, F2, F4, F7, F8, F9, F10, F11"></div></div>
+<div class="phases">
+<span>F0 Auditoria do V05 e ferramentas</span><span>F1 Padrão modular: contratos e spikes</span><span>F2 Base paramétrica e 10 corpos</span><span>F3 Rostos, cabelos, barbas, pigmentação, marcas</span><span>F4 Roupas e materiais</span><span>F5 Geração procedural completa</span><span>F6 Interface completa</span><span>F7 Armaduras de teste e compatibilidade</span><span>F8 Avaliação artística global</span><span>F9 Auditoria técnica e benchmarks</span><span>F10 Correções automáticas</span><span>F11 Entrega da V01</span>
+</div>
+</div>
+</section>
+
+<section class="band" id="s1">
+<div class="wrap">
+<h2>1. Diagnóstico: o V05 é uma boa âncora de silhueta e animação, mas a UV e a topologia não aguentam a personalização</h2>
+<p class="lead">Medi o próprio arquivo, sem depender dos números do manifesto. Usei scripts de leitura feitos para esta análise, fora do repositório. Nada foi alterado.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Aspecto</th><th>Medido no GLB real</th><th>Consequência para o laboratório</th></tr></thead>
+<tbody>
+<tr><td>Arquivo</td><td>1.557.564 bytes, SHA-256 <code>1824a6c4…77ab3</code> conferido; glTF 2.0 do Blender I/O 4.5; 1 malha, 1 primitiva, 1 skin, 1 material, 1 imagem, 83 animações.</td><td>Será referência somente leitura. Nenhuma revisão nova sobrescreve o V05.</td></tr>
+<tr><td>Linhagem</td><td><code>hunter_masculino_1000v</code> (959 vértices, enviado pelo responsável) → <code>…_1000tri_v02</code> (711 vértices, normais suavizadas, textura nova) → v04 → v05 (mesma malha + 81 clipes). As 502 posições únicas são idênticas nas versões.</td><td>Os cabelos da Oficina (ajustados ao 1000v) continuam coerentes com a cabeça do V05.</td></tr>
+<tr><td>Topologia</td><td>1.000 triângulos, 711 vértices exportados, 502 posições únicas. Fechada: 1.500 arestas, todas com 2 faces, sem bordas. 1 componente, gênero 0, sem triângulos degenerados, área de 2,24 m².</td><td>Excelente para morph targets e transferência de forma: superfície contínua e sem buracos.</td></tr>
+<tr><td>Distribuição</td><td>Cabeça 170 tri (17%), mãos 180 (18%), pés 100, pernas 238, braços e ombros 210, tronco e quadril só 102.</td><td>O tronco é a região mais pobre, justamente onde corpos femininos, pesados e camisas precisam de forma. As mãos estáticas (sem ossos de dedo) gastam demais.</td></tr>
+<tr><td>Simetria</td><td>Espelhamento em X: erro médio de 1,3 cm e máximo de 8,2 cm; cabeça com 1,1 cm de média. Juntas também assimétricas (Hips em x = +2,0 cm; coxas a +9,1 e −8,2 cm).</td><td>Morphs simétricos, decalques espelhados e roupas exigem simetrizar a base, preservando a silhueta.</td></tr>
+<tr><td>Proporção</td><td>Altura de 1,7007 m; cabeça de 0,294 m (≈5,8 cabeças); mão com 77 vértices (luva com polegar e dedos em bloco); pé de 0,315 m.</td><td>Proporção estilizada “compacta” que deve permanecer em todos os corpos.</td></tr>
+<tr><td>Normais</td><td>Suaves: o cosseno médio entre normal de vértice e de face é 0,84. Apenas 18 posições divididas por normal.</td><td>O Hunter é low-poly suave, não facetado como as criaturas v03. Os novos assets seguem a linguagem do Hunter.</td></tr>
+<tr><td>UV</td><td>Projeção planar: u &lt; 0,5 é a frente e u &gt; 0,5 são as costas; v acompanha a altura (correlação −1,00). Usa 20,2% da textura, com 108–179 px/m. O rosto tem cerca de 32 px de largura; as laterais do corpo ficam esticadas.</td><td><b>Bloqueante</b> para rostos, olhos, sardas, cicatrizes, tatuagens e pinturas. É necessária UV nova, com a textura atual transferida por bake para manter o visual.</td></tr>
+<tr><td>Textura</td><td>512×512 PNG RGB, 175 KB: ruído de pele em listras verticais, sunga marrom (frente e costas) e traços faciais de poucos pixels.</td><td>Pele e roupa estão na mesma imagem, sem máscaras. Daí as camadas de pigmento e as rampas de cor.</td></tr>
+<tr><td>Material</td><td><code>Hunter_Pele_Roupa</code>: metallic 0, roughness 0,82, <code>doubleSided: true</code>.</td><td>Numa malha fechada, a dupla face só custa rasterização e sombra. A base nova usa face única.</td></tr>
+<tr><td>Esqueleto</td><td>19 juntas: Hips → Spine02 → Spine → neck → Head; ombros nascem no centro (clavículas de 19 cm). Sem dedos, artelhos, mandíbula, olhos, raiz ou torção. Hips com rotação de repouso de ~8°, compensada em Spine02. Spine e neck não dominam nenhum vértice.</td><td>Contrato imutável do laboratório: nomes, hierarquia, eixos e pose de bind idênticos. Barba e cabelo se prendem a Head; não há mandíbula para animar a boca.</td></tr>
+<tr><td>Pesos</td><td>Até 4 influências por vértice (186 / 311 / 157 / 57 vértices com 1 / 2 / 3 / 4), somas normalizadas. O tronco recebe até 9 ossos diferentes.</td><td>A transferência de pesos para roupas precisa de suavização e limite de 4 influências.</td></tr>
+<tr><td>Animações</td><td>83 clipes. <code>Walking</code> e <code>Running</code> têm 57 canais (translação, rotação e escala em todos os ossos, STEP+LINEAR); as translações são constantes, exceto Hips (até 10,6 cm) e Spine (até 1 cm). Os 81 clipes novos têm só 19 rotações + translação do Hips. Animações ocupam ≈0,9 MB dos 1,56 MB.</td><td>Para corpos com outros comprimentos de osso, os canais de translação (exceto Hips) e de escala de Walking/Running são ignorados na carga, sem alterar o arquivo. A translação do Hips é escalada pela altura da perna.</td></tr>
+<tr><td>Deformação</td><td>Medida anteriormente na Rig v13 sobre esta base: o raio do antebraço perto do cotovelo cai para 0,33 na pronação; joelho a 0,48 no agachamento de 130°; torção de superfície de 47,7° (efeito “papel de bala”).</td><td>Roupas e corpos magros ou pesados vão expor isso. Proposta: ossos auxiliares procedurais (seção 2.3), decididos por um spike.</td></tr>
+<tr><td>Ecossistema</td><td>A Oficina do Hunter tem 6 cabelos GLB (72–560 tri, rígidos em Head, uma cor pintada, em blockout-review), um schema de catálogo com slots e regiões ocultas e 34 conjuntos de armadura: 0 GLB, 14 com conceito, 20 só com ficha. A Rig v13 tem 46 juntas e 2.482 tri; E0/E1 foram aprovadas e a revisão posterior está pendente.</td><td>Não existe armadura modelada para testar compatibilidade. O agente 09 cria armaduras de teste neutras e não substitui os conjuntos conceituais.</td></tr>
+<tr><td>Ferramentas</td><td>Blender não está instalado e <code>download.blender.org</code> é recusado pelo proxy. <code>bpy</code> 5.3.0 está no PyPI para o Python 3.13 do contêiner (a Rig v13 usou Blender 5.3). <code>gltf-validator</code> e <code>@gltf-transform</code> estão no npm; os labs usam three.js 0.170.0.</td><td>A F0 instala bpy, valida a exportação e congela as versões. Sem bpy, o plano B são geradores em Python/Node, mais limitados para escultura.</td></tr>
+</tbody></table></div>
+<p class="note">O AGENTS.md manda ler <code>docs/prompts/README.md</code>, <code>CONTINUIDADE.md</code> e <code>MAPAS.md</code>, que não existem nesta cópia. Li <code>CRIATURAS.md</code>, o prompt mestre e <code>POLITICA-ASSETS-3D.md</code>. A regra de publicar GLBs reais com verificação remota de SHA-256 vale para todo o laboratório.</p>
+</div>
+</section>
+
+<section class="band" id="s2">
+<div class="wrap">
+<h2>2. Arquitetura modular: uma base universal, peças com formas transferidas e um montador que assa cada Hunter</h2>
+<figure class="scroll"><div class="dag"><svg viewBox="0 0 1200 250" role="img" aria-label="Fluxo da montagem: identidade JSON, catálogo, base com morphs, esqueleto adaptado, peças com morphs transferidos, aparência por rampas e decalques, montador que gera uma malha skinned com um material">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect class="box" x="10" y="95" width="150" height="60" rx="8"/><text x="85" y="120" text-anchor="middle">Identidade JSON</text><text x="85" y="138" text-anchor="middle" class="lbl">manual ou procedural</text>
+<rect class="box" x="210" y="20" width="160" height="60" rx="8"/><text x="290" y="45" text-anchor="middle">Base paramétrica</text><text x="290" y="63" text-anchor="middle" class="lbl">~33 morphs, 28 regiões</text>
+<rect class="box" x="210" y="95" width="160" height="60" rx="8"/><text x="290" y="120" text-anchor="middle">Esqueleto do Hunter</text><text x="290" y="138" text-anchor="middle" class="lbl">19 ossos, comprimentos próprios</text>
+<rect class="box" x="210" y="170" width="160" height="60" rx="8"/><text x="290" y="195" text-anchor="middle">Peças do catálogo</text><text x="290" y="213" text-anchor="middle" class="lbl">cabelo, barba, roupas</text>
+<rect class="hot" x="440" y="70" width="200" height="110" rx="10"/><text x="540" y="104" text-anchor="middle">Montador</text><text x="540" y="124" text-anchor="middle" class="lbl">aplica morphs, re-bind,</text><text x="540" y="140" text-anchor="middle" class="lbl">remove regiões cobertas,</text><text x="540" y="156" text-anchor="middle" class="lbl">funde em uma malha</text>
+<rect class="box" x="710" y="20" width="180" height="60" rx="8"/><text x="800" y="45" text-anchor="middle">Aparência</text><text x="800" y="63" text-anchor="middle" class="lbl">rampas, máscaras, decalques</text>
+<rect class="hot" x="710" y="120" width="180" height="60" rx="8"/><text x="800" y="145" text-anchor="middle">Hunter montado</text><text x="800" y="163" text-anchor="middle" class="lbl">1 malha, 1 material, LOD</text>
+<rect class="box" x="960" y="120" width="220" height="60" rx="8"/><text x="1070" y="145" text-anchor="middle">Clipes do V05 compartilhados</text><text x="1070" y="163" text-anchor="middle" class="lbl">rotações + Hips escalado</text>
+<path class="ln" d="M160,125 H185 V50 H207" marker-end="url(#ar)"/><path class="ln" d="M185,125 H207" marker-end="url(#ar)"/><path class="ln" d="M185,125 V200 H207" marker-end="url(#ar)"/>
+<text x="168" y="88" class="lbl" text-anchor="middle">escolhe</text>
+<path class="ln" d="M370,50 H405 V105 H437" marker-end="url(#ar)"/><path class="ln" d="M370,125 H437" marker-end="url(#ar)"/><path class="ln" d="M370,200 H405 V145 H437" marker-end="url(#ar)"/>
+<text x="404" y="195" class="lbl" text-anchor="middle">morphs</text><text x="404" y="208" class="lbl" text-anchor="middle">transferidos</text>
+<path class="ln" d="M640,150 H707" marker-end="url(#ar)"/><text x="673" y="142" class="lbl" text-anchor="middle">bake</text>
+<path class="ln" d="M800,80 V117" marker-end="url(#ar)"/><text x="808" y="102" class="lbl">paleta 8 KB</text>
+<path class="ln" d="M957,150 H893" marker-end="url(#ar)"/><text x="925" y="142" class="lbl" text-anchor="middle">anima</text>
+</svg></div>
+<figcaption>Os dois modos da interface produzem o mesmo registro JSON, e um único montador transforma esse registro em um Hunter. Não existem dois sistemas.</figcaption></figure>
+
+<h3>2.1 Base Paramétrica V01, derivada do V05 e não remodelada</h3>
+<ol>
+<li><b>Simetrizar</b> a partir da média dos dois lados do V05, com desvio médio de no máximo 5 mm em relação à silhueta original. O preset “Masculino Musculoso âncora”, com 1,70 m, reproduz o V05.</li>
+<li><b>Acrescentar laços de aresta só onde há função:</b> linhas de corte das roupas (seção 2.5), forma de peito, abdômen e costas, nariz, mandíbula, arcada e maçãs, além de cotovelos e joelhos. As mãos são simplificadas de 180 para cerca de 130 tri. Meta de 1.200 triângulos, com teto de 1.400.</li>
+<li><b>UV nova em ilhas:</b> rosto com densidade de 600–800 px/m numa página de 1024, corpo com 256 px/m e zonas de decalque retangulares e orientadas. A textura do V05 é transferida por bake para a UV nova, e o visual é comparado lado a lado.</li>
+<li><b>Mesmo esqueleto e mesma pose de bind do V05.</b> Pesos refeitos ao longo das cadeias (técnica validada na Rig v13), no máximo 4 influências, material de face única.</li>
+<li><b>Morph targets da base</b> (≈33 no total):
+<ul><li>Corpo: <code>sexo_feminino</code>; quatro tipos masculinos e quatro femininos relativos ao Atlético (<code>magro</code>, <code>musculoso</code>, <code>robusto</code>, <code>pesado</code>); <code>massa_muscular</code> ±; <code>gordura</code> ±.</li>
+<li>Rosto: cerca de 22 morphs (lista na seção 5, agente 02).</li>
+<li>Idade: <code>idade_madura</code> e <code>idade_idosa</code>.</li></ul></li>
+</ol>
+
+<h3>2.2 Por que não escalar: corpos com anatomia real</h3>
+<p>Cada tipo é um morph esculpido sobre marcos anatômicos: caixa torácica, clavículas, deltoides, cintura, crista ilíaca, glúteos, panturrilhas, pescoço e face. Altura e proporções são uma segunda camada, aplicada pelo esqueleto. Um teste automático ajusta uma transformação de similaridade entre tipos vizinhos e reprova o morph se o resíduo for pequeno, ou seja, se ele for “só escala”.</p>
+
+<h3>2.3 Esqueleto: núcleo de 19 ossos imutável e auxiliares opcionais</h3>
+<ul>
+<li><b>Núcleo:</b> os 19 nomes, hierarquia, eixos e bind do V05. Os 83 clipes funcionam sem reexportação. Cada Hunter tem um <code>Skeleton</code> próprio, com comprimentos de osso ajustados (pernas, tronco, braços, pescoço, clavículas) e escala uniforme de Head de ±4%. Os <code>boneInverses</code> são recalculados na pose de repouso adaptada.</li>
+<li><b>Auxiliares procedurais (spike S1):</b> ArmTwist×2, ForeArmTwist×2, UpLegTwist×2, ElbowHelper×2 e KneeHelper×2, com nomes compatíveis com a Rig v13. São dirigidos em tempo de execução a partir dos 19 ossos (meia dobra, fração da torção), sem nenhum canal nos clipes. Só entram se o spike mostrar ganho nos portões de deformação com custo desprezível. Assets pesados apenas no núcleo continuam válidos.</li>
+<li><b>Retarget:</b> na carga, cada clipe compartilhado é filtrado e perde as translações dos ossos (exceto Hips) e as escalas. Depois de <code>mixer.update</code>, a posição do Hips é corrigida por <code>k = perna_hunter / perna_V05</code>. Os clipes não são duplicados por Hunter.</li>
+</ul>
+
+<h3>2.4 Peças: três modos de encaixe</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Modo</th><th>Uso</th><th>Como acompanha corpos e animações</th></tr></thead>
+<tbody>
+<tr><td>Skinned com transferência</td><td>Camisas, calças, botas, luvas, barbas, cabelos longos, capas</td><td>Pesos copiados da superfície do corpo mais próxima e suavizados. Cada morph corporal ou facial relevante é transferido como delta, com a espessura da camada preservada. O montador assa os morphs junto com o corpo.</td></tr>
+<tr><td>Rígido em osso</td><td>Cabelos curtos, presilhas, pingentes</td><td>Filho de Head ou da mão. Recebe só os morphs de crânio (largura, comprimento e altura) para não flutuar nem afundar.</td></tr>
+<tr><td>Rígido com ajuste</td><td>Placas de armadura</td><td>Cada placa segue um osso, sem deformar como tecido (regra da Oficina). Na montagem recebe deslocamento e escala calculados de marcos do corpo; as tiras de couro entre placas são skinned.</td></tr>
+</tbody></table></div>
+
+<h3>2.5 Regiões do corpo e linhas de corte</h3>
+<p>São cerca de 28 regiões numa máscara de 64 bits: rosto, couro cabeludo, orelhas, pescoço, peito superior, abdômen, costas superior e inferior, pelve, e, por lado, ombro, braço superior, antebraço, mão, coxa superior, coxa inferior e joelho, canela superior, canela inferior e pé. Na base, o buffer de índices fica ordenado por região. Os laços de corte ficam em: base do pescoço, decote, meia manga, cotovelo, meio antebraço, punho, cintura, virilha, meia coxa, joelho, meia canela e tornozelo. Cada peça declara as regiões que esconde e sobrepõe a linha de corte em pelo menos 2 cm, para não abrir buraco. Peças também têm sub-regiões: a bota alta esconde a barra da calça; o capacete esconde a coroa do cabelo e mantém o rabo de cavalo.</p>
+
+<h3>2.6 Slots e camadas</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Camada</th><th>Folga do corpo</th><th>Slots</th></tr></thead>
+<tbody>
+<tr><td>0 Pele e roupa íntima</td><td class="n">0 mm</td><td>corpo (com sunga e faixa pintadas na base)</td></tr>
+<tr><td>1 Justa</td><td class="n">4–8 mm</td><td>camisa, calça, luvas</td></tr>
+<tr><td>2 Sobreposta</td><td class="n">10–18 mm</td><td>botas sobre a calça, colete, cinto (etapa B)</td></tr>
+<tr><td>3 Proteção</td><td class="n">18–35 mm</td><td>armaduras: capacete, peitoral, ombreiras, braçadeiras, manoplas, grevas</td></tr>
+<tr><td>4 Externa</td><td class="n">25–60 mm</td><td>capa, capuz (etapa B)</td></tr>
+<tr><td>Cabeça</td><td class="n">—</td><td>cabelo, barba, sobrancelha (textura), acessório de cabeça</td></tr>
+</tbody></table></div>
+
+<h3>2.7 Aparência: um material e rampas de cor</h3>
+<ul>
+<li><b>HunterMaterial:</b> extensão de <code>MeshStandardMaterial</code> por <code>onBeforeCompile</code>, para facilitar a integração futura. Cada vértice carrega <code>_SLOT</code> (qual cor da paleta) e <code>_LAYER</code> (qual camada do atlas).</li>
+<li><b>Atlas de detalhe por categoria</b> (<code>DataArrayTexture</code>, KTX2 quando validado). R guarda a luminância pintada (sombra, mechas, fibra, costura); G, a variação de fio ou de pele; B, a máscara de estampa; A, a máscara de remendo, desgaste ou sujeira.</li>
+<li><b>Paleta por Hunter:</b> uma textura de 32×24 (8 KB), com uma linha por slot e uma rampa de 32 tons. A cor final é <code>rampa[slot](luminância)</code>. As mechas claras e escuras continuam legíveis em qualquer cor, o que não acontece com uma simples multiplicação. O spike S3 compara as duas abordagens.</li>
+<li><b>Decalques</b> (sardas, pintas, cicatrizes, tatuagens, pinturas): carimbos de um atlas, posicionados em coordenadas locais das zonas de decalque da UV nova. Hunters próximos usam uma camada composta de 256² (só os ≤16 mais próximos); Hunters distantes ficam sem decalques miúdos.</li>
+</ul>
+
+<h3>2.8 Montador</h3>
+<ol>
+<li>Lê a identidade e resolve os itens e as variantes de LOD no catálogo fixado.</li>
+<li>Adapta o esqueleto e aplica os morphs à base e às peças, em uma única passada de CPU, em Web Worker.</li>
+<li>Calcula a máscara de regiões e remove os triângulos cobertos do corpo e das camadas inferiores.</li>
+<li>Funde tudo em uma <code>SkinnedMesh</code> com um material, gera a paleta e, quando o Hunter está próximo, compõe a camada de decalques.</li>
+<li>Guarda o resultado em cache pelo hash da identidade e pela versão do catálogo (memória e IndexedDB).</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="s3">
+<div class="wrap">
+<h2>3. Geração procedural: indivíduos diferentes, regras de coerência e reprodutibilidade garantida</h2>
+<div class="two">
+<div>
+<h3>3.1 Determinismo</h3>
+<ul>
+<li>Gerador inteiro (sfc32), semeado por <code>splitmix32(hash(seed, chaveDoTraço, versãoMaiorDoCatálogo))</code>. Usa só <code>Math.imul</code> e operações de 32 bits; nada de <code>Math.random</code>.</li>
+<li><b>Um fluxo por traço:</b> acrescentar um traço novo não desloca os sorteios dos outros.</li>
+<li><b>Escolha ponderada por hashing de rendezvous</b>, ordenada por id. Quando o catálogo cresce, só uma fração proporcional ao peso do item novo muda de escolha, e só para seeds ainda não fixadas.</li>
+<li>Teste dourado: 1.000 seeds → hash do registro canônico, idêntico entre Chrome, Firefox, Edge e Node.</li>
+</ul>
+<h3>3.2 Preservação de Hunters existentes</h3>
+<ul>
+<li>O registro salvo é a identidade resolvida, não só a seed. A seed reproduz o Hunter na versão de catálogo gravada nele.</li>
+<li>Catálogo só cresce: ids estáveis, itens antigos marcados como obsoletos (nunca apagados) e um <code>fallbackVariant</code> para migração explícita.</li>
+<li>Versões do catálogo e do gerador ficam registradas em cada Hunter.</li>
+</ul>
+</div>
+<div>
+<h3>3.3 Ordem de amostragem condicionada</h3>
+<p>sexo → faixa etária → perfil de pigmentação latente → tipo corporal e altura → rosto (preset + ajustes) → pele, olhos e cabelo → textura capilar → penteado → barba → sobrancelhas → marcas naturais → cicatrizes, tatuagens e pinturas → arquétipo visual de vestuário → peças → materiais e cores → validação e reparo.</p>
+<h3>3.4 Regras de coerência (exemplos)</h3>
+<ul>
+<li>Cabelo como pigmento: eumelanina, feomelanina e grisalho geram preto, castanhos, loiro, ruivo, grisalho, branco e intermediários. Sobrancelhas usam o mesmo pigmento, um pouco mais escuro; a barba tolera mais feomelanina e fica grisalha primeiro.</li>
+<li>Sardas mais prováveis com feomelanina alta. O grisalho cresce com a idade, e as cicatrizes também.</li>
+<li>Penteado compatível com a textura capilar (liso, ondulado, cacheado, crespo).</li>
+<li>Rosto dentro de um raio de plausibilidade: a soma dos pesos normalizados ao quadrado tem limite. Morphs simétricos; assimetria natural ≤ 3%.</li>
+<li>Roupas harmonizadas em OKLCH: tinturas naturais, contraste mínimo de luminância entre peças vizinhas e entre camisa e pele, no máximo um acento saturado.</li>
+<li>Arquétipos visuais (rastreador, montanhês, nômade do deserto, ribeirinho, veterano) só ajustam pesos de peças e paletas. Não definem atributos.</li>
+<li>Perfis de população fictícios do continente, com distribuições largas e sobrepostas. Qualquer combinação natural é possível em qualquer perfil, sem estereótipos.</li>
+<li>Regras declarativas em JSON (requer, exclui, modifica peso), seguidas de validação e reparo determinístico (no máximo 8 novas tentativas, em fluxo próprio).</li>
+</ul>
+</div>
+</div>
+<h3>3.5 Distribuições iniciais (propostas, ajustáveis no catálogo)</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Traço</th><th>Proposta</th></tr></thead>
+<tbody>
+<tr><td>Sexo</td><td>50% / 50%</td></tr>
+<tr><td>Idade</td><td>18–25: 22%, 26–40: 45%, 41–55: 23%, 56–70: 10% (somente adultos)</td></tr>
+<tr><td>Tipo corporal</td><td>magro 15%, atlético 30%, musculoso 25%, robusto 18%, pesado 12%</td></tr>
+<tr><td>Altura</td><td>masculino 1,62–1,90 m (média 1,73, dp 0,06); feminino 1,52–1,80 m (média 1,63, dp 0,06); corte em ±2,2 dp</td></tr>
+<tr><td>Proporções</td><td>pernas/tronco ±3%, braços ±3%, ombros ±6%, cabeça ±4%, correlacionadas ao tipo corporal</td></tr>
+<tr><td>Barba (masculino)</td><td>sem barba 30%, sombra ou por fazer 20%, modelos 50%; aparência barbada cresce com a idade</td></tr>
+<tr><td>Marcas</td><td>cicatriz: 35% dos jovens e 75% dos idosos; tatuagem 30%; pintura 15%; no máximo 3 marcas no rosto</td></tr>
+</tbody></table></div>
+<h3>3.6 Natural, adquirido e cosmético</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Grupo</th><th>Conteúdo</th><th>Pode mudar?</th></tr></thead>
+<tbody>
+<tr><td>Natural permanente</td><td>sexo, tipo corporal, altura, proporções, rosto, pele, olhos, pigmento e textura do cabelo, marcas naturais</td><td>Não (só a idade avança, se o jogo quiser)</td></tr>
+<tr><td>Adquirido permanente</td><td>cicatrizes e tatuagens, em lista só de acréscimo; preparado para cicatrizes futuras vindas de caçadas</td><td>Só acrescenta</td></tr>
+<tr><td>Cosmético</td><td>penteado, barba, tintura, pinturas, roupas, materiais e cores</td><td>Sim</td></tr>
+</tbody></table></div>
+<pre><code>{ "schema": "wildhaven.hunter.visual-identity/1", "seed": "WH-4F7K-92QX",
+  "catalogVersion": "1.0.0", "generatorVersion": "1.0.0",
+  "natural":   { "sexo": "feminino", "idade": 34, "corpo": { "tipo": "atletico", "massa": 0.12, "gordura": -0.05 },
+                 "altura_m": 1.67, "proporcoes": { "pernas": 1.02, "bracos": 0.99, "ombros": 0.97, "cabeca": 1.00 },
+                 "rosto": { "preset": "F07", "ajustes": { "nariz_largura": -0.2 } },
+                 "pele": { "tom": "pele_09", "subtom": "quente" }, "olhos": "olho_avela",
+                 "cabelo": { "textura": "cacheado", "eumelanina": 0.78, "feomelanina": 0.22, "grisalho": 0 },
+                 "marcas": [ { "tipo": "sardas_02", "intensidade": 0.4 } ] },
+  "adquirido": { "cicatrizes": [ { "id": "cic_garra_03", "zona": "antebraco_e", "uv": [0.41, 0.62], "rot": 12 } ], "tatuagens": [] },
+  "cosmetico": { "penteado": "cab_f_trancas_longas_v01", "barba": null, "sobrancelha": "sob_arco_suave",
+                 "roupas": { "camisa": { "id": "cam_tunica_linho_v01", "cores": { "A": "indigo_escuro", "B": "couro_natural" }, "desgaste": 0.3 } } },
+  "travas": [ "natural.pele", "cosmetico.penteado" ] }</code></pre>
+<p class="note">Fora do escopo: atributos de combate, economia, contratação, comércio, persistência da Build Real e sistema de ferimentos. O registro só descreve aparência.</p>
+</div>
+</section>
+
+<section class="band" id="s4">
+<div class="wrap">
+<h2>4. Agentes: 19 papéis, com as divisões que reduzem gargalos e conflitos</h2>
+<p class="lead">Divisões propostas: 03 em cabelos e barbas, porque as âncoras são diferentes (couro cabeludo e mandíbula) e são 55 modelos; 06 em quatro, porque são mais de 40 peças e a biblioteca de materiais é compartilhada; 08 em montador e interface. Dois papéis novos cobrem lacunas transversais: o pipeline técnico (12) e o rig com animação (13). O agente 10 não é dividido, mas cada revisão abre uma instância nova, sem o contexto do autor.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Agente</th><th>Responsabilidade</th><th>Fases</th><th>Depende de</th></tr></thead>
+<tbody>
+<tr><td>00 Diretor</td><td>Sessão principal: orquestra, mantém o manifesto, faz commits e verificação remota, registra aprovações</td><td>todas</td><td>—</td></tr>
+<tr><td>01 Anatomia</td><td>Tipos corporais M/F, proporções, alturas, preset âncora</td><td>F1, F2</td><td>12, 13 (base)</td></tr>
+<tr><td>02 Rostos</td><td>Morphs faciais, 40 presets, idade</td><td>F1, F3</td><td>G2</td></tr>
+<tr><td>03A Cabelos</td><td>40 penteados, variantes sob capacete, encaixe no crânio</td><td>F3, F7</td><td>G2, 04 (cor)</td></tr>
+<tr><td>03B Barbas</td><td>15 barbas e bigodes, sombra de barba, sobrancelhas</td><td>F3, F7</td><td>G2, 02 (morphs faciais)</td></tr>
+<tr><td>04 Pigmentação e cor</td><td>Pele, olhos, rampas, máscaras, shader de cor</td><td>F1, F3</td><td>F1 (S3)</td></tr>
+<tr><td>05 Marcas</td><td>Cicatrizes, tatuagens, pinturas, marcas naturais em decalques</td><td>F1, F3</td><td>UV congelada (G2)</td></tr>
+<tr><td>06A Camisas</td><td>10 camisas (coletes na etapa B)</td><td>F4</td><td>G2, 06D, 12 (transferência)</td></tr>
+<tr><td>06B Calças</td><td>10 calças</td><td>F4</td><td>G2, 06D, 12</td></tr>
+<tr><td>06C Botas e luvas</td><td>10 pares de botas e 10 de luvas</td><td>F4</td><td>G2, 06D, 12</td></tr>
+<tr><td>06D Materiais</td><td>Couro, tecidos, pelagem, costuras, remendos, desgaste, estampas, tinturas</td><td>F1, F3, F4</td><td>04 (rampas)</td></tr>
+<tr><td>07 Procedural</td><td>Gerador, regras, distribuições, travas, testes dourados</td><td>F1, F3, F5</td><td>esquemas da F1; catálogo real na F5</td></tr>
+<tr><td>08A Montador</td><td>Montagem, bake, culling, fusão, LOD, cache, HunterMaterial</td><td>F1, F3, F5</td><td>12, 13, 04</td></tr>
+<tr><td>08B Interface</td><td>Modos manual e procedural, visualizador, galeria, retratos, painéis</td><td>F3, F6</td><td>08A, 07</td></tr>
+<tr><td>09 Armaduras</td><td>Padrão de slots e encaixe, 8 peças de teste, matriz de compatibilidade</td><td>F1, F2, F7</td><td>roupas, cabelos e barbas aprovados</td></tr>
+<tr><td>10 Avaliação artística</td><td>Rubrica, revisão de cada lote com renders reais, avaliação global</td><td>F1–F11</td><td>portão técnico do 11</td></tr>
+<tr><td>11 Auditoria técnica</td><td>Orçamentos, validadores, benchmarks, desempenho, auditoria final</td><td>F0–F11</td><td>12 (ferramentas)</td></tr>
+<tr><td>12 Pipeline técnico (novo)</td><td>bpy, exportadores, transferência de forma e pesos, regiões, renders, manifestos, verificação de publicação</td><td>F0–F4, F10</td><td>—</td></tr>
+<tr><td>13 Rig e animação (novo)</td><td>Pesos, auxiliares, re-bind por proporção, retarget, portões de deformação</td><td>F0–F4, F7</td><td>12</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="s5">
+<div class="wrap">
+<h2>5. Instruções propostas para cada agente</h2>
+<p class="lead">Todo agente recebe o mesmo preâmbulo, mais as instruções do seu cartão. O preâmbulo diz:</p>
+<ul>
+<li>Escrever somente em <code>labs/hunter-customization-v01/</code>, na sua pasta de trabalho.</li>
+<li>Nunca alterar Build Real, modelos e animações originais, continente, hexágonos, clima, IA, navegação, combate, servidores ou economia.</li>
+<li>Usar o GLB V05 só como referência.</li>
+<li>Seguir os contratos versionados da F1 e entregar o GLB exportado e reimportado, com três renders reais (frente, perfil e três-quartos), métricas e manifesto.</li>
+<li>Não aprovar o próprio trabalho e não fazer commits (só o diretor faz).</li>
+<li>Terminar com um relatório JSON, descrito na seção 7.</li>
+</ul>
+<div class="cards">
+<div class="card"><h3>00 Diretor do laboratório</h3><dl>
+<dt>Missão</dt><dd>Executar o grafo de fases. Disparar subagentes quando as dependências estiverem prontas, com no máximo 4 simultâneos. Encaminhar cada lote ao 11 e depois ao 10. Registrar estados, fazer commit por lote, enviar e verificar remotamente os SHA-256.</dd>
+<dt>Entradas</dt><dd>Este plano, o manifesto de progresso, o <code>git log</code>, relatórios dos agentes.</dd>
+<dt>Entregas</dt><dd><code>progresso/manifesto.json</code>, <code>progresso/diario.md</code>, commits, relatório final.</dd>
+<dt>Portões</dt><dd>Não avança uma fase sem os portões técnico e artístico. Depois de 3 reprovações seguidas, decide entre simplificar, substituir o conceito ou retirar o item da contagem, sempre com registro. Nunca aprova algo reprovado.</dd>
+<dt>Limites</dt><dd>Não modela. Não abre PR nem mescla sem pedido do usuário. Mantém separados os estados produzido, validado, aprovado internamente, publicado, aprovado pelo usuário e integrado.</dd></dl></div>
+
+<div class="card"><h3>01 Anatomia e modelos corporais</h3><dl>
+<dt>Missão</dt><dd>Esculpir, sobre a base, os 4 morphs de tipo por sexo e o morph de sexo, com diferenças anatômicas reais. Definir proporções e alturas e o preset âncora que reproduz o V05.</dd>
+<dt>Entradas</dt><dd>Base V01 (12/13), V05, contrato de regiões e cortes.</dd>
+<dt>Entregas</dt><dd>Morphs na fonte <code>.blend</code>, GLB da base com morphs, ficha anatômica (medidas de circunferência por tipo), 10 presets, folha comparativa M/F × 5.</dd>
+<dt>Portões</dt><dd>Teste “não é escala” aprovado; circunferências entre tipos vizinhos diferem 6% ou mais; âncora com desvio ≤ 5 mm do V05; deformação nos clipes de referência dentro dos limites do 13.</dd>
+<dt>Limites</dt><dd>Não muda a topologia depois do congelamento G2 sem nova revisão do contrato. Nenhuma anatomia sexualizada ou caricata.</dd></dl></div>
+
+<div class="card"><h3>02 Rostos e variações faciais</h3><dl>
+<dt>Missão</dt><dd>Criar cerca de 22 morphs faciais simétricos:
+<ul><li>nariz: largura, comprimento, dorso e ponta;</li>
+<li>mandíbula: largura e ângulo; queixo: comprimento e projeção;</li>
+<li>testa: altura e inclinação; maçãs; arcada;</li>
+<li>lábios: volume; boca: largura;</li>
+<li>olhos: tamanho, distância e inclinação;</li>
+<li>orelhas: tamanho e abertura; rosto: largura e comprimento.</li></ul>
+Mais 2 morphs de idade e 40 presets (20 M e 20 F), cada um uma combinação de pesos com traços de textura (sobrancelha e tom de lábio).</dd>
+<dt>Entradas</dt><dd>Base congelada, UV do rosto, rampas do 04.</dd>
+<dt>Entregas</dt><dd>Morphs, <code>catalogos/rostos.json</code>, lâmina com os 40 retratos e lâmina na câmera de jogo.</dd>
+<dt>Portões</dt><dd>Nenhum par “indistinguível” na câmera de jogo (personagem com ~180 px de altura), por métrica automática de diferença e por julgamento do 10. Nenhum preset fora do raio de plausibilidade. Extremos combinados sem interpenetração.</dd>
+<dt>Limites</dt><dd>Sem mandíbula animada e sem rostos de pessoas reais.</dd></dl></div>
+
+<div class="card"><h3>03A Cabelos</h3><dl>
+<dt>Missão</dt><dd>40 penteados com geometria própria (20 M e 20 F; até 8 unissex usáveis pelos dois): raspado, curtos, ondulados, cacheados, crespos e black power, tranças, locs, rabos de cavalo, coques, longos soltos, entradas e calvície parcial. Triângulos divididos em sub-regiões (coroa, laterais, nuca, franja, caimento) e variantes “sob capacete” para os volumosos.</dd>
+<dt>Entradas</dt><dd>Base com morphs de crânio, atlas de cabelo, rampas do 04, cabelos da Oficina como referência.</dd>
+<dt>Entregas</dt><dd>GLB por estilo (LOD0 e LOD1), fonte, manifesto, lâmina com 9 cores por estilo.</dd>
+<dt>Portões</dt><dd>Couro cabeludo nunca atravessa o cabelo nos extremos de crânio; folga ≤ 8 mm; coloração preserva mechas em preto, castanho, loiro, ruivo, grisalho e branco; orçamento da seção 10.</dd>
+<dt>Limites</dt><dd>Sem física, sem ossos extras, sem transparência (exceção só com justificativa do 11). Os cabelos da Oficina não são alterados; uma eventual migração vira versão nova.</dd></dl></div>
+
+<div class="card"><h3>03B Barbas, bigodes e sobrancelhas</h3><dl>
+<dt>Missão</dt><dd>15 modelos de barba e bigode skinned em Head, com os morphs de mandíbula, queixo e largura facial transferidos. Camadas de textura para sombra de barba e barba por fazer. 10 formas de sobrancelha em textura, coerentes com o pigmento do cabelo.</dd>
+<dt>Entradas</dt><dd>Morphs faciais do 02, rampas do 04.</dd>
+<dt>Entregas</dt><dd>GLBs, catálogo, lâmina das 15 barbas sobre 6 rostos extremos.</dd>
+<dt>Portões</dt><dd>Sem pele atravessando a barba nos 40 presets; política de barba com capacete e máscara declarada.</dd>
+<dt>Limites</dt><dd>Sem acessórios de barba fora do orçamento.</dd></dl></div>
+
+<div class="card"><h3>04 Pele, olhos, pigmentação e sistema de cor</h3><dl>
+<dt>Missão</dt><dd>Fazer o spike S3 (rampa contra multiplicação) e definir a matemática de cor. Entregar 16 tons de pele com 4 subtons (contínuos), 12 cores de olho com heterocromia rara, o modelo de pigmento do cabelo, sardas, pintas, manchas de nascença, vitiligo, linhas de idade e o chunk de shader que o 08A integra.</dd>
+<dt>Entradas</dt><dd>UV nova, textura do V05 transferida.</dd>
+<dt>Entregas</dt><dd>Atlas de detalhe da pele (luminância), LUTs de pele e cabelo, <code>materiais/cor.json</code>, lâmina de tons sob 3 iluminações.</dd>
+<dt>Portões</dt><dd>A luminância da textura original fica preservada (correlação ≥ 0,9 com o detalhe do V05 no tom âncora); nenhum tom vira “plástico” ou fica cinza no escuro; olhos legíveis em retrato.</dd>
+<dt>Limites</dt><dd>Nenhuma textura completa duplicada por tom.</dd></dl></div>
+
+<div class="card"><h3>05 Cicatrizes, tatuagens e pinturas</h3><dl>
+<dt>Missão</dt><dd>Atlas de decalques com 20 cicatrizes (corte, garra, mordida, queimadura, perfuração, sutura, raspão), 15 tatuagens e 15 pinturas originais, com motivos da fauna e da flora do Wildhaven e nenhum símbolo sagrado real. Distribuição por rosto, pescoço, peito, costas, braços, mãos e pernas, mais a API visual <code>adicionarCicatriz()</code>.</dd>
+<dt>Entradas</dt><dd>Zonas de decalque da UV, rampas do 04.</dd>
+<dt>Entregas</dt><dd>Atlas, <code>catalogos/marcas.json</code>, lâminas por região e um “Hunter veterano” de exemplo.</dd>
+<dt>Portões</dt><dd>Sem costura visível nas zonas; legível na câmera de jogo no tamanho máximo; sem novo modelo corporal.</dd>
+<dt>Limites</dt><dd>Não implementa ferimentos, combate ou persistência.</dd></dl></div>
+
+<div class="card"><h3>06A · 06B · 06C Camisas, calças, botas e luvas</h3><dl>
+<dt>Missão</dt><dd>10 peças por categoria (lista na seção 9), cada uma com geometria própria, 1 a 3 slots de cor, famílias de material permitidas, regiões e sub-regiões ocultas e tags de compatibilidade. Modelar no corpo Atlético e transferir forma e pesos com a ferramenta do 12.</dd>
+<dt>Entradas</dt><dd>Base congelada, biblioteca do 06D, ferramenta de transferência, contrato de camadas.</dd>
+<dt>Entregas</dt><dd>GLB LOD0 e LOD1 por peça, fonte, catálogo, lâminas sobre os 10 corpos e em 6 clipes.</dd>
+<dt>Portões</dt><dd>Clipping, cobertura de regiões e orçamento (seção 13); combinações por pares aprovadas.</dd>
+<dt>Limites</dt><dd>Nenhum conjunto como malha única inseparável. Estampas e costuras na textura, não na geometria.</dd></dl></div>
+
+<div class="card"><h3>06D Materiais, tecidos e estampas</h3><dl>
+<dt>Missão</dt><dd>Biblioteca de detalhe em tons de cinza:
+<ul><li>4 couros, 6 tecidos (linho, lã, algodão grosso, feltro, cânhamo e acolchoado) e 3 pelagens;</li>
+<li>6 sobreposições: costura, remendo, desgaste, sujeira, puído e bordado;</li>
+<li>10 estampas e uma paleta de 28 tinturas naturais.</li></ul></dd>
+<dt>Entradas</dt><dd>Contrato de cor do 04.</dd>
+<dt>Entregas</dt><dd>Camadas do atlas de roupas, <code>materiais/biblioteca.json</code>, lâmina de amostras.</dd>
+<dt>Portões</dt><dd>Repetição imperceptível a 2 m; leitura clara de couro, linho e pelo na câmera de jogo.</dd>
+<dt>Limites</dt><dd>Sem metais brilhantes nem cores néon.</dd></dl></div>
+
+<div class="card"><h3>07 Geração procedural</h3><dl>
+<dt>Missão</dt><dd>Implementar PRNG por traço, hashing de rendezvous, regras declarativas, perfis de população, harmonia de cor, travas, geração em lote, exportação JSON e migração por <code>fallbackVariant</code>. Começa com catálogo simulado.</dd>
+<dt>Entradas</dt><dd>Schema de identidade e de catálogo da F1, catálogos reais na F5.</dd>
+<dt>Entregas</dt><dd><code>src/procedural/</code>, regras em <code>config/procedural/</code>, testes dourados, relatório de distribuição em 10.000 seeds.</dd>
+<dt>Portões</dt><dd>Mesma seed e versão produzem a mesma identidade em todos os ambientes; frequências medidas dentro de ±2 pontos percentuais do alvo; 0 combinações inválidas em 10.000; adicionar 5 itens muda no máximo a fração esperada.</dd>
+<dt>Limites</dt><dd>Sem atributos de jogo.</dd></dl></div>
+
+<div class="card"><h3>08A Montador e runtime</h3><dl>
+<dt>Missão</dt><dd>Ler a identidade e montar o Hunter: re-bind, bake de morphs, culling de regiões, fusão, HunterMaterial, paleta, decalques, LOD, cache, Worker e filtro de clipes com a correção do Hips.</dd>
+<dt>Entradas</dt><dd>Contratos, base, chunk de cor do 04, auxiliares do 13.</dd>
+<dt>Entregas</dt><dd><code>src/montagem/</code>, <code>src/aparencia/</code>, testes de unidade e de montagem.</dd>
+<dt>Portões</dt><dd>1 draw call por Hunter no LOD0 (máximo 2); montagem ≤ 4 ms em Worker no contêiner; o resultado bate com a referência do Blender (diferença de posição ≤ 1 mm).</dd>
+<dt>Limites</dt><dd>Não importa código da Build Real; só lê padrões.</dd></dl></div>
+
+<div class="card"><h3>08B Interface e visualizador</h3><dl>
+<dt>Missão</dt><dd>Construir a página do laboratório com os modos manual e procedural, galeria, comparação, retratos, exportação JSON, visualizador e painéis de auditoria (seção 12).</dd>
+<dt>Entradas</dt><dd>API do montador e do gerador.</dd>
+<dt>Entregas</dt><dd><code>index.html</code>, <code>src/ui/</code>, testes Playwright com capturas.</dd>
+<dt>Portões</dt><dd>Todos os controles da seção 12 funcionando em teste automático; sem erros no console; utilizável a 1366×768.</dd>
+<dt>Limites</dt><dd>Independente da Build Real.</dd></dl></div>
+
+<div class="card"><h3>09 Compatibilidade com armaduras</h3><dl>
+<dt>Missão</dt><dd>Definir o padrão de slots, camadas, políticas de cabelo e barba e o encaixe rígido com ajuste. Fazer o inventário dos 34 conjuntos conceituais (só leitura) e produzir 8 peças de teste neutras: capacete aberto, capacete fechado, peitoral, ombreiras, braçadeiras, manoplas, grevas e saiote. Montar a matriz de compatibilidade.</dd>
+<dt>Entradas</dt><dd>Roupas, cabelos e barbas aprovados; 10 corpos.</dd>
+<dt>Entregas</dt><dd><code>armaduras-teste/</code>, <code>contratos/encaixe-equipamentos.md</code>, matriz e relatório de clipping.</dd>
+<dt>Portões</dt><dd>Placas não deformam como tecido; nada atravessa nos clipes de combate dentro dos limites; superfícies cobertas não são desenhadas.</dd>
+<dt>Limites</dt><dd>Não modela as armaduras oficiais nem altera seus conceitos ou fichas.</dd></dl></div>
+
+<div class="card"><h3>10 Avaliação artística independente</h3><dl>
+<dt>Missão</dt><dd>A cada lote, abrir uma instância nova e julgar os renders reais do GLB exportado e reimportado, ao lado do V05, pela rubrica: anatomia, silhueta, proporção, identidade, texturas, variedade, naturalidade dos rostos, cabelos e barbas, encaixe das roupas, armaduras e deformação.</dd>
+<dt>Entradas</dt><dd>Lâminas geradas pelo 12, métricas do 11 e o pacote mínimo do lote (sem o raciocínio do autor).</dd>
+<dt>Entregas</dt><dd><code>relatorios/avaliacao/&lt;lote&gt;.json</code> com veredito, notas e defeitos localizados (imagem e região).</dd>
+<dt>Portões</dt><dd>Reprova o que é tecnicamente válido mas artisticamente ruim. Não aceita conceito como prova.</dd>
+<dt>Limites</dt><dd>Não corrige nem modela.</dd></dl></div>
+
+<div class="card"><h3>11 Otimização e auditoria técnica</h3><dl>
+<dt>Missão</dt><dd>Fazer o spike S2 (fusão em uma malha contra várias malhas). Rodar validadores e orçamentos em cada lote. Medir CPU, memória, draw calls e triângulos no contêiner e preparar o benchmark para o Iris Xe.</dd>
+<dt>Entradas</dt><dd>GLBs e manifestos dos lotes.</dd>
+<dt>Entregas</dt><dd><code>relatorios/tecnico/&lt;lote&gt;.json</code>, <code>bench/</code>, relatório de desempenho.</dd>
+<dt>Portões</dt><dd>Seção 13. Nunca declara 60 FPS sem medição no hardware alvo.</dd>
+<dt>Limites</dt><dd>Benchmarks só com a máquina ociosa.</dd></dl></div>
+
+<div class="card"><h3>12 Pipeline técnico (novo)</h3><dl>
+<dt>Missão</dt><dd>Montar a cadeia de ferramentas:
+<ul><li>instalar e fixar bpy 5.3, gltf-validator, gltf-transform e three 0.170;</li>
+<li>derivar a base (simetria, UV, regiões e bake de textura);</li>
+<li>ferramentas de transferência de forma (Surface Deform e shape keys) e de pesos, rotulagem de regiões;</li>
+<li>exportador com manifesto e SHA-256, renderizador de lâminas (three.js em Chromium e Workbench no Blender) e verificador de publicação remota.</li></ul></dd>
+<dt>Entradas</dt><dd>V05 e contratos.</dd>
+<dt>Entregas</dt><dd><code>ferramentas/</code>, documentação de uso e testes das ferramentas.</dd>
+<dt>Portões</dt><dd>Exportação e reimportação idênticas; ferramentas determinísticas (mesmo hash em duas execuções).</dd>
+<dt>Limites</dt><dd>No máximo 2 processos pesados ao mesmo tempo.</dd></dl></div>
+
+<div class="card"><h3>13 Rig, pesos e animação (novo)</h3><dl>
+<dt>Missão</dt><dd>Fazer o spike S1 (auxiliares procedurais) e cuidar dos pesos da base e da transferência para as peças. Cuidar do re-bind por proporção, do filtro de clipes e da correção do Hips, dos portões de deformação (anéis, torção, contato dos pés) e do QA nos 83 clipes.</dd>
+<dt>Entradas</dt><dd>Base, V05, documentação da Rig v13.</dd>
+<dt>Entregas</dt><dd><code>contratos/esqueleto.md</code>, script de auxiliares, relatório de deformação por corpo.</dd>
+<dt>Portões</dt><dd>Ombro ≥ 0,75, dobra do cotovelo ≥ 0,70, antebraço perto do cotovelo ≥ 0,80, joelho ≥ 0,65, torção ≤ 15° (portões da Rig v13), escorregamento de pé ≤ 3 cm por ciclo nas alturas extremas.</dd>
+<dt>Limites</dt><dd>Não reexporta nem altera clipes originais.</dd></dl></div>
+</div>
+<h3>Definição real dos subagentes</h3>
+<p>Na execução, cada papel vira um arquivo <code>.claude/agents/hunter-lab-NN-nome.md</code>, curto, que aponta para o prompt canônico em <code>labs/hunter-customization-v01/agentes/</code>. A pasta <code>.claude/agents</code> fica na raiz para o Claude Code encontrá-la. Um hook <code>PreToolUse</code> bloqueia Write e Edit fora da pasta do laboratório, e a auditoria final confere o <code>git diff</code>.</p>
+<pre><code>---
+name: hunter-lab-03a-cabelos
+description: Produz penteados modulares do Laboratório de Personalização dos Hunters V01, um lote por chamada.
+tools: Read, Write, Edit, Bash, Glob, Grep
+---
+Leia labs/hunter-customization-v01/agentes/03a-cabelos.md e os contratos citados no pedido do diretor.
+Trabalhe só em labs/hunter-customization-v01/cabelos/ e devolva o relatório JSON do protocolo.</code></pre>
+</div>
+</section>
+
+<section class="band" id="s6">
+<div class="wrap">
+<h2>6. Dependências: tudo que é produção espera o portão G2, a topologia congelada</h2>
+<figure class="scroll"><div class="dag"><svg viewBox="0 0 1200 590" role="img" aria-label="Grafo de dependências entre fases e agentes do laboratório">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect class="box" x="10" y="195" width="130" height="50" rx="8"/><text x="75" y="216" text-anchor="middle">F0 Auditoria V05</text><text x="75" y="233" text-anchor="middle" class="lbl">e ferramentas</text>
+<rect class="box" x="190" y="195" width="130" height="50" rx="8"/><text x="255" y="216" text-anchor="middle">F1 Contratos</text><text x="255" y="233" text-anchor="middle" class="lbl">e spikes S1–S3</text>
+<rect class="hot" x="370" y="195" width="130" height="50" rx="8"/><text x="435" y="216" text-anchor="middle">F2 Base e corpos</text><text x="435" y="233" text-anchor="middle" class="lbl">01 · 12 · 13</text>
+<rect class="box" x="545" y="20" width="130" height="50" rx="8"/><text x="610" y="41" text-anchor="middle">Rostos</text><text x="610" y="58" text-anchor="middle" class="lbl">02</text>
+<rect class="box" x="545" y="90" width="130" height="50" rx="8"/><text x="610" y="111" text-anchor="middle">Cabelos</text><text x="610" y="128" text-anchor="middle" class="lbl">03A</text>
+<rect class="box" x="545" y="160" width="130" height="50" rx="8"/><text x="610" y="181" text-anchor="middle">Barbas</text><text x="610" y="198" text-anchor="middle" class="lbl">03B</text>
+<rect class="box" x="545" y="230" width="130" height="50" rx="8"/><text x="610" y="251" text-anchor="middle">Pele, olhos, cor</text><text x="610" y="268" text-anchor="middle" class="lbl">04</text>
+<rect class="box" x="545" y="300" width="130" height="50" rx="8"/><text x="610" y="321" text-anchor="middle">Marcas</text><text x="610" y="338" text-anchor="middle" class="lbl">05</text>
+<rect class="box" x="545" y="370" width="130" height="50" rx="8"/><text x="610" y="391" text-anchor="middle">Materiais</text><text x="610" y="408" text-anchor="middle" class="lbl">06D</text>
+<rect class="hot" x="735" y="370" width="130" height="50" rx="8"/><text x="800" y="391" text-anchor="middle">F4 Roupas</text><text x="800" y="408" text-anchor="middle" class="lbl">06A · 06B · 06C</text>
+<rect class="hot" x="895" y="125" width="130" height="50" rx="8"/><text x="960" y="146" text-anchor="middle">F7 Armaduras</text><text x="960" y="163" text-anchor="middle" class="lbl">de teste · 09</text>
+<rect class="box" x="545" y="450" width="130" height="50" rx="8"/><text x="610" y="471" text-anchor="middle">Gerador núcleo</text><text x="610" y="488" text-anchor="middle" class="lbl">07 · catálogo simulado</text>
+<rect class="box" x="735" y="450" width="130" height="50" rx="8"/><text x="800" y="471" text-anchor="middle">F5 Geração</text><text x="800" y="488" text-anchor="middle" class="lbl">catálogo real</text>
+<rect class="box" x="545" y="525" width="130" height="50" rx="8"/><text x="610" y="546" text-anchor="middle">Montador e UI base</text><text x="610" y="563" text-anchor="middle" class="lbl">08A · 08B</text>
+<rect class="box" x="895" y="525" width="130" height="50" rx="8"/><text x="960" y="546" text-anchor="middle">F6 Interface</text><text x="960" y="563" text-anchor="middle" class="lbl">completa</text>
+<rect class="hot" x="1060" y="195" width="130" height="50" rx="8"/><text x="1125" y="216" text-anchor="middle">F8–F9 Avaliação</text><text x="1125" y="233" text-anchor="middle" class="lbl">global e auditoria</text>
+<rect class="hot" x="1060" y="335" width="130" height="50" rx="8"/><text x="1125" y="356" text-anchor="middle">F10–F11</text><text x="1125" y="373" text-anchor="middle" class="lbl">correções e entrega</text>
+<text x="165" y="186" class="lbl" text-anchor="middle">diagnóstico</text>
+<path class="ln" d="M140,220 H187" marker-end="url(#ar2)"/>
+<text x="345" y="186" class="lbl" text-anchor="middle">contratos v1</text>
+<path class="ln" d="M320,220 H367" marker-end="url(#ar2)"/>
+<path class="ln" d="M500,220 H520 M520,45 V395"/>
+<path class="ln" d="M520,45 H542" marker-end="url(#ar2)"/><path class="ln" d="M520,115 H542" marker-end="url(#ar2)"/><path class="ln" d="M520,185 H542" marker-end="url(#ar2)"/><path class="ln" d="M520,255 H542" marker-end="url(#ar2)"/><path class="ln" d="M520,325 H542" marker-end="url(#ar2)"/><path class="ln" d="M520,395 H542" marker-end="url(#ar2)"/>
+<text x="470" y="12" class="lbl">G2: topologia e UV congeladas</text>
+<path class="ln" d="M255,245 V550 H542" marker-end="url(#ar2)"/><path class="ln" d="M255,475 H542" marker-end="url(#ar2)"/>
+<text x="262" y="370" class="lbl">esquemas de identidade,</text><text x="262" y="385" class="lbl">catálogo e montagem</text>
+<path class="ln" d="M675,395 H732" marker-end="url(#ar2)"/><text x="704" y="388" class="lbl" text-anchor="middle">tecidos</text>
+<path class="ln" d="M675,115 H780 V185 M675,185 H780 M780,150 H892" marker-end="url(#ar2)"/><text x="785" y="108" class="lbl">cabelos e barbas</text>
+<path class="ln" d="M865,395 H880 V165 H892" marker-end="url(#ar2)"/><text x="884" y="290" class="lbl">roupas</text>
+<path class="ln" d="M800,420 V447" marker-end="url(#ar2)"/><text x="806" y="440" class="lbl">catálogo real</text>
+<path class="ln" d="M675,475 H732" marker-end="url(#ar2)"/><text x="704" y="468" class="lbl" text-anchor="middle">API</text>
+<path class="ln" d="M865,475 H960 V522" marker-end="url(#ar2)"/><text x="870" y="468" class="lbl">gerador</text>
+<path class="ln" d="M675,550 H892" marker-end="url(#ar2)"/><text x="784" y="543" class="lbl" text-anchor="middle">montagem</text>
+<path class="ln" d="M1025,150 H1042 V550 M1025,550 H1042 M1042,220 H1057" marker-end="url(#ar2)"/>
+<path class="ln" d="M1125,245 V332" marker-end="url(#ar2)"/><text x="1119" y="292" class="lbl" text-anchor="end">reprovações</text>
+</svg></div>
+<figcaption>Os blocos destacados formam o caminho crítico. Gerador e interface começam logo depois da F1, com esquemas e catálogo simulado. Roupas esperam G2 e a biblioteca de materiais. Armaduras esperam roupas, cabelos e barbas aprovados.</figcaption></figure>
+</div>
+</section>
+
+<section class="band" id="s7">
+<div class="wrap">
+<h2>7. Ordem de execução: 12 fases, cada uma fechada por um portão automático</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Fase</th><th>Trabalho</th><th>Portão de saída</th></tr></thead>
+<tbody>
+<tr><td>F0 Auditoria e ferramentas</td><td>Instalar e fixar ferramentas; criar a estrutura do laboratório, as definições de agente e o hook; renders frente, perfil, costas e três-quartos do V05; linha de base de deformação e desempenho.</td><td>G0: ferramentas reproduzem a exportação do V05 sem diferença; diagnóstico registrado.</td></tr>
+<tr><td>F1 Padrão modular</td><td>Contratos: topologia e cortes, regiões, UV e atlas, esqueleto, morphs, camadas e slots, cor, catálogo, identidade, orçamentos, rubrica. Spikes S1 (auxiliares), S2 (fusão em uma malha) e S3 (rampas).</td><td>G1: contratos v1 revisados por 10 e 11; spikes decididos com números.</td></tr>
+<tr><td>F2 Corpos</td><td>Base Paramétrica (12, 13); 10 tipos, alturas e preset âncora (01).</td><td>G2: topologia e UV congeladas; corpos aprovados na arte e na deformação.</td></tr>
+<tr><td>F3 Cabeça e pele</td><td>Rostos, cabelos, barbas, pigmentação, marcas, materiais; gerador núcleo e montador base em paralelo.</td><td>G3 por categoria: lotes aprovados.</td></tr>
+<tr><td>F4 Roupas</td><td>4 categorias em lotes de 5 peças, com testes de combinação por pares.</td><td>G4: 40 peças aprovadas, ou baixas registradas.</td></tr>
+<tr><td>F5 Procedural</td><td>Gerador com catálogo real, distribuições, travas, testes dourados.</td><td>G5: determinismo e coerência comprovados.</td></tr>
+<tr><td>F6 Interface</td><td>Modos manual e procedural, visualizador, galeria, retratos, painéis.</td><td>G6: testes de interface verdes.</td></tr>
+<tr><td>F7 Armaduras</td><td>Peças de teste, encaixe, matriz de compatibilidade.</td><td>G7: matriz sem bloqueios.</td></tr>
+<tr><td>F8 Avaliação global</td><td>Lâminas completas e 100 Hunters gerados, avaliados por uma instância nova do 10.</td><td>G8: veredito global.</td></tr>
+<tr><td>F9 Auditoria técnica</td><td>Orçamentos, desempenho com 1/10/25/50/100/200 Hunters, memória, reprodutibilidade.</td><td>G9: relatório técnico.</td></tr>
+<tr><td>F10 Correções</td><td>Ciclos automáticos sobre os defeitos de F8 e F9, com no máximo 3 ciclos por item.</td><td>G10: sem pendência bloqueante.</td></tr>
+<tr><td>F11 Entrega</td><td>Auditoria final (seção 18), publicação verificada, relatório ao usuário.</td><td>Entrega para a sua aprovação.</td></tr>
+</tbody></table></div>
+<h3>Protocolo entre agentes</h3>
+<ul>
+<li><b>Comunicação por arquivos:</b> contratos versionados em <code>contratos/</code>; pedidos e respostas em <code>agentes/caixa/</code>; o diretor repassa ao agente seguinte. Subagentes devolvem ao diretor um relatório com este formato:
+<pre><code>{"agente":"03a","lote":"cab-m-01","estado":"produzido","contratos":{"regioes":"1.0","cor":"1.1"},
+ "arquivos":[{"caminho":"cabelos/m-01-curto/cab_m01_v01_lod0.glb","sha256":"…","bytes":18440,"tri":212}],
+ "renders":["renders/cab-m-01/lamina.webp"],"pendencias":[],"pedidos":[{"para":"04","assunto":"rampa ruivo escuro"}]}</code></pre></li>
+<li><b>Ciclo automático por lote:</b> o autor produz; o 11 roda o portão técnico (reprovado volta ao autor sem passar pela arte); o 10, numa instância nova, avalia renders reais; o 00 registra o veredito e faz commit; correções retomam o mesmo autor por <code>SendMessage</code>, com o contexto preservado.</li>
+<li><b>Manifesto de progresso:</b> uma tarefa por lote. Estados: pendente, em produção, produzido, validado técnico, em revisão, aprovado interno, publicado, aprovado pelo usuário, integrado (não se aplica). Cada tarefa guarda entradas, saídas com SHA-256, tentativas e links dos relatórios.</li>
+<li><b>Recuperação:</b> ao reiniciar, o diretor lê o manifesto e o <code>git log</code>, revalida os SHA-256 das saídas, confere processos com <code>pgrep</code> (processos em segundo plano não sobrevivem ao reinício do contêiner) e retoma cada tarefa pelo <code>checkpoint.md</code> da pasta do agente. Push a cada lote aprovado.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="s8">
+<div class="wrap">
+<h2>8. Paralelismo: até 4 agentes ao mesmo tempo, no máximo 2 processos pesados</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Janela</th><th>Em paralelo</th><th>Em série, por quê</th></tr></thead>
+<tbody>
+<tr><td>F0</td><td>12 (ferramentas) com 11 (linha de base) e 13 (deformação)</td><td>—</td></tr>
+<tr><td>F1</td><td>Spikes S1 (13), S2 (11), S3 (04); contratos de 01, 07, 09 e 08B</td><td>Contratos dependem dos spikes</td></tr>
+<tr><td>F2</td><td>12 e 13 na base; 07 e 08A começam com o modelo provisório</td><td>01 esculpe só depois da base topológica</td></tr>
+<tr><td>F3</td><td>02, 03A, 04 e 06D, depois 03B (precisa dos morphs do 02) e 05</td><td>03B após o primeiro lote do 02</td></tr>
+<tr><td>F3–F4</td><td>06A, 06B e 06C com 07 e 08A</td><td>Combinações por pares quando duas categorias têm lote aprovado</td></tr>
+<tr><td>F5–F7</td><td>07, 08B e 09</td><td>09 precisa de roupas, cabelos e barbas</td></tr>
+<tr><td>Sempre</td><td>10 e 11 por lote, em instâncias curtas</td><td>Benchmarks exclusivos: nenhum outro processo durante a medição</td></tr>
+</tbody></table></div>
+<p class="note">Regras de recurso: no máximo 4 subagentes simultâneos; no máximo 2 processos pesados (Blender ou Chromium renderizando); só o diretor faz <code>git</code>; cada agente é dono de uma pasta. Sem worktrees: a cópia de trabalho tem 3,9 GB, e seis worktrees passariam de 20 GB.</p>
+</div>
+</section>
+
+<section class="band" id="s9">
+<div class="wrap">
+<h2>9. Quantidades: a etapa A cumpre todos os mínimos pedidos; a etapa B só entra se A passar nos portões de desempenho</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Categoria</th><th class="n">Etapa A</th><th>Composição proposta</th></tr></thead>
+<tbody>
+<tr><td>Base</td><td class="n">1</td><td>Base Paramétrica com LOD0, LOD1 e LOD2 e ≈33 morphs</td></tr>
+<tr><td>Corpos</td><td class="n">10</td><td>Magro, Atlético, Musculoso, Robusto e Pesado × M/F; 3 alturas de referência por sexo; alturas contínuas no gerador</td></tr>
+<tr><td>Rostos</td><td class="n">40</td><td>20 M e 20 F sobre ≈22 morphs, mais 2 de idade; M01 é o rosto do V05</td></tr>
+<tr><td>Cabelos</td><td class="n">40</td><td>20 M e 20 F (até 8 unissex), mais cerca de 10 variantes “sob capacete” e LOD1 de todos</td></tr>
+<tr><td>Barbas e bigodes</td><td class="n">15</td><td>Cavanhaque, bigodes (simples, grosso, ferradura), curta, cheia média e longa, bifurcada, trançada, costeletas largas, barba de queixo, lenhador, van dyke, curta com bigode separado, longa com anéis; mais 2 camadas de sombra</td></tr>
+<tr><td>Sobrancelhas</td><td class="n">10</td><td>Formas em textura, com densidade contínua</td></tr>
+<tr><td>Pele</td><td class="n">16</td><td>Tons (mínimo 12) × 4 subtons, contínuos</td></tr>
+<tr><td>Olhos</td><td class="n">12</td><td>Cores (mínimo 10), mais heterocromia rara</td></tr>
+<tr><td>Marcas naturais</td><td class="n">22</td><td>4 sardas, 8 pintas, 4 manchas de nascença, 3 vitiligo, 3 níveis de idade</td></tr>
+<tr><td>Cicatrizes</td><td class="n">20</td><td>Rosto 6, pescoço 1, peito 3, costas 3, braços 3, mãos 2, pernas 2</td></tr>
+<tr><td>Tatuagens</td><td class="n">15</td><td>Motivos originais da fauna e da flora, faixas, constelações, marcas de expedição</td></tr>
+<tr><td>Pinturas</td><td class="n">15</td><td>Ocre, carvão, argila e índigo: camuflagem, máscara dos olhos, mãos, pontos, listras</td></tr>
+<tr><td>Camisas</td><td class="n">10</td><td>Túnica de linho, manga longa de lã, bata com cordão, regata de couro, gibão leve, couro com laço, pelagem curta, túnica longa, mangas enroladas, camisa de cânhamo</td></tr>
+<tr><td>Calças</td><td class="n">10</td><td>Linho larga, couro justa, bombacha, com remendos, lã grossa, curta de expedição, com perneiras enroladas, de pele, de trabalho com bolsos, cânhamo reforçada</td></tr>
+<tr><td>Botas</td><td class="n">10</td><td>Couro alta, cano curto, sandália de tiras, mocassim, de pele, com perneira, de montaria, couro cru, do deserto com faixa, com cravos</td></tr>
+<tr><td>Luvas</td><td class="n">10</td><td>Couro curta, sem dedos, de arqueiro, manopla de couro, faixas, de pele, de trabalho, com braçadeira, punho dobrado, mitene de lã</td></tr>
+<tr><td>Materiais</td><td class="n">47</td><td>13 bases, 6 sobreposições, 10 estampas, 28 tinturas (paleta)</td></tr>
+<tr><td>Armaduras de teste</td><td class="n">8</td><td>Peças neutras de validação, não oficiais</td></tr>
+<tr><td>Etapa B (opcional)</td><td class="n">20</td><td>4 cintos, 4 coletes, 3 capuzes, 3 capas, 6 acessórios</td></tr>
+</tbody></table></div>
+<p class="note">Itens individuais são a fonte de verdade: um GLB versionado por item, como na Oficina. Pacotes por categoria podem ser derivados para carregamento. A etapa A soma cerca de 130 GLBs de LOD0, mais cerca de 100 de LOD1 e variantes.</p>
+</div>
+</section>
+
+<section class="band" id="s10">
+<div class="wrap">
+<h2>10. Orçamentos: Hunter típico equipado com cerca de 2.300–3.000 triângulos desenhados, 1 material e 1 draw call</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Asset</th><th class="n">LOD0 alvo</th><th class="n">LOD0 teto</th><th class="n">LOD1</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Corpo base</td><td class="n">1.200</td><td class="n">1.400</td><td class="n">600</td><td>LOD2 com 300; cabeça 230, tronco 300, braços 220, mãos 130, pernas 240, pés 80</td></tr>
+<tr><td>Cabelo curto ou raspado</td><td class="n">60–250</td><td class="n">300</td><td class="n">50%</td><td>Raspado: casca fina mais textura</td></tr>
+<tr><td>Cabelo médio</td><td class="n">250–450</td><td class="n">500</td><td class="n">50%</td><td>—</td></tr>
+<tr><td>Cabelo longo, tranças, afro, locs</td><td class="n">400–700</td><td class="n">800</td><td class="n">50%</td><td>Até 900 com justificativa de silhueta</td></tr>
+<tr><td>Bigode e barba curta</td><td class="n">30–200</td><td class="n">220</td><td class="n">50%</td><td>—</td></tr>
+<tr><td>Barba cheia ou longa</td><td class="n">200–400</td><td class="n">450</td><td class="n">50%</td><td>—</td></tr>
+<tr><td>Camisa</td><td class="n">250–600</td><td class="n">700</td><td class="n">50%</td><td>—</td></tr>
+<tr><td>Calça</td><td class="n">250–550</td><td class="n">650</td><td class="n">50%</td><td>—</td></tr>
+<tr><td>Botas (par)</td><td class="n">120–300</td><td class="n">360</td><td class="n">50%</td><td>—</td></tr>
+<tr><td>Luvas (par)</td><td class="n">80–240</td><td class="n">300</td><td class="n">50%</td><td>—</td></tr>
+<tr><td>Armadura de teste (peça)</td><td class="n">80–700</td><td class="n">700</td><td class="n">50%</td><td>Capacete até 500, peitoral até 700</td></tr>
+<tr><td>Hunter equipado, desenhado</td><td class="n">2.300–3.000</td><td class="n">3.500</td><td class="n">1.800</td><td>4.500 com armadura de teste; LOD2 ≤ 900; proxy de multidão opcional ≤ 300</td></tr>
+</tbody></table></div>
+<div class="two">
+<div><h3>Materiais e draw calls</h3><ul><li>1 material por Hunter (máximo 2, e só se a transparência for indispensável).</li><li>LOD0: 1 draw call, mais 1 de sombra; LOD2 sem sombra projetada.</li><li>Ossos: textura de esqueleto com 19 a 29 ossos por Hunter.</li></ul></div>
+<div><h3>Texturas</h3><ul><li>Atlas compartilhados por categoria, em camadas de 1024²: pele e rosto, cabelo, roupas, decalques. Alvo de ≤ 32 MB comprimidos (KTX2) ou ≤ 64 MB sem compressão.</li><li>Por Hunter: paleta de 8 KB; decalques compostos de 256 KB só para os 16 mais próximos.</li><li>Densidade: rosto 600–800 px/m, corpo, roupas e cabelo 256 px/m.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="s11">
+<div class="wrap">
+<h2>11. Compatibilidade entre corpos, roupas e armaduras: esqueleto comum, morphs transferidos e regiões ocultas</h2>
+<ul>
+<li><b>Corpos M e F:</b> mesma topologia e mesmos 19 ossos. Morph de sexo e de tipo; comprimentos de osso por Hunter.</li>
+<li><b>Roupas:</b> modeladas no Atlético, com forma e pesos transferidos para os 9 morphs corporais. O bake por Hunter faz a roupa seguir exatamente a combinação do corpo, e a folga por camada é verificada em todos os cantos do espaço de morphs (grade de combinações extremas).</li>
+<li><b>Cabelo e barba:</b> rígidos ou skinned em Head, com morphs de crânio e face transferidos. Teste de folga contra os 40 rostos e os extremos.</li>
+<li><b>Capacetes:</b> <code>politicaCabelo</code> pode ser ocultar tudo, ocultar a coroa e manter o caimento, ou usar a variante “sob capacete”. <code>politicaBarba</code> pode ser ocultar, manter ou manter só a parte inferior. Capuz oculta a coroa.</li>
+<li><b>Substituir ou sobrepor:</b> a peça substitui a superfície coberta (remove as regiões) quando a cobre por inteiro com sobreposição de ≥ 2 cm, em todas as poses de teste. Fica sobreposta, sem remover nada, quando é parcial (alças, tiras, braceletes) ou deixa frestas em movimento.</li>
+<li><b>Entre peças:</b> tags como <code>manga:longa</code>, <code>barra:para-dentro-da-bota</code>, <code>bota:alta</code>, <code>luva:sobre-manga</code> e <code>volume-cabelo:grande</code>, com conflitos declarados e <code>fallbackVariant</code>.</li>
+<li><b>Testes:</b> as 100 mil combinações possíveis de roupas por corpo não são renderizadas uma a uma. Um arranjo de cobertura por pares cobre todos os pares de slots vizinhos nos corpos extremos (magra F, pesado M, alturas mínima e máxima). São algumas centenas de configurações medidas automaticamente, e só as amostras e as falhas são renderizadas.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="s12">
+<div class="wrap">
+<h2>12. Interface: uma página de laboratório, dois modos e o mesmo montador</h2>
+<div class="two">
+<div>
+<h3>Modo personalização manual</h3>
+<p>Painéis de corpo (sexo, tipo, altura, proporções), rosto (preset e sliders), pele, olhos, cabelo, barba, sobrancelhas e cores (seletores de pigmento), marcas, camisa, calça, botas, luvas (peça, material, cores, estampa, desgaste) e armaduras de teste. Desfazer e refazer, presets, comparação “antes e depois” e exportação e importação de JSON.</p>
+<h3>Modo geração procedural</h3>
+<p>Gerar 1 ou N (até 64) Hunters; galeria com retratos; seed visível, copiável e reproduzível; travas por traço com nova geração do resto; comparação de 2 a 4 Hunters lado a lado com a mesma câmera e o mesmo clipe; exportação de JSON e de retratos em PNG.</p>
+</div>
+<div>
+<h3>Visualizador 3D</h3>
+<p>Órbita, zoom, vistas frente, perfil, costas e três-quartos, aproximação do rosto, 3 iluminações (neutra de laboratório, dia do jogo, entardecer), pose neutra, Walking, Running, hunter_walk, jog, run e os clipes de combate com velocidade e linha do tempo. Câmera de jogo para julgar a distância real.</p>
+<h3>Painéis de diagnóstico</h3>
+<p>Wireframe, mapa de UV, pesos por osso, regiões ocultas, valores de morph, destaque de clipping, contador de triângulos por peça, materiais e texturas, FPS, ms por quadro, draw calls, memória. Modo multidão com 1, 10, 25, 50, 100 e 200 Hunters.</p>
+</div>
+</div>
+<p class="note">Arquitetura: <code>src/core</code> (catálogo, schemas), <code>src/procedural</code>, <code>src/montagem</code>, <code>src/aparencia</code>, <code>src/ui</code>, <code>src/bench</code>. Os dois modos só leem e escrevem o registro de identidade. three.js 0.170 por importmap, como nos labs atuais.</p>
+</div>
+</section>
+
+<section class="band" id="s13">
+<div class="wrap">
+<h2>13. Critérios: o portão técnico vem primeiro, e o artístico pode reprovar o que é tecnicamente válido</h2>
+<div class="two">
+<div>
+<h3>Portão técnico (11, automático)</h3>
+<ul>
+<li>glTF Validator sem erros; o GLB abre, é reimportado e o SHA-256 bate com o manifesto.</li>
+<li>Ossos idênticos ao contrato; no máximo 4 influências normalizadas; morphs com os nomes do contrato.</li>
+<li>Triângulos e bytes dentro da seção 10; UV dentro da camada do atlas; densidade a ±25% do alvo.</li>
+<li>Cobertura das regiões ocultas: nenhum vértice visível do corpo atravessa a peça nas poses de teste.</li>
+<li>Clipping em locomoção: profundidade ≤ 5 mm em ≤ 1% dos vértices visíveis. Nos extremos de combate: ≤ 10 mm em ≤ 3%.</li>
+<li>Renders feitos a partir do arquivo exportado, com o hash vinculado.</li>
+</ul>
+</div>
+<div>
+<h3>Portão artístico (10, rubrica de 1 a 5)</h3>
+<ul>
+<li>Critérios: identidade com o V05, silhueta na câmera de jogo, anatomia, proporção, qualidade de textura, variedade, naturalidade, deformação em animação, encaixe.</li>
+<li>Aprovado: nenhum critério abaixo de 3, média ≥ 3,8 e nenhum defeito bloqueante.</li>
+<li>Bloqueantes: rosto deformado ou incoerente, aparência de massinha, cabelo “capacete” sem mechas, roupa que parece pintada no corpo, placa que dobra como tecido, conceito apresentado como modelo.</li>
+<li>Com ressalvas: segue adiante, com a correção registrada para a F10.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="s14">
+<div class="wrap">
+<h2>14. Otimização: a multidão custa por Hunter visível, então o plano reduz draw calls, memória e atualização à distância</h2>
+<div class="two">
+<ul>
+<li><b>Bake por Hunter</b>: zero morphs avaliados por quadro, regiões cobertas fora do buffer de índices, uma malha e um material.</li>
+<li><b>LOD por distância</b> (0, 1, 2 e proxy opcional), com histerese; sombra só em LOD0 e LOD1.</li>
+<li><b>Animação por distância</b>: perto a 60 Hz, a média distância a 30 Hz e longe a 15 Hz; clipes compartilhados.</li>
+<li><b>Culling</b> por frustum com esfera do esqueleto; ocultação de superfícies cobertas na montagem.</li>
+</ul>
+<ul>
+<li><b>Texturas</b> compartilhadas em arrays KTX2; paleta mínima por Hunter; decalques só para quem está perto.</li>
+<li><b>Carregamento sob demanda</b> por categoria; cache de Hunters montados em memória e IndexedDB por hash.</li>
+<li><b>Geometria quantizada</b> (posições int16, normais compactadas) avaliada no spike S2.</li>
+<li><b>Face única</b> e materiais opacos; nada de <code>doubleSided</code> em malha fechada.</li>
+</ul>
+</div>
+<h3>Testes com 1, 10, 25, 50, 100 e 200 Hunters</h3>
+<p>Cada cenário roda 10 s de aquecimento e 60 s de câmera em trajeto fixo, com animações variadas, com e sem sombras, com LOD automático e com LOD0 forçado. Registra FPS médio, 1% mais baixo, p95 e p99 de ms por quadro, tarefas longas acima de 50 ms, draw calls, triângulos, geometrias, texturas e heap de JS, e exporta tudo em JSON.</p>
+<p class="note"><b>Iris Xe:</b> o contêiner não tem GPU (o Chromium renderiza por software), então só mede custos estruturais e de CPU. FPS real exige rodar a página de benchmark no seu computador, por você ou por Remote Control. Meta de planejamento: 60 FPS com 50 Hunters em qualidade total e 200 com LOD, usando no máximo 4 ms de GPU e 2 ms de CPU por quadro com 50 Hunters, porque o jogo real também desenha terreno e fauna. Nada será declarado atingido sem a medição.</p>
+</div>
+</section>
+
+<section class="band" id="s15">
+<div class="wrap">
+<h2>15. Recursos: o contêiner atual dá conta, desde que o paralelismo pesado fique limitado</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Recurso</th><th>Disponível agora</th><th>Estimativa da V01</th></tr></thead>
+<tbody>
+<tr><td>CPU</td><td>4 núcleos</td><td>No máximo 2 processos pesados; cerca de 9 mil renders de revisão (0,2–1 s cada) somam ~1–3 h de CPU ao longo do projeto; benchmarks exclusivos</td></tr>
+<tr><td>RAM</td><td>15 GB</td><td>bpy com 0,5–1,5 GB por processo, Chromium com 0,5–1 GB; pico de ~6 GB</td></tr>
+<tr><td>Disco</td><td>55 GB livres na partição (a cota da sessão pode ser menor); cópia de trabalho com 3,9 GB e .git com 1,6 GB</td><td>Ferramentas ~1 GB; rascunhos ≤ 8 GB, limpos por fase; crescimento do repositório ≤ 80 MB</td></tr>
+<tr><td>Repositório</td><td>—</td><td>GLBs ~12 MB; texturas-fonte e KTX2 ~25 MB; lâminas WebP finais ~30 MB; documentos e JSON ~5 MB. Renders intermediários não entram no git.</td></tr>
+<tr><td>Rede</td><td>PyPI e npm acessíveis; blender.org recusado</td><td>bpy pelo PyPI; three por CDN no navegador e por npm nos testes</td></tr>
+<tr><td>Invocações de agentes</td><td>—</td><td>Cerca de 55 lotes de produção, 90 revisões artísticas, 90 portões técnicos e 40 correções: ~250–320 invocações</td></tr>
+<tr><td>Tempo</td><td>—</td><td>Ordem de grandeza de 60–110 h de execução de agentes, em várias sessões; recalibrar no fim da F2</td></tr>
+<tr><td>Projeto do continente</td><td>Em outro fluxo</td><td>Branch e pastas disjuntas. Se dividir esta máquina: nunca rodar benchmark ao mesmo tempo que outro trabalho de CPU (já aconteceu de contaminar um A/B); se dividir o seu computador: agendar o benchmark do Iris Xe com ele ocioso</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="s16">
+<div class="wrap">
+<h2>16. Riscos: os maiores são a identidade da base nova e o custo de multidão</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Risco</th><th>Solução proposta</th></tr></thead>
+<tbody>
+<tr><td>A base derivada perder a identidade do V05</td><td>Preset âncora com desvio ≤ 5 mm, textura transferida por bake, comparação lado a lado obrigatória no G2</td></tr>
+<tr><td>Deformação fraca de 19 ossos (antebraço e joelho)</td><td>Pesos em cadeia mais auxiliares procedurais (S1), com os portões da Rig v13</td></tr>
+<tr><td>Translações de Walking e Running travando proporções</td><td>Filtro de canais na carga, sem mudar o arquivo, e correção do Hips</td></tr>
+<tr><td>Escorregamento de pé em alturas extremas</td><td>Hips escalado pela perna; medição de contato; limite ≤ 3 cm por ciclo; IK fica para a integração futura</td></tr>
+<tr><td>Explosão de combinações e clipping</td><td>Bake por Hunter, camadas com folga, regiões com sobreposição de 2 cm, testes por pares</td></tr>
+<tr><td>Buracos ao ocultar regiões</td><td>Teste de cobertura em todas as poses e laços de corte alinhados às bordas das peças</td></tr>
+<tr><td>Recoloração “chapada”</td><td>Rampas com máscara de mechas (S3) e lâmina de 9 cores por estilo</td></tr>
+<tr><td>Draw calls e memória com 200 Hunters</td><td>Uma malha e um material, LOD, animação por distância, texturas compartilhadas, benchmark real</td></tr>
+<tr><td>Shader próprio divergente da Build Real</td><td>Extensão de <code>MeshStandardMaterial</code>, documentada para integração futura</td></tr>
+<tr><td>Inconsistência artística entre agentes</td><td>Folha de estilo derivada do V05, mesmo autor por categoria, comparação com o V05 em todo lote</td></tr>
+<tr><td>Avaliador viciado ou laço infinito</td><td>Instância nova por revisão, rubrica, evidências, no máximo 3 ciclos e decisão registrada</td></tr>
+<tr><td>Determinismo quebrado entre navegadores</td><td>PRNG inteiro, ordenação por id, teste dourado em 4 ambientes</td></tr>
+<tr><td>Catálogo novo alterando Hunters antigos</td><td>Registro resolvido salvo, catálogo só de acréscimo, versão fixada, fluxos por traço</td></tr>
+<tr><td>Representação desrespeitosa (tons, texturas, culturas)</td><td>Perfis fictícios e sobrepostos, motivos originais, critério explícito do 10 contra caricatura e sexualização</td></tr>
+<tr><td>Ferramentas indisponíveis</td><td>bpy pelo PyPI; plano B em Python e Node; versões fixadas na F0</td></tr>
+<tr><td>Contêiner efêmero</td><td>Push por lote, manifesto e checkpoints; processos em segundo plano conferidos ao retomar</td></tr>
+<tr><td>Vazamento para fora do laboratório</td><td>Hook de escrita, só o diretor faz commit, auditoria de <code>git diff</code> por caminho</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="s17">
+<div class="wrap">
+<h2>17. Estrutura de arquivos: um laboratório isolado, com fontes, GLBs, catálogos, provas e progresso juntos</h2>
+<pre><code>labs/hunter-customization-v01/
+├── README.md                  estado, como rodar, estados separados de aprovação
+├── index.html                 interface do laboratório (08B)
+├── PLANO-V01.md               este plano, quando autorizado
+├── contratos/                 topologia-cortes, regioes, uv-atlas, esqueleto, morphs,
+│                              camadas-slots, cor, catalogo.schema.json, identidade.schema.json,
+│                              orcamentos, rubrica, encaixe-equipamentos
+├── base/                      base-parametrica_v01 (lod0, lod1, lod2 .glb), fonte .blend, manifest
+├── corpos/   rostos/          presets JSON, lâminas
+├── cabelos/  barbas/          um diretório por item: GLB lod0/lod1, fonte, manifest.json
+├── pele/     olhos/           LUTs, atlas de detalhe, cor.json
+├── marcas/                    cicatrizes/, tatuagens/, pinturas/, naturais/ (atlas de decalques)
+├── roupas/                    camisas/, calcas/, botas/, luvas/  (etapa B: cintos/, coletes/, capuzes/, capas/, acessorios/)
+├── armaduras-teste/           8 peças neutras de validação
+├── texturas/  materiais/      atlas-fonte PNG, KTX2 derivados, biblioteca.json, paleta-tinturas.json
+├── catalogos/                 indice.json (versão), um JSON por categoria
+├── config/procedural/         distribuicoes.json, regras.json, perfis.json, arquetipos.json
+├── src/                       core/, procedural/, montagem/, aparencia/, ui/, bench/
+├── ferramentas/               bpy/ (derivação, transferência, exportação, render), node/ (validação, lâminas)
+├── testes/                    unidade, dourados (seeds), montagem, clipping, interface
+├── renders/                   lâminas finais WebP por item (intermediários fora do git)
+├── relatorios/                tecnico/, avaliacao/, desempenho/, auditoria-final.md
+├── checkpoints/               checkpoint.md por agente
+├── progresso/                 manifesto.json, diario.md
+└── agentes/                   prompts canônicos 00–13 e caixa/ (pedidos e respostas)
+.claude/agents/hunter-lab-*.md definições curtas que apontam para agentes/
+.claude/settings.json          hook PreToolUse de isolamento (acréscimo, sem mexer no resto)</code></pre>
+</div>
+</section>
+
+<section class="band" id="s18">
+<div class="wrap">
+<h2>18. Auditoria final: provar o que foi entregue, o que ficou faltando e que nada fora do laboratório mudou</h2>
+<ol>
+<li><b>Inventário contra manifesto:</b> todo arquivo listado existe, com bytes e SHA-256 conferidos. As contagens por categoria são comparadas às metas da seção 9, com as faltas declaradas.</li>
+<li><b>Publicação remota:</b> cada GLB é baixado pela URL do repositório e confrontado em bytes e SHA-256, conforme o AGENTS.md. O link só é informado depois dessa verificação.</li>
+<li><b>Reprodutibilidade:</b> uma cópia limpa regenera uma amostra de itens a partir das fontes, com os mesmos hashes ou métricas; os testes dourados de 1.000 seeds passam.</li>
+<li><b>Portões técnicos de novo, do zero</b>, em todos os itens: validador, orçamentos, ossos, morphs, cobertura, clipping.</li>
+<li><b>Avaliação global por uma instância nova do 10:</b> lâminas dos 10 corpos, 40 rostos, 40 cabelos em 9 cores, 15 barbas, 40 roupas nos corpos extremos, armaduras e 100 Hunters gerados.</li>
+<li><b>Desempenho:</b> relatório do contêiner (CPU, memória, estrutura) mais o resultado do Iris Xe, ou a pendência declarada como tal.</li>
+<li><b>Isolamento:</b> o <code>git diff</code> contra a base toca só <code>labs/hunter-customization-v01/</code> e <code>.claude/</code>; o SHA-256 do V05, dos cabelos da Oficina e dos conjuntos de armadura não mudou; Build Real, jogo, continente e sistemas, intocados.</li>
+<li><b>Tabela de estados:</b> produzido, validado, aprovado interno, publicado, aprovado pelo usuário (pendente) e integrado (não), por item, com relatório final e links.</li>
+</ol>
+</div>
+</section>
+
+<section class="band foot" id="decisoes">
+<div class="wrap">
+<h2>Para começar a V01, preciso de 6 decisões suas</h2>
+<ol>
+<li><b>Base Paramétrica V01:</b> autorizar a derivação do V05 com simetria, UV nova e ~1.200 triângulos (teto de 1.400), com preset âncora fiel. A alternativa é manter malha e UV do V05, o que inviabiliza rostos, marcas e recoloração com qualidade.</li>
+<li><b>Esqueleto:</b> núcleo de 19 ossos intocado e auxiliares procedurais adotados só se o spike S1 provar ganho.</li>
+<li><b>Quantidades:</b> confirmar a etapa A (inclui 40 cabelos, 15 barbas e 4 × 10 roupas) e a etapa B como opcional, condicionada ao desempenho.</li>
+<li><b>Benchmark no Iris Xe:</b> você roda a página de benchmark ou anexa o computador por Remote Control na F9.</li>
+<li><b>Branch de trabalho:</b> usar a branch designada da sessão de execução, sem PR nem mescla sem seu pedido.</li>
+<li><b>Configuração do Claude Code no repositório:</b> permitir adicionar <code>.claude/agents/</code> e o hook de isolamento, que são os únicos arquivos fora do laboratório.</li>
+</ol>
+<p>Com a autorização, o diretor começa pela F0. As aprovações intermediárias passam a ser automáticas entre o diretor e os avaliadores, e a entrega final volta a você para a aprovação artística.</p>
+</div>
+</section>
+
+<script>
+{
+const T=['F0','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11'];
+const R=[
+['Caminho crítico',[[0,0,'x'],[1,1,'x'],[2,2,'x'],[4,4,'x'],[7,7,'x'],[8,8,'x'],[9,9,'x'],[10,10,'x'],[11,11,'x']],1],
+['00 Diretor',[[0,11,'c']]],
+['12 Pipeline técnico',[[0,2,'p'],[3,4,'a'],[9,10,'a']]],
+['13 Rig e animação',[[0,0,'a'],[1,2,'p'],[3,4,'a'],[7,7,'a'],[10,10,'a']]],
+['01 Anatomia',[[1,1,'a'],[2,2,'p'],[3,3,'a'],[10,10,'a']]],
+['02 Rostos',[[1,1,'a'],[3,3,'p'],[10,10,'a']]],
+['03A Cabelos',[[1,1,'a'],[3,3,'p'],[7,7,'a'],[10,10,'a']]],
+['03B Barbas',[[3,3,'p'],[7,7,'a'],[10,10,'a']]],
+['04 Pigmentação e cor',[[1,1,'p'],[3,3,'p'],[4,4,'a'],[10,10,'a']]],
+['05 Marcas',[[1,1,'a'],[3,3,'p'],[10,10,'a']]],
+['06D Materiais',[[1,1,'a'],[3,4,'p'],[10,10,'a']]],
+['06A Camisas',[[4,4,'p'],[7,7,'a'],[10,10,'a']]],
+['06B Calças',[[4,4,'p'],[7,7,'a'],[10,10,'a']]],
+['06C Botas e luvas',[[4,4,'p'],[7,7,'a'],[10,10,'a']]],
+['07 Procedural',[[1,1,'a'],[2,3,'p'],[5,5,'p'],[10,10,'a']]],
+['08A Montador',[[1,1,'a'],[2,3,'p'],[5,5,'p'],[10,10,'a']]],
+['08B Interface',[[3,3,'p'],[6,6,'p'],[10,10,'a']]],
+['09 Armaduras',[[1,2,'a'],[7,7,'p'],[10,10,'a']]],
+['10 Avaliação artística',[[1,1,'a'],[2,7,'r'],[8,8,'p'],[10,11,'r']]],
+['11 Auditoria técnica',[[0,1,'a'],[2,7,'r'],[9,9,'p'],[10,11,'r']]]
+];
+const g=document.getElementById('gantt');
+let h='<div class="h"></div>'+T.map(t=>'<div class="h">'+t+'</div>').join('');
+R.forEach((r,i)=>{
+const row=i+2;
+h+='<div class="l'+(r[2]?' crit':'')+'" style="grid-row:'+row+';grid-column:1">'+r[0]+'</div>';
+h+=r[1].map(s=>'<div class="b k-'+s[2]+'" style="grid-row:'+row+';grid-column:'+(s[0]+2)+' / '+(s[1]+3)+'" title="'+r[0]+': '+T[s[0]]+(s[1]>s[0]?'–'+T[s[1]]:'')+'"></div>').join('');
+});
+g.innerHTML=h;
+}
+</script>
+</body>
+</html>
