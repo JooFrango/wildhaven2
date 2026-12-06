@@ -25,6 +25,7 @@ Laboratório **independente**: biologia, ecologia, animação, combate, aparênc
 | desempenho | `desempenho/RELATORIO.md` e `desempenho/*.json` |
 | matriz final por espécie | `MATRIZ-ESPECIES.md` / `matriz-especies.json` |
 | vídeos com áudio | `videos/<setor>-normal.webm` e `videos/<setor>-lento.webm` (0,25×) |
+| luta-piloto arumbar × sirocauro | `luta/LUTA-PILOTO.md`, `cena/luta.js`, `luta/*.json`, `videos/luta-*.webm` |
 | diário | `progresso/diario.md` |
 
 ## Reproduzir
@@ -52,11 +53,14 @@ Parâmetros da cena (`cena/cena.js`):
 - `vel`
 - `fundir`
 - `cobertura`
-- `cam=alto|chao|perto`
+- `cam=alto|chao|perto|lateral`. A câmera lateral acompanha o primeiro encontro ou, em uma cena sem encontros, a primeira criatura.
 - `bench=1`
 - `gravar=<nome>`
+- luta-piloto: `luta=arumbar,sirocauro&semente=<n>`, com `caixas=1` (cápsulas, regiões e ponto de impacto), `replay=acerto|erroContra` e `varrer=<a>-<b>`. Ver `luta/LUTA-PILOTO.md`.
 
 ## Limites conhecidos
+
+A cena alinha o eixo vertical de cada rig ao terreno. Os troncos usam caixas orientadas estimadas da malha em repouso. Caudas, patas e chifres podem se tocar durante o ataque. As caixas separam os corpos na cena do laboratório. O resolvedor de dano continua usando o alcance do ataque.
 
 - **Crate Rust `encontros-rs` não compilado:** a máquina não tem `link.exe` nem o Windows SDK. A lógica rodou no espelho JS, com 505/505 cenários. Para validar o crate, instale o VS Build Tools com a carga C++.
 - **Som verificado só por instrumento:** marcadores contados e comparados com o resolvedor, nada de escuta. Os vídeos têm áudio para a escuta do responsável.
