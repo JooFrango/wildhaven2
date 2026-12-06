@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { dirLabAssets } from "./pastas.mjs";
+import { carregarRig } from "../movimento/rig.mjs";
 const LAB = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")), "..");
 const RAIZ = path.resolve(LAB, "../..");
 const saida = process.argv.find(a => a.startsWith("--saida="))?.slice(8) ?? ".tmp";
@@ -21,7 +22,9 @@ for (const f of fs.readdirSync(path.join(LAB, "biologia")).filter(f => f.endsWit
     variantes[v].base[l.lod ?? Number(/lod(\d)/.exec(l.arquivo)?.[1] ?? 0)] = l.base;
   }
   if (!Object.keys(variantes).length) continue;
+  const rig = carregarRig(path.join(RAIZ, m.lods[0].arquivo), id);
   especies[id] = {
+    cima: rig.cima, frente: rig.frente,
     nome: b.nome, papel: b.papel, cobertos: m.nucleoCobertoPorExistente ?? {}, massaKg: b.massaKg, biomas: b.biomasMapa ?? [], variantes,
     som: fs.existsSync(path.join(LAB, `som/especies/${id}.json`)) ? `labs/criaturas-v01/som/especies/${id}.json` : null,
     ataques: matriz.filter(x => x.especie === id && x.ataque).map(x => ({ contexto: x.contexto, ataque: x.ataque, hp: x.hp })),
