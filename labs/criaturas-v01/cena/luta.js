@@ -167,13 +167,23 @@ class Lutador {
     if (!this.est) throw new Error("espécie sem estilo de luta no piloto: " + inst.id);
     inst.passeio = false; inst.movivel = false; inst.sempreAnima = true;
     inst.filtroMarcador = m => !m.contato; // o som de contato sai do contato real, não do relógio do clipe
-    this.ost = osteologia(inst); this.regioes = regioes(this.ost, this.est); this.arma = armas(this.ost, this.est, inst); this.pes = pes(this.ost);
+    this.ost = osteologia(inst); this.regioes = regioes(this.ost, this.est);
+    // separação física: comprimento da caixa só do tronco ao pescoço; a do laboratório alcança a cabeça e parava a investida antes dos chifres
+    // (cabeça e cauda ficam com as cápsulas; a largura não muda). As decisões (folga) seguem com a caixa do laboratório.
+    this.caixa = inst.corpo;
+    const fx = Math.abs(this.ost.frente.x) > 0.5, eixo = this.ost.frente, ts = [];
+    for (const [o, pts] of this.ost.porOsso) if (/^(flanco|pescoço)$/.test(nomeRegiao(o.name) === "tronco" ? "flanco" : nomeRegiao(o.name))) for (const v of pts) ts.push(v.x * eixo.x + v.z * eixo.z);
+    if (ts.length > 20) {
+      ts.sort((a, b) => a - b); const a = ts[Math.floor(ts.length * 0.02)], b = ts[Math.floor(ts.length * 0.98)], c = (a + b) / 2 * Math.sign(fx ? eixo.x : eixo.z), h = (b - a) / 2;
+      const k = { ...inst.corpo, [fx ? "x" : "z"]: c, [fx ? "rx" : "rz"]: h }; k.alcance = Math.hypot(Math.abs(k.x) + k.rx, Math.abs(k.z) + k.rz); this.caixa = k;
+    } this.arma = armas(this.ost, this.est, inst); this.pes = pes(this.ost);
     inst.marcas ??= luta.ctx.prepararMarcas(inst.lods);
     this.cabeca = this.arma.osso; this.pescoco = this.est.pescoco ? [...this.ost.porOsso.keys()].find(o => this.est.pescoco.test(o.name)) : null;
     this.meiaLargura = Math.abs(this.ost.frente.x) > 0.5 ? inst.corpo.rz : inst.corpo.rx; // meia largura do tronco (eixo lateral da caixa)
     this.posAnt = new THREE.Vector3(); this.roll = 0; this.raioPes = Math.max(1, ...this.pes.map(p => p.raio));
   }
   get pos() { return this.inst.pos; }
+  get tronco() { return { pos: this.inst.pos, rumo: this.inst.rumo, corpo: this.caixa }; }
   frente(out = new THREE.Vector3()) { return out.copy(this.inst.frente).applyAxisAngle(UP, this.inst.rumo).setY(0).normalize(); }
   direita(out = new THREE.Vector3()) { const f = this.frente(out); return out.set(-f.z, 0, f.x); }
   reiniciar(pos, rumoAng) {
@@ -274,12 +284,12 @@ export class Luta {
     _d.subVectors(B.pos, A.pos).setY(0).normalize();
     const avA = Math.max(0, _a.subVectors(A.pos, A.posAnt).dot(_d)), avB = Math.max(0, -_a.subVectors(B.pos, B.posAnt).dot(_d));
     const pa = PASSIVO.test(A.acao.tipo), pb = PASSIVO.test(B.acao.tipo);
-    const pesoA = avA + avB > 0.002 ? avA / (avA + avB) : pa === pb ? B.est.massa / (A.est.massa + B.est.massa) : pa ? 0 : 1;
+    const pesoA = this.pesoA = avA + avB > 0.002 ? avA / (avA + avB) : pa === pb ? B.est.massa / (A.est.massa + B.est.massa) : pa ? 0 : 1;
     for (const L of this.lutadores) (L._ult ??= new THREE.Vector3()).copy(L.pos);
-    for (let k = 0; k < 3 && separar(A.inst, B.inst, pesoA); k++);
+    for (let k = 0; k < 3 && separar(A.tronco, B.tronco, pesoA); k++);
     for (const L of this.lutadores) { L.etapa ??= {}; L.etapa.tronco = Math.hypot(L.pos.x - L._ult.x, L.pos.z - L._ult.z); L._ult.copy(L.pos); }
     for (const L of this.lutadores) L.pos.y = ctx.alturaEm(L.pos.x, L.pos.z);
-    const p = penetracao(A.inst, B.inst); this.verif.troncoSobreposicaoMax = Math.max(this.verif.troncoSobreposicaoMax, p?.menor ?? 0);
+    const p = penetracao(A.tronco, B.tronco); this.verif.troncoSobreposicaoMax = Math.max(this.verif.troncoSobreposicaoMax, p?.menor ?? 0);
     this.posarTudo(dt);
     for (const L of this.lutadores) { L.etapa ??= {}; L.etapa.ancora = Math.hypot(L.pos.x - L._ult.x, L.pos.z - L._ult.z); L._ult.copy(L.pos); }
     for (const L of this.lutadores) this.contato(L, L === A ? B : A, dt);
@@ -356,8 +366,8 @@ export class Luta {
       const maxW = (DESLIZE / L.raioPes) * (a.virar ?? 1);
       Wx = clamp(2.2 * dif(rumoDesejado - ang(L.frente(_b))), -maxW, maxW);
     }
-    i.rumo += (W + Wx) * dt;
-    const f = L.frente(_b), r = _c.set(-f.z, 0, f.x);
+    i.rumo += (W + Wx + (a.giro && Math.abs(Vl) > 1 ? a.giro : 0)) * dt; // giro só no ar (pés fora do chão)
+    const f = L.frente(_b), r = a.giro ? (a.lado ??= _c.set(-f.z, 0, f.x).clone()) : _c.set(-f.z, 0, f.x); // no salto, o rumo do voo fica o da decolagem
     i.pos.addScaledVector(f, V * dt).addScaledVector(r, Vl * (a.escalaVl ?? 1) * dt);
     L.wx = Wx; (L.posMovido ??= new THREE.Vector3()).copy(i.pos); // para atribuir o deslize: o que veio depois do clipe é empurrão
     // inclinação do desequilíbrio: o corpo tomba para o lado do empurrão enquanto está no ar e volta ao pousar
@@ -471,6 +481,7 @@ export class Luta {
   perigo(L, op) {
     const a = op.acao; if (a?.tipo !== "ataque" || a.ataque.nome !== "investida" || a.resultado || L.esquivouDe === a.id) return false;
     const f = op.inst.ex?.fases; if (!f || op.inst.tc > f.contato || op.inst.tc < L.reacao) return false;
+    if (f.contato - op.inst.tc > 1.05) return false; // percebeu cedo: espera a corrida se comprometer; o salto (0,4 s de impulso) pousa logo antes do contato
     if (!["parado", "circula", "flanqueia", "recuo", "folego", "aproxima", "gira", "mira", "abre"].includes(L.acao.tipo) || L.deseq > 0 || L.folego < 0.1) return false;
     const r = this.rel(L, op);
     if (r.fwdOp < 0 || r.fwdOp > 18 || Math.abs(r.latOp) > op.meiaLargura + L.meiaLargura + 1.2) return false;
@@ -479,7 +490,10 @@ export class Luta {
     const minha = L.direita(new THREE.Vector3());
     this.log({ tipo: "percebeu", quem: L.id, ataque: a.id, latOp: +r.latOp.toFixed(2), fwdOp: +r.fwdOp.toFixed(2), tc: +op.inst.tc.toFixed(2) });
     if (Math.abs(r.fe.dot(r.ro)) > 0.7 && r.fe.dot(D) > 0 && L.folego > 0.15) { L.folego -= 0.05; L.fazer("foge", "lab_corrida", { loop: true, dur: 1.1, rumoDesejado: ang(D), misturar: 0.15 }); }
-    else { L.folego -= 0.12; L.fazer("esquiva", D.dot(minha) > 0 ? "lab_esquiva_dir" : "lab_esquiva_esq", { misturar: 0.12 }); }
+    else { // salto para fora da linha girando no ar para o caminho do outro: pousa de frente para o flanco que vai passar
+      const dir = D.dot(minha) > 0; L.folego -= 0.12;
+      L.fazer("esquiva", dir ? "lab_esquiva_dir" : "lab_esquiva_esq", { misturar: 0.12, escalaVl: 0.65, giro: dir ? 1.2 : -1.2, dur: 1.25 });
+    }
     return true;
   }
   atacar(L, op, E, alvoPonto) {
@@ -564,13 +578,22 @@ export class Luta {
           }
         }
       }
+      // a cabeça que leva a arma também bate: entrar no corpo do outro é contato (pela amostra mais próxima), não atravessar
+      if (!hit) for (const ga of L.regioes) if (ga.livre) for (const g of op.regioes) {
+        const d = segSeg(ga.A, ga.B, g.A, g.B, _s1, _s2) - ga.r - g.r;
+        if (d < 0 && (!hit || d < hit.d)) hit = { d, g, p: _s1.clone(), q: _s2.clone(), s: L.arma.amostras.reduce((m, x) => x.cur.distanceToSquared(_s1) < m.cur.distanceToSquared(_s1) ? x : m) };
+      }
       a.menorFolga = Math.min(a.menorFolga, gapMin);
       if (hit) this.resolver(L, op, hit, dt);
     }
-    if (corr > 0.005) {
-      L.pos.addScaledVector(_d, Math.min(corr, 0.5)); L.pos.y = this.ctx.alturaEm(L.pos.x, L.pos.z); // _d aponta da região para a arma
+    if (corr > 0.005) { // como nos corpos: quem avançou sobre o outro neste passo absorve; quem recua não é arrastado pela arma do outro
+      const c = Math.min(corr, 0.5), w = L === this.lutadores[0] ? this.pesoA : 1 - this.pesoA;
+      for (const [X, k] of [[L, c * w], [op, -c * (1 - w)]]) {
+        if (Math.abs(k) < 1e-5) continue;
+        X.pos.addScaledVector(_d, k); X.pos.y = this.ctx.alturaEm(X.pos.x, X.pos.z); // _d aponta da região para a arma
+        X.inst.raiz.updateMatrixWorld(true); X.atualizarMundo(false);
+      }
       this.verif.correcaoPenetracao += corr; this.verif.correcaoMax = Math.max(this.verif.correcaoMax, corr);
-      L.inst.raiz.updateMatrixWorld(true); L.atualizarMundo(false);
     }
   }
   resolver(L, op, hit, dt = PASSO) {
@@ -672,7 +695,14 @@ export class Luta {
     const tv = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), th = tv * cam.aspect;
     const meia = L / 2 + Math.max(A.inst.comp, B.inst.comp) * 0.6, dist = Math.max(meia / th, (alt * 0.85) / tv) * 1.15 + 2, el = 0.27;
     const alvo = new THREE.Vector3(mid.x, g + alt * 0.42, mid.z);
-    const p = alvo.clone().addScaledVector(perp, s * dist * Math.cos(el)); p.y += dist * Math.sin(el);
+    // investida em curso: a câmera gira para trás do atacante, a linha da carga fica diagonal na tela e a saída lateral do outro aparece
+    const atk = this.lutadores.find(x => (x.acao.tipo === "ataque" && x.acao.ataque.nome === "investida") || x.acao.tipo === "embalo");
+    let thAlvo = 0;
+    if (atk) { const tras = atk.frente(new THREE.Vector3()).negate(), v1 = perp.clone().multiplyScalar(s).applyAxisAngle(UP, 0.9); thAlvo = v1.dot(tras) > perp.clone().multiplyScalar(s).applyAxisAngle(UP, -0.9).dot(tras) ? 0.6 : -0.6; }
+    this.cam.th = salto ? thAlvo : (this.cam.th ?? 0) + (thAlvo - (this.cam.th ?? 0)) * (1 - Math.exp(-dt / 0.5));
+    const vista = perp.clone().multiplyScalar(s).applyAxisAngle(UP, this.cam.th);
+    const e = el + 0.5 * Math.abs(this.cam.th); // e mais alta: de cima, a linha da carga e o passo lateral aparecem juntos
+    const p = alvo.clone().addScaledVector(vista, dist * Math.cos(e)); p.y += dist * Math.sin(e);
     for (let k = 0; k <= 10; k++) { // o terreno não pode tapar a vista
       const q = alvo.clone().lerp(p, k / 10), h = ctx.alturaEm(q.x, q.z) + 1.2; if (q.y < h) p.y += (h - q.y) / Math.max(0.1, k / 10);
     }
@@ -802,7 +832,7 @@ class Depuracao {
       if (x.osso && x.A) { m.position.addVectors(x.A, x.B).multiplyScalar(0.5); const d = _a.subVectors(x.B, x.A); if (d.lengthSq() > 1e-8) m.quaternion.setFromUnitVectors(UP, d.normalize()); }
       else if (x.cur) m.position.copy(x.cur);
       else if (x.inst) { // tronco: caixa orientada do separador
-        const i = x.inst, b = i.corpo, c = Math.cos(i.rumo), s = Math.sin(i.rumo), y = i.pos.y + 0.05, pos = m.geometry.attributes.position;
+        const i = x.inst, b = x.caixa ?? i.corpo, c = Math.cos(i.rumo), s = Math.sin(i.rumo), y = i.pos.y + 0.05, pos = m.geometry.attributes.position;
         [[1, 1], [1, -1], [-1, -1], [-1, 1]].forEach(([u, v], k) => { const lx = b.x + u * b.rx, lz = b.z + v * b.rz; pos.setXYZ(k, i.pos.x + c * lx + s * lz, y, i.pos.z - s * lx + c * lz); });
         pos.needsUpdate = true;
       }

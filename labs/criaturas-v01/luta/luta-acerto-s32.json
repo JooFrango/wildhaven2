@@ -7,7 +7,7 @@
   "efeitos": true,
   "audio": true,
   "vel": 1,
-  "semente": 38,
+  "semente": 32,
   "raio": 40,
   "especies": [
    "arumbar",
@@ -18,13 +18,13 @@
   "cobertura": true,
   "mistura": false,
   "bench": null,
-  "gravar": "luta-acerto-s38-caixas",
+  "gravar": "luta-acerto-s32",
   "dur": 150,
   "luta": [
    "arumbar",
    "sirocauro"
   ],
-  "caixas": true,
+  "caixas": false,
   "replay": "acerto",
   "varrer": null
  },
@@ -68,9 +68,14 @@
   "encontrosSimultaneos": 0
  },
  "carga": {
-  "mapa_ms": 677,
-  "grade_ms": 23,
+  "mapa_ms": 8171,
+  "grade_ms": 224,
   "fusao": {
+   "arumbar-lab-v01-lod0.glb": {
+    "antes": 100,
+    "depois": 1,
+    "ossos": 53
+   },
    "arumbar-lab-v01-lod2.glb": {
     "antes": 100,
     "depois": 1,
@@ -81,20 +86,15 @@
     "depois": 1,
     "ossos": 53
    },
-   "arumbar-lab-v01-lod0.glb": {
-    "antes": 100,
-    "depois": 1,
-    "ossos": 53
-   },
    "sirocauro-lab-v01-lod0.glb": {
     "antes": 1,
     "depois": 1
    }
   },
-  "especies_ms": 704,
+  "especies_ms": 6243,
   "glbs": 4,
   "glbBytes": 14194256,
-  "total_ms": 1938
+  "total_ms": 15959
  },
  "fases": [],
  "verificacao": {
@@ -104,385 +104,540 @@
  "pronto": true,
  "heap": [
   [
-   2,
-   171.4,
-   91,
-   4,
-   0,
-   0
-  ],
-  [
-   3,
-   171.8,
-   91,
-   4,
-   0,
-   0
-  ],
-  [
-   4,
-   179.5,
-   131,
-   10,
-   94,
-   0
-  ],
-  [
-   5,
-   187.5,
-   132,
-   10,
-   94,
-   2
-  ],
-  [
-   6,
-   170.9,
-   132,
-   10,
-   94,
-   2
-  ],
-  [
-   7,
-   175.6,
-   132,
-   10,
-   94,
-   2
-  ],
-  [
-   8,
-   180.2,
-   132,
-   10,
-   94,
-   1
-  ],
-  [
-   10,
-   184.3,
-   132,
-   10,
-   94,
-   1
-  ],
-  [
-   11,
-   187.9,
-   132,
-   10,
-   94,
-   0
-  ],
-  [
-   12,
-   191.3,
-   132,
-   10,
-   94,
-   0
-  ],
-  [
-   13,
-   163.9,
-   132,
-   10,
-   94,
-   2
-  ],
-  [
-   14,
-   167,
-   132,
-   10,
-   94,
-   0
-  ],
-  [
-   15,
-   171.9,
-   132,
-   10,
-   94,
-   1
-  ],
-  [
    16,
-   176.1,
-   132,
-   10,
-   94,
-   2
-  ],
-  [
-   17,
-   180.5,
-   132,
-   10,
-   94,
-   5
+   220,
+   4,
+   4,
+   0,
+   0
   ],
   [
    18,
-   184,
-   135,
-   10,
-   94,
-   4
+   220.1,
+   4,
+   4,
+   0,
+   0
   ],
   [
    19,
-   163,
-   137,
-   10,
-   94,
-   2
+   221.6,
+   4,
+   4,
+   68,
+   0
   ],
   [
    20,
-   166.9,
-   137,
-   10,
-   94,
-   1
+   222.8,
+   4,
+   4,
+   68,
+   0
   ],
   [
    21,
-   170.8,
-   145,
-   10,
-   94,
-   1
+   223.7,
+   4,
+   4,
+   68,
+   0
   ],
   [
    22,
-   174.9,
-   159,
-   10,
-   94,
-   2
+   224.2,
+   4,
+   4,
+   68,
+   0
   ],
   [
    23,
-   178.6,
-   164,
-   10,
-   94,
-   2
+   225.5,
+   4,
+   4,
+   91,
+   0
   ],
   [
    24,
-   182,
-   165,
-   11,
-   94,
+   225,
+   4,
+   4,
+   91,
    0
   ],
   [
    25,
-   184.8,
-   165,
-   11,
+   231.9,
+   48,
+   10,
+   94,
+   0
+  ],
+  [
+   26,
+   225.3,
+   48,
+   10,
+   94,
+   1
+  ],
+  [
+   27,
+   227.4,
+   48,
+   10,
+   94,
+   2
+  ],
+  [
+   28,
+   229.4,
+   48,
+   10,
+   94,
+   3
+  ],
+  [
+   29,
+   231.3,
+   48,
+   10,
    94,
    4
   ],
   [
-   26,
-   162.9,
-   165,
-   12,
-   94,
-   0
-  ],
-  [
-   27,
-   165.7,
-   165,
-   12,
-   94,
-   0
-  ],
-  [
-   28,
-   168.4,
-   165,
-   12,
-   94,
-   0
-  ],
-  [
-   29,
-   171.2,
-   165,
-   12,
-   94,
-   0
-  ],
-  [
    30,
-   173.8,
-   165,
-   12,
+   232.8,
+   48,
+   10,
    94,
    1
   ],
   [
    31,
-   158.9,
-   166,
-   12,
+   234.8,
+   48,
+   10,
    94,
    3
   ],
   [
    32,
-   158.6,
-   166,
-   12,
+   236.1,
+   49,
+   10,
    94,
    1
   ],
   [
    33,
-   159.7,
-   166,
-   12,
+   237.6,
+   54,
+   10,
    94,
    0
   ],
   [
    34,
-   159.3,
-   166,
-   12,
+   239.3,
+   55,
+   10,
+   94,
+   0
+  ],
+  [
+   35,
+   240.9,
+   55,
+   10,
+   94,
+   0
+  ],
+  [
+   36,
+   242.6,
+   55,
+   10,
    94,
    2
   ],
   [
-   35,
-   158.8,
-   166,
-   12,
+   37,
+   244.4,
+   55,
+   10,
+   94,
+   0
+  ],
+  [
+   38,
+   158.4,
+   55,
+   10,
    94,
    1
   ],
   [
-   36,
-   159.8,
-   166,
+   39,
+   166.4,
+   62,
+   10,
+   94,
+   6
+  ],
+  [
+   40,
+   169.1,
+   63,
+   10,
+   94,
+   2
+  ],
+  [
+   42,
+   180.2,
+   63,
+   10,
+   94,
+   3
+  ],
+  [
+   43,
+   158.6,
+   63,
+   10,
+   94,
+   0
+  ],
+  [
+   44,
+   160.6,
+   63,
+   10,
+   94,
+   2
+  ],
+  [
+   45,
+   162.5,
+   63,
+   10,
+   94,
+   1
+  ],
+  [
+   46,
+   164.2,
+   63,
+   10,
+   94,
+   3
+  ],
+  [
+   47,
+   167.2,
+   65,
+   10,
+   94,
+   2
+  ],
+  [
+   48,
+   169,
+   66,
+   11,
+   94,
+   2
+  ],
+  [
+   49,
+   169.8,
+   66,
+   11,
+   94,
+   5
+  ],
+  [
+   50,
+   170.6,
+   66,
    12,
    94,
    0
   ],
   [
-   37,
-   159.7,
-   166,
+   51,
+   171.4,
+   66,
    12,
    94,
-   4
+   0
+  ],
+  [
+   52,
+   172.1,
+   66,
+   12,
+   94,
+   0
+  ],
+  [
+   53,
+   173.2,
+   66,
+   12,
+   94,
+   0
+  ],
+  [
+   54,
+   174.3,
+   66,
+   12,
+   94,
+   1
+  ],
+  [
+   55,
+   175.4,
+   66,
+   12,
+   94,
+   3
+  ],
+  [
+   56,
+   176.5,
+   66,
+   12,
+   94,
+   1
+  ],
+  [
+   57,
+   177.4,
+   66,
+   12,
+   94,
+   0
+  ],
+  [
+   58,
+   178.4,
+   66,
+   12,
+   94,
+   2
+  ],
+  [
+   59,
+   179.6,
+   66,
+   12,
+   94,
+   1
+  ],
+  [
+   60,
+   180.6,
+   66,
+   12,
+   94,
+   0
+  ],
+  [
+   61,
+   181.7,
+   66,
+   12,
+   94,
+   2
+  ],
+  [
+   62,
+   183.6,
+   66,
+   12,
+   94,
+   1
+  ],
+  [
+   63,
+   160.7,
+   66,
+   12,
+   94,
+   1
+  ],
+  [
+   64,
+   162.5,
+   66,
+   12,
+   94,
+   2
   ]
  ],
  "audio": {
   "estado": "running",
   "latenciaBase_ms": 10,
-  "latenciaSaida_ms": 48,
+  "latenciaSaida_ms": 40,
   "taxa": 48000
  },
  "video": {
-  "nome": "luta-acerto-s38-caixas",
-  "bytes": 11003317,
+  "nome": "luta-acerto-s32",
+  "bytes": 8982989,
   "status": 201,
   "audio": true,
-  "semente": 38,
+  "semente": 32,
   "replay": {
    "tipo": "acerto",
-   "t0": 9.083333333333403,
-   "t1": 14.65,
+   "t0": 12.116666666666887,
+   "t1": 17.717,
    "lentos": [
     [
-     10.85,
-     13.45
+     13.917,
+     16.517
     ]
    ]
   },
-  "segundosLuta": 19.47
+  "segundosLuta": 25.27
  },
  "luta": {
-  "semente": 38,
-  "duracao": 19.47,
+  "semente": 32,
+  "duracao": 25.27,
   "fim": null,
   "eventos": [
    {
-    "t": 9.883,
+    "t": 12.917,
     "tipo": "ataque",
     "quem": "arumbar",
     "ataque": "investida",
     "id": 1,
     "folego": 0.68,
-    "passo": 593
+    "passo": 775
    },
    {
-    "t": 11.7,
+    "t": 14.25,
     "tipo": "percebeu",
     "quem": "sirocauro",
     "ataque": 1,
-    "latOp": 0,
-    "fwdOp": 10.85,
-    "tc": 1.82,
-    "passo": 702
+    "latOp": 0.16,
+    "fwdOp": 11.78,
+    "tc": 1.33,
+    "passo": 855
    },
    {
-    "t": 12.25,
+    "t": 15.317,
     "tipo": "resultado",
     "quem": "arumbar",
     "alvo": "sirocauro",
     "ataque": "investida",
     "id": 1,
     "resultado": "acerto",
-    "inicio": 9.883333333333404,
+    "inicio": 12.916666666666888,
     "regiao": "braço",
     "regiaoTipo": "vulneravel",
-    "arma": "chifre meio",
+    "arma": "chifre base",
     "ponto": [
-     -115.572,
-     83.674,
-     14754.327
+     -123.327,
+     82.976,
+     14736.578
     ],
     "dir": [
-     0.981,
+     0.147,
      0,
-     0.194
+     -0.989
     ],
-    "vn": 14.73,
-    "penetracao_m": 0.047,
+    "vn": 6.08,
+    "penetracao_m": 0.01,
     "dano": 0.248,
     "vidaAlvo": 0.752,
-    "passo": 735
+    "passo": 919
    },
    {
-    "t": 12.25,
+    "t": 15.317,
     "tipo": "reacao",
     "quem": "sirocauro",
     "id": 1,
     "acao": "desequilibrio",
-    "clipe": "lab_esquiva_esq",
-    "lado": -0.98,
-    "frente": -0.19,
-    "k": 7.16,
-    "passo": 735
+    "clipe": "lab_esquiva_dir",
+    "lado": 1,
+    "frente": -0.09,
+    "k": 2.96,
+    "passo": 919
+   },
+   {
+    "t": 18.1,
+    "tipo": "ataque",
+    "quem": "arumbar",
+    "ataque": "investida",
+    "id": 2,
+    "folego": 0.45,
+    "passo": 1086
+   },
+   {
+    "t": 20.017,
+    "tipo": "percebeu",
+    "quem": "sirocauro",
+    "ataque": 2,
+    "latOp": 1.72,
+    "fwdOp": 8.11,
+    "tc": 1.92,
+    "passo": 1201
+   },
+   {
+    "t": 20.433,
+    "tipo": "resultado",
+    "quem": "arumbar",
+    "alvo": "sirocauro",
+    "ataque": "investida",
+    "id": 2,
+    "resultado": "acerto",
+    "inicio": 18.100000000000254,
+    "regiao": "braço",
+    "regiaoTipo": "vulneravel",
+    "arma": "chifre base",
+    "ponto": [
+     -122.887,
+     83.343,
+     14732.17
+    ],
+    "dir": [
+     0.207,
+     0,
+     -0.978
+    ],
+    "vn": 11.62,
+    "penetracao_m": 0.127,
+    "dano": 0.248,
+    "vidaAlvo": 0.505,
+    "passo": 1226
+   },
+   {
+    "t": 20.433,
+    "tipo": "reacao",
+    "quem": "sirocauro",
+    "id": 2,
+    "acao": "desequilibrio",
+    "clipe": "lab_esquiva_dir",
+    "lado": 1,
+    "frente": -0.03,
+    "k": 5.65,
+    "passo": 1226
    }
   ],
   "momentos": {
    "acerto": {
     "tipo": "acerto",
-    "t0": 9.083333333333403,
-    "t1": 14.65,
+    "t0": 12.116666666666887,
+    "t1": 17.717,
     "lentos": [
      [
-      10.85,
-      13.45
+      13.917,
+      16.517
      ]
     ]
    },
@@ -490,7 +645,7 @@
   },
   "vida": {
    "arumbar": 1,
-   "sirocauro": 0.752
+   "sirocauro": 0.505
   },
   "serie": [
    [
@@ -506,46 +661,46 @@
     1,
     1,
     1,
-    "gira",
+    "aproxima",
     1,
-    0.994,
-    "flanqueia"
+    1,
+    "gira"
    ],
    [
     1.5,
     1,
     1,
-    "gira",
+    "aproxima",
     1,
     1,
-    "flanqueia"
+    "ameaca"
    ],
    [
     2,
     1,
     1,
-    "gira",
+    "aproxima",
     1,
     1,
-    "flanqueia"
+    "ameaca"
    ],
    [
     2.5,
     1,
     1,
-    "gira",
+    "aproxima",
     1,
     1,
-    "flanqueia"
+    "ameaca"
    ],
    [
     3,
     1,
     1,
-    "gira",
+    "aproxima",
     1,
     1,
-    "flanqueia"
+    "ameaca"
    ],
    [
     3.5,
@@ -554,7 +709,7 @@
     "aproxima",
     1,
     1,
-    "gira"
+    "ameaca"
    ],
    [
     4,
@@ -563,7 +718,7 @@
     "aproxima",
     1,
     1,
-    "gira"
+    "ameaca"
    ],
    [
     4.5,
@@ -572,7 +727,7 @@
     "aproxima",
     1,
     1,
-    "gira"
+    "ameaca"
    ],
    [
     5,
@@ -581,61 +736,61 @@
     "aproxima",
     1,
     1,
-    "circula"
+    "ameaca"
    ],
    [
     5.5,
     1,
     1,
-    "aviso",
+    "aproxima",
     1,
     1,
-    "recuo"
+    "ameaca"
    ],
    [
     6,
     1,
     1,
-    "aviso",
+    "aproxima",
     1,
     1,
-    "recuo"
+    "circula"
    ],
    [
     6.5,
     1,
     1,
-    "aviso",
+    "aproxima",
     1,
     1,
-    "recuo"
+    "circula"
    ],
    [
     7,
     1,
     1,
-    "aviso",
+    "aproxima",
     1,
     1,
-    "recuo"
+    "gira"
    ],
    [
     7.5,
     1,
     1,
-    "aviso",
+    "aproxima",
     1,
     1,
-    "recuo"
+    "circula"
    ],
    [
     8,
     1,
     1,
-    "aviso",
+    "gira",
     1,
     1,
-    "gira"
+    "mira"
    ],
    [
     8.5,
@@ -644,7 +799,7 @@
     "aviso",
     1,
     1,
-    "gira"
+    "recuo"
    ],
    [
     9,
@@ -653,55 +808,100 @@
     "aviso",
     1,
     1,
-    "gira"
+    "recuo"
    ],
    [
     9.5,
     1,
     1,
-    "gira",
+    "aviso",
     1,
     1,
-    "flanqueia"
+    "recuo"
    ],
    [
     10,
     1,
-    0.68,
-    "ataque",
+    1,
+    "aviso",
     1,
     1,
-    "gira"
+    "recuo"
    ],
    [
     10.5,
     1,
-    0.68,
-    "ataque",
+    1,
+    "aviso",
     1,
     1,
-    "gira"
+    "recuo"
    ],
    [
     11,
     1,
-    0.68,
-    "ataque",
+    1,
+    "aviso",
     1,
     1,
-    "gira"
+    "recuo"
    ],
    [
     11.5,
     1,
-    0.68,
-    "ataque",
+    1,
+    "aviso",
+    1,
+    1,
+    "recuo"
+   ],
+   [
+    12,
+    1,
+    1,
+    "aviso",
     1,
     1,
     "gira"
    ],
    [
-    12,
+    12.5,
+    1,
+    1,
+    "aproxima",
+    1,
+    1,
+    "circula"
+   ],
+   [
+    13,
+    1,
+    0.68,
+    "ataque",
+    1,
+    1,
+    "recuo"
+   ],
+   [
+    13.5,
+    1,
+    0.68,
+    "ataque",
+    1,
+    1,
+    "recuo"
+   ],
+   [
+    14,
+    1,
+    0.68,
+    "ataque",
+    1,
+    1,
+    "recuo"
+   ],
+   [
+    14.5,
     1,
     0.68,
     "ataque",
@@ -710,296 +910,357 @@
     "esquiva"
    ],
    [
-    12.5,
-    1,
-    0.687,
-    "impacto",
-    0.752,
-    0.88,
-    "desequilibrio"
-   ],
-   [
-    13,
-    1,
-    0.702,
-    "impacto",
-    0.752,
-    0.88,
-    "desequilibrio"
-   ],
-   [
-    13.5,
-    1,
-    0.717,
-    "impacto",
-    0.752,
-    0.88,
-    "desequilibrio"
-   ],
-   [
-    14,
-    1,
-    0.732,
-    "impacto",
-    0.752,
-    0.88,
-    "desequilibrio"
-   ],
-   [
-    14.5,
-    1,
-    0.747,
-    "impacto",
-    0.752,
-    0.88,
-    "desequilibrio"
-   ],
-   [
     15,
     1,
-    0.75,
-    "aproxima",
-    0.752,
+    0.68,
+    "ataque",
+    1,
     0.88,
-    "circula"
+    "esquiva"
    ],
    [
     15.5,
     1,
-    0.75,
-    "aproxima",
+    0.685,
+    "impacto",
     0.752,
     0.88,
-    "circula"
+    "desequilibrio"
    ],
    [
     16,
     1,
-    0.75,
-    "aproxima",
+    0.7,
+    "impacto",
     0.752,
-    0.892,
-    "circula"
+    0.88,
+    "desequilibrio"
    ],
    [
     16.5,
     1,
-    0.75,
-    "aproxima",
+    0.715,
+    "impacto",
     0.752,
-    0.905,
-    "circula"
+    0.88,
+    "desequilibrio"
    ],
    [
     17,
     1,
-    0.75,
-    "pressiona",
+    0.73,
+    "impacto",
     0.752,
-    0.915,
-    "recuo"
+    0.88,
+    "desequilibrio"
    ],
    [
     17.5,
     1,
-    0.77,
-    "gira",
+    0.745,
+    "impacto",
     0.752,
-    0.919,
-    "flanqueia"
+    0.88,
+    "desequilibrio"
    ],
    [
     18,
     1,
-    0.789,
-    "aproxima",
+    0.767,
+    "gira",
     0.752,
-    0.937,
-    "circula"
+    0.88,
+    "flanqueia"
    ],
    [
     18.5,
     1,
-    0.802,
-    "aproxima",
+    0.452,
+    "ataque",
     0.752,
-    0.937,
-    "circula"
+    0.888,
+    "recuo"
    ],
    [
     19,
     1,
-    0.804,
-    "aproxima",
+    0.452,
+    "ataque",
     0.752,
-    0.937,
-    "circula"
+    0.901,
+    "recuo"
    ],
    [
     19.5,
     1,
-    0.804,
-    "aproxima",
+    0.452,
+    "ataque",
     0.752,
-    0.937,
-    "circula"
+    0.913,
+    "recuo"
+   ],
+   [
+    20,
+    1,
+    0.452,
+    "ataque",
+    0.752,
+    0.926,
+    "recuo"
+   ],
+   [
+    20.5,
+    1,
+    0.454,
+    "impacto",
+    0.505,
+    0.806,
+    "desequilibrio"
+   ],
+   [
+    21,
+    1,
+    0.469,
+    "impacto",
+    0.505,
+    0.806,
+    "desequilibrio"
+   ],
+   [
+    21.5,
+    1,
+    0.484,
+    "impacto",
+    0.505,
+    0.806,
+    "desequilibrio"
+   ],
+   [
+    22,
+    1,
+    0.499,
+    "impacto",
+    0.505,
+    0.806,
+    "desequilibrio"
+   ],
+   [
+    22.5,
+    1,
+    0.514,
+    "impacto",
+    0.505,
+    0.806,
+    "desequilibrio"
+   ],
+   [
+    23,
+    1,
+    0.533,
+    "gira",
+    0.505,
+    0.807,
+    "flanqueia"
+   ],
+   [
+    23.5,
+    1,
+    0.558,
+    "gira",
+    0.505,
+    0.832,
+    "flanqueia"
+   ],
+   [
+    24,
+    1,
+    0.583,
+    "aviso",
+    0.505,
+    0.857,
+    "mira"
+   ],
+   [
+    24.5,
+    1,
+    0.608,
+    "aviso",
+    0.505,
+    0.871,
+    "recuo"
+   ],
+   [
+    25,
+    1,
+    0.633,
+    "aviso",
+    0.505,
+    0.884,
+    "recuo"
+   ],
+   [
+    25.5,
+    1,
+    0.658,
+    "aviso",
+    0.505,
+    0.896,
+    "recuo"
    ]
   ],
   "verificacao": {
-   "passos": 1168,
+   "passos": 1516,
    "troncoSobreposicaoMax": 0,
-   "correcaoPenetracao": 0.263,
-   "correcaoMax": 0.162,
+   "correcaoPenetracao": 0,
+   "correcaoMax": 0,
    "pes": {
     "arumbar": {
-     "amostrasApoio": 3162,
+     "amostrasApoio": 4148,
      "p50_ms": 0.1,
-     "p95_ms": 0.7,
-     "max_ms": 11.89,
-     "acima_025": 0.1107,
+     "p95_ms": 0.4,
+     "max_ms": 4.83,
+     "acima_025": 0.1029,
      "porClipe": {
-      "lab_girar_dir": 23,
-      "lab_andar": 31,
-      "lab_curva_dir": 233,
-      "lab_raspar": 35,
-      "lab_curva_esq": 32,
-      "lab_girar_esq": 12,
-      "lab_atk_carga_chifres_erro": 30,
-      "lab_golpe_frente": 7
+      "lab_curva_esq": 44,
+      "lab_girar_dir": 135,
+      "lab_raspar": 72,
+      "lab_andar": 1,
+      "lab_atk_carga_chifres_erro": 50,
+      "lab_golpe_frente": 7,
+      "lab_girar_esq": 125
      },
      "porCausa": {
       "empurrao:ancora": {
-       "n": 176,
-       "soma": 149.5484006601404,
-       "max": 3.826125980436662,
+       "n": 213,
+       "soma": 177.8667619118671,
+       "max": 4.535923658194285,
        "acoes": {
-        "gira/flanqueia": 18,
-        "aproxima/flanqueia": 13,
-        "aproxima/gira": 35,
-        "aviso/gira": 10,
-        "aviso/recuo": 11,
-        "gira/gira": 3,
-        "ataque/mira": 6,
-        "ataque/gira": 19,
-        "impacto/desequilibrio": 1,
-        "aproxima/desequilibrio": 27,
-        "gira/recuo": 11,
-        "aproxima/circula": 22
+        "aproxima/gira": 34,
+        "gira/circula": 3,
+        "gira/flanqueia": 12,
+        "aviso/mira": 22,
+        "aviso/recuo": 28,
+        "aproxima/circula": 1,
+        "ataque/recuo": 32,
+        "impacto/desequilibrio": 2,
+        "gira/desequilibrio": 68,
+        "ataque/flanqueia": 11
        }
       },
       "giroExtra": {
-       "n": 194,
-       "soma": 106.1839224553245,
-       "max": 5.543180945427816,
+       "n": 5,
+       "soma": 1.4966416353850303,
+       "max": 0.46730146849029414,
        "acoes": {
-        "aproxima/gira": 7,
-        "aproxima/circula": 186,
-        "ataque/esquiva": 1
-       }
-      },
-      "mistura": {
-       "n": 8,
-       "soma": 5.289701660116603,
-       "max": 0.7832687663760727,
-       "acoes": {
-        "lab_curva_dir>lab_raspar": 2,
-        "lab_raspar>lab_curva_esq": 4,
-        "lab_golpe_frente>lab_curva_dir": 2
+        "aproxima/gira": 1,
+        "aproxima/ameaca": 3,
+        "aproxima/circula": 1
        }
       },
       "clipe": {
-       "n": 22,
-       "soma": 36.935248687095545,
-       "max": 3.127328203667713,
+       "n": 210,
+       "soma": 120.0890692585005,
+       "max": 3.127328203715469,
        "acoes": {
-        "aviso/recuo": 12,
-        "gira/flanqueia": 2,
-        "ataque/gira": 3,
-        "ataque/esquiva": 1,
-        "impacto/desequilibrio": 3,
-        "gira/recuo": 1
+        "gira/flanqueia": 85,
+        "aviso/recuo": 22,
+        "ataque/recuo": 5,
+        "ataque/esquiva": 2,
+        "impacto/desequilibrio": 95,
+        "gira/mira": 1
        }
       },
-      "empurrao:arma": {
-       "n": 3,
-       "soma": 24.01175514446824,
-       "max": 11.894879434894097,
+      "mistura": {
+       "n": 5,
+       "soma": 3.331640341527371,
+       "max": 0.6950911563907589,
        "acoes": {
-        "impacto/desequilibrio": 3
+        "lab_raspar>lab_curva_esq": 5
+       }
+      },
+      "empurrao:corpos": {
+       "n": 1,
+       "soma": 4.8262970188800365,
+       "max": 4.8262970188800365,
+       "acoes": {
+        "impacto/desequilibrio": 1
        }
       }
      }
     },
     "sirocauro": {
-     "amostrasApoio": 1329,
+     "amostrasApoio": 1995,
      "p50_ms": 0.1,
-     "p95_ms": 0.4,
-     "max_ms": 5.82,
-     "acima_025": 0.1211,
+     "p95_ms": 0.3,
+     "max_ms": 10.63,
+     "acima_025": 0.0607,
      "porClipe": {
-      "lab_trote": 2,
-      "lab_andar": 45,
-      "lab_curva_esq": 58,
-      "lab_curva_dir": 44,
-      "lab_girar_esq": 5,
-      "lab_girar_dir": 10,
-      "lab_re": 6,
-      "lab_esquiva_esq": 1
+      "lab_girar_dir": 22,
+      "lab_rugido": 7,
+      "lab_curva_esq": 35,
+      "lab_re": 20,
+      "lab_esquiva_esq": 9,
+      "lab_esquiva_dir": 2,
+      "lab_girar_esq": 26
      },
      "porCausa": {
       "empurrao:ancora": {
-       "n": 68,
-       "soma": 77.56736206654631,
-       "max": 5.823113277562144,
+       "n": 71,
+       "soma": 152.2223814956935,
+       "max": 10.627520075748468,
        "acoes": {
-        "flanqueia/gira": 45,
-        "gira/aproxima": 2,
-        "circula/aproxima": 13,
-        "recuo/aviso": 4,
-        "gira/aviso": 4
-       }
-      },
-      "giroExtra": {
-       "n": 92,
-       "soma": 34.73831887393853,
-       "max": 0.8914816424507808,
-       "acoes": {
-        "flanqueia/gira": 17,
-        "flanqueia/aproxima": 2,
-        "circula/aproxima": 56,
-        "circula/pressiona": 11,
-        "recuo/gira": 6
+        "gira/aproxima": 10,
+        "ameaca/aproxima": 7,
+        "circula/aproxima": 9,
+        "flanqueia/gira": 16,
+        "gira/aviso": 4,
+        "recuo/aproxima": 5,
+        "esquiva/ataque": 8,
+        "recuo/ataque": 5,
+        "recuo/aviso": 7
        }
       },
       "clipe": {
-       "n": 10,
-       "soma": 4.772707363453646,
-       "max": 0.8246514239522462,
+       "n": 25,
+       "soma": 9.886106065087711,
+       "max": 0.8168138459302903,
        "acoes": {
         "gira/aproxima": 2,
-        "recuo/aviso": 2,
-        "gira/aviso": 3,
-        "mira/gira": 1,
-        "gira/ataque": 1,
+        "mira/gira": 2,
+        "gira/aviso": 2,
+        "recuo/ataque": 2,
+        "esquiva/ataque": 1,
+        "flanqueia/gira": 11,
+        "mira/aviso": 4,
+        "recuo/aviso": 1
+       }
+      },
+      "giroExtra": {
+       "n": 23,
+       "soma": 7.48210373606721,
+       "max": 0.7580940034757773,
+       "acoes": {
+        "circula/aproxima": 19,
+        "circula/gira": 3,
         "flanqueia/gira": 1
        }
       },
       "desequilibrio": {
-       "n": 1,
-       "soma": 1.3274172742687498,
-       "max": 1.3274172742687498,
+       "n": 2,
+       "soma": 2.478550196551784,
+       "max": 1.3274172743409607,
        "acoes": {
-        "desequilibrio/impacto": 1
+        "desequilibrio/impacto": 2
        }
       }
      }
     }
    },
    "danoSemContato": 0,
-   "corpoSobreposicaoMax": 0.003700994588662354,
-   "separacaoCorpos": 0.622041432544073,
+   "corpoSobreposicaoMax": 0.006399026625900861,
+   "separacaoCorpos": 0.8739920318664265,
    "pares": {
-    "cabeça|braço impacto/desequilibrio": 9
+    "cabeça|braço impacto/desequilibrio": 8
    }
   },
   "regioes": {
@@ -1619,6 +1880,6 @@
   }
  },
  "navegador": "chrome.exe",
- "url": "http://127.0.0.1:8097/labs/criaturas-v01/cena/?luta=arumbar,sirocauro&setor=savana&dur=150&semente=38&replay=acerto&caixas=1&gravar=luta-acerto-s38-caixas",
- "medidoEm": "2026-12-06T09:30:51.786Z"
+ "url": "http://127.0.0.1:8097/labs/criaturas-v01/cena/?luta=arumbar,sirocauro&setor=savana&dur=150&semente=32&replay=acerto&gravar=luta-acerto-s32",
+ "medidoEm": "2026-12-06T11:31:09.469Z"
 }
