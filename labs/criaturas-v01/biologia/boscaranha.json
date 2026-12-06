@@ -1,0 +1,138 @@
+{
+ "id": "boscaranha",
+ "nome": "Boscaranha",
+ "origemModelo": "build-real-v04-2",
+ "papel": "predador",
+ "massaKg": 19,
+ "biomasMapa": [
+  "temperada",
+  "bosque"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "temperada, bosque",
+   "fonte": [
+    "creatures/species/boscaranha.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "folhiscos, vertebrados pequenos, invertebrados grandes",
+   "fonte": [
+    "creatures/species/boscaranha.json",
+    "labs/ia-criaturas/config/eco/especies/boscaranha.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "tira dos tecidos das presas; bebe orvalho",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/boscaranha.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 15 m em 260°, audição 4 m, olfato 8 m",
+   "fonte": [
+    "creatures/species/boscaranha.json",
+    "labs/ia-criaturas/config/eco/especies/boscaranha.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "toca de seda sob raízes musgosas e troncos caídos",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "crepuscular e noturna",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/boscaranha.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitária",
+   "fonte": [
+    "creatures/species/boscaranha.json",
+    "labs/ia-criaturas/config/eco/especies/boscaranha.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "recolhe-se à toca na chuva e no frio",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "caça folhisco e tufrilo; teme lobrapedra e nharuk",
+   "fonte": [
+    "creatures/species/boscaranha.json",
+    "labs/ia-criaturas/config/eco/especies/boscaranha.json"
+   ]
+  },
+  "sinais": {
+   "texto": "tamborilar de palpos, fios de seda",
+   "fonte": [
+    "creatures/species/boscaranha.json"
+   ]
+  },
+  "rastros": {
+   "texto": "fios de seda entre raízes, pegadas pontuais em leque, restos de penas",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "paciente, emboscadora",
+ "anatomia": "aracnideo8",
+ "armas": [
+  "quelíceras",
+  "seda",
+  "salto"
+ ],
+ "encontros": {
+  "hunter": "recua para a toca; acuada, ergue as patas dianteiras e morde",
+  "presa": "emboscada de seda, salto curto e mordida que imobiliza",
+  "territorio": "exibição de patas erguidas, recuo",
+  "carnivoro": "recua para a toca"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/boscaranha.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/boscaranha.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\boscaranha\\README.md"
+ },
+ "numeros": {
+  "andarMps": 0.75,
+  "correrMps": 4.7,
+  "hp": 34,
+  "dano": 7,
+  "ataquesIA": [
+   {
+    "nome": "mordida",
+    "alcance": 0.9,
+    "dano": 5,
+    "preparoSeg": 0.3,
+    "recargaSeg": 1.2,
+    "regioes": [
+     "tronco",
+     "pernas",
+     "pescoco",
+     "flanco"
+    ],
+    "clipe": "bite"
+   },
+   {
+    "nome": "bote",
+    "alcance": 2.2,
+    "dano": 4,
+    "preparoSeg": 0.45,
+    "recargaSeg": 3.5,
+    "regioes": [
+     "tronco",
+     "pescoco"
+    ],
+    "clipe": "pounce",
+    "exigeSurpresa": true
+   }
+  ]
+ }
+}

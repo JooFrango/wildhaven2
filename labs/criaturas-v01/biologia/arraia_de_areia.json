@@ -1,0 +1,124 @@
+{
+ "id": "arraia_de_areia",
+ "nome": "Arraia-de-Areia",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 440,
+ "biomasMapa": [
+  "megadunas",
+  "deserto"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "megadunas, deserto",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "dieta": {
+   "texto": "filtra insetos e sementes; rastela a superfície com as presas",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arraia-de-areia.json"
+   ]
+  },
+  "agua": {
+   "texto": "metabólica, frequenta bordas de oásis",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arraia-de-areia.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 26 m em 300°, audição 30 m, olfato 35 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arraia-de-areia.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "enterra-se rasa com só os olhos de fora",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "crepuscular",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arraia-de-areia.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "bandos de 2–5",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arraia-de-areia.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "enterra-se no vento forte",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de serpaduna e escarvão; compete com arenoceto pela microfauna",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arraia-de-areia.json"
+   ]
+  },
+  "sinais": {
+   "texto": "ondas de areia coordenadas, estalo de nadadeira",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "marcas ovais de corpo enterrado, faixas onduladas na areia",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "esquiva, defensiva",
+ "anatomia": "raia",
+ "armas": [
+  "cauda",
+  "presas de rastelo"
+ ],
+ "encontros": {
+  "hunter": "foge sob a areia; acuada, ergue a borda e bate a cauda",
+  "presa": null,
+  "territorio": "exibição de nadadeiras entre machos",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": null,
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/arraia-de-areia.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\arraia-de-areia\\v03\\README.md"
+ },
+ "numeros": {
+  "andarMps": 0.9,
+  "correrMps": 2.2,
+  "hp": 120,
+  "dano": 0,
+  "ataquesIA": [
+   {
+    "nome": "tapa_de_nadadeira",
+    "alcance": 2.6,
+    "dano": 12,
+    "preparoSeg": 0.3,
+    "recargaSeg": 1.6,
+    "regioes": [
+     "cabeca",
+     "flanco"
+    ],
+    "clipe": "fin_slap"
+   },
+   {
+    "nome": "varrida_de_cauda",
+    "alcance": 3.2,
+    "dano": 15,
+    "preparoSeg": 0.4,
+    "recargaSeg": 2.2,
+    "regioes": [
+     "pernas",
+     "flanco"
+    ],
+    "clipe": "tail_sweep"
+   }
+  ]
+ }
+}

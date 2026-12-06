@@ -1,0 +1,589 @@
+{
+ "parametros": {
+  "setor": "savana",
+  "fonte": "base",
+  "n": 24,
+  "enc": 4,
+  "efeitos": true,
+  "audio": true,
+  "vel": 1,
+  "semente": 7,
+  "raio": 40,
+  "cam": "alto",
+  "fundir": false,
+  "cobertura": true,
+  "bench": "1",
+  "gravar": null,
+  "dur": 20
+ },
+ "maquina": {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "nucleos": 8,
+  "memoriaGB": 16,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "tela": [
+   800,
+   600,
+   1
+  ]
+ },
+ "mapa": {
+  "bioma": "savana",
+  "url": "/mapas/setores/savana/Savana-do-Sul-V06-R1.glb",
+  "bytes": 56216700,
+  "sha256": "364260f3decb05644987ed2daaa0cd7892e86b30d7a2be5340f2191baff87a6a",
+  "esperado": "364260f3decb05644987ed2daaa0cd7892e86b30d7a2be5340f2191baff87a6a",
+  "confere": true
+ },
+ "cena": {
+  "coberturaGrade": 1,
+  "setor": "savana",
+  "centro": [
+   -126,
+   80.7,
+   14754
+  ],
+  "raio": 40,
+  "malhasTerreno": 101,
+  "modoChao": "max",
+  "solo": "terra",
+  "especies": [
+   "arbelio",
+   "arumbar",
+   "carniroca",
+   "cromatil",
+   "dodarro",
+   "frutavil",
+   "garruva",
+   "gravarto",
+   "mastelio",
+   "pica_termita",
+   "raizauro",
+   "rambrel",
+   "rambrel_chapadas",
+   "sevilho",
+   "sirocauro",
+   "talvero",
+   "tarruco",
+   "torvardo",
+   "turvagal",
+   "varrisco",
+   "velsari"
+  ],
+  "instanciasCriadas": 24,
+  "instanciasMultidao": 24,
+  "encontrosSimultaneos": 0
+ },
+ "carga": {
+  "mapa_ms": 800,
+  "grade_ms": 39,
+  "especies_ms": 2620,
+  "glbs": 55,
+  "glbBytes": 41988932,
+  "total_ms": 4260
+ },
+ "fases": [
+  {
+   "fase": "mapa",
+   "fonte": "base",
+   "camera": "alto",
+   "quadros": 241,
+   "fps": 60,
+   "quadro_ms": {
+    "media": 16.67,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 17.3,
+    "max": 17.7
+   },
+   "cpu_ms_por_quadro": {
+    "criaturas": 0.017,
+    "efeitos": 0.003,
+    "audio": 0,
+    "render": 5.416
+   },
+   "drawCalls": 19,
+   "triangulos": 368074,
+   "instanciasAnimadasMedia": 0,
+   "heapMB": [
+    252.3,
+    253.4
+   ],
+   "estado": {
+    "criaturas": false,
+    "encontros": false,
+    "efeitos": false,
+    "audio": false
+   }
+  },
+  {
+   "fase": "mapa",
+   "fonte": "base",
+   "camera": "chao",
+   "quadros": 241,
+   "fps": 60,
+   "quadro_ms": {
+    "media": 16.67,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.9,
+    "max": 18.8
+   },
+   "cpu_ms_por_quadro": {
+    "criaturas": 0.017,
+    "efeitos": 0.004,
+    "audio": 0,
+    "render": 5.367
+   },
+   "drawCalls": 52,
+   "triangulos": 603886,
+   "instanciasAnimadasMedia": 0,
+   "heapMB": [
+    253.8,
+    255.2
+   ],
+   "estado": {
+    "criaturas": false,
+    "encontros": false,
+    "efeitos": false,
+    "audio": false
+   }
+  },
+  {
+   "fase": "mapa",
+   "fonte": "base",
+   "camera": "perto",
+   "quadros": 241,
+   "fps": 60,
+   "quadro_ms": {
+    "media": 16.67,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 17.3,
+    "max": 18
+   },
+   "cpu_ms_por_quadro": {
+    "criaturas": 0.017,
+    "efeitos": 0.001,
+    "audio": 0,
+    "render": 5.814
+   },
+   "drawCalls": 39,
+   "triangulos": 398238,
+   "instanciasAnimadasMedia": 0,
+   "heapMB": [
+    255.5,
+    235.3
+   ],
+   "estado": {
+    "criaturas": false,
+    "encontros": false,
+    "efeitos": false,
+    "audio": false
+   }
+  },
+  {
+   "fase": "multidao",
+   "fonte": "base",
+   "camera": "alto",
+   "quadros": 196,
+   "fps": 48.8,
+   "quadro_ms": {
+    "media": 20.49,
+    "p50": 16.7,
+    "p95": 33.5,
+    "p99": 33.6,
+    "max": 34
+   },
+   "cpu_ms_por_quadro": {
+    "criaturas": 0.95,
+    "efeitos": 0.005,
+    "audio": 0,
+    "render": 17.386
+   },
+   "drawCalls": 1007,
+   "triangulos": 572156,
+   "instanciasAnimadasMedia": 24,
+   "heapMB": [
+    249.2,
+    251.3
+   ],
+   "estado": {
+    "criaturas": true,
+    "encontros": false,
+    "efeitos": false,
+    "audio": false
+   }
+  },
+  {
+   "fase": "multidao",
+   "fonte": "base",
+   "camera": "chao",
+   "quadros": 239,
+   "fps": 59.8,
+   "quadro_ms": {
+    "media": 16.74,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 17.1,
+    "max": 33.4
+   },
+   "cpu_ms_por_quadro": {
+    "criaturas": 0.608,
+    "efeitos": 0.002,
+    "audio": 0,
+    "render": 12.545
+   },
+   "drawCalls": 705,
+   "triangulos": 796800,
+   "instanciasAnimadasMedia": 16,
+   "heapMB": [
+    242.4,
+    260
+   ],
+   "estado": {
+    "criaturas": true,
+    "encontros": false,
+    "efeitos": false,
+    "audio": false
+   }
+  },
+  {
+   "fase": "multidao",
+   "fonte": "base",
+   "camera": "perto",
+   "quadros": 240,
+   "fps": 60,
+   "quadro_ms": {
+    "media": 16.67,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 17.7,
+    "max": 19.1
+   },
+   "cpu_ms_por_quadro": {
+    "criaturas": 0.498,
+    "efeitos": 0.003,
+    "audio": 0,
+    "render": 12.809
+   },
+   "drawCalls": 509,
+   "triangulos": 538979,
+   "instanciasAnimadasMedia": 13,
+   "heapMB": [
+    241.8,
+    245.7
+   ],
+   "estado": {
+    "criaturas": true,
+    "encontros": false,
+    "efeitos": false,
+    "audio": false
+   }
+  }
+ ],
+ "verificacao": {
+  "encontros": []
+ },
+ "faltando": [],
+ "pronto": true,
+ "heap": [
+  [
+   4,
+   239.3,
+   876,
+   58,
+   0,
+   0
+  ],
+  [
+   8,
+   240.3,
+   876,
+   58,
+   0,
+   0
+  ],
+  [
+   9,
+   248.2,
+   876,
+   58,
+   112,
+   0
+  ],
+  [
+   10,
+   259.4,
+   876,
+   58,
+   180,
+   0
+  ],
+  [
+   12,
+   242.1,
+   876,
+   58,
+   226,
+   0
+  ],
+  [
+   13,
+   252,
+   876,
+   58,
+   278,
+   0
+  ],
+  [
+   14,
+   252.3,
+   876,
+   58,
+   278,
+   0
+  ],
+  [
+   15,
+   252.6,
+   876,
+   58,
+   278,
+   0
+  ],
+  [
+   16,
+   252.9,
+   876,
+   58,
+   278,
+   0
+  ],
+  [
+   17,
+   253.1,
+   876,
+   58,
+   278,
+   0
+  ],
+  [
+   18,
+   253.5,
+   911,
+   58,
+   278,
+   0
+  ],
+  [
+   19,
+   253.8,
+   911,
+   58,
+   278,
+   0
+  ],
+  [
+   20,
+   254.2,
+   911,
+   58,
+   278,
+   0
+  ],
+  [
+   21,
+   254.5,
+   911,
+   58,
+   278,
+   0
+  ],
+  [
+   22,
+   254.9,
+   911,
+   58,
+   278,
+   0
+  ],
+  [
+   23,
+   255.3,
+   912,
+   58,
+   278,
+   0
+  ],
+  [
+   24,
+   255.5,
+   912,
+   58,
+   278,
+   0
+  ],
+  [
+   25,
+   255.8,
+   912,
+   58,
+   278,
+   0
+  ],
+  [
+   26,
+   256,
+   912,
+   58,
+   278,
+   0
+  ],
+  [
+   27,
+   256.3,
+   912,
+   58,
+   278,
+   0
+  ],
+  [
+   28,
+   238.1,
+   912,
+   58,
+   278,
+   0
+  ],
+  [
+   29,
+   252.4,
+   912,
+   58,
+   278,
+   0
+  ],
+  [
+   30,
+   239.6,
+   912,
+   58,
+   278,
+   0
+  ],
+  [
+   31,
+   252.2,
+   912,
+   58,
+   278,
+   0
+  ],
+  [
+   32,
+   240.3,
+   912,
+   58,
+   278,
+   0
+  ],
+  [
+   33,
+   257,
+   1261,
+   62,
+   278,
+   0
+  ],
+  [
+   34,
+   245.4,
+   1261,
+   62,
+   278,
+   0
+  ],
+  [
+   35,
+   256.6,
+   1261,
+   62,
+   278,
+   0
+  ],
+  [
+   36,
+   241.1,
+   1261,
+   62,
+   278,
+   0
+  ],
+  [
+   37,
+   252.3,
+   1261,
+   62,
+   278,
+   0
+  ],
+  [
+   38,
+   236.8,
+   1263,
+   62,
+   278,
+   0
+  ],
+  [
+   39,
+   244.1,
+   1263,
+   62,
+   278,
+   0
+  ],
+  [
+   40,
+   251.6,
+   1264,
+   62,
+   278,
+   0
+  ],
+  [
+   41,
+   259,
+   1264,
+   62,
+   278,
+   0
+  ],
+  [
+   42,
+   241,
+   1264,
+   62,
+   278,
+   0
+  ],
+  [
+   43,
+   248.5,
+   1264,
+   62,
+   278,
+   0
+  ]
+ ],
+ "audio": {
+  "estado": "running",
+  "latenciaBase_ms": 10,
+  "latenciaSaida_ms": 48,
+  "taxa": 48000
+ },
+ "navegador": "chrome.exe",
+ "url": "http://127.0.0.1:8097/labs/criaturas-v01/cena/?setor=savana&fonte=base&fundir=0&n=24&enc=4&semente=7&bench=1&repetir=auto",
+ "medidoEm": "2026-12-06T06:09:05.433Z"
+}

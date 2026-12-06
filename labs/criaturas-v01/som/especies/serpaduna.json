@@ -1,0 +1,544 @@
+{
+ "id": "serpaduna",
+ "nome": "Serpáduna",
+ "origem": "laboratório de criaturas v01",
+ "perfil": {
+  "massaKg": 900,
+  "massaEstimada": false,
+  "anatomia": "serpente",
+  "pe": "nenhum",
+  "voz": "reptil_sibilo",
+  "taxa": 0.653,
+  "ganho": 0.882,
+  "justificativa": "serpente 900 kg; sem passada, escamas e sibilo longo"
+ },
+ "clipes": {
+  "idle": {
+   "dur": 6,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "slither": {
+   "dur": 4,
+   "categoria": "rastejo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0,
+     "som": "escamas"
+    },
+    {
+     "t": 0.9,
+     "som": "escamas"
+    },
+    {
+     "t": 1.8,
+     "som": "escamas"
+    },
+    {
+     "t": 2.7,
+     "som": "escamas"
+    },
+    {
+     "t": 3.6,
+     "som": "escamas"
+    }
+   ]
+  },
+  "fast_slither": {
+   "dur": 2.4,
+   "categoria": "rastejo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0,
+     "som": "escamas"
+    },
+    {
+     "t": 0.9,
+     "som": "escamas"
+    },
+    {
+     "t": 1.8,
+     "som": "escamas"
+    }
+   ]
+  },
+  "coil_enter": {
+   "dur": 6,
+   "categoria": "rastejo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 3,
+     "som": "escamas"
+    }
+   ]
+  },
+  "coil_defend": {
+   "dur": 5,
+   "categoria": "ameaca",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.25,
+     "som": "voz_ameaca"
+    }
+   ]
+  },
+  "coil_exit": {
+   "dur": 6,
+   "categoria": "rastejo",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 5.983,
+     "som": "escamas"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "tongue_flick": {
+   "dur": 1.5,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "ambush_strike": {
+   "dur": 2.2,
+   "categoria": "ataque_mordida",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.617,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1.562,
+     "som": "estalo"
+    },
+    {
+     "t": 1.562,
+     "som": "impacto",
+     "tipo": "mordida",
+     "contato": true
+    }
+   ]
+  },
+  "venom_bite": {
+   "dur": 1.8,
+   "categoria": "ataque_mordida",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.3,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1.368,
+     "som": "estalo"
+    },
+    {
+     "t": 1.368,
+     "som": "impacto",
+     "tipo": "mordida",
+     "contato": true
+    }
+   ]
+  },
+  "swallow_whole": {
+   "dur": 7,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 3.255,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "rest": {
+   "dur": 7,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "death": {
+   "dur": 4,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.96,
+     "som": "voz_morte"
+    },
+    {
+     "t": 2.8,
+     "som": "queda"
+    }
+   ]
+  },
+  "lab_andar": {
+   "dur": 5.928,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": []
+  },
+  "lab_cauteloso": {
+   "dur": 11.856,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": []
+  },
+  "lab_trote": {
+   "dur": 5.23,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": []
+  },
+  "lab_corrida": {
+   "dur": 5.7,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": []
+  },
+  "lab_curva_esq": {
+   "dur": 5.928,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": []
+  },
+  "lab_curva_dir": {
+   "dur": 5.928,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": []
+  },
+  "lab_arrancar": {
+   "dur": 2.2,
+   "categoria": "transicao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": []
+  },
+  "lab_parar": {
+   "dur": 2.2,
+   "categoria": "transicao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": []
+  },
+  "lab_girar_esq": {
+   "dur": 5.928,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": []
+  },
+  "lab_girar_dir": {
+   "dur": 5.928,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": []
+  },
+  "lab_deitar": {
+   "dur": 1.8,
+   "categoria": "repouso",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.5,
+     "som": "queda"
+    }
+   ]
+  },
+  "lab_levantar": {
+   "dur": 1.575,
+   "categoria": "repouso",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.3,
+     "som": "passo",
+     "ganho": 1.3
+    }
+   ]
+  },
+  "lab_comer": {
+   "dur": 2.4,
+   "categoria": "alimentacao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.792,
+     "som": "rasgar"
+    }
+   ]
+  },
+  "lab_beber": {
+   "dur": 3,
+   "categoria": "alimentacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.825,
+     "som": "beber"
+    },
+    {
+     "t": 1.35,
+     "som": "beber"
+    },
+    {
+     "t": 1.95,
+     "som": "beber"
+    }
+   ]
+  },
+  "lab_farejar": {
+   "dur": 2.25,
+   "categoria": "percepcao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.525,
+     "som": "farejar"
+    },
+    {
+     "t": 0.9,
+     "som": "farejar"
+    },
+    {
+     "t": 1.35,
+     "som": "farejar"
+    },
+    {
+     "t": 1.725,
+     "som": "farejar"
+    }
+   ]
+  },
+  "lab_chamado": {
+   "dur": 1.95,
+   "categoria": "comunicacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.637,
+     "som": "voz_chamado"
+    }
+   ]
+  },
+  "lab_ameaca": {
+   "dur": 2.25,
+   "categoria": "comunicacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.525,
+     "som": "voz_ameaca"
+    }
+   ]
+  },
+  "lab_raspar": {
+   "dur": 1.95,
+   "categoria": "habitat",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.525,
+     "som": "cavar"
+    },
+    {
+     "t": 0.825,
+     "som": "cavar"
+    },
+    {
+     "t": 1.125,
+     "som": "cavar"
+    },
+    {
+     "t": 1.425,
+     "som": "cavar"
+    }
+   ]
+  },
+  "lab_sacudir": {
+   "dur": 1.35,
+   "categoria": "habitat",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.225,
+     "som": "escamas"
+    }
+   ]
+  },
+  "lab_golpe_frente": {
+   "dur": 1.125,
+   "categoria": "reacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.038,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "lab_golpe_lado": {
+   "dur": 1.125,
+   "categoria": "reacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.038,
+     "som": "voz_dor"
+    }
+   ]
+  },
+  "lab_esquiva_esq": {
+   "dur": 1.3,
+   "categoria": "reacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.1,
+     "som": "passo",
+     "ganho": 1.3
+    }
+   ]
+  },
+  "lab_esquiva_dir": {
+   "dur": 1.3,
+   "categoria": "reacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.1,
+     "som": "passo",
+     "ganho": 1.3
+    }
+   ]
+  },
+  "lab_rugido": {
+   "dur": 2.1,
+   "categoria": "comunicacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.675,
+     "som": "voz_ameaca"
+    }
+   ]
+  },
+  "lab_atk_mordida": {
+   "dur": 1.252,
+   "categoria": "ataque",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.525,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.625,
+     "som": "impacto",
+     "tipo": "mordida",
+     "contato": true
+    }
+   ]
+  },
+  "lab_atk_mordida_erro": {
+   "dur": 1.44,
+   "categoria": "ataque_erro",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.525,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.625,
+     "som": "estalo",
+     "ganho": 0.7
+    }
+   ]
+  },
+  "lab_constricao": {
+   "dur": 3.2,
+   "categoria": "encontro",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.2,
+     "som": "escamas"
+    },
+    {
+     "t": 1.9,
+     "som": "escamas"
+    },
+    {
+     "t": 2.5,
+     "som": "escamas"
+    }
+   ]
+  },
+  "lab_recuo": {
+   "dur": 2.4,
+   "categoria": "encontro",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": []
+  }
+ }
+}

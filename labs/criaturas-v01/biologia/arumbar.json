@@ -1,0 +1,98 @@
+{
+ "id": "arumbar",
+ "nome": "Arumbar",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 3500,
+ "biomasMapa": [
+  "savana",
+  "planicies"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana, planicies",
+   "fonte": [
+    "creatures/species/arumbar.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\arumbar\\README.md"
+   ]
+  },
+  "dieta": {
+   "texto": "capins da savana, arbustos e folhas baixas",
+   "fonte": [
+    "creatures/species/arumbar.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\arumbar\\README.md"
+   ]
+  },
+  "agua": {
+   "texto": "bebe todo dia; atola nas margens",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "sombra de bosques de acácia",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno, rumina à tarde",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "manadas de matriarcas com filhotes",
+   "fonte": [
+    "creatures/species/arumbar.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "banho de lama no calor; manada se fecha na chuva",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "adultos sem predador; filhotes visados por gravarto e garruva",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "mugido grave de contato, batida de casco",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas largas de casco, trilhas de manada, capim pisoteado, esterco",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "evita, enfrenta se ameaçado",
+ "anatomia": "quad_casco",
+ "armas": [
+  "chifres",
+  "massa",
+  "casco"
+ ],
+ "encontros": {
+  "hunter": "aviso de cabeça baixa, carga curta; foge se o Hunter não recuar",
+  "presa": null,
+  "territorio": "empurrão frontal de testa entre machos",
+  "carnivoro": "forma círculo protegendo filhotes e carrega"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/arumbar.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\arumbar\\README.md"
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 363,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

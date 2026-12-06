@@ -1,0 +1,103 @@
+{
+ "id": "cavoru",
+ "nome": "Cavoru",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 83,
+ "biomasMapa": [
+  "temperada",
+  "planicies"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "temperada, planicies",
+   "fonte": [
+    "creatures/species/cavoru.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\cavoru\\README.md"
+   ]
+  },
+  "dieta": {
+   "texto": "capins, raízes e cascas",
+   "fonte": [
+    "creatures/species/cavoru.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\cavoru\\README.md"
+   ]
+  },
+  "agua": {
+   "texto": "bebe todo dia, chafurda em margens",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 33 m em movimento / 13 m parado (285°), audição 40 m, olfato 38 m",
+   "fonte": [
+    "creatures/species/cavoru.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "sob arbustos e raízes",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "crepuscular",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "pares e grupos familiares",
+   "fonte": [
+    "creatures/species/cavoru.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "chafurda no calor; abriga-se sob arbustos na chuva",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de nharuk e lobrapedra",
+   "fonte": [
+    "creatures/species/cavoru.json"
+   ]
+  },
+  "sinais": {
+   "texto": "guincho de alarme, bater de pé",
+   "fonte": [
+    "creatures/species/cavoru.json"
+   ]
+  },
+  "rastros": {
+   "texto": "trilhas baixas no capim, focinhadas, chafurdas",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "pacato, briga se acuado",
+ "anatomia": "quad_pata",
+ "armas": [
+  "dentes",
+  "massa"
+ ],
+ "encontros": {
+  "hunter": "foge; acuado, investe e morde",
+  "presa": null,
+  "territorio": "empurrões de ombro",
+  "carnivoro": "foge para o mato denso"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/cavoru.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\cavoru\\README.md"
+ },
+ "numeros": {
+  "andarMps": 1.05,
+  "correrMps": 7.4,
+  "hp": 63,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

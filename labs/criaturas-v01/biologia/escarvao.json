@@ -1,0 +1,136 @@
+{
+ "id": "escarvao",
+ "nome": "Escarvão",
+ "origemModelo": "build-real-v04-2",
+ "papel": "predador",
+ "massaKg": 90,
+ "biomasMapa": [
+  "deserto",
+  "megadunas"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "deserto, megadunas",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "dieta": {
+   "texto": "presas pequenas e médias",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/escarvao.json"
+   ]
+  },
+  "agua": {
+   "texto": "dos tecidos das presas",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/escarvao.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 14 m em 320°, audição 22 m, olfato 40 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/escarvao.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "enterra-se rasa",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "noturno",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/escarvao.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitário",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/escarvao.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "enterrado no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "caça cromatil e arraia; teme serracorion",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/escarvao.json"
+   ]
+  },
+  "sinais": {
+   "texto": "estalar de pedipalpos",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "sulcos de oito patas, covas rasas",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "emboscador",
+ "anatomia": "escorpiao8",
+ "armas": [
+  "pinças",
+  "ferrão"
+ ],
+ "encontros": {
+  "hunter": "ergue as pinças e pica com o ferrão",
+  "presa": "espera enterrado, agarra com pinças e pica",
+  "territorio": "duelo de pinças",
+  "carnivoro": "foge para a areia"
+ },
+ "fontesBrutas": {
+  "ficha": null,
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/escarvao.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\escarvao\\v02\\README.md"
+ },
+ "numeros": {
+  "andarMps": 0.9,
+  "correrMps": 5.6,
+  "hp": 150,
+  "dano": 8,
+  "ataquesIA": [
+   {
+    "nome": "pinca",
+    "alcance": 1.4,
+    "dano": 16,
+    "preparoSeg": 0.3,
+    "recargaSeg": 1.2,
+    "regioes": [
+     "pernas",
+     "flanco"
+    ],
+    "clipe": "pincer_grab"
+   },
+   {
+    "nome": "esmagamento",
+    "alcance": 1.2,
+    "dano": 26,
+    "preparoSeg": 0.5,
+    "recargaSeg": 2.4,
+    "regioes": [
+     "tronco",
+     "pescoco"
+    ],
+    "clipe": "pincer_crush"
+   },
+   {
+    "nome": "ferroada",
+    "alcance": 1.8,
+    "dano": 30,
+    "preparoSeg": 0.45,
+    "recargaSeg": 3,
+    "regioes": [
+     "tronco",
+     "cabeca"
+    ],
+    "clipe": "sting"
+   }
+  ]
+ }
+}

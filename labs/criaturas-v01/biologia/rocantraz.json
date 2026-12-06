@@ -1,0 +1,128 @@
+{
+ "id": "rocantraz",
+ "nome": "Rocantraz",
+ "origemModelo": "build-real-v04-2",
+ "papel": "predador",
+ "massaKg": 4000,
+ "biomasMapa": [
+  "deserto",
+  "temperada",
+  "vertical"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "deserto, temperada, vertical",
+   "fonte": [
+    "creatures/species/rocantraz-v04.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "dieta": {
+   "texto": "grandes presas",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/rocantraz.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe nos oásis",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/rocantraz.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 60 m em 150°, audição 45 m, olfato 120 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/rocantraz.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "rochas",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/rocantraz.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitário, territorial",
+   "fonte": [
+    "creatures/species/rocantraz-v04.json",
+    "labs/ia-criaturas/config/eco/especies/rocantraz.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "descansa na sombra no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "predador de topo; o varrisco o teme",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/rocantraz.json"
+   ]
+  },
+  "sinais": {
+   "texto": "rugido e bater no peito",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas bípedes enormes",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "agressivo",
+ "anatomia": "bipede_grande",
+ "armas": [
+  "golpe",
+  "mordida"
+ ],
+ "encontros": {
+  "hunter": "rugido, investida, golpe e esmagamento",
+  "presa": "investida explosiva curta",
+  "territorio": "rugido e golpe",
+  "carnivoro": "enfrenta"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/rocantraz-v04.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/rocantraz.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\rocantraz\\README.md"
+ },
+ "numeros": {
+  "andarMps": 2,
+  "correrMps": 9,
+  "hp": 900,
+  "dano": 24,
+  "ataquesIA": [
+   {
+    "nome": "mordida",
+    "alcance": 3.5,
+    "dano": 95,
+    "preparoSeg": 0.6,
+    "recargaSeg": 1.6,
+    "regioes": [
+     "tronco",
+     "pescoco"
+    ],
+    "clipe": "bite"
+   },
+   {
+    "nome": "golpe",
+    "alcance": 3,
+    "dano": 60,
+    "preparoSeg": 0.5,
+    "recargaSeg": 1.4,
+    "regioes": [
+     "tronco",
+     "pernas",
+     "flanco"
+    ],
+    "clipe": "swipe"
+   }
+  ]
+ }
+}

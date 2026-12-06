@@ -1,0 +1,5412 @@
+{
+ "versao": "kit-audio-criaturas-v01+lab-criaturas-v01",
+ "formato": {
+  "tipo": "audio/wav",
+  "pcm": "16-bit",
+  "canais": 1,
+  "taxaHz": 22050
+ },
+ "origem": "síntese procedural original (tools/sintetizar.mjs), sem amostras de terceiros",
+ "licenca": "CC0-1.0 (ver LICENCA-AUDIO.md)",
+ "niveisRmsDbfs": {
+  "passo": -27,
+  "solo": -31,
+  "sopro": -25,
+  "estalo": -22,
+  "impacto": -18,
+  "queda": -19,
+  "asa": -25,
+  "vento": -32,
+  "foley": -28,
+  "voz_chamado": -18,
+  "voz_ameaca": -16,
+  "voz_dor": -18,
+  "voz_morte": -19,
+  "voz_rugido": -12
+ },
+ "distancias": {
+  "passo": [
+   1.5,
+   25
+  ],
+  "solo": [
+   1.5,
+   20
+  ],
+  "sopro": [
+   2,
+   30
+  ],
+  "estalo": [
+   2,
+   30
+  ],
+  "impacto": [
+   3,
+   50
+  ],
+  "queda": [
+   3,
+   60
+  ],
+  "asa": [
+   2,
+   40
+  ],
+  "vento": [
+   2,
+   30
+  ],
+  "foley": [
+   1,
+   15
+  ],
+  "voz_chamado": [
+   5,
+   150
+  ],
+  "voz_ameaca": [
+   4,
+   100
+  ],
+  "voz_dor": [
+   4,
+   100
+  ],
+  "voz_morte": [
+   4,
+   80
+  ],
+  "voz_rugido": [
+   12,
+   350
+  ]
+ },
+ "compartilhado": {
+  "passo_casco": {
+   "grupo": "passo",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/passo_casco-1.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "0b8ba44856f777bce6e0de7afbe7911543d8d4b469e44acb40e89b2664663c5b"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_casco-2.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "ce538bec83641cb3c3b1e2098fa8ca4deee2a70afac2d17b1ef2bc378e28a848"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_casco-3.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "10214577de27f812d45281edb2fc1b4d6cadf9470674076ecde85e66c03ff5f5"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_casco-4.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "6bc09da9e5c48036cdb30a073727f8f714be468cd354fe671636a373e73870d0"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_casco-5.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "90b329820f41e0c39837aaad2677747fea09aa577903271ced5c3ac5700c5eb2"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_casco-6.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "5bb1aaa9429524d9cc7f3fa36d7d4264ba464e06d6363521f8581940a52655d8"
+    }
+   ]
+  },
+  "passo_pata": {
+   "grupo": "passo",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/passo_pata-1.wav",
+     "bytes": 6218,
+     "dur": 0.14,
+     "sha256": "b0cd91bf17fe746cade1829e6d8145430840379535250fd123783aa892822197"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_pata-2.wav",
+     "bytes": 6218,
+     "dur": 0.14,
+     "sha256": "37a76bd57af34d1561b7da5d522989b26e2049faf52cf973b1b93e1bc3d5400b"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_pata-3.wav",
+     "bytes": 6218,
+     "dur": 0.14,
+     "sha256": "52a797c19601eca61d1019fd479556259013491c874e5b3a5d823c12caa3e095"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_pata-4.wav",
+     "bytes": 6218,
+     "dur": 0.14,
+     "sha256": "4f3524b151fa80c71a62d4e9108bf575d5bf4ffdd7922e682a6d0164897ac0f0"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_pata-5.wav",
+     "bytes": 6218,
+     "dur": 0.14,
+     "sha256": "1daf475b68f3866535b0dc0721bda1b2dc9ad1d249a9fafd08ac99aed05efa4f"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_pata-6.wav",
+     "bytes": 6218,
+     "dur": 0.14,
+     "sha256": "faa5b05da3bbf6acec4b8feadf3d66ed366661c30befd7fee360f742b8154dcd"
+    }
+   ]
+  },
+  "passo_garra": {
+   "grupo": "passo",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/passo_garra-1.wav",
+     "bytes": 6660,
+     "dur": 0.15,
+     "sha256": "15eebfbd262dd5deeeddcc892ffb0acde0a5a9411a2b477f6c394b9aa292994c"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_garra-2.wav",
+     "bytes": 6660,
+     "dur": 0.15,
+     "sha256": "1356d9d47697324d4040bbeffaab25466a4be875047001c138fda4bf5c6aab0c"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_garra-3.wav",
+     "bytes": 6660,
+     "dur": 0.15,
+     "sha256": "ee2f57a36b3114043f42165950e2eeff19c50acc014a95d9e5f6ebb95b8a38c0"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_garra-4.wav",
+     "bytes": 6660,
+     "dur": 0.15,
+     "sha256": "283653863d77842272b000825c9f24ad1e2919900c2cd08e611f3e8414210d8c"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_garra-5.wav",
+     "bytes": 6660,
+     "dur": 0.15,
+     "sha256": "c44458f9a406d9620e0030f10c034925f1591346832db1b18bf01a454005afe8"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_garra-6.wav",
+     "bytes": 6660,
+     "dur": 0.15,
+     "sha256": "54e0737dd651c5d3e78a63a1243ea87e3360adf12790028a6e6973e9c35e1949"
+    }
+   ]
+  },
+  "passo_ave": {
+   "grupo": "passo",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/passo_ave-1.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "dc63f95937c6efc149a14064afb02db09982308abe3a2e0e5870d54205ef36bb"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_ave-2.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "d71008aa200c8a9ae5335103e55a30831727597d781292775b1044692ffaef64"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_ave-3.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "3a6431a4a27fa81d49ab36ce7ce0aff4e5aa31fae23877681cee509a22b00421"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_ave-4.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "8a67303bf070380bc4283bea0271a496cb07eb62aa3ccf201f5f400292373859"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_ave-5.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "b156f2a92398bd7210c4949e33d00756cda7660c5149befca966b7ea264d75c9"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_ave-6.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "0c28ee83b81b172ea8ac308b9859e96a46fa07719b436928d36c763d485366b2"
+    }
+   ]
+  },
+  "passo_quitina": {
+   "grupo": "passo",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/passo_quitina-1.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "608e3cb8c51b34b8b3ac22c39ea130d2878b3ccae417b16ab2fddc31cef2de3c"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_quitina-2.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "ae8efb1ef88e72ef09c46f6f9f22f4b1a24f3c85c7185c364dd46118b7397fcd"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_quitina-3.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "4e482df977f057121d31e59dc0aee4b16b701fc04e99c022c33106b02cf4a077"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_quitina-4.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "b065672149d66eca106fb4db99e833998bf0170be15c1ece0c90e2902c09eda7"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_quitina-5.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "cd79617140123b82602e3e86e9cf810d189bb27409ccb994db892d2fa6ec19ea"
+    },
+    {
+     "arquivo": "kit/compartilhado/passo_quitina-6.wav",
+     "bytes": 4454,
+     "dur": 0.1,
+     "sha256": "862ae4a31924b6dd9aabcd855d27d016cfe95e5622aec10d07afd2e8e9f58a5a"
+    }
+   ]
+  },
+  "solo_terra": {
+   "grupo": "solo",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/solo_terra-1.wav",
+     "bytes": 4014,
+     "dur": 0.09,
+     "sha256": "5913e2aefd9f570505632379af9d37ddc4b19c98682fc3c83c611b53d72be63a"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_terra-2.wav",
+     "bytes": 4014,
+     "dur": 0.09,
+     "sha256": "2a4c6a8ee389d48e0c4c720ee9dea0e7ba144d1c4104a47cc4a179f038666cf8"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_terra-3.wav",
+     "bytes": 4014,
+     "dur": 0.09,
+     "sha256": "01e3fe3eee5afce80ef72faf593a8cb1ffe2aae67cd946df9b41e6ed9dc4be08"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_terra-4.wav",
+     "bytes": 4014,
+     "dur": 0.09,
+     "sha256": "4d593ff3d684e49697b981188153a7a916ae503f70ec2abe1d5b3e85fa52bfbb"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_terra-5.wav",
+     "bytes": 4014,
+     "dur": 0.09,
+     "sha256": "37480a76f78aefc072190d3abfefff631d152b2bb9dbfdf25800bb35606cf0c3"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_terra-6.wav",
+     "bytes": 4014,
+     "dur": 0.09,
+     "sha256": "b0f853620317d27a37758a3b64ce56ea7886d98d051ce1472a82e82f6d2aa8b4"
+    }
+   ]
+  },
+  "solo_areia": {
+   "grupo": "solo",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/solo_areia-1.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "5832699f36f4dc51c9af694236b43976d6f4d975a5c97aef7c0bba7449b06389"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_areia-2.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "864ad6d8b7350de0c93628cfd5c23f61c36c7b470e5238e9b79d1562730edb75"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_areia-3.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "85ea8e9b5490ef00ef8fedcf59f9185c67b399e1eabcae11c50330e554a4f4e9"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_areia-4.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "38b0ee6b1ff3aa9bc5eee31b5bdda0488bf13c19a4fcb68d42bf512bc3449e52"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_areia-5.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "453ebc60cdd85546c9e2e48c68856410129e30270ef0207015f222d5dd3448bc"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_areia-6.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "54aad967e8d9525c0a16e8566848613402db9f0c7edf6f805b8fc24695388ba3"
+    }
+   ]
+  },
+  "solo_vegetacao": {
+   "grupo": "solo",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/solo_vegetacao-1.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "27b72bf9f4bd65fb8a325829f11a4e6f42b3bd05cf55147cde4ea9d53be26a1c"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_vegetacao-2.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "50a54f940f8a8aa86abb21fbbb5a1541d051364f1cb27da24a51208c809b7fb6"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_vegetacao-3.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "7f1864f6eadec38ed0830df10c7026ec4a2558b9b96b30a2fc99a4ce875f0d7f"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_vegetacao-4.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "ad5685bccdfc7da9cb127770e07f0f20eda425499ee1ee9ef06579486e247a37"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_vegetacao-5.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "05f857a8d4e9d2c864ee0d45bae7a9a73aaf5f82a766801f8bdc3d7a385fea57"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_vegetacao-6.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "9a2dc718b67621d1c2ed773ad5215f753f48d1c6e2acd86b47ddb38236d8baa0"
+    }
+   ]
+  },
+  "solo_agua": {
+   "grupo": "solo",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/solo_agua-1.wav",
+     "bytes": 8864,
+     "dur": 0.2,
+     "sha256": "32c76bf7f40066a10597e2ef402f6d0d7f922f047987a260f42cfd1f0aa51d83"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_agua-2.wav",
+     "bytes": 8864,
+     "dur": 0.2,
+     "sha256": "8ac8f0d8a1fb7b70fcbb32a850334db041f6dd0077d9826654c00c6f32acd85e"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_agua-3.wav",
+     "bytes": 8864,
+     "dur": 0.2,
+     "sha256": "6acc3090b49c5b4c671f16ba961791750e60c53e2a058d9cff580012a1c8c300"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_agua-4.wav",
+     "bytes": 8864,
+     "dur": 0.2,
+     "sha256": "19e99536a943ac78a2e530903dbb31ee8f6f0a9832a202bea2efa735de51260f"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_agua-5.wav",
+     "bytes": 8864,
+     "dur": 0.2,
+     "sha256": "3d12ddd57d7d92b7bfeda1dd76df296ba7f6bd6eb01b3a224c29577a2a5ca022"
+    },
+    {
+     "arquivo": "kit/compartilhado/solo_agua-6.wav",
+     "bytes": 8864,
+     "dur": 0.2,
+     "sha256": "cb8025eee357bcbea96cf142c6f7b74d641f7cdeec4f4bf9cf0749d8b6766685"
+    }
+   ]
+  },
+  "sopro": {
+   "grupo": "sopro",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/sopro-1.wav",
+     "bytes": 11196,
+     "dur": 0.253,
+     "sha256": "fd6a203ec6b56f465fee147000236f6c9cd6115fa22bf75650ec5cd54f2e1f39"
+    },
+    {
+     "arquivo": "kit/compartilhado/sopro-2.wav",
+     "bytes": 10600,
+     "dur": 0.239,
+     "sha256": "47754a2b23b44dd9185e6eab45fa3bb5c5e290030c0cc5823783e4410c2e3dbe"
+    },
+    {
+     "arquivo": "kit/compartilhado/sopro-3.wav",
+     "bytes": 12060,
+     "dur": 0.272,
+     "sha256": "ab52a8e843aac6fba511cd96bbbde8bc823c9c2494395aa9fcee0bff6c622a82"
+    },
+    {
+     "arquivo": "kit/compartilhado/sopro-4.wav",
+     "bytes": 10196,
+     "dur": 0.23,
+     "sha256": "f60f4300ff9e04c585c641011696a86b0021ce8efaabb056072a02c721ba09b6"
+    }
+   ]
+  },
+  "estalo": {
+   "grupo": "estalo",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/estalo-1.wav",
+     "bytes": 3572,
+     "dur": 0.08,
+     "sha256": "049ac23d5b84f33aeecfc95469381ce6fd2d17fd2bb7bbd4ddd130dd80efdc25"
+    },
+    {
+     "arquivo": "kit/compartilhado/estalo-2.wav",
+     "bytes": 3572,
+     "dur": 0.08,
+     "sha256": "dea9a80f5c03fa13a2c2a84c253630b5010596947738fc708acb41f65d3cfee1"
+    },
+    {
+     "arquivo": "kit/compartilhado/estalo-3.wav",
+     "bytes": 3572,
+     "dur": 0.08,
+     "sha256": "318a855da11f38a35c2feff0e6cd8f44f02498105643f6b53e91d2517a413679"
+    }
+   ]
+  },
+  "impacto_mordida": {
+   "grupo": "impacto",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/impacto_mordida-1.wav",
+     "bytes": 8864,
+     "dur": 0.2,
+     "sha256": "1fa369eb37d98d03c8d83ae926341651a1b414df70a8e1ac8b37842e4be590f3"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_mordida-2.wav",
+     "bytes": 8864,
+     "dur": 0.2,
+     "sha256": "176ea0897f2a71ce192c9586b68449fa87c24b0e0e3a2da4529ec1adef9777cf"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_mordida-3.wav",
+     "bytes": 8864,
+     "dur": 0.2,
+     "sha256": "cb1b89b93f86a7e912c174b65c3636073cdaea064e40701542dec1ae6fc18460"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_mordida-4.wav",
+     "bytes": 8864,
+     "dur": 0.2,
+     "sha256": "b8cfc7c78bf3d74721ecd59490ffe9ce43c22180e1f141a55a948bd5a683faea"
+    }
+   ]
+  },
+  "impacto_garra": {
+   "grupo": "impacto",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/impacto_garra-1.wav",
+     "bytes": 7982,
+     "dur": 0.18,
+     "sha256": "bedcccfa5309841ddf14a4d9a3e4a9603c1d4da5f4a3bb4186e24b1d0731b79e"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_garra-2.wav",
+     "bytes": 7982,
+     "dur": 0.18,
+     "sha256": "07c43f845e1e91dda8ea6b03de087214b172507fb4b0e85fb08ad25e014ead04"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_garra-3.wav",
+     "bytes": 7982,
+     "dur": 0.18,
+     "sha256": "c327073a3ce1705d7f3e688bbb63f477cd2b292b57773f1914112595df4c1532"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_garra-4.wav",
+     "bytes": 7982,
+     "dur": 0.18,
+     "sha256": "4c8856cbb80d20514da56d05b7acb79256ebcfa68b55183f49b022adf9ca5a2d"
+    }
+   ]
+  },
+  "impacto_golpe": {
+   "grupo": "impacto",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/impacto_golpe-1.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "1a92bc3e424a80a5d7040f23ef492bff08ab8a31719ac3d0ebac84d858a74e6c"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_golpe-2.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "17c7309d7f530f35d3cc40f9f974419b350fd726e1c7b7ac91a9b494728a4cb7"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_golpe-3.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "a17b4ecb1d6bcb67549f5d161922afa70f1b1b85671bb60d731d29d670e49e91"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_golpe-4.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "bbdd392712cbdd71d6f99fa44dce294955fa31366e028d2e645379b803853180"
+    }
+   ]
+  },
+  "impacto_ferrao": {
+   "grupo": "impacto",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/impacto_ferrao-1.wav",
+     "bytes": 5336,
+     "dur": 0.12,
+     "sha256": "87f3f34e4a31a0698a45dac5a3ca28161ff5c40aef288c3beb76ea98f9581d98"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_ferrao-2.wav",
+     "bytes": 5336,
+     "dur": 0.12,
+     "sha256": "6bb4b8f97e1f3470e62c75761fe0e3b2491edc361eea4a5734bd8c8d10040d91"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_ferrao-3.wav",
+     "bytes": 5336,
+     "dur": 0.12,
+     "sha256": "5a195aa6cd9a19fa4b0f0bb7f96e9d12e5760c5404bc431e7b8ab3c7f808ad66"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_ferrao-4.wav",
+     "bytes": 5336,
+     "dur": 0.12,
+     "sha256": "1d16b1a8247661f44578844e7e3600db921aa63e52753092fafc985c07ebfe0a"
+    }
+   ]
+  },
+  "impacto_pinca": {
+   "grupo": "impacto",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/impacto_pinca-1.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "e9ea7a71e19486f363d33d739a7dc553ab987f9c39815e3b97da793df7fb2849"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_pinca-2.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "80ec5b19b5b6192bb45085c5b5d07f2fa5b49e001dde94e867a8d330b7a235da"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_pinca-3.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "760d390fa7fd9fddad6ff526d862498ff08e3f91e1320a77003489f255f38968"
+    },
+    {
+     "arquivo": "kit/compartilhado/impacto_pinca-4.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "3c6209e385ca4e07515394a1b1b0f57836586129b2c398f18957e49d574718c0"
+    }
+   ]
+  },
+  "queda": {
+   "grupo": "queda",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/queda-1.wav",
+     "bytes": 22094,
+     "dur": 0.5,
+     "sha256": "4d42ffebe6f614ac17e84f600dfb00b9a676d2ee0de147b4182e09c0123aa00d"
+    },
+    {
+     "arquivo": "kit/compartilhado/queda-2.wav",
+     "bytes": 22094,
+     "dur": 0.5,
+     "sha256": "852c551ac7038e04406b04e67e240b5f492e1760a12a4bc6aec0c466da9f72c1"
+    },
+    {
+     "arquivo": "kit/compartilhado/queda-3.wav",
+     "bytes": 22094,
+     "dur": 0.5,
+     "sha256": "aa3c581a024fbf556afd1b14ba5fa6aa326660c242595e74bb2065593f730094"
+    }
+   ]
+  },
+  "asa": {
+   "grupo": "asa",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/asa-1.wav",
+     "bytes": 7400,
+     "dur": 0.167,
+     "sha256": "6c33dcac867267ea935be4e5ef5d49bf35b9ae86925054a13841a129f473342b"
+    },
+    {
+     "arquivo": "kit/compartilhado/asa-2.wav",
+     "bytes": 6260,
+     "dur": 0.141,
+     "sha256": "64228a1c287493d9546d4017544fea96ac64c4b6325a25e507f531771c6f670e"
+    },
+    {
+     "arquivo": "kit/compartilhado/asa-3.wav",
+     "bytes": 7366,
+     "dur": 0.166,
+     "sha256": "409cd7f005d22dd104d17413eeeb4ef9267a1921bb8263ec4a90b4a30ae93583"
+    },
+    {
+     "arquivo": "kit/compartilhado/asa-4.wav",
+     "bytes": 6982,
+     "dur": 0.157,
+     "sha256": "48c91f2988a5e6a8e8584e31e6586318cc2ddaf7eadc6619db920f7e52695222"
+    }
+   ]
+  },
+  "vento": {
+   "grupo": "vento",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/vento-1.wav",
+     "bytes": 52964,
+     "dur": 1.2,
+     "sha256": "b8c66dbdb30e0fcad44ed6d3961b4c6c5ced7d59f67db7bb0a115a63261ba79e"
+    },
+    {
+     "arquivo": "kit/compartilhado/vento-2.wav",
+     "bytes": 52964,
+     "dur": 1.2,
+     "sha256": "d0ec2f2e397d2e6bdbb1e6215fee8532edf522f0dafa4d737cbd4457a0e3b21a"
+    },
+    {
+     "arquivo": "kit/compartilhado/vento-3.wav",
+     "bytes": 52964,
+     "dur": 1.2,
+     "sha256": "c3a8365d4ff34222ba0abc0d981e280e5d729e0c68c533d3a787daaaca6fc6a1"
+    }
+   ]
+  },
+  "penas": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/penas-1.wav",
+     "bytes": 11510,
+     "dur": 0.26,
+     "sha256": "750fc46020639ab4e3088ef5f26ecd838a096b11fad70011edb84e9806bc361c"
+    },
+    {
+     "arquivo": "kit/compartilhado/penas-2.wav",
+     "bytes": 11510,
+     "dur": 0.26,
+     "sha256": "0c19dcf46ed57d9879fd4442e6624d038da9687a22ce3764cb7c121289bcaddb"
+    },
+    {
+     "arquivo": "kit/compartilhado/penas-3.wav",
+     "bytes": 11510,
+     "dur": 0.26,
+     "sha256": "2ce8de800e4c6c482eafe83bb80563f377260477987ae501ea754b5caafa7408"
+    }
+   ]
+  },
+  "mastigar": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/mastigar-1.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "76fea383bba32a940f2966738d9002a9e5282b155ed31a30a859036bc9c1ad23"
+    },
+    {
+     "arquivo": "kit/compartilhado/mastigar-2.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "46821d2b10e78dca8034173602217a7d1faa364f091cb3ee8d86012d1a2de87f"
+    },
+    {
+     "arquivo": "kit/compartilhado/mastigar-3.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "513bd584eb67a873d867752800e044e6270397d0b1f18595ce3c0cb69b7d9d9f"
+    },
+    {
+     "arquivo": "kit/compartilhado/mastigar-4.wav",
+     "bytes": 7100,
+     "dur": 0.16,
+     "sha256": "482aa2cd57a0a280be050f054a2ef412ca826cd8674a70306f424effddc05c20"
+    }
+   ]
+  },
+  "bicada": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/bicada-1.wav",
+     "bytes": 2690,
+     "dur": 0.06,
+     "sha256": "2acae7ca6281cc07a48640eb250aa41e4ed5d50b4e436afb478f37a0f1527553"
+    },
+    {
+     "arquivo": "kit/compartilhado/bicada-2.wav",
+     "bytes": 2690,
+     "dur": 0.06,
+     "sha256": "a34a662fce2bbc10db510d0d44008e0ff68c4a3ad7ae098907003709b65bbb5a"
+    },
+    {
+     "arquivo": "kit/compartilhado/bicada-3.wav",
+     "bytes": 2690,
+     "dur": 0.06,
+     "sha256": "9d3e30424457edd01cd42f06f256e5aafa706374ac047eb8ac28e953370f3bfc"
+    }
+   ]
+  },
+  "beber": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/beber-1.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "6a683f69007a1658ca26400acdf38a6dffc15def47b9d3ab8368ae21f64957ac"
+    },
+    {
+     "arquivo": "kit/compartilhado/beber-2.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "70c4afd696aaea2e71860e4427f4035152226c4048cd9bc158194a0fa59c2d83"
+    },
+    {
+     "arquivo": "kit/compartilhado/beber-3.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "a03cb2e1f63c6cb84d885cf115935630ee508f55b23dddf7e779c06950059730"
+    }
+   ]
+  },
+  "cavar": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/cavar-1.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "767b2027f79b637e976d72810107f8f7c379c2358e0df8fff278188efa95b02d"
+    },
+    {
+     "arquivo": "kit/compartilhado/cavar-2.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "1bea967e655375d91aa399753883493c59c4acfa6586d48a8036b8c8d7139bf2"
+    },
+    {
+     "arquivo": "kit/compartilhado/cavar-3.wav",
+     "bytes": 10628,
+     "dur": 0.24,
+     "sha256": "c46cf32a5521b414123458ef7db5523bdaed46f5699cb54d1a85d099b3b9481b"
+    }
+   ]
+  },
+  "farejar": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/farejar-1.wav",
+     "bytes": 15478,
+     "dur": 0.35,
+     "sha256": "3ce1b6a306434f64d463aab4e7ac32beb0174363490dd15fec98bf07932caaba"
+    },
+    {
+     "arquivo": "kit/compartilhado/farejar-2.wav",
+     "bytes": 15478,
+     "dur": 0.35,
+     "sha256": "b7e437a109c37b43348aa0f48e87709548b90d433e3fb7a080c3c4b6566fc434"
+    },
+    {
+     "arquivo": "kit/compartilhado/farejar-3.wav",
+     "bytes": 15478,
+     "dur": 0.35,
+     "sha256": "5e31a5122dcaf9a5030e40c3bdbb73998e1114b7c16ec488385e112d7762c6da"
+    }
+   ]
+  },
+  "farfalhar": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/farfalhar-1.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "c44e22121899fea55267201626177cfbf8d73cc1418133e6a9238ba9e75c06b1"
+    },
+    {
+     "arquivo": "kit/compartilhado/farfalhar-2.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "19d252e92f497707e7b3cac283c1ac5edbab07be0350fbbc2de807d44b4323a6"
+    },
+    {
+     "arquivo": "kit/compartilhado/farfalhar-3.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "3a2e6c3ca7d7b037c8c8f7a7694dc96e2337d13d5b99ff20a1fa59a003dbb00a"
+    }
+   ]
+  },
+  "respiracao": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/respiracao-1.wav",
+     "bytes": 48554,
+     "dur": 1.1,
+     "sha256": "04218698311a496155b6d3c35b0c1839afc7d3815aa91a6e9b318993151daf1a"
+    },
+    {
+     "arquivo": "kit/compartilhado/respiracao-2.wav",
+     "bytes": 48554,
+     "dur": 1.1,
+     "sha256": "61eb82d923a94114bf498f8508f72e6c9f1d245af128c0087c0222abac9d52dd"
+    },
+    {
+     "arquivo": "kit/compartilhado/respiracao-3.wav",
+     "bytes": 48554,
+     "dur": 1.1,
+     "sha256": "f3fd51d9c287dc5fb4011e6369fa3e8ac79073c8939f655b6d757fb8861c8a79"
+    }
+   ]
+  },
+  "areia_deslize": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/areia_deslize-1.wav",
+     "bytes": 30914,
+     "dur": 0.7,
+     "sha256": "e49f5831e784ce0f75e74c54bb43e8f9ef3f3f9708e34faab00d341cab55e38c"
+    },
+    {
+     "arquivo": "kit/compartilhado/areia_deslize-2.wav",
+     "bytes": 30914,
+     "dur": 0.7,
+     "sha256": "dc6772dee51a210c99b17427cd7978e2ee6c717546805d583275594ad49b9855"
+    },
+    {
+     "arquivo": "kit/compartilhado/areia_deslize-3.wav",
+     "bytes": 30914,
+     "dur": 0.7,
+     "sha256": "23dc39e3342ec450b2afee7854eae0adb385d8e7d17cf0a8dafe695d20ea2c9e"
+    }
+   ]
+  },
+  "areia_mergulho": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/areia_mergulho-1.wav",
+     "bytes": 35324,
+     "dur": 0.8,
+     "sha256": "1c0bb196827663d45e89e09c6169758a7af1f2ba99360579721414b22eb49878"
+    },
+    {
+     "arquivo": "kit/compartilhado/areia_mergulho-2.wav",
+     "bytes": 35324,
+     "dur": 0.8,
+     "sha256": "a4a8738fbbd687b69304197dcab66620238440314bf374b55edda3cac0de23e5"
+    },
+    {
+     "arquivo": "kit/compartilhado/areia_mergulho-3.wav",
+     "bytes": 35324,
+     "dur": 0.8,
+     "sha256": "a5f9665e1bdbe926ea64241d8c2e457b2f65e57564eadac91bb3032c0098ead5"
+    }
+   ]
+  },
+  "nado": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/nado-1.wav",
+     "bytes": 17684,
+     "dur": 0.4,
+     "sha256": "a336892b48c68fd59b0c77ea655df6f015e209fcce7c5a9f4b1ddb61d6234fc1"
+    },
+    {
+     "arquivo": "kit/compartilhado/nado-2.wav",
+     "bytes": 17684,
+     "dur": 0.4,
+     "sha256": "315319f236eb2820e9e6b7f557d4dae17465013793d591f0e4694844f7193cbd"
+    },
+    {
+     "arquivo": "kit/compartilhado/nado-3.wav",
+     "bytes": 17684,
+     "dur": 0.4,
+     "sha256": "4ff35d747fb130057072b3105188b7f2176294776a615ae85c6280b118e31c1c"
+    }
+   ]
+  },
+  "escamas": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/escamas-1.wav",
+     "bytes": 22094,
+     "dur": 0.5,
+     "sha256": "9ce8781059a8a3a3340216a748d457d356dfd0e0f30449cb08bbebb0f1b06ca4"
+    },
+    {
+     "arquivo": "kit/compartilhado/escamas-2.wav",
+     "bytes": 22094,
+     "dur": 0.5,
+     "sha256": "8300aa0b39ab137ec2c779038ebc52321f065ad1b9f2b5298de25333dbdb668c"
+    },
+    {
+     "arquivo": "kit/compartilhado/escamas-3.wav",
+     "bytes": 22094,
+     "dur": 0.5,
+     "sha256": "7f230b9a9da67626e06ead7e9fe23fe76654120ec1b61920511a43edfdacc346"
+    }
+   ]
+  },
+  "seda": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/seda-1.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "9a9974b7459765af62fd30bf5daddffb2f93589b79efa50c19a76828fb681281"
+    },
+    {
+     "arquivo": "kit/compartilhado/seda-2.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "16c4dbb4f60a4fd7db38a8333878acd806ddbb11b427acb864fdca2f86761e68"
+    },
+    {
+     "arquivo": "kit/compartilhado/seda-3.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "7adb0d9ba70ba002f424193d2e2ec0bbb2ed65f789a0181ac6e99461d31f0492"
+    }
+   ]
+  },
+  "impacto_chifres": {
+   "grupo": "impacto",
+   "variantes": [
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/impacto_chifres-1.wav",
+     "bytes": 14156,
+     "dur": 0.32,
+     "sha256": "4bbb57497ca1e81ea502514453bac8fa8c0cacd44754ad521deb6ba2fc2d259f"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/impacto_chifres-2.wav",
+     "bytes": 14156,
+     "dur": 0.32,
+     "sha256": "bce5a1c55d7a788f3b6160ff2d67ab2e8f12651df8f45c89bd8e2848b9bc5566"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/impacto_chifres-3.wav",
+     "bytes": 14156,
+     "dur": 0.32,
+     "sha256": "107f1eca38b716c2c77fd7df94f42e75bbf82329f76deb4a7e8916ea59161608"
+    }
+   ]
+  },
+  "impacto_descarga": {
+   "grupo": "impacto",
+   "variantes": [
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/impacto_descarga-1.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "110be54496643b627fc1c31ff04e18b431b2f5bae6627ed3f9424cc40039336f"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/impacto_descarga-2.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "8d6ea9ff469e0ee7c909d2c60735a9f3858ef9fa83dd92f8d11fe7118a1c9b21"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/impacto_descarga-3.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "69dd544db10084fb7021335540e3ffb120e5630b1644cf129a8d0fb8206d0013"
+    }
+   ]
+  },
+  "gas": {
+   "grupo": "impacto",
+   "variantes": [
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/gas-1.wav",
+     "bytes": 30914,
+     "dur": 0.7,
+     "sha256": "f8f5068cd8ec0f1b281ccaa1b94bc777b9f3e07935927bd989b5ee8e18a9d5cf"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/gas-2.wav",
+     "bytes": 30914,
+     "dur": 0.7,
+     "sha256": "d191646c8ed6a2b3cf51a3616743a6ccb944e1ddc76371e247a6ddddd77b32fd"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/gas-3.wav",
+     "bytes": 30914,
+     "dur": 0.7,
+     "sha256": "10ff434563be70e51f177c82073760b6af2eacb1261f6d3dbcb551e66e6467cd"
+    }
+   ]
+  },
+  "lingua": {
+   "grupo": "impacto",
+   "variantes": [
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/lingua-1.wav",
+     "bytes": 6218,
+     "dur": 0.14,
+     "sha256": "f7af52a58ee23df0f642fed5e398143faa7f5b8cbdbb962a4e49775935ebc9c2"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/lingua-2.wav",
+     "bytes": 6218,
+     "dur": 0.14,
+     "sha256": "14b8b364747cba92165977f468f18aba0e51400804c71740644d8859f21acd21"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/lingua-3.wav",
+     "bytes": 6218,
+     "dur": 0.14,
+     "sha256": "4d1eae27ec9d5298970817c618e646c9e2723328494e82cfc3465202f4eb7d2b"
+    }
+   ]
+  },
+  "tamborilar": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/tamborilar-1.wav",
+     "bytes": 22094,
+     "dur": 0.5,
+     "sha256": "c44d6f105c760e74d412ed392e782be0215e778bfe27ccba5f2a787713c06946"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/tamborilar-2.wav",
+     "bytes": 22094,
+     "dur": 0.5,
+     "sha256": "b17b2ffd2a27ff65b60e3e257c3680f490e0cc4b7c32aff34ed4b2c7fa84fede"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/tamborilar-3.wav",
+     "bytes": 22094,
+     "dur": 0.5,
+     "sha256": "9db4b725b7ea153123d480539933158810d9f6daa08eb07852a0134e6828a527"
+    }
+   ]
+  },
+  "rasgar": {
+   "grupo": "foley",
+   "variantes": [
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/rasgar-1.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "0eae24ec40e6a68b1c321d5705f3ddd6969d3c620f6619c94332859b424343b8"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/rasgar-2.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "3b9a65797b7b633e653a1062a44b6fc0b211406cf0ee908c90216832c47c5832"
+    },
+    {
+     "arquivo": "../criaturas-v01/som/kit/compartilhado/rasgar-3.wav",
+     "bytes": 13274,
+     "dur": 0.3,
+     "sha256": "8b292dc79c296b6037f604913612486e3351bcb57e992ccc168de447a4b9fc89"
+    }
+   ]
+  },
+  "impacto_bicada": {
+   "grupo": "impacto",
+   "variantes": [
+    {
+     "arquivo": "kit/compartilhado/bicada-1.wav",
+     "bytes": 2690,
+     "dur": 0.06,
+     "sha256": "2acae7ca6281cc07a48640eb250aa41e4ed5d50b4e436afb478f37a0f1527553"
+    },
+    {
+     "arquivo": "kit/compartilhado/bicada-2.wav",
+     "bytes": 2690,
+     "dur": 0.06,
+     "sha256": "a34a662fce2bbc10db510d0d44008e0ff68c4a3ad7ae098907003709b65bbb5a"
+    },
+    {
+     "arquivo": "kit/compartilhado/bicada-3.wav",
+     "bytes": 2690,
+     "dur": 0.06,
+     "sha256": "9d3e30424457edd01cd42f06f256e5aafa706374ac047eb8ac28e953370f3bfc"
+    }
+   ]
+  }
+ },
+ "especies": {
+  "arbelio": {
+   "voz": "roedor",
+   "fatorAltura": 0.961,
+   "sons": {
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/arbelio/voz_morte-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "32cf393a6e8518429c7725bf405baeb7063556d6ef4713c237982c57ec0694eb"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arbelio/voz_ameaca-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "097596f10c633a38cd1c18f04f9bcb1e4d185f52045ba0aa2b41d166b3d44c39"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arbelio/voz_ameaca-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "076fa79a6213e87887f78c525e265faa0068532c5fa5043ce7310a2fc6866003"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arbelio/voz_chamado-1.wav",
+       "bytes": 14156,
+       "dur": 0.32,
+       "sha256": "f4fbfb61f78827859254318797f9d3111e2fbcb8fe661da4d9b88259e6207953"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arbelio/voz_chamado-2.wav",
+       "bytes": 14156,
+       "dur": 0.32,
+       "sha256": "22c6c2c5b5ead6d0ab94bbe5cd8e63681fb91746eb81fc058fef0a8fa6ad1ab2"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arbelio/voz_chamado-3.wav",
+       "bytes": 14156,
+       "dur": 0.32,
+       "sha256": "c4b8b6230de2b22d754e149ee4290a3043f266b15797a5b78fba34c441bc5b21"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arbelio/voz_dor-1.wav",
+       "bytes": 7982,
+       "dur": 0.18,
+       "sha256": "26f78a47b99f4f9ec0f054daa40f66d647093c7374b5cf8b67358551fe8d5ccf"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arbelio/voz_dor-2.wav",
+       "bytes": 7982,
+       "dur": 0.18,
+       "sha256": "afa51bb2b580e01e135c9111abf5370693d24bcc466cc160b0e0818bbf2757e4"
+      }
+     ]
+    }
+   }
+  },
+  "arenoceto": {
+   "voz": "baleia_areia",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/arenoceto/voz_ameaca-1.wav",
+       "bytes": 114704,
+       "dur": 2.6,
+       "sha256": "f87c5e9c847cb6401cd2f77e79d2be862d77ed17989bfb6cea8034e049f39a04"
+      },
+      {
+       "arquivo": "kit/especies/arenoceto/voz_ameaca-2.wav",
+       "bytes": 114704,
+       "dur": 2.6,
+       "sha256": "4e7d3542b17c3eb87aee0068ea842b13579e58523dbf09b8528a5169b2ce60f3"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/arenoceto/voz_chamado-1.wav",
+       "bytes": 132344,
+       "dur": 3,
+       "sha256": "23a01c1807e78959ed34a701171810195b582bf668cbb5e26a950365c90950ea"
+      },
+      {
+       "arquivo": "kit/especies/arenoceto/voz_chamado-2.wav",
+       "bytes": 132344,
+       "dur": 3,
+       "sha256": "611f003f5ce609e486257fcb32905283afa1775242df36150d90f05c5ba6bb1c"
+      },
+      {
+       "arquivo": "kit/especies/arenoceto/voz_chamado-3.wav",
+       "bytes": 132344,
+       "dur": 3,
+       "sha256": "c61645fa98b4ca403c1f01f08ae70264005950ee400bdae09ef7d2e776fd44a3"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/arenoceto/voz_dor-1.wav",
+       "bytes": 66194,
+       "dur": 1.5,
+       "sha256": "33fa759f63cf77c29f3d59f65b5094ad0e6e4223ba5c4970518d4e680b4b90a6"
+      },
+      {
+       "arquivo": "kit/especies/arenoceto/voz_dor-2.wav",
+       "bytes": 66194,
+       "dur": 1.5,
+       "sha256": "5a7c0d19868e30e23532a2c8ca64d550851568a1142fdd5f5f969e34b52175ac"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/arenoceto/voz_morte-1.wav",
+       "bytes": 154394,
+       "dur": 3.5,
+       "sha256": "051960971b309c04ccb10caec5aaa2ba353268df1c96e5be37b3a0fbb49d09a4"
+      }
+     ]
+    }
+   }
+  },
+  "arraia_de_areia": {
+   "voz": "raia",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/arraia_de_areia/voz_ameaca-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "531a9f18323af46c463db30861bc23e32ecc8a6cf0fb96aea3f2be42285f242b"
+      },
+      {
+       "arquivo": "kit/especies/arraia_de_areia/voz_ameaca-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "c99f7c31a961186502597b3712072a5a718e482952c41b9377a144af61dbbe18"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/arraia_de_areia/voz_dor-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "75e98d5f981910d175daf19589c4b45eaede24a5b2bb6b3fd2609e6fa946dea7"
+      },
+      {
+       "arquivo": "kit/especies/arraia_de_areia/voz_dor-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "c5ddd2f754e32999f3c937ffef7a94bf863a6c833b34f6d0964eb15a6ec11292"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/arraia_de_areia/voz_morte-1.wav",
+       "bytes": 61784,
+       "dur": 1.4,
+       "sha256": "beb5fdecd29c8089b8e1207d8459ae174c54a081d696951a30d3f0c22d5ff3b6"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arraia_de_areia/voz_chamado-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "521306b49e07ab8a47b473008119fc562995801d626e194d025c1fd682875e2a"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arraia_de_areia/voz_chamado-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "a1672f5748a1004c1c49e512359df4b06274cb9d6d44120b4e3685ae5af9eb56"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arraia_de_areia/voz_chamado-3.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "db838582eab55ff9c2c70882adedc928fe6913c73494d569b0de4fe5032cfafc"
+      }
+     ]
+    }
+   }
+  },
+  "arumbar": {
+   "voz": "bovino_grave",
+   "fatorAltura": 0.691,
+   "sons": {
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/arumbar/voz_morte-1.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "fc55e067d5c923b7682b2eb3f82681a9a1a1f6a0d9f266c04dfccbce9259d7ee"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arumbar/voz_ameaca-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "679beb676092b38bafdf7396b402d161c03054e492ee9ca8732f172a2e22d578"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arumbar/voz_ameaca-2.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "d79767a2fa76d79d9b032d47ffeb8bf70cc33880bec428c41b0739fb0f2bca57"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arumbar/voz_chamado-1.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "fce8914e6b94d429f6856c14b2b3766538855dd34c0122f043146e55a156cbf8"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arumbar/voz_chamado-2.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "8486c98a081b0b16d5b9cb6d18239637103f11b655331b15c750ac627d541c23"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arumbar/voz_chamado-3.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "3c779df6e4237b5d4e9271373c350ab46211fd2ce2a5a8138d0a4a32313deb8d"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arumbar/voz_dor-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "346a9125f124e8b401975365d0e52b166781aa090129ab216d9b6baf43112043"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/arumbar/voz_dor-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "3d9aaa6ec30cd568771add0d0248e4fb7be25ede7b125452faad6afd52bf4606"
+      }
+     ]
+    }
+   }
+  },
+  "boscaranha": {
+   "voz": "artropode",
+   "fatorAltura": 1.323,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/boscaranha/voz_ameaca-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "1b80260c9ba3eed4191f0feb671474bfa1a082c78bdfe708bca0f3192ea3ea08"
+      },
+      {
+       "arquivo": "kit/especies/boscaranha/voz_ameaca-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "b243f0806150c98693d726e42fec028bff34b6a88ed5546d891eeb6d66bcb2ba"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/boscaranha/voz_dor-1.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "56526a11a41b0b98e0d8ec69c96ea206f3418b8e1ab76798f79d4c1d19a76e17"
+      },
+      {
+       "arquivo": "kit/especies/boscaranha/voz_dor-2.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "d994f195e3a09d7f8e1084a9091bb92e216a4a8b4fe874dbf6fb7923eecbca12"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/boscaranha/voz_morte-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "e8057769ce8fc930ebd4269a65767c9da0ae9148926a3b69c67a66b51c018c52"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/boscaranha/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "8f0680393e8ccaf32ed34a45c1d06b7a6a2600c3b70fcaba5bd891df9d2e03ab"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/boscaranha/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "62d52f4dc3e280773862423df308696af4a449c127d8f21e7074ba212ab46f54"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/boscaranha/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "d38cc5efa60342e0cb2506d4b917d74e40967967511a453f2a2a78df06501fee"
+      }
+     ]
+    }
+   }
+  },
+  "brotarro": {
+   "voz": "fungador",
+   "fatorAltura": 1.6,
+   "sons": {
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/brotarro/voz_chamado-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "ca949583ca0eab3007746d6c2d3830295bd4a3f1cc3f196ae48c5dd675cf8fcc"
+      },
+      {
+       "arquivo": "kit/especies/brotarro/voz_chamado-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "b78ab916aaeaaa5115adfe345b9439e575aa7663f2c532112ba987b7ad2a22b2"
+      },
+      {
+       "arquivo": "kit/especies/brotarro/voz_chamado-3.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "25a9217c105d658797314c6a5be083b7f3d1170944b54a6e499e2c29ce381d97"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/brotarro/voz_dor-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "7a9f6bfd7ecfce5ea9452f55c871c7b4b5aa461e28bc145eb67cb3145e3e906e"
+      },
+      {
+       "arquivo": "kit/especies/brotarro/voz_dor-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "e9a868649cad9f73a04027419a6dc6d13c260ca8ecff2a2cd4154413514c3553"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/brotarro/voz_morte-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "cba517db8a61317a0e7cb6e416574030eec3601323a3a9355c87cc1d6feb1ba7"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/brotarro/voz_ameaca-1.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "b64dcbe90cdb418fd4e49a8296140e3d7d49a657b86505564fba60bc86566d40"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/brotarro/voz_ameaca-2.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "cc5bb539c5ecc73c69a316663645542cfef588c344ba7d878e8d64ff2720f447"
+      }
+     ]
+    }
+   }
+  },
+  "carniroca": {
+   "voz": "ave_grande",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/carniroca/voz_ameaca-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "b744321de7f74a106e8326876281dc4a9bfc92e351ee3cf4d3a84eae8bdb8a40"
+      },
+      {
+       "arquivo": "kit/especies/carniroca/voz_ameaca-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "b01de59f327deeb6df4d36078fb6b0b289cb8cff9f7911e439f76c21d75d139e"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/carniroca/voz_chamado-1.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "15a0ef99150a34f04b9a77d89f68f8b2728b13ae7e9e945091f3d0fbddedaf40"
+      },
+      {
+       "arquivo": "kit/especies/carniroca/voz_chamado-2.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "2b86828ecf0b9fa3a874fc0b2267fab781fffcbee466602afdf4e52f13de6e18"
+      },
+      {
+       "arquivo": "kit/especies/carniroca/voz_chamado-3.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "a18cdc9df80be3e3a00b5e828b02812a547fb0cb3f4e489f9ea489fb04bf27ea"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/carniroca/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "68b9d4c4eec4945dd6aeb9d40f972cf51cbbdcf136faa8caa3d9575bfdcf668b"
+      },
+      {
+       "arquivo": "kit/especies/carniroca/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "127e64fa13794f28c12cbc1a5f32dfe677a05458b200870709b6bde75ebe2776"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/carniroca/voz_morte-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "b7efc04f3a8395d85f9ff9eeb3875173727e6580a685cec6ac93ddbc6c575683"
+      }
+     ]
+    }
+   }
+  },
+  "cavoru": {
+   "voz": "roedor_grande",
+   "fatorAltura": 0.993,
+   "sons": {
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cavoru/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "bff1e980eb87272888bb31fc1a850619b336737f77ebc215a5f9a6e64539fdcd"
+      },
+      {
+       "arquivo": "kit/especies/cavoru/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "40e87a649a401c95b8eca188d4966de8ff537e5f5180fc355e9bfe37cc914e52"
+      },
+      {
+       "arquivo": "kit/especies/cavoru/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "5db4a2dd694796ea54502bbb9494c60057e64bf54c79ff2d2c43c62d07df600e"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cavoru/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "1e9da6be1337aa4bae79fe1aa33e8819ec7c274c4f0d34074591be59a250a664"
+      },
+      {
+       "arquivo": "kit/especies/cavoru/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "a16db041c81d74e8341e824acddca310cf4345bf9cd90daff371b020ce2de4ea"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cavoru/voz_morte-1.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "a9aff4646145d23d83fcb48ea3e4ba93e7741b5284ca67b2e5a22e9b791bfa2b"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cavoru/voz_ameaca-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "1bc728c442cee0187086bfb1032a2cc162d268117a05dbf8b52fe1e55ddffee0"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cavoru/voz_ameaca-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "e94242211c96e2d12a489fb497e27a486952dc08a7005b6cf6a29910643077b8"
+      }
+     ]
+    }
+   }
+  },
+  "cervalume": {
+   "voz": "cervideo",
+   "fatorAltura": 1.133,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cervalume/voz_ameaca-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "f28df0f67e48e2d1c0ea2d4245df9c8dfc1f60f22936cdbaf08dd14e0b26df54"
+      },
+      {
+       "arquivo": "kit/especies/cervalume/voz_ameaca-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "c52c4e2dcd57f0d326792a5b8b92431be9320d6435810c194579b6eecb8185ff"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cervalume/voz_dor-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "7fef19b50d08593de625b313f10c627cc69eeff6ab8ff1000af3d61f296d8f0d"
+      },
+      {
+       "arquivo": "kit/especies/cervalume/voz_dor-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "8331a24a3aa2affb0c59e61510b2f2536e95fc5719a3540aba9546af8ece4a4b"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cervalume/voz_morte-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "ffd888b192e3e104c527b6a7258f3a4ef57e2690a08a0e495a6d8458689374b8"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cervalume/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "ed5180004ab7e2c3b32cb1696f2f2e1a7c479017d21ea4c80945eaafceb2a4b4"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cervalume/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "7fc2631fc128fb41917b371e397ecca336fa10c5b0dc7a2428aab83180381e66"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cervalume/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "6caf38c524e7c5e56728e8e0bfa4ec4186b94206b02bf71bcbeb0dbd1d714f73"
+      }
+     ]
+    }
+   }
+  },
+  "cipria": {
+   "voz": "cervideo",
+   "fatorAltura": 1.6,
+   "sons": {
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cipria/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "03c61aa2f3b3f887956ebc71018e28bf42f0a1e6e9f8c9940297cdc80d36889c"
+      },
+      {
+       "arquivo": "kit/especies/cipria/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "9e113112b349d92f6c5014c8dbdc17906fc6c87c366163af1a2f005fb9d8811c"
+      },
+      {
+       "arquivo": "kit/especies/cipria/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "3b65a107b1a83f80e5f879be04b25023b546a7b70441aad834beafd7ee51b2e8"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cipria/voz_dor-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "ae17003a69816c22d237da9606a288d6b35423b4cf685eeae286dfe5caafbfb4"
+      },
+      {
+       "arquivo": "kit/especies/cipria/voz_dor-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "63287cc0930462b9b6fdcd07d7ebac3de7c93317016b3ea4f64d646d7366c4cb"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cipria/voz_morte-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "faec0c2eef2db3232e3fbdb585576964c2b876f67f74ba7c6d5bf3e3803168f6"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cipria/voz_ameaca-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "8b237726dd20ab888428d89a0be00fa43b4900e86ab4b70b29d0a4ef4089eab2"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cipria/voz_ameaca-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "0f06e28670447904118792e499fc5cf4030ac41050bada836f280e0871b1d1b7"
+      }
+     ]
+    }
+   }
+  },
+  "cromatil": {
+   "voz": "reptil_sibilo",
+   "fatorAltura": 1.576,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cromatil/voz_ameaca-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "23e5dd0df010bff306d97e5cf231eec5c5e7731e24924c3cef2dee8f0b583208"
+      },
+      {
+       "arquivo": "kit/especies/cromatil/voz_ameaca-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "843c9cdd10f34201aa9b546af291db955a564268401e323cebf1e2c0eb9de8f3"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/cromatil/voz_morte-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "380bfea9f53f5e59bfaf357bcbffdce6703de613dc6396e2849b159209b920ee"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cromatil/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "5afc54c226b1ac3d5806e5bcf98f8236fe6b733924fadb5f376fde7ad6c328e2"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cromatil/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "94f29b08c3e2afe99b3af38d20de4cb3e6c9d38e236f0e72c6d37dacc41a3bdc"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cromatil/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "cb692baf3e7c7f371a665e161a38ca2b08f4e2243db7ee2f494365e5ed3056e9"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cromatil/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "74f889f3b077bdadf07fb527a60d8a5e4e8e2b05aad565cad55b700135b39caa"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cromatil/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "1f7c1a3b647b7ab34a9196beed31b3a8530609acccd10119ce146d9bf21ab410"
+      }
+     ]
+    }
+   }
+  },
+  "dunlingua": {
+   "voz": "fungador",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/dunlingua/voz_ameaca-1.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "253f264d4ad1f824200e4b32e97d5fe93efe78c096286574724b77e77fa6f724"
+      },
+      {
+       "arquivo": "kit/especies/dunlingua/voz_ameaca-2.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "d40353b90d9a09a7ae3325bf818439dd541e049f639d1a28ae4cdccb28dc9801"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/dunlingua/voz_dor-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "7896e356fbd6893b41182fa2dbb4f882253bc0b75e7a230f5538edfa413cdb82"
+      },
+      {
+       "arquivo": "kit/especies/dunlingua/voz_dor-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "b823666a4e84ceb2f48befa5526fd65ee48dd8635b19def44bad71f85e6b231a"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/dunlingua/voz_morte-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "873ed521f7d7b1a263220df08b961887326559d4406ce74620ea4f1f45d74e32"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dunlingua/voz_chamado-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "e4a8d30f851632da7017fa1242ed9f92b97e914bcdc2ca7601e3af3ba208159f"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dunlingua/voz_chamado-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "4ff51bab1ff24dff60a70393edcd007d366cfec77ba1487190eddb5507196cc6"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dunlingua/voz_chamado-3.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "331aa2c3ba2c8c4af52171f21d81508973c584dbebed66dd8ad10fd9366fa365"
+      }
+     ]
+    }
+   }
+  },
+  "escarvao": {
+   "voz": "artropode",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/escarvao/voz_ameaca-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "18f601b9cc844d77ae0fb57da9b735b7282af5ea8d201c653828f93ef6c21d1a"
+      },
+      {
+       "arquivo": "kit/especies/escarvao/voz_ameaca-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "6d2127ed559912de156f39c7d26ed19bb1d25f05baf4e080cc62f935997ae544"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/escarvao/voz_dor-1.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "84c162d41eee8ec3a90aae1b829c3b95c6d7e72013de8d2350194ca23c1d9045"
+      },
+      {
+       "arquivo": "kit/especies/escarvao/voz_dor-2.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "8b623638e04f33c2019692c542e4b43ac866e2ee04f8833c22ec772d450ab211"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/escarvao/voz_morte-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "7b419fc8aa20b70f0dd73961f4f71872331013444c72410148963125e8224edf"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/escarvao/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "590f9f62b2bd9c9fecd37c436d4abb5562804d6b1088c8805e630c35b4504155"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/escarvao/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "4a53a257fedfb0f63f7c96a67ddbd44ee9c9dd5bed11eae0e3fd62cdbcf742cc"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/escarvao/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "775227ffecdc8a126cc17c6b2031eea42d86f508642275959c4f63b9b83fe9ac"
+      }
+     ]
+    }
+   }
+  },
+  "ferrunco": {
+   "voz": "fungador",
+   "fatorAltura": 0.868,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/ferrunco/voz_ameaca-1.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "a4943a8abe2248c956bf72f21fe19f162c4ac767acbbcc73a28af955adf7b0f7"
+      },
+      {
+       "arquivo": "kit/especies/ferrunco/voz_ameaca-2.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "0b8360268424ea2a736ad2310fa45ef30128a64c1fdf19d31cbb982ae3760e6a"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/ferrunco/voz_dor-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "86fd0d2e30c3805e1b48ad363dd6dfe5f148a05fb6a4641795353688e0a641ca"
+      },
+      {
+       "arquivo": "kit/especies/ferrunco/voz_dor-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "f5982679a8f5b90a6907a87dc9f699ce8be269c2823d7a21daad4cdc1ce48962"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/ferrunco/voz_morte-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "85d04daed6b79f3b6630378e14ee8bbf65a57c52cf59147d620b54f1141b5cd3"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/ferrunco/voz_chamado-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "45d92b2d84f1e55300373f868b1df0ebe4d293baec7d07333ec1b07489bd3261"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/ferrunco/voz_chamado-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "3b16a1ce6c8a4ddb1b3d0fa35337134e0bd2716b97767a8735a0269a57063edc"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/ferrunco/voz_chamado-3.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "c8536b4220869c0721a56083412a8c6ae303c1b36dba2ee664e98269eaf9731d"
+      }
+     ]
+    }
+   }
+  },
+  "folhisco": {
+   "voz": "ave_pequena",
+   "fatorAltura": 1.033,
+   "sons": {
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/folhisco/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "8c3d8cfcfd34b08547946582f3366b81425f89c5d613ec2c4ef5aa2be3c6e5d1"
+      },
+      {
+       "arquivo": "kit/especies/folhisco/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "254fa3c7815b1aec022f2ca3f4e78eb9e83bfb2546c753d34e406165bf90f392"
+      },
+      {
+       "arquivo": "kit/especies/folhisco/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "83a0e3c60a61fd8fd4a8f2af613ce556b66fd22ba2bda86b3b1ab39ee59d5212"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/folhisco/voz_dor-1.wav",
+       "bytes": 6218,
+       "dur": 0.14,
+       "sha256": "d299139b2e7fabdf340701e41eac6051d542b33fb8c44d69553c1f68a93066a2"
+      },
+      {
+       "arquivo": "kit/especies/folhisco/voz_dor-2.wav",
+       "bytes": 6218,
+       "dur": 0.14,
+       "sha256": "93dfb41a5daeef9ced212cbac2556b2db5b7fbec705e42f490315524313f98b5"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/folhisco/voz_morte-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "ab4380c75e32bb647565a2a5a342d72523099a9bd1a02e9c8cfd491578eec5d4"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/folhisco/voz_ameaca-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "f6f9f58fafc689fc190b6675b9ab2e17e3283d90fdce6250ac213555b869062a"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/folhisco/voz_ameaca-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "170896f899427a0bf4ea3634bd80fe6bbcbf6b71f1d3cba3a72413c8512b34b9"
+      }
+     ]
+    }
+   }
+  },
+  "frutavil": {
+   "voz": "ave_pequena",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/frutavil/voz_morte-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "6a1262ad185712eb8ee34745e505eff673a965119cf766110d45966f3af57606"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/frutavil/voz_ameaca-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "91826d3efb2ed4deb62fe46ac946e33b6b685134b1572554ba21c64bc8866b77"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/frutavil/voz_ameaca-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "1d7eebfd5ba6f5f57f39bd8fe370887d6a8014c7fa6bb59346cba4664f2060cc"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/frutavil/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "de16af1556435876ede55c92cfcc69d18ed44383852abe3ee6f7cf1394c782bd"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/frutavil/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "25401d4593c3af36e9baaef6e3a94c7f8fa982b8bf7b3b3930c28a4979ba2a01"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/frutavil/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "67538b59cd78d267eb49761af14ed794907562e611095b04d71c570e6c207a8e"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/frutavil/voz_dor-1.wav",
+       "bytes": 6218,
+       "dur": 0.14,
+       "sha256": "44c6278ddd2d7df59f374a371c12d3c655a2336fb1c7d89e2824cd2b89bb6e79"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/frutavil/voz_dor-2.wav",
+       "bytes": 6218,
+       "dur": 0.14,
+       "sha256": "db82003ca7516f145fbf8b2bddde2078ab508e9304115c5251c85049f8fa0f79"
+      }
+     ]
+    }
+   }
+  },
+  "garruva": {
+   "voz": "carnivoro",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/garruva/voz_ameaca-1.wav",
+       "bytes": 66194,
+       "dur": 1.5,
+       "sha256": "8d12a121a8d618863f9236a3c61c27c39490726d48515f87033e62d3fd04e8ac"
+      },
+      {
+       "arquivo": "kit/especies/garruva/voz_ameaca-2.wav",
+       "bytes": 66194,
+       "dur": 1.5,
+       "sha256": "b3e9a0f7707a29b3f939ffe03b4f1d7a8a9175c0d8f9d8d910d8a299d7d64dc8"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/garruva/voz_morte-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "ae3599ad03e09148a393dc75b9c3ee2cc96d208fe579a9ed2b69f43e83b0fa19"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/garruva/voz_chamado-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "53c68ac3764354755eeab527d5bd07dcb360acf25ab5000964bfc8f49a1d1e21"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/garruva/voz_chamado-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "2ef45a1f7bc3024d6195eefd85c13f017acaacc774932dceced2265eaf662000"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/garruva/voz_chamado-3.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "39d0ab230d956d0c7df0554f232c088d33c5d2fdeed2d73606ae5e9664711043"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/garruva/voz_dor-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "f7750be0970583c87d350ee811f7d7f00f546916b4da559bf43a2daadd7a54db"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/garruva/voz_dor-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "f73d02783b7390cd9533c8b64fef6c359dea5c2e4639217801316d1959873f27"
+      }
+     ]
+    }
+   }
+  },
+  "lobrapedra": {
+   "voz": "canideo",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/lobrapedra/voz_ameaca-1.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "2417bc868e56a19a5df3b300c612d8f10101966c3e96fd4a29ba3e97d3557615"
+      },
+      {
+       "arquivo": "kit/especies/lobrapedra/voz_ameaca-2.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "070e793e91b8b29422449dcc42d1c7124ce26c3553e8bdc32617b10c224adf46"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/lobrapedra/voz_dor-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "07f30a0e2293f70532d9612d7abf84a7b42cbd2fb0e57facf32ef911b33c4666"
+      },
+      {
+       "arquivo": "kit/especies/lobrapedra/voz_dor-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "6347c7f1a575d60e9384f15e92b518ce4b36c50322e3b913b30cf34a9d5e52dd"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/lobrapedra/voz_morte-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "6214195550fa47789b96f601febc3c8721784a6af0c11026cdf90bc4d4c014ca"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lobrapedra/voz_chamado-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "452e7153331dd7d199fd4414b58412ebfb6ec1ab844758c253ad98f95d62dd0c"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lobrapedra/voz_chamado-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "f40246df07a898a156812cab001bd2fb593124bf76a80706c5e31b1415c7826b"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lobrapedra/voz_chamado-3.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "287bddf0b866f6572c2888dde09422649ce2702fe2fcfe2fd9e2b35243fca7a0"
+      }
+     ]
+    }
+   }
+  },
+  "mastelio": {
+   "voz": "tromba",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/mastelio/voz_ameaca-1.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "db1d34faa3347fc3d2ee90a3561287e43bdf6414b7a4b92652f86cd6c81fe755"
+      },
+      {
+       "arquivo": "kit/especies/mastelio/voz_ameaca-2.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "9ef8fc7b71bc63b1efa0746a3fdd5be91ecbfa9453071411d50f2de2d0fb0300"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/mastelio/voz_morte-1.wav",
+       "bytes": 79424,
+       "dur": 1.8,
+       "sha256": "e815f945d6dff6cc047e934ea3400fa4a0ccbe30f03d60d3dd95970f8f7716e3"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/mastelio/voz_chamado-1.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "ba2f2f8e0ab87e0035ac17fbec7da5a01c106595ffa4c0a0a57f20668892c083"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/mastelio/voz_chamado-2.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "07f932ef13d6bd4047d7a42d1e7f46eea3c6e91065dd8fcf922b51e9108f439f"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/mastelio/voz_chamado-3.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "dfc543315e8865ff25ba5dea049bfb5308355fc60035eb65718a9e54f6bd9769"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/mastelio/voz_dor-1.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "7903021c31bfc42f5e327422e023a7f6440468630e0173543c3c4908f58999cc"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/mastelio/voz_dor-2.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "1370568977acac202db9fc63f378e7f800ffb1bf701e8b6566293c370895ba2a"
+      }
+     ]
+    }
+   }
+  },
+  "nharuk": {
+   "voz": "felino",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/nharuk/voz_ameaca-1.wav",
+       "bytes": 61784,
+       "dur": 1.4,
+       "sha256": "29b16ee4f3610d96a42d8154d82cd1bd286a618fd7a2d8d6f0fe651df264aa91"
+      },
+      {
+       "arquivo": "kit/especies/nharuk/voz_ameaca-2.wav",
+       "bytes": 61784,
+       "dur": 1.4,
+       "sha256": "97d8cfc7c294b00deae6ef806f290555fac0c5ba06eabc41f9ed8b23af37a35c"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/nharuk/voz_dor-1.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "db34668ed7710ac3399661bcb4a3f8a27404dcfaefe7da695adc7a92f1e0b1a7"
+      },
+      {
+       "arquivo": "kit/especies/nharuk/voz_dor-2.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "72bfe3bac21285b80dd0ac107726758524f85f2c7c88189a73f4dcd3e1e0f3ed"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/nharuk/voz_morte-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "7bdac87b7e933066eee78a1fcd629a587deab84fa39cd5c8fb6fbae45ccc4652"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nharuk/voz_chamado-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "10b0393f86db44e323723484cae432626549cd200613c0c799ca5d84b0e132ed"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nharuk/voz_chamado-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "7eac1a05ba316b6d87115513d1efdb7c767e3885e0469e48b2044f2ec99afe36"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nharuk/voz_chamado-3.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "49c4355af1d186688444112bb810a4e0ab0e34d5f6dd1c718baa214352daf043"
+      }
+     ]
+    }
+   }
+  },
+  "pica_termita": {
+   "voz": "ave_pequena",
+   "fatorAltura": 1.076,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/pica_termita/voz_ameaca-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "cee718c763dcfa5374fc67edbbcf3dbb4578800372445776435cd0dd8850cbf7"
+      },
+      {
+       "arquivo": "kit/especies/pica_termita/voz_ameaca-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "a602e110077b28ceaac2ab2c5010c8ae60076668afe6fff00e242a7a2ef7c20f"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/pica_termita/voz_dor-1.wav",
+       "bytes": 6218,
+       "dur": 0.14,
+       "sha256": "609b036557ae70d772ba6003658fd53b7a826163d8100080cf27f0caac06dea1"
+      },
+      {
+       "arquivo": "kit/especies/pica_termita/voz_dor-2.wav",
+       "bytes": 6218,
+       "dur": 0.14,
+       "sha256": "c93fdb1bc840b4b976cd55fffb421f57d9490908fa7243275657450d0dcc545e"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/pica_termita/voz_morte-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "12fc8c2701d82a0dbd949289dfb65d4ee929a27583d245f1b9994c915f317be6"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/pica_termita/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "0ed956e73a9f9f27b97b72a6124440e89266953b28b353c252fe8950b4204095"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/pica_termita/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "b50b0974afb58957027bcd2a3938e0c0292be2f69c54e70a95791b0bf09cf210"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/pica_termita/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "c885788523dfe5d90ab36a20d30d6de3ac79fbd53264250eafd1259b3eb21b66"
+      }
+     ]
+    }
+   }
+  },
+  "raizauro": {
+   "voz": "reptil_grave",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/raizauro/voz_ameaca-1.wav",
+       "bytes": 66194,
+       "dur": 1.5,
+       "sha256": "6ecdb765d19abe98522f8a094730f11e665a6de018574e219467fe1b52102e1e"
+      },
+      {
+       "arquivo": "kit/especies/raizauro/voz_ameaca-2.wav",
+       "bytes": 66194,
+       "dur": 1.5,
+       "sha256": "08389d044a03fed37a81f80350cc601757eeb56baac1833950f7d722b20a7e22"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/raizauro/voz_morte-1.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "024a2de2d9e7c1324a56f39f139abb91403b6b4cfff6065e0ae2236387c78e8f"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/raizauro/voz_chamado-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "66ad2e96135a6a8d62aadba7e820bf19e9c8b16a08172eb9675d99bfdfe15626"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/raizauro/voz_chamado-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "61364a187cda158ed9dbead9049f4a8f1e6ab2a1ddd884ab5967f66e09d9ba20"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/raizauro/voz_chamado-3.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "fb686f687cf4e81a8687d2d4f372795ff26d8cf9bcbf498dda732491f16c38b5"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/raizauro/voz_dor-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "d672971220e2a1535ecb95d8fee5846af4d70ff6b2daf51210ba218534827d3f"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/raizauro/voz_dor-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "abf3debe1ba1a0ae0d6cd02273507f2a5c7ac5cef8e44efbcb3b2f273390e8af"
+      }
+     ]
+    }
+   }
+  },
+  "rambrel": {
+   "voz": "caprino",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/rambrel/voz_ameaca-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "ff02ec5e5121d056dc355afe53967984e9ecb15096f6b6f649bb08c239adcb17"
+      },
+      {
+       "arquivo": "kit/especies/rambrel/voz_ameaca-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "9223b3593c55e9eca55702488981b7e58d5b57a9cb0adb81956cdcd270596f3b"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/rambrel/voz_morte-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "86dcc4a5a33151b3d039174e55f41aafe89feb0f29337e4433144f00906e9958"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel/voz_chamado-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "14cb0399efec6af2d309f400bf5df3d87fd72bb98030f8ee44829fb7a85f0964"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel/voz_chamado-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "88bf543000124de493b0ecda093cc4c07025b745a52d9e43d663102df53af6b4"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel/voz_chamado-3.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "7fb6a5fb58986a99887f2b3cd11fea5776752ca9bee64a01e7c5915e6806288d"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel/voz_dor-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "c82e3cab84eafecf2ec31b6e3d2f303027d6cf2461064c2fd125ad529e441cfa"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel/voz_dor-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "9388ab80b298c3ef76f1569f0bd831abf17be9685c92f9dffc7be73f87e797cf"
+      }
+     ]
+    }
+   }
+  },
+  "rocantraz": {
+   "voz": "rugido_grande",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/rocantraz/voz_ameaca-1.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "5a12904af6946ba7ad1e8993989bdf5d1c7bd6dfe071b8e016bcea962bef25ac"
+      },
+      {
+       "arquivo": "kit/especies/rocantraz/voz_ameaca-2.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "90c0714e5c5bdc6c92d89be7a9414ed7bf023a3781dea86c36742d65fdba50ec"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/rocantraz/voz_morte-1.wav",
+       "bytes": 97064,
+       "dur": 2.2,
+       "sha256": "91c328b84fba180b2879e019f32de801c06edd3a2d658a15836599a0f008f0d2"
+      }
+     ]
+    },
+    "voz_rugido": {
+     "grupo": "voz_rugido",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/rocantraz/voz_rugido-1.wav",
+       "bytes": 105884,
+       "dur": 2.4,
+       "sha256": "3c59bd33ba2e9058aab3e7bd5102efe8f49211a355c04f7d9efa3525ec866ec4"
+      },
+      {
+       "arquivo": "kit/especies/rocantraz/voz_rugido-2.wav",
+       "bytes": 105884,
+       "dur": 2.4,
+       "sha256": "14f68808a08c5c570bf0a828ea185e1efdc87388a16475fb278f64eb7d76b178"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rocantraz/voz_chamado-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "30d77fbf03e6cbba7a6374babbadaca5c71353a0a177244017d55f23d08df0db"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rocantraz/voz_chamado-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "61bb37ea025527690ef7204e19f6aa28ae3003f9b65d6508ceb17e967b708945"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rocantraz/voz_chamado-3.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "87b25d37100a13869a45449b37196313673d21145359b4f30bb0d8deaa0e7969"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rocantraz/voz_dor-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "8a866d988ed2168ad7be1688a63ef8346a7ce75f03651c011619fb29d030b318"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rocantraz/voz_dor-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "b7da3cb9c786dfe50063e918c15c1a99c38f37b624ee7681789d142463ea1a4f"
+      }
+     ]
+    }
+   }
+  },
+  "serpaduna": {
+   "voz": "reptil_sibilo",
+   "fatorAltura": 0.6,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/serpaduna/voz_ameaca-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "315e9c04a6669d57dee31bcbe5a70c8b1683fc2676601d4b07212f8d809e19c6"
+      },
+      {
+       "arquivo": "kit/especies/serpaduna/voz_ameaca-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "e31d5b6b5da40134138988258afaedb27654ab7633761e97388d6ace1164848d"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/serpaduna/voz_morte-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "75dbd1e1dad98e4e8c60d04eab664678a8116d53cd2e14f5c44e7b341e5a8d16"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/serpaduna/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "51d91e70cc1d300a5accfc8fe5cd1a13845e3789f2ce9bc8a9c039456b927e99"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/serpaduna/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "13ae5615a6a086ca1b9fca4044bb7b18322554abbd9456697c49d10520903eb4"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/serpaduna/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "5965f299d340c86801521aef174bed864dece36c0db27cb6962bfdd77dc7db19"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/serpaduna/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "f1485f0282fc40d8ff142fdb9d9bcc065d587b6a5576ab460cf638eac30e4611"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/serpaduna/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "0f45278d64a6b683c002d8114a9dd603c547c3f1383fd7741609e11bfa718b8e"
+      }
+     ]
+    }
+   }
+  },
+  "serracorion": {
+   "voz": "artropode",
+   "fatorAltura": 0.627,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/serracorion/voz_ameaca-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "d04107285fc82ef5e5ba415efca552b0f2b71c97a262b9eab168c3881bae861e"
+      },
+      {
+       "arquivo": "kit/especies/serracorion/voz_ameaca-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "984591c9ec534089cc2c790073032bf0346e9cec6f12a14e796d57032a95e4bb"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/serracorion/voz_dor-1.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "03df7c17190ca1ae19cce41a94bb1698b0db2e6ec295772e6ac72ba1970be998"
+      },
+      {
+       "arquivo": "kit/especies/serracorion/voz_dor-2.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "94d85ee8802d77f2d39c96caa92b3243de11f179e8e8b93addf63e3e2871ff6e"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/serracorion/voz_morte-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "f563dfebe4ded01852f177805ad2dbb54a57939251cbf273fa9704f11c419a66"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/serracorion/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "86a9b4d04a98708f8a588410171251abf41f7951abfe9d83562161f025f3e596"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/serracorion/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "58ae4a4847ce199e03011b2b4d001010032cd8d55d172a4e358af167db551af2"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/serracorion/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "49e2ffc976dde3f3dd85b89c6ac59ff72929914e1ba3afd33f125472ce50c559"
+      }
+     ]
+    }
+   }
+  },
+  "sevilho": {
+   "voz": "roedor",
+   "fatorAltura": 1.053,
+   "sons": {
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/sevilho/voz_morte-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "38efcc9e78c181f92ef54b64cdc2086691902e0a465e6e6178c76b3f704ae5ae"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sevilho/voz_ameaca-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "3ac022e76069c4495686b65fdded4a4057e66ba9334e6f5cc7ef77753b1bc9a2"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sevilho/voz_ameaca-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "33e463a06f6887eaf728601d09243d4e315d66eaaf4d590a7a267547e92f2e1d"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sevilho/voz_chamado-1.wav",
+       "bytes": 14156,
+       "dur": 0.32,
+       "sha256": "69045804920b2f7a09dc530d4e825fe0ceb9b8c1f4b2ecbb3e466934f97617fb"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sevilho/voz_chamado-2.wav",
+       "bytes": 14156,
+       "dur": 0.32,
+       "sha256": "3a898fd1b71034707a46f7fdba195165a13a226f7616d8e6aa1a8095d6cf8a8b"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sevilho/voz_chamado-3.wav",
+       "bytes": 14156,
+       "dur": 0.32,
+       "sha256": "6898075fba5aad9b7017ccffd9121636b0cb98b22401701faef223ecae67c1b8"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sevilho/voz_dor-1.wav",
+       "bytes": 7982,
+       "dur": 0.18,
+       "sha256": "9bd6e104b28f211966fd6a3bc7d6384f22819cba024254f0684c6aff4caef588"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sevilho/voz_dor-2.wav",
+       "bytes": 7982,
+       "dur": 0.18,
+       "sha256": "a64887487b8a5981d2db377361a45e5c6cacefc73bbe876dce3a576e9473a903"
+      }
+     ]
+    }
+   }
+  },
+  "silvarano": {
+   "voz": "cervideo",
+   "fatorAltura": 0.798,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/silvarano/voz_ameaca-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "01258e401ccf1c16fabe2a0939ec7d6b9c31c25e46d02743e12e4ea3e330ce16"
+      },
+      {
+       "arquivo": "kit/especies/silvarano/voz_ameaca-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "021582023dff7d5a2af03e8d6d4ed8252a136b4e4cc36e94b5e80e5861e809ae"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/silvarano/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "b4570c9342b6181eb50fcc9c6a459cc212ca0b1e759cdf0fe840e018e72b0fc1"
+      },
+      {
+       "arquivo": "kit/especies/silvarano/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "d5f653baf600e780e46871b8884067ecd3b3d6ed62a9350882315888f56bb83a"
+      },
+      {
+       "arquivo": "kit/especies/silvarano/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "b77d8957fadbd0d167a562e2052973652efc936dc3238368d2cf9f5bc3552c8c"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/silvarano/voz_dor-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "2fecda7c69c7d6da9432c29f7aa9306f175ef6e0218151a0b49d9a8a96289d32"
+      },
+      {
+       "arquivo": "kit/especies/silvarano/voz_dor-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "9ab6d4bf898901f08adbeffd91149369966654706f7576b54094e2ee9056adec"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/silvarano/voz_morte-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "74d192544bc2ffc444de932cb391d607f23539ac1a13c000189181f365a2ec75"
+      }
+     ]
+    }
+   }
+  },
+  "talvero": {
+   "voz": "equino",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/talvero/voz_morte-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "1bcaeca7daa0f3f149a4322ca45fb9e211e7bd40643812dad853646b8d514301"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/talvero/voz_ameaca-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "a2a884bef616057251e8337116e644e0be805f5a8cb53055693600e970b708ca"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/talvero/voz_ameaca-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "b18a44811338e08c2e782740df4651e420075dca3c2c0527d735ee583f84ec82"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/talvero/voz_chamado-1.wav",
+       "bytes": 48554,
+       "dur": 1.1,
+       "sha256": "99c83b08566223d1d5c091ac9cf7735075f56012332f0a2df1597ee2f48b6826"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/talvero/voz_chamado-2.wav",
+       "bytes": 48554,
+       "dur": 1.1,
+       "sha256": "c9142e9bb8c62af2797f6c51b423c94a6091f5e73f5d614910205abb07bf8eff"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/talvero/voz_chamado-3.wav",
+       "bytes": 48554,
+       "dur": 1.1,
+       "sha256": "07409a42ed8c051b9089b26e92ac9e2040f9f7cf084829566cfe683ce29b8f74"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/talvero/voz_dor-1.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "19362d30f75c73e12bc02bffae9fa528f881af6efb3bb7500f96dc293a0078c4"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/talvero/voz_dor-2.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "b05702473c70faecf0a88a6bef2c8bef50021656340ea741486383b2457a98d1"
+      }
+     ]
+    }
+   }
+  },
+  "tarruco": {
+   "voz": "suino",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/tarruco/voz_morte-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "1565ffeb0aeaaf3c1381632828d31e362e9ef76f5152f952304e6b357fcf6836"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tarruco/voz_ameaca-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "0f57950bb3f490e57f5735c27ce3d38313fd31ce29fff0a2c9750574d6dd7bd2"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tarruco/voz_ameaca-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "35b627b2a2cdd1e5377be6bbf3f1a4d6f30a6e198390bddf83d28d808accaace"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tarruco/voz_chamado-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "c44f942db44f46d4abe822b37c99615572cabb89a894a3118909ccab264945da"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tarruco/voz_chamado-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "8417e7f675daf7a5c01c76262c77d65709bb82a73ccd4c8280ae97a68a90f235"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tarruco/voz_chamado-3.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "ba41e1366a1f6ba9979c5bc5b65afbe7de5402376e49c3cfccb7bf344c6e3a5f"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tarruco/voz_dor-1.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "2abd045d7fcb19e9fe167e7375190a5ff46e73cf9556a4c1919a2d469d07cc55"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tarruco/voz_dor-2.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "18de5caaf285ec86d4bb46550771d3455525bbe387b22c4b8d60906b77bc88cc"
+      }
+     ]
+    }
+   }
+  },
+  "torvalho": {
+   "voz": "bovino",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/torvalho/voz_chamado-1.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "c1fd24f8f18e8c58f90d77e533ea933057706d93567793cdf159405f89e4227e"
+      },
+      {
+       "arquivo": "kit/especies/torvalho/voz_chamado-2.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "bb4a881a3d9422c9e6740c7282d96d795d3bb57bf50b1681f600ec37ad65a581"
+      },
+      {
+       "arquivo": "kit/especies/torvalho/voz_chamado-3.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "c037e9b91bbe4f8a1c578e8f305e594a29b377648b7be3a190926b033b74142a"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/torvalho/voz_dor-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "deb361d0b79306797c59ba84519b53bfe2500e8fe7e3d55dad1bcabc23867b66"
+      },
+      {
+       "arquivo": "kit/especies/torvalho/voz_dor-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "2d347e3bc64dd3e4c2e7c407c7c862445dfe9fb3e2a5f693299f6fd7edd95cf3"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/torvalho/voz_morte-1.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "abb794d72a49f88afbdc0b6d915d71fa9919d4888fa45534df7ed480e3ffcfe3"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/torvalho/voz_ameaca-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "3a470543ba032dc3780ec27e5f31b7fcba58e82ffe34e8a7cfccc1ab87961b26"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/torvalho/voz_ameaca-2.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "165194eef94c8c9f12a32393505f7071836a754fa806e3d681fc55ea11d82e50"
+      }
+     ]
+    }
+   }
+  },
+  "torvardo": {
+   "voz": "bovino_grave",
+   "fatorAltura": 0.815,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/torvardo/voz_ameaca-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "2dbe2278f91e199697affc8cd8383928340a1d8818b8a15e6d8e1d40d5f5bf4b"
+      },
+      {
+       "arquivo": "kit/especies/torvardo/voz_ameaca-2.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "468aca84d1d0202250ca4b16ebd77639aedcfed5d7d072245c4b87122478a575"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/torvardo/voz_morte-1.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "8c69ed3bf2d10ce29ad221c2579ca212a26849352feb27b4ff35c2f776b12508"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/torvardo/voz_chamado-1.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "062ce55be313bb5d68a94bb02cd8b870ab1ee05c4e9c03230babebcbab4d6d79"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/torvardo/voz_chamado-2.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "8016d79deb0396879bbc34a3739b56275ddbc65b044e1e358d00793126f39d6c"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/torvardo/voz_chamado-3.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "526f9d61029b925e327b483ed27ae83ecc879c301df91665faa513ead65a19fd"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/torvardo/voz_dor-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "3f6a1ff9b57dbe6c82d4ae94c436adf202f293cbe70d836e897e8c221263841d"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/torvardo/voz_dor-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "3b75b8e6a7d01963c3c0c895b802dd36a81f5af8a365a03ebd8848f9d8d2344d"
+      }
+     ]
+    }
+   }
+  },
+  "tufrilo": {
+   "voz": "roedor",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/tufrilo/voz_chamado-1.wav",
+       "bytes": 14156,
+       "dur": 0.32,
+       "sha256": "88afc8e98e98f19302ca7a9a573bbfb1ce73565eaefd342da9df540c098d5918"
+      },
+      {
+       "arquivo": "kit/especies/tufrilo/voz_chamado-2.wav",
+       "bytes": 14156,
+       "dur": 0.32,
+       "sha256": "1f9a682c99c51cf465571e8264a66afc112208fc030ecac84f72f17ddb5a4f1f"
+      },
+      {
+       "arquivo": "kit/especies/tufrilo/voz_chamado-3.wav",
+       "bytes": 14156,
+       "dur": 0.32,
+       "sha256": "059100c84546afede8a4f6e0e567b71a2634442e0cdd102ce74d7f76e1d2a2e8"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/tufrilo/voz_dor-1.wav",
+       "bytes": 7982,
+       "dur": 0.18,
+       "sha256": "2d1e82529ffe47281b1ea7ba45746973c345ed392df9ca7a5e7d852dbfccb281"
+      },
+      {
+       "arquivo": "kit/especies/tufrilo/voz_dor-2.wav",
+       "bytes": 7982,
+       "dur": 0.18,
+       "sha256": "95602ec0fa1c2211a649386153bfcd4497b502b0ec2dd8c4ab75be27df1cf1ce"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/tufrilo/voz_morte-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "af2e7c448fc19033e97020de7a2f4f1ca73b2bab20c1ffc8c23fa77869e6c820"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tufrilo/voz_ameaca-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "fc37d6119d569d8d12d7cbb421eb05de017f8d882892151a40049dbe21025689"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tufrilo/voz_ameaca-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "38dd5a45f32674c879b6a4b6aaa682d8cb46fb1655d86623bcf112d1d7b68b62"
+      }
+     ]
+    }
+   }
+  },
+  "tumbira": {
+   "voz": "suino",
+   "fatorAltura": 1.102,
+   "sons": {
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/tumbira/voz_chamado-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "3772d59f2431a48cf2d33312749f6b632e90829b9f707a0d7fc43c269c11c488"
+      },
+      {
+       "arquivo": "kit/especies/tumbira/voz_chamado-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "860af54700f8e2ccfcdcb4883a4ea2ccb3321780b1666031ce600726813c0639"
+      },
+      {
+       "arquivo": "kit/especies/tumbira/voz_chamado-3.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "54581d9511e93d06f3eab8f01fd66dc16d43c2326254a2e84983abcd36d48357"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/tumbira/voz_dor-1.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "dbda2ddbfdd8153420e4b02a35771c900aaa77fa7a6cb35fe33cc976d87c9090"
+      },
+      {
+       "arquivo": "kit/especies/tumbira/voz_dor-2.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "5bba5aacc1c89d4290b0391a6c71e77c466d521bc33f7a238a24137fc4a5ca34"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/tumbira/voz_morte-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "2c2f6b0879837f759615b237886f9709764462160ca36223cc4c400551fcefe0"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tumbira/voz_ameaca-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "6554de1c1cbaaaa4b33f3d6784f53ee66056f6cb6747fa16be4fe6ddb8b2085b"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tumbira/voz_ameaca-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "a1c6f17b31f976b4191facc0daf53cfa30952b928273c3a4c4119de96e1659d6"
+      }
+     ]
+    }
+   }
+  },
+  "turvagal": {
+   "voz": "hipopotamo",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/turvagal/voz_ameaca-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "72ab8fc90b84a85bdcf9f16e3bd0645723dbbe40fd9425e667a3374a0c80c43c"
+      },
+      {
+       "arquivo": "kit/especies/turvagal/voz_ameaca-2.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "6dc1359fbb3ae2cf56eb96c9b34624b998d8d646d9765c7e5bfd5081ac585e19"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/turvagal/voz_morte-1.wav",
+       "bytes": 61784,
+       "dur": 1.4,
+       "sha256": "c6eef71b51a64979d32512853729a7988c422ee033a85411cf48a4c3bd479717"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/turvagal/voz_chamado-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "51f4741807a582d409a00b90e86880ead55bfc0f242f07be8c3fd07431d05ec3"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/turvagal/voz_chamado-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "caef31a2f085d7bd34c3037c92c16e437519eb38acc18790a0c10c8d35338fb3"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/turvagal/voz_chamado-3.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "b47e6499211e070c01c1e59b71c342313cd22aa8172d276b0021442a7e85c9bc"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/turvagal/voz_dor-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "181ea05609e78fcc467d6e4b4a8230a1ffc51e3186ac80d277732d36a4da2915"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/turvagal/voz_dor-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "e7440a9aa4fc37b478c01b9cf2215d4968100033253ad9938edd9d2cd0aab351"
+      }
+     ]
+    }
+   }
+  },
+  "varrisco": {
+   "voz": "raptor",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/varrisco/voz_ameaca-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "6362055811366b7640d2eed882a7a91377e26b1af3d83125788bf321f8c2520c"
+      },
+      {
+       "arquivo": "kit/especies/varrisco/voz_ameaca-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "f1953bbc119b528a780df750a4b48736bbd91b8bb9001d97a65dbead4c117366"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/varrisco/voz_dor-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "949e9643148fe02f20521916050f410cecd2a0da7190ca46791e619941acf9c9"
+      },
+      {
+       "arquivo": "kit/especies/varrisco/voz_dor-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "fad248c780e1bfea8aeb68e097bd190ef9eef7ee7d008a54038cb5abc57cda08"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/varrisco/voz_morte-1.wav",
+       "bytes": 48554,
+       "dur": 1.1,
+       "sha256": "2c0227874836eec5f130779da7354dc65443353f39835f08de0639680dd3dc8b"
+      }
+     ]
+    },
+    "voz_rugido": {
+     "grupo": "voz_rugido",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/varrisco/voz_rugido-1.wav",
+       "bytes": 79424,
+       "dur": 1.8,
+       "sha256": "18269b1695e12cdfca0a6cf3c0978e3e4efe70e1f24a4c26b10623b710a86777"
+      },
+      {
+       "arquivo": "kit/especies/varrisco/voz_rugido-2.wav",
+       "bytes": 79424,
+       "dur": 1.8,
+       "sha256": "1b2b599b13df8d237ebafdc1794c66344f0cce3c5cfe9758b93b6a28fda16623"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/varrisco/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "8231a4bcb6f015f00d2fdd5e080535470a9d5075b40bda07e63315e9da41135f"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/varrisco/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "db3d774c9a32410bd2502f5e38096e104d495fe5116d4844529f9e27605dea47"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/varrisco/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "a18b6fd3cef415001f342c623b15e4009f6c8898a5c8de94fb389327154e19a8"
+      }
+     ]
+    }
+   }
+  },
+  "velsari": {
+   "voz": "cervideo",
+   "fatorAltura": 1.114,
+   "sons": {
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/velsari/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "367fefec68eb09527384f87d0b4e72350fe800438e642e02e80a536f8bd6c2ab"
+      },
+      {
+       "arquivo": "kit/especies/velsari/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "e9847210a8eeac989a0165cedd6d088500d06417df0cc592ef0f452e527edb2d"
+      },
+      {
+       "arquivo": "kit/especies/velsari/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "74f037b1dafb4b724e2f19216903425c7737f9af69f43dd94cc792e55bf70665"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/velsari/voz_morte-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "f91a03ccc84e9577736df3042657339dbcd07638f6074f418f13bcce0381aa1c"
+      }
+     ]
+    },
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/velsari/voz_ameaca-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "60bed0d53ac472c10fd314edf31849a1b37de9a5f18301b8e933d2731739e729"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/velsari/voz_ameaca-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "55955d31f005f4aab74b7f5f62b041662dff559d99891763059aed931d8d1e9c"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/velsari/voz_dor-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "d4ab16989dd25d85276f25b3f49d8a5111edf5aca51a81516c9bc406dc187553"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/velsari/voz_dor-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "8058fc6fd72d123096fa754eb29a6ef47f3fa9f9f190734d3c653507b0611345"
+      }
+     ]
+    }
+   }
+  },
+  "velufim": {
+   "voz": "ave_pequena",
+   "fatorAltura": 1.219,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/velufim/voz_ameaca-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "c951f6705950da4cc6d50de5abc3d66061f98ab3b548f1d0bfa7f92ff96bd413"
+      },
+      {
+       "arquivo": "kit/especies/velufim/voz_ameaca-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "8f86624f653346b0a4f8fbfc34e06ae70869a265e8db634a99b9f8dbeec9f666"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/velufim/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "97a5c9b9e227e66b4221f3a7cabc0da0b1e297ae430af52a5c063352272a4633"
+      },
+      {
+       "arquivo": "kit/especies/velufim/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "48029c76963763abccb2ab5964e663ec86ba09bfdbd5a3a14e379db2be02100b"
+      },
+      {
+       "arquivo": "kit/especies/velufim/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "e5784208d5a197956740b5a5ac0c9811c9a9c3c1b856998c441dbf6f612fadc9"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/velufim/voz_dor-1.wav",
+       "bytes": 6218,
+       "dur": 0.14,
+       "sha256": "3132b58c09cee80e5cbe92d1d92a1ff83504b446e5718cb124c9e0db143390cc"
+      },
+      {
+       "arquivo": "kit/especies/velufim/voz_dor-2.wav",
+       "bytes": 6218,
+       "dur": 0.14,
+       "sha256": "027e318db67de1d6a5bbee78875fdca470da2c8bcb92507e547a80b5e5c018ff"
+      }
+     ]
+    },
+    "voz_morte": {
+     "grupo": "voz_morte",
+     "variantes": [
+      {
+       "arquivo": "kit/especies/velufim/voz_morte-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "69d1ad02cbfa4d47b7d88f5c35327c9cd087c20f5cf9aa4bdc712dfbe7350983"
+      }
+     ]
+    }
+   }
+  },
+  "branquelope": {
+   "voz": "bovino",
+   "fatorAltura": 1.587,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/branquelope/voz_ameaca-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "3953933b1a27482420dbc05cd33956605389e553e36ce8db3baee07c0cbd66d1"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/branquelope/voz_ameaca-2.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "9350328d8c27f3dbc41acd36191d5ec3e9a85f07b66a115d17ee0806e9c8d4ba"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/branquelope/voz_chamado-1.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "897f91b0d02a42d8541866c7a3259cb8a40463a958205443b0bc352010193fb5"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/branquelope/voz_chamado-2.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "75d061d4add4c1e2b411df6930dfb0288a9e8b4d1744d94473da1f4f14df22cf"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/branquelope/voz_chamado-3.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "65e87965cfc991e2c1c5b4537616af531caeea82485ecdfb23251913bfecb875"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/branquelope/voz_dor-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "ea819497b0e9f06676786a72d9bb3b7905011ef8de15e21b963d876ab3aa33eb"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/branquelope/voz_dor-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "5565d970f581974c277e7d29148c4402272ad9f7062e715a84f5802890e79550"
+      }
+     ]
+    }
+   }
+  },
+  "brejaveo": {
+   "voz": "fungador",
+   "fatorAltura": 1.133,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/brejaveo/voz_ameaca-1.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "02ea36d42ad723bf3d338675cf0e2a47414a0ba628eadc27b916a9764bd0c07a"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/brejaveo/voz_ameaca-2.wav",
+       "bytes": 35324,
+       "dur": 0.8,
+       "sha256": "e23cfcc5ff860a698d207bf8dc7ca1e81d29a1fa333cd55b7eef8b86f663c224"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/brejaveo/voz_chamado-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "833628053b4874784c698f3b3f6f9e642e4ee1686193023dc3b7cdfbf4655f80"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/brejaveo/voz_chamado-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "d3dba4fedaf9e8fc5d6af4d32575809fd021d516dfdfd12f80859d199586b07f"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/brejaveo/voz_chamado-3.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "53b09a69da4c9f045c3660d92066ddc0964c22999600c9aa843a91255a455464"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/brejaveo/voz_dor-1.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "816d901f87685a090d2a8298d122103931a98a16a39860f406b36f22a0d5f528"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/brejaveo/voz_dor-2.wav",
+       "bytes": 17684,
+       "dur": 0.4,
+       "sha256": "292a63818ba800ac364aafc1721d2d886445f68d3f574c6f5b42197cf1a4c341"
+      }
+     ]
+    }
+   }
+  },
+  "cascarrumo": {
+   "voz": "artropode",
+   "fatorAltura": 1.112,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cascarrumo/voz_ameaca-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "77511f280f8d8a10f49cc4c84a0d20a7030d08bb9c3ac69fd7c4189be167f202"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cascarrumo/voz_ameaca-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "2f0f0107436649dad9d09f5ae95fc70dbb854873af73955c2fa1910fc4a612b0"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cascarrumo/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "79f6a32a439330ee89c7ea13813f0046d843e12223bd9e4d94caa1dc80e247b5"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cascarrumo/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "d5705f500ed6161a2a8ec9d407d4e67128474e0d38fe9d2bf0c6e0d9d38df476"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cascarrumo/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "0e3e1e4d9eba54ced32afd6b744f1a8da6ebdd8cf8d5de78fecd93c32b9c2c93"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cascarrumo/voz_dor-1.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "3824676cb5eee2892b4d7e9566dea1a07af09f6d49c3796116df96215fbe893c"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cascarrumo/voz_dor-2.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "ffbba66e14a06255d1e2f5d06684e3d44a2013af54fa7e07fa512cfca7e340a0"
+      }
+     ]
+    }
+   }
+  },
+  "casquim": {
+   "voz": "canideo",
+   "fatorAltura": 1.017,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/casquim/voz_ameaca-1.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "53a7a5344c0abad6e2f4908f6ac801fec9e3a0f03946fb4060c6dfd3b5b215d2"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/casquim/voz_ameaca-2.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "86602787758cb7208ba1a94ec57de68ab0c5ed2fdac828ba86a7dd9fbfd2cf4b"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/casquim/voz_chamado-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "a86cd204fb1b7b361910b195ab318f42e903299c788a3aaf89882ae9ae808f35"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/casquim/voz_chamado-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "b66d9487d59cb6cb7cd69943e6473e8c54720d655b47c42f177d374e5ec0a2d1"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/casquim/voz_chamado-3.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "5b0560e05729bd0e20873dd2877e8a084246aa0e298ecf80da02d1652388ff3b"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/casquim/voz_dor-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "fe1fc33f7a99ccec4561f22609a7504d6721926ffaaf54267930995ba5199080"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/casquim/voz_dor-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "7ab3c84860c0e35a2bf2e6f1157dbeb46b837ca24af1f4e278b3a1b9c354edc7"
+      }
+     ]
+    }
+   }
+  },
+  "caudraco": {
+   "voz": "reptil_sibilo",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/caudraco/voz_ameaca-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "0a352ac4a9e14ad6599c17cf11dd95ff8fa249bc2abc123cb92c39c4ee46670b"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/caudraco/voz_ameaca-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "53bb96b6ec16cdee8354aeade39eee8c94ab0333387c3318b3584800850226ec"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/caudraco/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "187f6503c3372863c907c6e23283a8f3cf57cc34f407a1ef1d32bbcbeb74a7e1"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/caudraco/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "7187cb713d10942ef71409dc50c77ebef26f8fc1a39222d2b97f22347fbbd2dc"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/caudraco/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "a754d597bf3a6266ea6fca6eb71680823d3cf29496dd2ecb195060a6a2939a6f"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/caudraco/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "c271973a96670b69286caef2bef9046b556b447091deca2810a8b62b43218be3"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/caudraco/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "08fcb38fbfaa3afb337ae186a7650d8ebd6673cd182726255fd2acd72d5f59b4"
+      }
+     ]
+    }
+   }
+  },
+  "clavascarnio": {
+   "voz": "artropode",
+   "fatorAltura": 1.112,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/clavascarnio/voz_ameaca-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "539444fd3f62c67ffe2782297f0945e3be6aaaa920e2545b39eae21c034dd0f0"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/clavascarnio/voz_ameaca-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "3d28f4f1285d422cc99e312ccf6775d48aa795484940b1f7af82830b0cf686a0"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/clavascarnio/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "3e268420abb8f7718fb4e7a0ad16d25c4dea68c0a75c14796c38532988a1f965"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/clavascarnio/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "64e6da765d57ee7ae2416acce32144300e862c2878578ba29c9a95c02771e875"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/clavascarnio/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "72a3bb5c148321dedd849d6d3d37feac714215959011d4daf6c9ae8fcfa92eb8"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/clavascarnio/voz_dor-1.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "b9c20c21e86c02b8839b72a903846573524bed4fa586c134b98aa5cff7bed527"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/clavascarnio/voz_dor-2.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "ec19ad47037963554a8a4a5683cae57c3b00b57bbae7d3a8ea652319b7b06247"
+      }
+     ]
+    }
+   }
+  },
+  "cornevio": {
+   "voz": "reptil_sibilo",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cornevio/voz_ameaca-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "511112687f5722ef685a9c280d942ff37c591d5db36ab75c1716ed5761f33dd0"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cornevio/voz_ameaca-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "673d65786daa61ddf9f4e64ac5adbfec61c40eb2d2dd2b7e6a517d87dbbe005a"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cornevio/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "ca0ee94fabb94c185b8a9d3155515b44107c5b0f86f72a11dcfa6362751fa234"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cornevio/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "13bb1cb5ca0a9fbf85625d7ca9e2207109a257b7751d372fe63650447a4f23fc"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cornevio/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "f63fa3a9e09774d44d484b21e3c0e2dcea3f4785e09a06decb03502781272264"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cornevio/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "14a95c7a2fbe8962cdfe0b4734264c4ab6fae2122b9c8916890c7830a482271e"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/cornevio/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "3b39babca2fd423fb94eed4a9e7d9facd7c350183e28b246b2408ef6a9b0660f"
+      }
+     ]
+    }
+   }
+  },
+  "dodarro": {
+   "voz": "ave_grande",
+   "fatorAltura": 0.683,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dodarro/voz_ameaca-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "461e0d46397047e920779016e01a835dff94054dda8baec0d90dcd6a447b9ea1"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dodarro/voz_ameaca-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "c26d7787159cc5c481dfbce37982487c4048e69af78c345f6966516410679fa6"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dodarro/voz_chamado-1.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "1cf7f3bd8b6a2e670ece0c456236f47c5e415f79884a6545291a93274935a3cd"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dodarro/voz_chamado-2.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "94c749ac021f76f0fcffbd9502c79f0a7142873b16e6433620b5fd99dea58e6f"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dodarro/voz_chamado-3.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "4c0acde76f2923e67071142394d9c028a4af35edbdf3818f54c351b30a511b4f"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dodarro/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "81e973f10d0351420bb0dc4eab98944193762f63b1f16e1794b7e83cc471c4c1"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dodarro/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "1e61ac10ca8b641a4f281ce81368e47af5f42fcc8b833b4ad6a4cb099368bd95"
+      }
+     ]
+    }
+   }
+  },
+  "dunebrio": {
+   "voz": "artropode",
+   "fatorAltura": 1.112,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dunebrio/voz_ameaca-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "524a9ef5479d5e44c1121cb0acdf394e6377903165a6c0925cae92a2d6a9ac81"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dunebrio/voz_ameaca-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "3a2883b7634991562b527921ea0dfcf18966b80ba56c96bce92a2a3abe406c1b"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dunebrio/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "ecdc18b5502029f5b502d56b053341191b6da949791e2f16a7ed9b2f4359026b"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dunebrio/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "ed503bd793fdec97b23d8459407a04e4c14e16bfa02579c79b9a4a49501a91b4"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dunebrio/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "5b3e315120e4cecc7a05748faa788173473e61380f0987cf1b6a1bb900ec9146"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dunebrio/voz_dor-1.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "704cdf3089475e2822b525297c3383a2f7eba6ce1e8d6bddc039fb33d53e738b"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/dunebrio/voz_dor-2.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "9fc90a98ebb612348ad5e8507832f16a06c437eeeae4be4a0cb77933c7dbf504"
+      }
+     ]
+    }
+   }
+  },
+  "fossario": {
+   "voz": "reptil_sibilo",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fossario/voz_ameaca-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "0311a5d8edac32f93a71d7bcb323e6719be8bb52dc2148017f7a1855c7533a5e"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fossario/voz_ameaca-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "a8dedfb0c72e7248803fde0a04811d45715696c6bea5f5dee77f831ab0053391"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fossario/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "810798fc17cc204ba02f8d125db23bc7711772066ffe97f7d390ab7d536ce395"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fossario/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "973ef4f85e3a6f7c5ad8ad20a78f12c026a279106221595078f227072a54cf68"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fossario/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "7dd916cffe3f60890e8b611e1b4283544a5b37f2d8afbd043b2c318212f6128d"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fossario/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "a89fe37b5c7ac2c3357f84626e864c3dc16f8ccbbe04c608c60e9bed9fec8958"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fossario/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "1b9dd7df4b04f8c42f60eaea571f10b018e2383b6fcefa4d95b630cd17ac2243"
+      }
+     ]
+    }
+   }
+  },
+  "fulgaronte": {
+   "voz": "reptil_sibilo",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fulgaronte/voz_ameaca-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "f8fac181f184af50565f3d487799955b2b8477daee49e59dc09680efae65eb7e"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fulgaronte/voz_ameaca-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "04052c80802e18c51f79ed6b996a9d739efc4a175ba54d48a0d63bcfbf0c822d"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fulgaronte/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "578ade66beb381d9515c67f242297ef7ce05d58f4c044f5e18b9d171ec5da22e"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fulgaronte/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "32b77055434369c410b32a36f322e50b8ef1ed3941e7a1640b775e65199e08fa"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fulgaronte/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "529930248e3a01f3ad41365a0dd76a1e36f2192406be8f284e7d8e191f4937e5"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fulgaronte/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "f8e0fe95a42b3e7621af9c23d47cb0606bc37e8e989cfc500218e5578a2769fb"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/fulgaronte/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "cb584581d70112048796c15efe0d16de4765cfe2374f956a7f61eeebc7ece977"
+      }
+     ]
+    }
+   }
+  },
+  "gelfaro": {
+   "voz": "canideo",
+   "fatorAltura": 1.017,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gelfaro/voz_ameaca-1.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "12dd655a30fb000054cc1aa1810a7499817548e9655eb8aaad6ea2933963caf1"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gelfaro/voz_ameaca-2.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "7635690370e7dfbe0d68c6f9e8e449e32610889701d0f51feb74acc55b28da5c"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gelfaro/voz_chamado-1.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "91f85440deafb4f32114061b7d4bbeec4ce5564bb3fcb9dc2ae6e965aae31994"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gelfaro/voz_chamado-2.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "778c9c0745123469a00c209237577fa4f65b7086b0004a5564a70bc9097f8d42"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gelfaro/voz_chamado-3.wav",
+       "bytes": 26504,
+       "dur": 0.6,
+       "sha256": "1936c1587fef2950e401409b10fe9bc94f0d936191e8a0fd4a04bf4078d1020b"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gelfaro/voz_dor-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "f7be62dc6410e64d689363261d3d2f06d445f3f0cf2b790687264432b161acf7"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gelfaro/voz_dor-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "d519dd45275a6cc813fd3ca4ffb971ca3cc5fa0e16f49b346251cb145b17b749"
+      }
+     ]
+    }
+   }
+  },
+  "gravarto": {
+   "voz": "reptil_sibilo",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gravarto/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "bea16be17c6496b139346451b89c23342c32aff3af7af11ba418dce5aaea460a"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gravarto/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "aef0bcbd5fdc4de97d72d1910fdff5fcb9f5e86fad8d9fc5ae3543875dc9399b"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gravarto/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "50e2742a6aee9337bbe7932b83ef07548e88b9aea892960f9cc97c6f5389e93e"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gravarto/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "ed744aab6b74d361ff6db57abf71cbbad324440f116c675acfc96477d0eca112"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/gravarto/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "ebf0f8d777d9f68d19a5b306dc994ff2437cd806fb1f5538eaa132015705109b"
+      }
+     ]
+    }
+   }
+  },
+  "lagarto_papagaio": {
+   "voz": "reptil_sibilo",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lagarto_papagaio/voz_ameaca-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "62b4173af8fe4fd75972fcee3d9a65f64a00c120af4854f1ae80d27f77ae5941"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lagarto_papagaio/voz_ameaca-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "b5558062d25b7a712e655603fd9dd42065ef4ead7f26aa89bdccf1383b2c77af"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lagarto_papagaio/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "249b195d5433974eafc2bc266dbd1c8eb9bca8a96ae47b989547a879e288a613"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lagarto_papagaio/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "9cd4c40efef968cd9d1803ea8740a79aba32675571e40f35ff990ff8b03c6606"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lagarto_papagaio/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "5f322145c13477491f536e9bc1ffb7d6dc590545918fdf74caff41a027f14ea9"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lagarto_papagaio/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "8371fa8ee9040effe58b6aad28249bf51235658a70b4ce864ffa16c4a78f306e"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lagarto_papagaio/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "da374d6948e22e0390141ccb88466216dbb6c6a72c832bd1f094de610c39a4b2"
+      }
+     ]
+    }
+   }
+  },
+  "lajurim": {
+   "voz": "reptil_sibilo",
+   "fatorAltura": 1,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lajurim/voz_ameaca-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "30c8210011378707f9c33f464dbfaf4341f2d1e66699e35af47f7b32915e6970"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lajurim/voz_ameaca-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "ba10433c9862cb71409d23030c4cd2cac0a4b719a86fe9e013934a5139c058d8"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lajurim/voz_chamado-1.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "f9d98d68fa634e35295d15eaea8b34f6e5f1b3311ae4a1efd0b6e7b0fbffb087"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lajurim/voz_chamado-2.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "49468f6da5bcd9ae4da88aab910a14098f981fe1272b726355aacc1ebbcb814f"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lajurim/voz_chamado-3.wav",
+       "bytes": 15478,
+       "dur": 0.35,
+       "sha256": "0b5e749c0378889a1ddc0e92f64ddb5526a6c048166a379b1e9c6259b5fe89d3"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lajurim/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "4693ee9085e183edc03e35a2b8443f8021d93aec4eb7483d0a4c996b4f078579"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/lajurim/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "72b0c3062d8d017fa23e0ac58c23ace37187ed70eb2fb8cad4067c6fbdbe724b"
+      }
+     ]
+    }
+   }
+  },
+  "nevisco": {
+   "voz": "bovino",
+   "fatorAltura": 1.587,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nevisco/voz_ameaca-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "5d39c3e2f2cdabb1df76461c9c43a39682fecd9b68d4effbee8279c582c60cc8"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nevisco/voz_ameaca-2.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "525016813a1dea123e13e61a052145c502cfdfa85ed2c373588b328f3cc52f26"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nevisco/voz_chamado-1.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "2b408ab1dae7e80516bbcf9d0cb76af917e2cec220691717073822d2327d693c"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nevisco/voz_chamado-2.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "5ff90ed4f8cc21fe4af532cdc22f4fc5d70c760d641eb92cf5aeda8df24c8c12"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nevisco/voz_chamado-3.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "63c806c748631287dbb4d1e0f2f9196b7b211fe33a5709e2835bf00634192fb3"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nevisco/voz_dor-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "d38907e3270c490ad14ebc9e5fe2fcd57a0c21eb38f6f36a0823ea359104ecb3"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nevisco/voz_dor-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "ddae748ca3fb44e86a516d889e9a5c3451f1274b6c927f32a9559b11f042540c"
+      }
+     ]
+    }
+   }
+  },
+  "nivelio": {
+   "voz": "artropode",
+   "fatorAltura": 1.112,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nivelio/voz_ameaca-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "8db7ef247b66ca2eed673225beb3f9ccf26ee3eb8b1b2db99c63007f8e18981b"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nivelio/voz_ameaca-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "da7077d502183ba6f008b6714c55ea99e21e00f24112c3b336a5801e22797932"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nivelio/voz_chamado-1.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "79ac420b07f7b32047f945a218aa17d33d6f72c2299373ce1654942130c129b9"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nivelio/voz_chamado-2.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "e44fa5d70231a9339fdd3e433e313272e52af3fb6905a3950eecf998d1594df4"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nivelio/voz_chamado-3.wav",
+       "bytes": 22094,
+       "dur": 0.5,
+       "sha256": "f181245f2e5413c6da8019acc0e8c8488152a69279c6d2f8075abf468eb13129"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nivelio/voz_dor-1.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "1a23ae5f7a609d777d3703a76f27dff148ce52eaa6bb0610cee566a6fb6c5f4c"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/nivelio/voz_dor-2.wav",
+       "bytes": 11070,
+       "dur": 0.25,
+       "sha256": "c4b65819d0da2b5524f77378b6a4cf498f154dd8169c51db655c486726fbdc81"
+      }
+     ]
+    }
+   }
+  },
+  "quedravo": {
+   "voz": "ave_grande",
+   "fatorAltura": 0.683,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/quedravo/voz_ameaca-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "b0d1b4ff4e305cc3ac7e5a7f7f132e054867edc1ded635838255c03a2319d9bb"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/quedravo/voz_ameaca-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "a1483a1318c2e8f90ec472977c71dc2230d5249bfefbb76422cf459916d2e9bd"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/quedravo/voz_chamado-1.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "77e7416da5a79448dffe7e594eed0612e17a94f8bf5e9c7063444d39e93344d0"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/quedravo/voz_chamado-2.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "57ecfda6ec4ac04b0f92168adeb641bd8dba08719f20f4264d93dc1a0b6f9cb3"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/quedravo/voz_chamado-3.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "5fdacb040579bee3dfbee2fcd5d81b2fe31faceb063e5aa339c8bc6b801af55c"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/quedravo/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "8ca6337b9d2915cfeb62f4692de821717cdaeed5af1f5f3e34cc6c760598b318"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/quedravo/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "6615e2bcb202f052198a2e714f7e61e58fa7820480fe3ee9e3a414643998e6d8"
+      }
+     ]
+    }
+   }
+  },
+  "rambrel_chapadas": {
+   "voz": "bovino",
+   "fatorAltura": 1.587,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel_chapadas/voz_ameaca-1.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "34b0a9482362f187cf5b78455161743c3d92e1d06aa97e3d759f037bed8c2a1c"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel_chapadas/voz_ameaca-2.wav",
+       "bytes": 44144,
+       "dur": 1,
+       "sha256": "eb1b3f1c9eaa809cdb8e7c3d15d1506a63f86ddbe4d6b7b63ec6119ccb1e53da"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel_chapadas/voz_chamado-1.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "9a7d5d7b9ff1cd72e489492b330b240dced1592495020f1624fbbe913b16e009"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel_chapadas/voz_chamado-2.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "e25236e018757a96e5d6b6ba16b2ba5b9dcf8c1df3c5d0630e02cc586ddb1f04"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel_chapadas/voz_chamado-3.wav",
+       "bytes": 57374,
+       "dur": 1.3,
+       "sha256": "78de9bd208d3895bc05f4c45e6bb4da87851149a4ee1205ecd7a18e768c1020f"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel_chapadas/voz_dor-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "d2dfd7c06bc28505a9f149c1bef6ac461d049aef02be2b821972ecc8a25b6e8b"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/rambrel_chapadas/voz_dor-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "db1e3567bca27e4f1bd29832fa1fd8c2ffe873f1f21c903394f8bcb1ff20498a"
+      }
+     ]
+    }
+   }
+  },
+  "sirocauro": {
+   "voz": "rugido_grande",
+   "fatorAltura": 1.6,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sirocauro/voz_ameaca-1.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "c5fac5a1c1b5eaf8577ecdd7f3eb31e131e2948f1eb92df4bb0732156a1aa64a"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sirocauro/voz_ameaca-2.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "8bf2ec8eb49d269a4b6380cf9d5f68e901fc33acde6d5d9f512b2c5edba75c83"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sirocauro/voz_chamado-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "9621bf4e0a1ca23beaa6336066ad6a88984b7f86151eae6fdb6c8b3202fa1ded"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sirocauro/voz_chamado-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "ea8e5f276476b2ef85ef84154c5ac72336b9eb6f16a2077fd2696d546ceaab79"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sirocauro/voz_chamado-3.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "3fe8cbb564be5375c18b81fcb0e7fef29ced8aa352bd0c3b92e494970c6c01eb"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sirocauro/voz_dor-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "f302ee8614a9adf6c4f8da1b93bb3c6450bfa3533f338c9bf0332320678d4a0d"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/sirocauro/voz_dor-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "ef48ca688ad1969ae9cf5d79d61dbe1d3414e652ed90970dd384bcbb7e7e287a"
+      }
+     ]
+    }
+   }
+  },
+  "tufrino": {
+   "voz": "ave_grande",
+   "fatorAltura": 0.683,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tufrino/voz_ameaca-1.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "2c78636206db2a980954d8523684ef75a42fd8c384837bfd0ae7b884050857b9"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tufrino/voz_ameaca-2.wav",
+       "bytes": 30914,
+       "dur": 0.7,
+       "sha256": "6d719c09e465d981414c32cb05788b4477371403e3cd2a5374432394f3f7f48f"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tufrino/voz_chamado-1.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "a78644402aa7ff09f3db3219b8c7abe181c2569417ce373acb57b807b71659a1"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tufrino/voz_chamado-2.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "9fe648e3492e753615f8cd577d0f549b8e949b4d6e6d456de697ae8c3d515daf"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tufrino/voz_chamado-3.wav",
+       "bytes": 19890,
+       "dur": 0.45,
+       "sha256": "5669b92e4044f0f36f1907d61dd86903e6e553f6d951eac1a89f1e34d4f5b764"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tufrino/voz_dor-1.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "041a8fc64fc1181f5100d901ce838b09d90f3b7cbfe60852af7479333dd716f5"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/tufrino/voz_dor-2.wav",
+       "bytes": 13274,
+       "dur": 0.3,
+       "sha256": "383909d6badf854ebb02f7bf15349935d297be7060f96e6ded00a7a2d867c846"
+      }
+     ]
+    }
+   }
+  },
+  "wyvern_montanha": {
+   "voz": "rugido_grande",
+   "fatorAltura": 1.6,
+   "sons": {
+    "voz_ameaca": {
+     "grupo": "voz_ameaca",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/wyvern_montanha/voz_ameaca-1.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "7906305140d661c8930b64a8dead095d4ab8d6ba292c1a7afd82b00048dcda43"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/wyvern_montanha/voz_ameaca-2.wav",
+       "bytes": 70604,
+       "dur": 1.6,
+       "sha256": "78f1774cb01075a04f2735b9739566b82f84b389242530c491b7f1312324231f"
+      }
+     ]
+    },
+    "voz_chamado": {
+     "grupo": "voz_chamado",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/wyvern_montanha/voz_chamado-1.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "bb33a29d8ae60a09862d4163ca0535d2e65b77bc2da1e307a4dc3cfc807c7a08"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/wyvern_montanha/voz_chamado-2.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "7a628ad81c241670c38f0083d0e061cdbd739fe249614ba5cfaa94e8f17dc32b"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/wyvern_montanha/voz_chamado-3.wav",
+       "bytes": 52964,
+       "dur": 1.2,
+       "sha256": "598260ffae553bf1ad1000706580b446aa051582bc97b2084b61675aa91b8db9"
+      }
+     ]
+    },
+    "voz_dor": {
+     "grupo": "voz_dor",
+     "variantes": [
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/wyvern_montanha/voz_dor-1.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "8727326b872b9c5a560c598826f74de0becb0d72d2d4acd6411d701af239a6ba"
+      },
+      {
+       "arquivo": "../criaturas-v01/som/kit/especies/wyvern_montanha/voz_dor-2.wav",
+       "bytes": 39734,
+       "dur": 0.9,
+       "sha256": "c7574d774162ba3790f92257fd160b990e9f9fe0781d10cf636cfe733e4c5b39"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "nota": "arquivos ../criaturas-v01/som/kit/** são do laboratório de criaturas (síntese original, CC0); o resto é o kit do laboratório de áudio"
+}

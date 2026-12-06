@@ -1,0 +1,146 @@
+{
+ "id": "varrisco",
+ "nome": "Varrisco",
+ "origemModelo": "build-real-v04-2",
+ "papel": "predador",
+ "massaKg": 70,
+ "biomasMapa": [
+  "savana",
+  "deserto"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana, deserto",
+   "fonte": [
+    "creatures/species/varrisco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "velsari, cromatil, tarruco e carniça",
+   "fonte": [
+    "creatures/species/varrisco.json",
+    "labs/ia-criaturas/config/eco/especies/varrisco.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe nos poços",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/varrisco.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 45 m em 170°, audição 35 m, olfato 60 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/varrisco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "rochas e capim alto",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "crepuscular",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/varrisco.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitário ou par",
+   "fonte": [
+    "creatures/species/varrisco.json",
+    "labs/ia-criaturas/config/eco/especies/varrisco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "descansa na sombra no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "teme o rocantraz; disputa carcaças",
+   "fonte": [
+    "creatures/species/varrisco.json",
+    "labs/ia-criaturas/config/eco/especies/varrisco.json"
+   ]
+  },
+  "sinais": {
+   "texto": "rugido e garra exibida",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas bípedes de três dedos",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "agressivo e corajoso",
+ "anatomia": "bipede_raptor",
+ "armas": [
+  "mordida",
+  "garra em foice",
+  "bote"
+ ],
+ "encontros": {
+  "hunter": "espreita, finta, bote e garra em foice",
+  "presa": "espreita, bote e garra",
+  "territorio": "rugido e mordidas",
+  "carnivoro": "foge do rocantraz"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/varrisco.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/varrisco.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\varrisco\\v11\\README.md"
+ },
+ "numeros": {
+  "andarMps": 1.5,
+  "correrMps": 13,
+  "hp": 160,
+  "dano": 7,
+  "ataquesIA": [
+   {
+    "nome": "mordida",
+    "alcance": 1.5,
+    "dano": 18,
+    "preparoSeg": 0.35,
+    "recargaSeg": 0.9,
+    "regioes": [
+     "pescoco",
+     "tronco",
+     "pernas"
+    ],
+    "clipe": "bite"
+   },
+   {
+    "nome": "garra_foice",
+    "alcance": 1.3,
+    "dano": 26,
+    "preparoSeg": 0.45,
+    "recargaSeg": 1.3,
+    "regioes": [
+     "tronco",
+     "pernas",
+     "flanco"
+    ],
+    "clipe": "claw_slash"
+   },
+   {
+    "nome": "bote",
+    "alcance": 3.2,
+    "dano": 22,
+    "preparoSeg": 0.6,
+    "recargaSeg": 3,
+    "regioes": [
+     "tronco",
+     "pescoco"
+    ],
+    "clipe": "pounce",
+    "exigeSurpresa": true
+   }
+  ]
+ }
+}

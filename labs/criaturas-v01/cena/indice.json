@@ -1,0 +1,5615 @@
+{
+ "geradoEm": "2026-12-06T04:46:26.242Z",
+ "saida": "assets",
+ "mapas": [
+  {
+   "bioma": "aguas",
+   "url": "/mapas/setores/aguas/Aguas-R1.glb",
+   "bytes": 15937260,
+   "sha256": "7db7478bd562ab461816ca2db0aec0c3c9b69fd2e6ec054c8351f0591a34dfd8"
+  },
+  {
+   "bioma": "bosque",
+   "url": "/mapas/setores/bosque/Bosque-Bioluminescente-V03-R1.glb",
+   "bytes": 41796392,
+   "sha256": "be17a14d217992a5f4894ad6f5ddf1f7998f77847ca2fa9e19d540b2508a6d7f"
+  },
+  {
+   "bioma": "caverna",
+   "url": "/mapas/setores/caverna/Caverna-do-Silencio-V03-R1.glb",
+   "bytes": 2682080,
+   "sha256": "8ec8a06971afddd0d8ad7d5cb7e70d03e9f47f35b84c4835edbb13476e3be30d"
+  },
+  {
+   "bioma": "cordilheira",
+   "url": "/mapas/setores/cordilheira/Cordilheira-R02-R1.glb",
+   "bytes": 48408028,
+   "sha256": "8087ae60fcfc438fdd6a8f0738c8e3ed16ea6efcc22d58e8bde7d8128ff2c2c9"
+  },
+  {
+   "bioma": "deserto",
+   "url": "/mapas/setores/deserto/Deserto-Arido-V08-R1.glb",
+   "bytes": 161658104,
+   "sha256": "45ad8a9a90a5763ef543a0d104b1881f1140c44d3437d9bc9799cbdd16307170"
+  },
+  {
+   "bioma": "manguezal",
+   "url": "/mapas/setores/manguezal/Manguezal-das-Tempestades-V02.1-R1.glb",
+   "bytes": 20875860,
+   "sha256": "618176e312d519f8e2ea7f38acef66f7ba15acbd5630cd2ab8830e25c14fed6b"
+  },
+  {
+   "bioma": "megadunas",
+   "url": "/mapas/setores/megadunas/Deserto-de-Megadunas-V04-R1.glb",
+   "bytes": 26094888,
+   "sha256": "7813cfb5249b77fe673fe7e47a7dff3ebfb38254bc9d96ca44c378665eb63c2c"
+  },
+  {
+   "bioma": "planicies",
+   "url": "/mapas/setores/planicies/Planicies-do-Sul-V07-R1.glb",
+   "bytes": 55095632,
+   "sha256": "40d29b7c5a73e784918297aa73947c20ec7acae3cf603d1a317dbf9ee2c4d6f4"
+  },
+  {
+   "bioma": "savana",
+   "url": "/mapas/setores/savana/Savana-do-Sul-V06-R1.glb",
+   "bytes": 56216700,
+   "sha256": "364260f3decb05644987ed2daaa0cd7892e86b30d7a2be5340f2191baff87a6a"
+  },
+  {
+   "bioma": "temperada",
+   "url": "/mapas/setores/temperada/Floresta-Temperada-V09-vale-oculto-R1.glb",
+   "bytes": 225022652,
+   "sha256": "c709c060d2ee441df9921ca1521793d8a72c551d970cd31b23ef60051297e51e"
+  },
+  {
+   "bioma": "vertical",
+   "url": "/mapas/setores/vertical/Floresta-Vertical-V07-R1.glb",
+   "bytes": 49366520,
+   "sha256": "9bae564d5565fc8e2884724b33472c17c5d5c4833ba01fae135157eac3fd6d8f"
+  }
+ ],
+ "especies": {
+  "arbelio": {
+   "nome": "Arbélio",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "alerta": "alert",
+    "descanso": "rest"
+   },
+   "massaKg": 5,
+   "biomas": [
+    "savana",
+    "planicies"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/arbelio/lab-v01/arbelio-lab-v01-lod0.glb",
+      "assets/models/creatures/arbelio/lab-v01/arbelio-lab-v01-lod1.glb",
+      "assets/models/creatures/arbelio/lab-v01/arbelio-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/arbelio/arbelio-savanna-faceted-v02-LOD0.glb",
+      "assets/models/creatures/arbelio/arbelio-savanna-faceted-v02-LOD1.glb",
+      "assets/models/creatures/arbelio/arbelio-savanna-faceted-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/arbelio.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_testa",
+      "arma": "testa",
+      "fases": {
+       "sinal": [
+        0,
+        0.413
+       ],
+       "antecipacao": [
+        0.413,
+        0.743
+       ],
+       "janela": [
+        0.743,
+        1.733
+       ],
+       "contato": 0.843,
+       "recuperacao": [
+        1.733,
+        2.31
+       ],
+       "dur": 2.31
+      },
+      "alcance": 0.497,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 21
+    }
+   ]
+  },
+  "arenoceto": {
+   "nome": "Arenoceto",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "curva_esq": "turn_left",
+    "curva_dir": "turn_right",
+    "comer": "filter_feed",
+    "alerta": "alert",
+    "ameaca": "threat_display",
+    "chamado": "bellow",
+    "golpe_frente": "hurt",
+    "descanso": "rest",
+    "morte": "death"
+   },
+   "massaKg": 20000,
+   "biomas": [
+    "megadunas",
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/arenoceto/lab-v01/arenoceto-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/arenoceto/v02/arenoceto-v02-skinned-animated-LOD0.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/arenoceto.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_nadadeira",
+      "arma": "nadadeira",
+      "fases": {
+       "sinal": [
+        0,
+        1.02
+       ],
+       "antecipacao": [
+        1.02,
+        1.87
+       ],
+       "janela": [
+        1.87,
+        2.38
+       ],
+       "contato": 2.125,
+       "recuperacao": [
+        2.38,
+        4.08
+       ],
+       "dur": 4.08
+      },
+      "alcance": 13.298,
+      "investida": 0,
+      "dano": 85,
+      "ritual": false
+     },
+     "hp": 900
+    }
+   ]
+  },
+  "arraia_de_areia": {
+   "nome": "Arraia-de-Areia",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "planar": "glide_shallow",
+    "curva_esq": "turn_left",
+    "curva_dir": "turn_right",
+    "comer": "feed_roots",
+    "alerta": "alert",
+    "ameaca": "threat_display",
+    "golpe_frente": "hurt",
+    "descanso": "rest",
+    "morte": "death"
+   },
+   "massaKg": 440,
+   "biomas": [
+    "megadunas",
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/arraia-de-areia/lab-v01/arraia_de_areia-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/arraia-de-areia/v03/arraia-de-areia-v03-rig-animated-LOD0.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/arraia_de_areia.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_cauda",
+      "arma": "cauda",
+      "fases": {
+       "sinal": [
+        0,
+        0.416
+       ],
+       "antecipacao": [
+        0.416,
+        0.78
+       ],
+       "janela": [
+        0.78,
+        1.04
+       ],
+       "contato": 0.905,
+       "recuperacao": [
+        1.04,
+        1.872
+       ],
+       "dur": 1.872
+      },
+      "alcance": 11.316,
+      "investida": 0,
+      "dano": 13,
+      "ritual": false
+     },
+     "hp": 120
+    }
+   ]
+  },
+  "arumbar": {
+   "nome": "Arumbar",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "graze",
+    "beber": "drink",
+    "alerta": "alert"
+   },
+   "massaKg": 3500,
+   "biomas": [
+    "savana",
+    "planicies"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/arumbar/lab-v01/arumbar-lab-v01-lod0.glb",
+      "assets/models/creatures/arumbar/lab-v01/arumbar-lab-v01-lod1.glb",
+      "assets/models/creatures/arumbar/lab-v01/arumbar-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/arumbar/arumbar-savanna-optimized-v04-LOD0.glb",
+      "assets/models/creatures/arumbar/arumbar-savanna-optimized-v04-LOD1.glb",
+      "assets/models/creatures/arumbar/arumbar-savanna-optimized-v04-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/arumbar.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_carga_chifres",
+      "arma": "chifres",
+      "fases": {
+       "sinal": [
+        0,
+        0.936
+       ],
+       "antecipacao": [
+        0.936,
+        2.184
+       ],
+       "janela": [
+        2.184,
+        2.573
+       ],
+       "contato": 2.371,
+       "recuperacao": [
+        2.573,
+        4.133
+       ],
+       "dur": 4.133
+      },
+      "alcance": 2.301,
+      "investida": 4.722,
+      "dano": 35,
+      "ritual": false
+     },
+     "hp": 363
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_testa",
+      "arma": "testa",
+      "fases": {
+       "sinal": [
+        0,
+        0.858
+       ],
+       "antecipacao": [
+        0.858,
+        1.544
+       ],
+       "janela": [
+        1.544,
+        3.603
+       ],
+       "contato": 1.644,
+       "recuperacao": [
+        3.603,
+        4.804
+       ],
+       "dur": 4.804
+      },
+      "alcance": 2.528,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 363
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_carga_chifres",
+      "arma": "chifres",
+      "fases": {
+       "sinal": [
+        0,
+        0.936
+       ],
+       "antecipacao": [
+        0.936,
+        2.184
+       ],
+       "janela": [
+        2.184,
+        2.573
+       ],
+       "contato": 2.371,
+       "recuperacao": [
+        2.573,
+        4.133
+       ],
+       "dur": 4.133
+      },
+      "alcance": 2.301,
+      "investida": 4.722,
+      "dano": 35,
+      "ritual": false
+     },
+     "hp": 363
+    }
+   ]
+  },
+  "boscaranha": {
+   "nome": "Boscaranha",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "feed",
+    "sacudir": "groom"
+   },
+   "massaKg": 19,
+   "biomas": [
+    "temperada",
+    "bosque"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/boscaranha/lab-v01/boscaranha-lab-v01-lod0.glb",
+      "assets/models/creatures/boscaranha/lab-v01/boscaranha-lab-v01-lod1.glb",
+      "assets/models/creatures/boscaranha/lab-v01/boscaranha-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/boscaranha/boscaranha-optimized-v02-LOD0.glb",
+      "assets/models/creatures/boscaranha/boscaranha-optimized-v02-LOD1.glb",
+      "assets/models/creatures/boscaranha/boscaranha-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/boscaranha.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.262
+       ],
+       "antecipacao": [
+        0.262,
+        0.525
+       ],
+       "janela": [
+        0.525,
+        0.69
+       ],
+       "contato": 0.625,
+       "recuperacao": [
+        0.69,
+        1.252
+       ],
+       "dur": 1.252
+      },
+      "alcance": 0.574,
+      "investida": 0,
+      "dano": 7,
+      "ritual": false
+     },
+     "hp": 34
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_bote_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.3
+       ],
+       "antecipacao": [
+        0.3,
+        0.638
+       ],
+       "janela": [
+        0.638,
+        0.863
+       ],
+       "contato": 0.803,
+       "recuperacao": [
+        0.863,
+        1.538
+       ],
+       "dur": 1.538
+      },
+      "alcance": 0.571,
+      "investida": 0.257,
+      "dano": 7,
+      "ritual": false
+     },
+     "hp": 34
+    }
+   ]
+  },
+  "branquelope": {
+   "nome": "branquelope",
+   "papel": "presa",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/branquelope/lab-v01/branquelope-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/branquelope.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/branquelope.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_duelo_chifres",
+      "arma": "chifres",
+      "fases": {
+       "sinal": [
+        0,
+        0.443
+       ],
+       "antecipacao": [
+        0.443,
+        0.842
+       ],
+       "janela": [
+        0.842,
+        1.64
+       ],
+       "contato": 0.942,
+       "recuperacao": [
+        1.64,
+        2.35
+       ],
+       "dur": 2.35
+      },
+      "alcance": 1.101,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "brejaveo": {
+   "nome": "brejaveo",
+   "papel": "predador",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "manguezal",
+    "aguas"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/brejaveo/lab-v01/brejaveo-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/brejaveo.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/brejaveo.json",
+   "ataques": [
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_lingua",
+      "arma": "lingua",
+      "fases": {
+       "sinal": [
+        0,
+        0.733
+       ],
+       "antecipacao": [
+        0.733,
+        0.916
+       ],
+       "janela": [
+        0.916,
+        1.076
+       ],
+       "contato": 1.016,
+       "recuperacao": [
+        1.076,
+        1.686
+       ],
+       "dur": 1.686
+      },
+      "alcance": 2.956,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_asas",
+      "arma": "asas",
+      "fases": {
+       "sinal": [
+        0,
+        0.672
+       ],
+       "antecipacao": [
+        0.672,
+        1.209
+       ],
+       "janela": [
+        1.209,
+        2.821
+       ],
+       "contato": 1.309,
+       "recuperacao": [
+        2.821,
+        3.761
+       ],
+       "dur": 3.761
+      },
+      "alcance": 3.043,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "brotarro": {
+   "nome": "brotarro",
+   "papel": "presa",
+   "cobertos": {
+    "andar": "walk",
+    "corrida": "flee",
+    "trote": "trot",
+    "farejar": "social_sniff_v4"
+   },
+   "massaKg": null,
+   "biomas": [
+    "temperada",
+    "bosque"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/brotarro/lab-v01/brotarro-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/ia-criaturas/animacoes/v4/brotarro/v02/brotarro-v02-skinned-animated-LOD0-anim-v4.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/brotarro.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_focinho",
+      "arma": "focinho",
+      "fases": {
+       "sinal": [
+        0,
+        0.413
+       ],
+       "antecipacao": [
+        0.413,
+        0.743
+       ],
+       "janela": [
+        0.743,
+        1.733
+       ],
+       "contato": 0.843,
+       "recuperacao": [
+        1.733,
+        2.31
+       ],
+       "dur": 2.31
+      },
+      "alcance": 0.521,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "carniroca": {
+   "nome": "Carniroca",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "voo": "fly",
+    "planar": "glide",
+    "comer": "tear_meat",
+    "ameaca": "threaten",
+    "chamado": "call",
+    "golpe_frente": "hurt"
+   },
+   "massaKg": 6,
+   "biomas": [
+    "temperada",
+    "planicies",
+    "savana",
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/carniroca/lab-v01/carniroca-lab-v01-lod0.glb",
+      "assets/models/creatures/carniroca/lab-v01/carniroca-lab-v01-lod1.glb",
+      "assets/models/creatures/carniroca/lab-v01/carniroca-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/carniroca/carniroca-optimized-v02-LOD0.glb",
+      "assets/models/creatures/carniroca/carniroca-optimized-v02-LOD1.glb",
+      "assets/models/creatures/carniroca/carniroca-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/carniroca.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_bicada",
+      "arma": "bico",
+      "fases": {
+       "sinal": [
+        0,
+        0.225
+       ],
+       "antecipacao": [
+        0.225,
+        0.39
+       ],
+       "janela": [
+        0.39,
+        0.55
+       ],
+       "contato": 0.49,
+       "recuperacao": [
+        0.55,
+        0.925
+       ],
+       "dur": 0.925
+      },
+      "alcance": 0.444,
+      "investida": 0,
+      "dano": 1,
+      "ritual": false
+     },
+     "hp": 45
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_mergulho_aereo_garras",
+      "arma": "garras",
+      "fases": {
+       "sinal": [
+        0,
+        0.375
+       ],
+       "antecipacao": [
+        0.375,
+        0.75
+       ],
+       "janela": [
+        0.75,
+        0.938
+       ],
+       "contato": 0.85,
+       "recuperacao": [
+        0.938,
+        1.613
+       ],
+       "dur": 1.613
+      },
+      "alcance": 0.453,
+      "investida": 0,
+      "dano": 1,
+      "ritual": false
+     },
+     "hp": 45
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_golpe_asa",
+      "arma": "asas",
+      "fases": {
+       "sinal": [
+        0,
+        0.262
+       ],
+       "antecipacao": [
+        0.262,
+        0.487
+       ],
+       "janela": [
+        0.487,
+        0.647
+       ],
+       "contato": 0.587,
+       "recuperacao": [
+        0.647,
+        1.172
+       ],
+       "dur": 1.172
+      },
+      "alcance": 0.333,
+      "investida": 0,
+      "dano": 1,
+      "ritual": false
+     },
+     "hp": 45
+    }
+   ]
+  },
+  "cascarrumo": {
+   "nome": "cascarrumo",
+   "papel": "presa",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "temperada",
+    "bosque"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/cascarrumo/lab-v01/cascarrumo-lab-v01-lod0.glb",
+      "assets/models/creatures/cascarrumo/lab-v01/cascarrumo-lab-v01-lod1.glb",
+      "assets/models/creatures/cascarrumo/lab-v01/cascarrumo-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/detritivoros/cascarrumo-optimized-v02-LOD0.glb",
+      "assets/models/creatures/detritivoros/cascarrumo-optimized-v02-LOD1.glb",
+      "assets/models/creatures/detritivoros/cascarrumo-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/cascarrumo.json",
+   "ataques": []
+  },
+  "casquim": {
+   "nome": "casquim",
+   "papel": "presa",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/casquim/lab-v01/casquim-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/casquim.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/casquim.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_bracos",
+      "arma": "bracos",
+      "fases": {
+       "sinal": [
+        0,
+        0.413
+       ],
+       "antecipacao": [
+        0.413,
+        0.743
+       ],
+       "janela": [
+        0.743,
+        1.733
+       ],
+       "contato": 0.843,
+       "recuperacao": [
+        1.733,
+        2.31
+       ],
+       "dur": 2.31
+      },
+      "alcance": 1.288,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "caudraco": {
+   "nome": "caudraco",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "alerta": "alert",
+    "farejar": "sniff",
+    "comer": "forage",
+    "beber": "drink"
+   },
+   "massaKg": null,
+   "biomas": [
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/caudraco/lab-v01/caudraco-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/caudraco/v02/caudraco-v02-animated-LOD0.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/caudraco.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_cauda",
+      "arma": "cauda",
+      "fases": {
+       "sinal": [
+        0,
+        0.3
+       ],
+       "antecipacao": [
+        0.3,
+        0.563
+       ],
+       "janela": [
+        0.563,
+        0.75
+       ],
+       "contato": 0.662,
+       "recuperacao": [
+        0.75,
+        1.35
+       ],
+       "dur": 1.35
+      },
+      "alcance": 0.476,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_cauda_ritual",
+      "arma": "cauda",
+      "fases": {
+       "sinal": [
+        0,
+        0.345
+       ],
+       "antecipacao": [
+        0.345,
+        0.647
+       ],
+       "janela": [
+        0.647,
+        0.862
+       ],
+       "contato": 0.75,
+       "recuperacao": [
+        0.862,
+        1.552
+       ],
+       "dur": 1.552
+      },
+      "alcance": 0.492,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "cavoru": {
+   "nome": "Cavoru",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "graze",
+    "farejar": "sniff_ground",
+    "beber": "drink",
+    "alerta": "lookout",
+    "chamado": "warning_call",
+    "sacudir": "groom"
+   },
+   "massaKg": 83,
+   "biomas": [
+    "temperada",
+    "planicies"
+   ],
+   "variantes": {
+    "forest": {
+     "lab": [
+      "assets/models/creatures/cavoru/lab-v01/cavoru-forest-lab-v01-lod0.glb",
+      "assets/models/creatures/cavoru/lab-v01/cavoru-forest-lab-v01-lod1.glb",
+      "assets/models/creatures/cavoru/lab-v01/cavoru-forest-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/cavoru/cavoru-forest-optimized-v02-LOD0.glb",
+      "assets/models/creatures/cavoru/cavoru-forest-optimized-v02-LOD1.glb",
+      "assets/models/creatures/cavoru/cavoru-forest-optimized-v02-LOD2.glb"
+     ]
+    },
+    "plains": {
+     "lab": [
+      "assets/models/creatures/cavoru/lab-v01/cavoru-plains-lab-v01-lod0.glb",
+      "assets/models/creatures/cavoru/lab-v01/cavoru-plains-lab-v01-lod1.glb",
+      "assets/models/creatures/cavoru/lab-v01/cavoru-plains-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/cavoru/cavoru-plains-optimized-v02-LOD0.glb",
+      "assets/models/creatures/cavoru/cavoru-plains-optimized-v02-LOD1.glb",
+      "assets/models/creatures/cavoru/cavoru-plains-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/cavoru.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.19
+       ],
+       "antecipacao": [
+        0.19,
+        0.428
+       ],
+       "janela": [
+        0.428,
+        0.637
+       ],
+       "contato": 0.528,
+       "recuperacao": [
+        0.637,
+        1.351
+       ],
+       "dur": 1.351
+      },
+      "alcance": 1.361,
+      "investida": 0.653,
+      "dano": 5,
+      "ritual": false
+     },
+     "hp": 63
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_ombro",
+      "arma": "ombro",
+      "fases": {
+       "sinal": [
+        0,
+        0.523
+       ],
+       "antecipacao": [
+        0.523,
+        0.942
+       ],
+       "janela": [
+        0.942,
+        2.197
+       ],
+       "contato": 1.042,
+       "recuperacao": [
+        2.197,
+        2.93
+       ],
+       "dur": 2.93
+      },
+      "alcance": 1.172,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 63
+    }
+   ]
+  },
+  "cervalume": {
+   "nome": "Cervalume",
+   "papel": "presa",
+   "cobertos": {
+    "trote": "trot",
+    "corrida": "run",
+    "ocioso": "idle",
+    "alerta": "alert",
+    "beber": "drink"
+   },
+   "massaKg": 20,
+   "biomas": [
+    "temperada",
+    "planicies",
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/cervalume/lab-v01/cervalume-lab-v01-lod0.glb",
+      "assets/models/creatures/cervalume/lab-v01/cervalume-lab-v01-lod1.glb",
+      "assets/models/creatures/cervalume/lab-v01/cervalume-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/cervalume/v02/cervalume-optimized-v02-LOD0.glb",
+      "assets/models/creatures/cervalume/v02/cervalume-optimized-v02-LOD1.glb",
+      "assets/models/creatures/cervalume/v02/cervalume-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/cervalume.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_duelo_galhada",
+      "arma": "galhada",
+      "fases": {
+       "sinal": [
+        0,
+        0.518
+       ],
+       "antecipacao": [
+        0.518,
+        0.985
+       ],
+       "janela": [
+        0.985,
+        1.918
+       ],
+       "contato": 1.085,
+       "recuperacao": [
+        1.918,
+        2.748
+       ],
+       "dur": 2.748
+      },
+      "alcance": 1.5,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 35
+    }
+   ]
+  },
+  "cipria": {
+   "nome": "cipria",
+   "papel": "presa",
+   "cobertos": {
+    "golpe_frente": "hit_left_v4",
+    "farejar": "social_sniff_v4"
+   },
+   "massaKg": null,
+   "biomas": [
+    "temperada",
+    "bosque"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/cipria/lab-v01/cipria-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/ia-criaturas/animacoes/v4/cipria/v02/cipria-v02-skinned-animated-LOD0-anim-v4.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/cipria.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_testa",
+      "arma": "testa",
+      "fases": {
+       "sinal": [
+        0,
+        0.413
+       ],
+       "antecipacao": [
+        0.413,
+        0.743
+       ],
+       "janela": [
+        0.743,
+        1.733
+       ],
+       "contato": 0.843,
+       "recuperacao": [
+        1.733,
+        2.31
+       ],
+       "dur": 2.31
+      },
+      "alcance": 0.409,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "clavascarnio": {
+   "nome": "clavascarnio",
+   "papel": "predador",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "megadunas",
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/clavascarnio/lab-v01/clavascarnio-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/clavascarnio.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/clavascarnio.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_pinca",
+      "arma": "pincas",
+      "fases": {
+       "sinal": [
+        0,
+        0.514
+       ],
+       "antecipacao": [
+        0.514,
+        0.899
+       ],
+       "janela": [
+        0.899,
+        1.156
+       ],
+       "contato": 0.999,
+       "recuperacao": [
+        1.156,
+        2.184
+       ],
+       "dur": 2.184
+      },
+      "alcance": 2.097,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_pinca_emboscada",
+      "arma": "pincas",
+      "fases": {
+       "sinal": [
+        0,
+        0.193
+       ],
+       "antecipacao": [
+        0.193,
+        0.964
+       ],
+       "janela": [
+        0.964,
+        1.221
+       ],
+       "contato": 1.064,
+       "recuperacao": [
+        1.221,
+        2.249
+       ],
+       "dur": 2.249
+      },
+      "alcance": 2.097,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_duelo_pincas",
+      "arma": "pincas",
+      "fases": {
+       "sinal": [
+        0,
+        0.642
+       ],
+       "antecipacao": [
+        0.642,
+        1.221
+       ],
+       "janela": [
+        1.221,
+        2.377
+       ],
+       "contato": 1.321,
+       "recuperacao": [
+        2.377,
+        3.405
+       ],
+       "dur": 3.405
+      },
+      "alcance": 2.422,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_pinca",
+      "arma": "pincas",
+      "fases": {
+       "sinal": [
+        0,
+        0.514
+       ],
+       "antecipacao": [
+        0.514,
+        0.899
+       ],
+       "janela": [
+        0.899,
+        1.156
+       ],
+       "contato": 0.999,
+       "recuperacao": [
+        1.156,
+        2.184
+       ],
+       "dur": 2.184
+      },
+      "alcance": 2.097,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "cornevio": {
+   "nome": "cornevio",
+   "papel": "presa",
+   "cobertos": {
+    "alerta": "alert",
+    "farejar": "sniff",
+    "comer": "forage",
+    "beber": "drink"
+   },
+   "massaKg": null,
+   "biomas": [
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/cornevio/lab-v01/cornevio-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/cornevio/v02/cornevio-v02-animated-LOD0.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/cornevio.json",
+   "ataques": []
+  },
+  "cromatil": {
+   "nome": "Cromátil",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "descanso": "rest"
+   },
+   "massaKg": 4,
+   "biomas": [
+    "savana",
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/cromatil/lab-v01/cromatil-lab-v01-lod0.glb",
+      "assets/models/creatures/cromatil/lab-v01/cromatil-lab-v01-lod1.glb",
+      "assets/models/creatures/cromatil/lab-v01/cromatil-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/cromatil/cromatil-savanna-animated-v01-LOD0.glb",
+      "assets/models/creatures/cromatil/cromatil-savanna-animated-v01-LOD1.glb",
+      "assets/models/creatures/cromatil/cromatil-savanna-animated-v01-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/cromatil.json",
+   "ataques": []
+  },
+  "dodarro": {
+   "nome": "dodarro",
+   "papel": "presa",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "savana",
+    "planicies"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/dodarro/lab-v01/dodarro-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/dodarro.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/dodarro.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_bicada",
+      "arma": "bico",
+      "fases": {
+       "sinal": [
+        0,
+        0.36
+       ],
+       "antecipacao": [
+        0.36,
+        0.623
+       ],
+       "janela": [
+        0.623,
+        0.783
+       ],
+       "contato": 0.723,
+       "recuperacao": [
+        0.783,
+        1.383
+       ],
+       "dur": 1.383
+      },
+      "alcance": 1.541,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_peito",
+      "arma": "peito",
+      "fases": {
+       "sinal": [
+        0,
+        0.659
+       ],
+       "antecipacao": [
+        0.659,
+        1.187
+       ],
+       "janela": [
+        1.187,
+        2.77
+       ],
+       "contato": 1.287,
+       "recuperacao": [
+        2.77,
+        3.693
+       ],
+       "dur": 3.693
+      },
+      "alcance": 1.336,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "dunebrio": {
+   "nome": "dunebrio",
+   "papel": "presa",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "deserto",
+    "megadunas"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/dunebrio/lab-v01/dunebrio-lab-v01-lod0.glb",
+      "assets/models/creatures/dunebrio/lab-v01/dunebrio-lab-v01-lod1.glb",
+      "assets/models/creatures/dunebrio/lab-v01/dunebrio-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/detritivoros/dunebrio-optimized-v02-LOD0.glb",
+      "assets/models/creatures/detritivoros/dunebrio-optimized-v02-LOD1.glb",
+      "assets/models/creatures/detritivoros/dunebrio-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/dunebrio.json",
+   "ataques": []
+  },
+  "dunlingua": {
+   "nome": "Dunlíngua",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "feed",
+    "alerta": "alert"
+   },
+   "massaKg": 100,
+   "biomas": [
+    "deserto",
+    "megadunas"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/dunlingua/lab-v01/dunlingua-lab-v01-lod0.glb",
+      "assets/models/creatures/dunlingua/lab-v01/dunlingua-lab-v01-lod1.glb",
+      "assets/models/creatures/dunlingua/lab-v01/dunlingua-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/dunlingua/dunlingua-optimized-v03-LOD0.glb",
+      "assets/models/creatures/dunlingua/dunlingua-optimized-v03-LOD1.glb",
+      "assets/models/creatures/dunlingua/dunlingua-optimized-v03-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/dunlingua.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_garra",
+      "arma": "garra",
+      "fases": {
+       "sinal": [
+        0,
+        0.353
+       ],
+       "antecipacao": [
+        0.353,
+        0.707
+       ],
+       "janela": [
+        0.707,
+        0.909
+       ],
+       "contato": 0.808,
+       "recuperacao": [
+        0.909,
+        1.666
+       ],
+       "dur": 1.666
+      },
+      "alcance": 2.209,
+      "investida": 0,
+      "dano": 6,
+      "ritual": false
+     },
+     "hp": 68
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_bracos",
+      "arma": "bracos",
+      "fases": {
+       "sinal": [
+        0,
+        0.555
+       ],
+       "antecipacao": [
+        0.555,
+        1
+       ],
+       "janela": [
+        1,
+        2.333
+       ],
+       "contato": 1.1,
+       "recuperacao": [
+        2.333,
+        3.11
+       ],
+       "dur": 3.11
+      },
+      "alcance": 2.142,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 68
+    }
+   ]
+  },
+  "escarvao": {
+   "nome": "Escarvão",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "ameaca": "threat_display",
+    "comer": "feed"
+   },
+   "massaKg": 90,
+   "biomas": [
+    "deserto",
+    "megadunas"
+   ],
+   "variantes": {
+    "cobre": {
+     "lab": [
+      "assets/models/creatures/escarvao/lab-v01/escarvao-cobre-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/escarvao/v02/escarvao_cobre_rig_anim_v02.glb"
+     ]
+    },
+    "oliva": {
+     "lab": [
+      "assets/models/creatures/escarvao/lab-v01/escarvao-oliva-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/escarvao/v02/escarvao_oliva_rig_anim_v02.glb"
+     ]
+    },
+    "rubro": {
+     "lab": [
+      "assets/models/creatures/escarvao/lab-v01/escarvao-rubro-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/escarvao/v02/escarvao_rubro_rig_anim_v02.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/escarvao.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_ferrao",
+      "arma": "ferrao",
+      "fases": {
+       "sinal": [
+        0,
+        0.415
+       ],
+       "antecipacao": [
+        0.415,
+        0.737
+       ],
+       "janela": [
+        0.737,
+        0.903
+       ],
+       "contato": 0.837,
+       "recuperacao": [
+        0.903,
+        1.548
+       ],
+       "dur": 1.548
+      },
+      "alcance": 2.031,
+      "investida": 0,
+      "dano": 8,
+      "ritual": false
+     },
+     "hp": 150
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_pinca_emboscada",
+      "arma": "pincas",
+      "fases": {
+       "sinal": [
+        0,
+        0.138
+       ],
+       "antecipacao": [
+        0.138,
+        0.691
+       ],
+       "janela": [
+        0.691,
+        0.875
+       ],
+       "contato": 0.791,
+       "recuperacao": [
+        0.875,
+        1.612
+       ],
+       "dur": 1.612
+      },
+      "alcance": 2.321,
+      "investida": 0,
+      "dano": 8,
+      "ritual": false
+     },
+     "hp": 150
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_duelo_pincas",
+      "arma": "pincas",
+      "fases": {
+       "sinal": [
+        0,
+        0.461
+       ],
+       "antecipacao": [
+        0.461,
+        0.875
+       ],
+       "janela": [
+        0.875,
+        1.704
+       ],
+       "contato": 0.975,
+       "recuperacao": [
+        1.704,
+        2.441
+       ],
+       "dur": 2.441
+      },
+      "alcance": 2.254,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 150
+    }
+   ]
+  },
+  "ferrunco": {
+   "nome": "Ferrunco",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "farejar": "sniff",
+    "comer": "feed",
+    "alerta": "alert"
+   },
+   "massaKg": 220,
+   "biomas": [
+    "temperada",
+    "vertical",
+    "planicies"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/ferrunco/lab-v01/ferrunco-lab-v01-lod0.glb",
+      "assets/models/creatures/ferrunco/lab-v01/ferrunco-lab-v01-lod1.glb",
+      "assets/models/creatures/ferrunco/lab-v01/ferrunco-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/ferrunco/ferrunco-optimized-v03-LOD0.glb",
+      "assets/models/creatures/ferrunco/ferrunco-optimized-v03-LOD1.glb",
+      "assets/models/creatures/ferrunco/ferrunco-optimized-v03-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/ferrunco.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_garra",
+      "arma": "garra",
+      "fases": {
+       "sinal": [
+        0,
+        0.375
+       ],
+       "antecipacao": [
+        0.375,
+        0.749
+       ],
+       "janela": [
+        0.749,
+        0.963
+       ],
+       "contato": 0.856,
+       "recuperacao": [
+        0.963,
+        1.766
+       ],
+       "dur": 1.766
+      },
+      "alcance": 2.057,
+      "investida": 0,
+      "dano": 9,
+      "ritual": false
+     },
+     "hp": 320
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_garra",
+      "arma": "garra",
+      "fases": {
+       "sinal": [
+        0,
+        0.375
+       ],
+       "antecipacao": [
+        0.375,
+        0.749
+       ],
+       "janela": [
+        0.749,
+        0.963
+       ],
+       "contato": 0.856,
+       "recuperacao": [
+        0.963,
+        1.766
+       ],
+       "dur": 1.766
+      },
+      "alcance": 2.057,
+      "investida": 0,
+      "dano": 9,
+      "ritual": false
+     },
+     "hp": 320
+    }
+   ]
+  },
+  "folhisco": {
+   "nome": "Folhisco",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "corrida": "run",
+    "alerta": "alert",
+    "chamado": "alarm_call",
+    "voo": "jump_flap"
+   },
+   "massaKg": 2.5,
+   "biomas": [
+    "temperada"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/folhisco/lab-v01/folhisco-lab-v01-lod0.glb",
+      "assets/models/creatures/folhisco/lab-v01/folhisco-lab-v01-lod1.glb",
+      "assets/models/creatures/folhisco/lab-v01/folhisco-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/folhisco/folhisco-optimized-v02-LOD0.glb",
+      "assets/models/creatures/folhisco/folhisco-optimized-v02-LOD1.glb",
+      "assets/models/creatures/folhisco/folhisco-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/folhisco.json",
+   "ataques": []
+  },
+  "fossario": {
+   "nome": "fossario",
+   "papel": "presa",
+   "cobertos": {
+    "alerta": "alert",
+    "farejar": "sniff",
+    "comer": "feed",
+    "beber": "drink"
+   },
+   "massaKg": null,
+   "biomas": [
+    "megadunas",
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/fossario/lab-v01/fossario-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/fossario/v02/fossario-v02-animated-LOD0.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/fossario.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_ombro",
+      "arma": "ombro",
+      "fases": {
+       "sinal": [
+        0,
+        0.413
+       ],
+       "antecipacao": [
+        0.413,
+        0.743
+       ],
+       "janela": [
+        0.743,
+        1.733
+       ],
+       "contato": 0.843,
+       "recuperacao": [
+        1.733,
+        2.31
+       ],
+       "dur": 2.31
+      },
+      "alcance": 0.392,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "frutavil": {
+   "nome": "Frutavil",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "eat_fruit",
+    "alerta": "alert",
+    "descanso": "rest"
+   },
+   "massaKg": 3,
+   "biomas": [
+    "temperada",
+    "savana",
+    "planicies"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/frutavil/lab-v01/frutavil-lab-v01-lod0.glb",
+      "assets/models/creatures/frutavil/lab-v01/frutavil-lab-v01-lod1.glb",
+      "assets/models/creatures/frutavil/lab-v01/frutavil-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/frutavil/frutavil-savanna-animated-v01-LOD0.glb",
+      "assets/models/creatures/frutavil/frutavil-savanna-animated-v01-LOD1.glb",
+      "assets/models/creatures/frutavil/frutavil-savanna-animated-v01-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/frutavil.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_golpe_asa",
+      "arma": "asas",
+      "fases": {
+       "sinal": [
+        0,
+        0.262
+       ],
+       "antecipacao": [
+        0.262,
+        0.487
+       ],
+       "janela": [
+        0.487,
+        0.647
+       ],
+       "contato": 0.587,
+       "recuperacao": [
+        0.647,
+        1.172
+       ],
+       "dur": 1.172
+      },
+      "alcance": 0.289,
+      "investida": 0,
+      "dano": 2,
+      "ritual": false
+     },
+     "hp": 14
+    }
+   ]
+  },
+  "fulgaronte": {
+   "nome": "fulgaronte",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "alerta": "cin_breathing_look"
+   },
+   "massaKg": null,
+   "biomas": [
+    "cordilheira",
+    "aguas"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/fulgaronte/lab-v01/fulgaronte-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/fulgaronte/v07/fulgaronte_v07_cinematic_claude36.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/fulgaronte.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_descarga",
+      "arma": "descarga",
+      "fases": {
+       "sinal": [
+        0,
+        1.02
+       ],
+       "antecipacao": [
+        1.02,
+        1.7
+       ],
+       "janela": [
+        1.7,
+        2.295
+       ],
+       "contato": 1.8,
+       "recuperacao": [
+        2.295,
+        3.485
+       ],
+       "dur": 3.485
+      },
+      "alcance": 5.327,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.34
+       ],
+       "antecipacao": [
+        0.34,
+        0.765
+       ],
+       "janela": [
+        0.765,
+        1.139
+       ],
+       "contato": 0.901,
+       "recuperacao": [
+        1.139,
+        2.414
+       ],
+       "dur": 2.414
+      },
+      "alcance": 6.685,
+      "investida": 1.711,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_cauda",
+      "arma": "cauda",
+      "fases": {
+       "sinal": [
+        0,
+        0.68
+       ],
+       "antecipacao": [
+        0.68,
+        1.275
+       ],
+       "janela": [
+        1.275,
+        1.7
+       ],
+       "contato": 1.479,
+       "recuperacao": [
+        1.7,
+        3.06
+       ],
+       "dur": 3.06
+      },
+      "alcance": 7.389,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.34
+       ],
+       "antecipacao": [
+        0.34,
+        0.765
+       ],
+       "janela": [
+        0.765,
+        1.139
+       ],
+       "contato": 0.901,
+       "recuperacao": [
+        1.139,
+        2.414
+       ],
+       "dur": 2.414
+      },
+      "alcance": 6.685,
+      "investida": 1.711,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_descarga",
+      "arma": "descarga",
+      "fases": {
+       "sinal": [
+        0,
+        1.02
+       ],
+       "antecipacao": [
+        1.02,
+        1.7
+       ],
+       "janela": [
+        1.7,
+        2.295
+       ],
+       "contato": 1.8,
+       "recuperacao": [
+        2.295,
+        3.485
+       ],
+       "dur": 3.485
+      },
+      "alcance": 5.327,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.34
+       ],
+       "antecipacao": [
+        0.34,
+        0.765
+       ],
+       "janela": [
+        0.765,
+        1.139
+       ],
+       "contato": 0.901,
+       "recuperacao": [
+        1.139,
+        2.414
+       ],
+       "dur": 2.414
+      },
+      "alcance": 6.685,
+      "investida": 1.711,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "garruva": {
+   "nome": "Garruva",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "farejar": "sniff",
+    "comer": "carcass_feed",
+    "ameaca": "threat",
+    "alerta": "alert"
+   },
+   "massaKg": 350,
+   "biomas": [
+    "savana",
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/garruva/lab-v01/garruva-lab-v01-lod0.glb",
+      "assets/models/creatures/garruva/lab-v01/garruva-lab-v01-lod1.glb",
+      "assets/models/creatures/garruva/lab-v01/garruva-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/garruva/garruva-savanna-animated-v02-LOD0.glb",
+      "assets/models/creatures/garruva/garruva-savanna-animated-v02-LOD1.glb",
+      "assets/models/creatures/garruva/garruva-savanna-animated-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/garruva.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_cauda",
+      "arma": "cauda",
+      "fases": {
+       "sinal": [
+        0,
+        0.458
+       ],
+       "antecipacao": [
+        0.458,
+        0.859
+       ],
+       "janela": [
+        0.859,
+        1.145
+       ],
+       "contato": 0.996,
+       "recuperacao": [
+        1.145,
+        2.062
+       ],
+       "dur": 2.062
+      },
+      "alcance": 1.788,
+      "investida": 0,
+      "dano": 23,
+      "ritual": false
+     },
+     "hp": 120
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.401
+       ],
+       "antecipacao": [
+        0.401,
+        0.802
+       ],
+       "janela": [
+        0.802,
+        1.054
+       ],
+       "contato": 0.902,
+       "recuperacao": [
+        1.054,
+        1.913
+       ],
+       "dur": 1.913
+      },
+      "alcance": 2.782,
+      "investida": 0,
+      "dano": 23,
+      "ritual": false
+     },
+     "hp": 120
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.229
+       ],
+       "antecipacao": [
+        0.229,
+        0.515
+       ],
+       "janela": [
+        0.515,
+        0.767
+       ],
+       "contato": 0.615,
+       "recuperacao": [
+        0.767,
+        1.626
+       ],
+       "dur": 1.626
+      },
+      "alcance": 2.849,
+      "investida": 0.661,
+      "dano": 23,
+      "ritual": false
+     },
+     "hp": 120
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.401
+       ],
+       "antecipacao": [
+        0.401,
+        0.802
+       ],
+       "janela": [
+        0.802,
+        1.054
+       ],
+       "contato": 0.902,
+       "recuperacao": [
+        1.054,
+        1.913
+       ],
+       "dur": 1.913
+      },
+      "alcance": 2.782,
+      "investida": 0,
+      "dano": 23,
+      "ritual": false
+     },
+     "hp": 120
+    }
+   ]
+  },
+  "gelfaro": {
+   "nome": "gelfaro",
+   "papel": "predador",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/gelfaro/lab-v01/gelfaro-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/gelfaro.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/gelfaro.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.182
+       ],
+       "antecipacao": [
+        0.182,
+        0.409
+       ],
+       "janela": [
+        0.409,
+        0.609
+       ],
+       "contato": 0.509,
+       "recuperacao": [
+        0.609,
+        1.29
+       ],
+       "dur": 1.29
+      },
+      "alcance": 1.855,
+      "investida": 0.42,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_bote_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.363
+       ],
+       "antecipacao": [
+        0.363,
+        0.772
+       ],
+       "janela": [
+        0.772,
+        1.045
+       ],
+       "contato": 0.972,
+       "recuperacao": [
+        1.045,
+        1.862
+       ],
+       "dur": 1.862
+      },
+      "alcance": 1.607,
+      "investida": 1.207,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "gravarto": {
+   "nome": "gravarto",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "alerta": "alert",
+    "farejar": "sniff",
+    "ameaca": "threaten",
+    "comer": "feed",
+    "beber": "drink"
+   },
+   "massaKg": null,
+   "biomas": [
+    "savana",
+    "planicies"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/gravarto/lab-v01/gravarto-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/gravarto/v02/gravarto-v02-animated-LOD0.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/gravarto.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.233
+       ],
+       "antecipacao": [
+        0.233,
+        0.525
+       ],
+       "janela": [
+        0.525,
+        0.782
+       ],
+       "contato": 0.625,
+       "recuperacao": [
+        0.782,
+        1.658
+       ],
+       "dur": 1.658
+      },
+      "alcance": 2.428,
+      "investida": 0.679,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_cauda",
+      "arma": "cauda",
+      "fases": {
+       "sinal": [
+        0,
+        0.467
+       ],
+       "antecipacao": [
+        0.467,
+        0.875
+       ],
+       "janela": [
+        0.875,
+        1.167
+       ],
+       "contato": 1.016,
+       "recuperacao": [
+        1.167,
+        2.101
+       ],
+       "dur": 2.101
+      },
+      "alcance": 3.167,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.409
+       ],
+       "antecipacao": [
+        0.409,
+        0.817
+       ],
+       "janela": [
+        0.817,
+        1.074
+       ],
+       "contato": 0.917,
+       "recuperacao": [
+        1.074,
+        1.949
+       ],
+       "dur": 1.949
+      },
+      "alcance": 2.326,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_cauda_ritual",
+      "arma": "cauda",
+      "fases": {
+       "sinal": [
+        0,
+        0.537
+       ],
+       "antecipacao": [
+        0.537,
+        1.007
+       ],
+       "janela": [
+        1.007,
+        1.342
+       ],
+       "contato": 1.168,
+       "recuperacao": [
+        1.342,
+        2.416
+       ],
+       "dur": 2.416
+      },
+      "alcance": 3.279,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.409
+       ],
+       "antecipacao": [
+        0.409,
+        0.817
+       ],
+       "janela": [
+        0.817,
+        1.074
+       ],
+       "contato": 0.917,
+       "recuperacao": [
+        1.074,
+        1.949
+       ],
+       "dur": 1.949
+      },
+      "alcance": 2.326,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "lagarto_papagaio": {
+   "nome": "lagarto-papagaio",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "alerta": "alert",
+    "ameaca": "threaten",
+    "comer": "feed",
+    "beber": "drink",
+    "golpe_frente": "hurt",
+    "descanso": "rest",
+    "levantar": "rise",
+    "morte": "death"
+   },
+   "massaKg": null,
+   "biomas": [
+    "vertical",
+    "manguezal"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/lagarto-papagaio/lab-v01/lagarto_papagaio-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/lagarto-papagaio/v03/lagarto-papagaio-v03-animado.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/lagarto_papagaio.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_gas",
+      "arma": "gas",
+      "fases": {
+       "sinal": [
+        0,
+        0.564
+       ],
+       "antecipacao": [
+        0.564,
+        1.127
+       ],
+       "janela": [
+        1.127,
+        1.803
+       ],
+       "contato": 1.24,
+       "recuperacao": [
+        1.803,
+        2.592
+       ],
+       "dur": 2.592
+      },
+      "alcance": 1.404,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_bicada",
+      "arma": "bico",
+      "fases": {
+       "sinal": [
+        0,
+        0.338
+       ],
+       "antecipacao": [
+        0.338,
+        0.586
+       ],
+       "janela": [
+        0.586,
+        0.746
+       ],
+       "contato": 0.686,
+       "recuperacao": [
+        0.746,
+        1.31
+       ],
+       "dur": 1.31
+      },
+      "alcance": 1.694,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_gas",
+      "arma": "gas",
+      "fases": {
+       "sinal": [
+        0,
+        0.564
+       ],
+       "antecipacao": [
+        0.564,
+        1.127
+       ],
+       "janela": [
+        1.127,
+        1.803
+       ],
+       "contato": 1.24,
+       "recuperacao": [
+        1.803,
+        2.592
+       ],
+       "dur": 2.592
+      },
+      "alcance": 1.404,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "lajurim": {
+   "nome": "lajurim",
+   "papel": "presa",
+   "cobertos": {
+    "alerta": "alert",
+    "farejar": "sniff",
+    "comer": "feed",
+    "beber": "drink"
+   },
+   "massaKg": null,
+   "biomas": [
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/lajurim/lab-v01/lajurim-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/lajurim/v02/lajurim-v02-animated-LOD0.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/lajurim.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_flanco",
+      "arma": "flanco",
+      "fases": {
+       "sinal": [
+        0,
+        0.413
+       ],
+       "antecipacao": [
+        0.413,
+        0.743
+       ],
+       "janela": [
+        0.743,
+        1.733
+       ],
+       "contato": 0.843,
+       "recuperacao": [
+        1.733,
+        2.31
+       ],
+       "dur": 2.31
+      },
+      "alcance": 0.378,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "lobrapedra": {
+   "nome": "Lobrapedra",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "ameaca": "growl",
+    "comer": "feed",
+    "alerta": "alert",
+    "beber": "drink"
+   },
+   "massaKg": 55,
+   "biomas": [
+    "temperada",
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/lobrapedra/lab-v01/lobrapedra-lab-v01-lod0.glb",
+      "assets/models/creatures/lobrapedra/lab-v01/lobrapedra-lab-v01-lod1.glb",
+      "assets/models/creatures/lobrapedra/lab-v01/lobrapedra-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/lobrapedra/v02/lobrapedra-optimized-v02-LOD0.glb",
+      "assets/models/creatures/lobrapedra/v02/lobrapedra-optimized-v02-LOD1.glb",
+      "assets/models/creatures/lobrapedra/v02/lobrapedra-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/lobrapedra.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.322
+       ],
+       "antecipacao": [
+        0.322,
+        0.644
+       ],
+       "janela": [
+        0.644,
+        0.847
+       ],
+       "contato": 0.744,
+       "recuperacao": [
+        0.847,
+        1.537
+       ],
+       "dur": 1.537
+      },
+      "alcance": 1.442,
+      "investida": 0,
+      "dano": 11,
+      "ritual": false
+     },
+     "hp": 95
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.184
+       ],
+       "antecipacao": [
+        0.184,
+        0.414
+       ],
+       "janela": [
+        0.414,
+        0.617
+       ],
+       "contato": 0.514,
+       "recuperacao": [
+        0.617,
+        1.307
+       ],
+       "dur": 1.307
+      },
+      "alcance": 1.349,
+      "investida": 0.622,
+      "dano": 11,
+      "ritual": false
+     },
+     "hp": 95
+    }
+   ]
+  },
+  "mastelio": {
+   "nome": "Mastélio",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "forage",
+    "beber": "drink",
+    "alerta": "alert"
+   },
+   "massaKg": 975,
+   "biomas": [
+    "savana"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/mastelio/lab-v01/mastelio-lab-v01-lod0.glb",
+      "assets/models/creatures/mastelio/lab-v01/mastelio-lab-v01-lod1.glb",
+      "assets/models/creatures/mastelio/lab-v01/mastelio-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/mastelio/mastelio-savanna-animated-v02-LOD0.glb",
+      "assets/models/creatures/mastelio/mastelio-savanna-animated-v02-LOD1.glb",
+      "assets/models/creatures/mastelio/mastelio-savanna-animated-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/mastelio.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_carga_tromba",
+      "arma": "tromba",
+      "fases": {
+       "sinal": [
+        0,
+        0.832
+       ],
+       "antecipacao": [
+        0.832,
+        1.941
+       ],
+       "janela": [
+        1.941,
+        2.287
+       ],
+       "contato": 2.107,
+       "recuperacao": [
+        2.287,
+        3.674
+       ],
+       "dur": 3.674
+      },
+      "alcance": 2.538,
+      "investida": 3.727,
+      "dano": 19,
+      "ritual": false
+     },
+     "hp": 195
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_testa",
+      "arma": "testa",
+      "fases": {
+       "sinal": [
+        0,
+        0.762
+       ],
+       "antecipacao": [
+        0.762,
+        1.372
+       ],
+       "janela": [
+        1.372,
+        3.202
+       ],
+       "contato": 1.472,
+       "recuperacao": [
+        3.202,
+        4.27
+       ],
+       "dur": 4.27
+      },
+      "alcance": 2.751,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 195
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_carga_tromba",
+      "arma": "tromba",
+      "fases": {
+       "sinal": [
+        0,
+        0.832
+       ],
+       "antecipacao": [
+        0.832,
+        1.941
+       ],
+       "janela": [
+        1.941,
+        2.287
+       ],
+       "contato": 2.107,
+       "recuperacao": [
+        2.287,
+        3.674
+       ],
+       "dur": 3.674
+      },
+      "alcance": 2.538,
+      "investida": 3.727,
+      "dano": 19,
+      "ritual": false
+     },
+     "hp": 195
+    }
+   ]
+  },
+  "nevisco": {
+   "nome": "nevisco",
+   "papel": "presa",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/nevisco/lab-v01/nevisco-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/nevisco.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/nevisco.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_chifre",
+      "arma": "chifre",
+      "fases": {
+       "sinal": [
+        0,
+        0.413
+       ],
+       "antecipacao": [
+        0.413,
+        0.743
+       ],
+       "janela": [
+        0.743,
+        1.733
+       ],
+       "contato": 0.843,
+       "recuperacao": [
+        1.733,
+        2.31
+       ],
+       "dur": 2.31
+      },
+      "alcance": 1.034,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "nharuk": {
+   "nome": "Nharuk",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "feed",
+    "beber": "drink",
+    "farejar": "sniff",
+    "alerta": "listen",
+    "ameaca": "growl",
+    "sacudir": "groom"
+   },
+   "massaKg": 80,
+   "biomas": [
+    "vertical",
+    "temperada",
+    "planicies"
+   ],
+   "variantes": {
+    "temperate-plains": {
+     "lab": [
+      "assets/models/creatures/nharuk/lab-v01/nharuk-temperate-plains-lab-v01-lod0.glb",
+      "assets/models/creatures/nharuk/lab-v01/nharuk-temperate-plains-lab-v01-lod1.glb",
+      "assets/models/creatures/nharuk/lab-v01/nharuk-temperate-plains-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/nharuk/v02/nharuk-temperate-plains-optimized-v03-LOD0.glb",
+      "assets/models/creatures/nharuk/v02/nharuk-temperate-plains-optimized-v03-LOD1.glb",
+      "assets/models/creatures/nharuk/v02/nharuk-temperate-plains-optimized-v03-LOD2.glb"
+     ]
+    },
+    "tropical": {
+     "lab": [
+      "assets/models/creatures/nharuk/lab-v01/nharuk-tropical-lab-v01-lod0.glb",
+      "assets/models/creatures/nharuk/lab-v01/nharuk-tropical-lab-v01-lod1.glb",
+      "assets/models/creatures/nharuk/lab-v01/nharuk-tropical-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/nharuk/v02/nharuk-tropical-optimized-v03-LOD0.glb",
+      "assets/models/creatures/nharuk/v02/nharuk-tropical-optimized-v03-LOD1.glb",
+      "assets/models/creatures/nharuk/v02/nharuk-tropical-optimized-v03-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/nharuk.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_bote_garra",
+      "arma": "garra",
+      "fases": {
+       "sinal": [
+        0,
+        0.411
+       ],
+       "antecipacao": [
+        0.411,
+        0.873
+       ],
+       "janela": [
+        0.873,
+        1.181
+       ],
+       "contato": 1.098,
+       "recuperacao": [
+        1.181,
+        2.104
+       ],
+       "dur": 2.104
+      },
+      "alcance": 1.42,
+      "investida": 1.635,
+      "dano": 12,
+      "ritual": false
+     },
+     "hp": 62
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_bote_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.411
+       ],
+       "antecipacao": [
+        0.411,
+        0.873
+       ],
+       "janela": [
+        0.873,
+        1.181
+       ],
+       "contato": 1.098,
+       "recuperacao": [
+        1.181,
+        2.104
+       ],
+       "dur": 2.104
+      },
+      "alcance": 1.42,
+      "investida": 1.635,
+      "dano": 12,
+      "ritual": false
+     },
+     "hp": 62
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_garra",
+      "arma": "garra",
+      "fases": {
+       "sinal": [
+        0,
+        0.359
+       ],
+       "antecipacao": [
+        0.359,
+        0.719
+       ],
+       "janela": [
+        0.719,
+        0.924
+       ],
+       "contato": 0.821,
+       "recuperacao": [
+        0.924,
+        1.694
+       ],
+       "dur": 1.694
+      },
+      "alcance": 1.436,
+      "investida": 0,
+      "dano": 12,
+      "ritual": false
+     },
+     "hp": 62
+    }
+   ]
+  },
+  "nivelio": {
+   "nome": "nivelio",
+   "papel": "presa",
+   "cobertos": {
+    "comer": "nivelio_feed"
+   },
+   "massaKg": null,
+   "biomas": [
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/nivelio/lab-v01/nivelio-lab-v01-lod0.glb",
+      "assets/models/creatures/nivelio/lab-v01/nivelio-lab-v01-lod1.glb",
+      "assets/models/creatures/nivelio/lab-v01/nivelio-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/detritivoros/nivelio-optimized-v02-LOD0.glb",
+      "assets/models/creatures/detritivoros/nivelio-optimized-v02-LOD1.glb",
+      "assets/models/creatures/detritivoros/nivelio-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/nivelio.json",
+   "ataques": []
+  },
+  "pica_termita": {
+   "nome": "Pica-Termita de Crista",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "voo": "fly",
+    "pousar": "land",
+    "alerta": "lookout",
+    "comer": "feed",
+    "golpe_frente": "hurt"
+   },
+   "massaKg": 2,
+   "biomas": [
+    "savana",
+    "planicies",
+    "temperada"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/pica-termita/lab-v01/pica_termita-lab-v01-lod0.glb",
+      "assets/models/creatures/pica-termita/lab-v01/pica_termita-lab-v01-lod1.glb",
+      "assets/models/creatures/pica-termita/lab-v01/pica_termita-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/pica-termita/pica-termita-optimized-v03-LOD0.glb",
+      "assets/models/creatures/pica-termita/pica-termita-optimized-v03-LOD1.glb",
+      "assets/models/creatures/pica-termita/pica-termita-optimized-v03-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/pica_termita.json",
+   "ataques": []
+  },
+  "quedravo": {
+   "nome": "quedravo",
+   "papel": "predador",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/quedravo/lab-v01/quedravo-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/quedravo.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/quedravo.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_mergulho_aereo_garras",
+      "arma": "garras",
+      "fases": {
+       "sinal": [
+        0,
+        0.57
+       ],
+       "antecipacao": [
+        0.57,
+        1.139
+       ],
+       "janela": [
+        1.139,
+        1.424
+       ],
+       "contato": 1.276,
+       "recuperacao": [
+        1.424,
+        2.449
+       ],
+       "dur": 2.449
+      },
+      "alcance": 2.147,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_mergulho_aereo_agarrar",
+      "arma": "agarrar",
+      "fases": {
+       "sinal": [
+        0,
+        0.57
+       ],
+       "antecipacao": [
+        0.57,
+        1.139
+       ],
+       "janela": [
+        1.139,
+        1.424
+       ],
+       "contato": 1.276,
+       "recuperacao": [
+        1.424,
+        2.449
+       ],
+       "dur": 2.449
+      },
+      "alcance": 2.147,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "raizauro": {
+   "nome": "Raizauro",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "ameaca": "threat",
+    "alerta": "alert"
+   },
+   "massaKg": 825,
+   "biomas": [
+    "savana",
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/raizauro/lab-v01/raizauro-lab-v01-lod0.glb",
+      "assets/models/creatures/raizauro/lab-v01/raizauro-lab-v01-lod1.glb",
+      "assets/models/creatures/raizauro/lab-v01/raizauro-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/raizauro/raizauro-savanna-animated-v02-LOD0.glb",
+      "assets/models/creatures/raizauro/raizauro-savanna-animated-v02-LOD1.glb",
+      "assets/models/creatures/raizauro/raizauro-savanna-animated-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/raizauro.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_cauda",
+      "arma": "cauda",
+      "fases": {
+       "sinal": [
+        0,
+        0.441
+       ],
+       "antecipacao": [
+        0.441,
+        0.826
+       ],
+       "janela": [
+        0.826,
+        1.101
+       ],
+       "contato": 0.958,
+       "recuperacao": [
+        1.101,
+        1.983
+       ],
+       "dur": 1.983
+      },
+      "alcance": 1.675,
+      "investida": 0,
+      "dano": 17,
+      "ritual": false
+     },
+     "hp": 180
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_flanco",
+      "arma": "flanco",
+      "fases": {
+       "sinal": [
+        0,
+        0.606
+       ],
+       "antecipacao": [
+        0.606,
+        1.09
+       ],
+       "janela": [
+        1.09,
+        2.544
+       ],
+       "contato": 1.19,
+       "recuperacao": [
+        2.544,
+        3.392
+       ],
+       "dur": 3.392
+      },
+      "alcance": 2.312,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 180
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_cauda",
+      "arma": "cauda",
+      "fases": {
+       "sinal": [
+        0,
+        0.441
+       ],
+       "antecipacao": [
+        0.441,
+        0.826
+       ],
+       "janela": [
+        0.826,
+        1.101
+       ],
+       "contato": 0.958,
+       "recuperacao": [
+        1.101,
+        1.983
+       ],
+       "dur": 1.983
+      },
+      "alcance": 1.675,
+      "investida": 0,
+      "dano": 17,
+      "ritual": false
+     },
+     "hp": 180
+    }
+   ]
+  },
+  "rambrel": {
+   "nome": "Rambrél",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "browse",
+    "alerta": "alert"
+   },
+   "massaKg": 250,
+   "biomas": [
+    "savana"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/rambrel/lab-v01/rambrel-lab-v01-lod0.glb",
+      "assets/models/creatures/rambrel/lab-v01/rambrel-lab-v01-lod1.glb",
+      "assets/models/creatures/rambrel/lab-v01/rambrel-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/rambrel/rambrel-savanna-animated-v03-LOD0.glb",
+      "assets/models/creatures/rambrel/rambrel-savanna-animated-v03-LOD1.glb",
+      "assets/models/creatures/rambrel/rambrel-savanna-animated-v03-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/rambrel.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_duelo_chifres",
+      "arma": "chifres",
+      "fases": {
+       "sinal": [
+        0,
+        0.693
+       ],
+       "antecipacao": [
+        0.693,
+        1.317
+       ],
+       "janela": [
+        1.317,
+        2.564
+       ],
+       "contato": 1.417,
+       "recuperacao": [
+        2.564,
+        3.673
+       ],
+       "dur": 3.673
+      },
+      "alcance": 1.614,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 103
+    }
+   ]
+  },
+  "rambrel_chapadas": {
+   "nome": "Rambrél-das-Chapadas",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "browse",
+    "alerta": "alert"
+   },
+   "massaKg": null,
+   "biomas": [
+    "savana",
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/rambrel_chapadas/lab-v01/rambrel_chapadas-lab-v01-lod0.glb",
+      "assets/models/creatures/rambrel_chapadas/lab-v01/rambrel_chapadas-lab-v01-lod1.glb",
+      "assets/models/creatures/rambrel_chapadas/lab-v01/rambrel_chapadas-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/rambrel_chapadas/rambrel_chapadas-savanna-animated-v03-LOD0.glb",
+      "assets/models/creatures/rambrel_chapadas/rambrel_chapadas-savanna-animated-v03-LOD1.glb",
+      "assets/models/creatures/rambrel_chapadas/rambrel_chapadas-savanna-animated-v03-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/rambrel_chapadas.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_duelo_chifres",
+      "arma": "chifres",
+      "fases": {
+       "sinal": [
+        0,
+        0.793
+       ],
+       "antecipacao": [
+        0.793,
+        1.507
+       ],
+       "janela": [
+        1.507,
+        2.934
+       ],
+       "contato": 1.607,
+       "recuperacao": [
+        2.934,
+        4.203
+       ],
+       "dur": 4.203
+      },
+      "alcance": 2.348,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "rocantraz": {
+   "nome": "Rocantraz",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "andar": "walk",
+    "comer": "feed"
+   },
+   "massaKg": 4000,
+   "biomas": [
+    "deserto",
+    "temperada",
+    "vertical"
+   ],
+   "variantes": {
+    "desert": {
+     "lab": [
+      "assets/models/creatures/rocantraz/lab-v01/rocantraz-desert-lab-v01-lod0.glb",
+      "assets/models/creatures/rocantraz/lab-v01/rocantraz-desert-lab-v01-lod1.glb",
+      "assets/models/creatures/rocantraz/lab-v01/rocantraz-desert-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/rocantraz/rocantraz-desert-biped-optimized-v05-LOD0.glb",
+      "assets/models/creatures/rocantraz/rocantraz-desert-biped-optimized-v05-LOD1.glb",
+      "assets/models/creatures/rocantraz/rocantraz-desert-biped-optimized-v05-LOD2.glb"
+     ]
+    },
+    "forest": {
+     "lab": [
+      "assets/models/creatures/rocantraz/lab-v01/rocantraz-forest-lab-v01-lod0.glb",
+      "assets/models/creatures/rocantraz/lab-v01/rocantraz-forest-lab-v01-lod1.glb",
+      "assets/models/creatures/rocantraz/lab-v01/rocantraz-forest-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/rocantraz/rocantraz-forest-biped-optimized-v05-LOD0.glb",
+      "assets/models/creatures/rocantraz/rocantraz-forest-biped-optimized-v05-LOD1.glb",
+      "assets/models/creatures/rocantraz/rocantraz-forest-biped-optimized-v05-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/rocantraz.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_carga_cabeca",
+      "arma": "cabeca",
+      "fases": {
+       "sinal": [
+        0,
+        1.02
+       ],
+       "antecipacao": [
+        1.02,
+        2.38
+       ],
+       "janela": [
+        2.38,
+        2.805
+       ],
+       "contato": 2.584,
+       "recuperacao": [
+        2.805,
+        4.505
+       ],
+       "dur": 4.505
+      },
+      "alcance": 1.586,
+      "investida": 4.479,
+      "dano": 24,
+      "ritual": false
+     },
+     "hp": 900
+    },
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_garra",
+      "arma": "garra",
+      "fases": {
+       "sinal": [
+        0,
+        0.595
+       ],
+       "antecipacao": [
+        0.595,
+        1.19
+       ],
+       "janela": [
+        1.19,
+        1.53
+       ],
+       "contato": 1.36,
+       "recuperacao": [
+        1.53,
+        2.805
+       ],
+       "dur": 2.805
+      },
+      "alcance": 1.872,
+      "investida": 0,
+      "dano": 24,
+      "ritual": false
+     },
+     "hp": 900
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.34
+       ],
+       "antecipacao": [
+        0.34,
+        0.765
+       ],
+       "janela": [
+        0.765,
+        1.139
+       ],
+       "contato": 0.901,
+       "recuperacao": [
+        1.139,
+        2.414
+       ],
+       "dur": 2.414
+      },
+      "alcance": 2.471,
+      "investida": 1.452,
+      "dano": 24,
+      "ritual": false
+     },
+     "hp": 900
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_mordida_ritual",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.654
+       ],
+       "antecipacao": [
+        0.654,
+        1.309
+       ],
+       "janela": [
+        1.309,
+        1.72
+       ],
+       "contato": 1.459,
+       "recuperacao": [
+        1.72,
+        3.123
+       ],
+       "dur": 3.123
+      },
+      "alcance": 1.866,
+      "investida": 0,
+      "dano": 24,
+      "ritual": false
+     },
+     "hp": 900
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_garra",
+      "arma": "garra",
+      "fases": {
+       "sinal": [
+        0,
+        0.595
+       ],
+       "antecipacao": [
+        0.595,
+        1.19
+       ],
+       "janela": [
+        1.19,
+        1.53
+       ],
+       "contato": 1.36,
+       "recuperacao": [
+        1.53,
+        2.805
+       ],
+       "dur": 2.805
+      },
+      "alcance": 1.872,
+      "investida": 0,
+      "dano": 24,
+      "ritual": false
+     },
+     "hp": 900
+    }
+   ]
+  },
+  "serpaduna": {
+   "nome": "Serpáduna",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "alerta": "alert",
+    "descanso": "rest",
+    "morte": "death"
+   },
+   "massaKg": 900,
+   "biomas": [
+    "deserto",
+    "megadunas"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/serpaduna/lab-v01/serpaduna-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/serpaduna/v03/serpaduna_v03_uncoiled_rigged.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/serpaduna.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.262
+       ],
+       "antecipacao": [
+        0.262,
+        0.525
+       ],
+       "janela": [
+        0.525,
+        0.69
+       ],
+       "contato": 0.625,
+       "recuperacao": [
+        0.69,
+        1.252
+       ],
+       "dur": 1.252
+      },
+      "alcance": 14.588,
+      "investida": 0,
+      "dano": 1,
+      "ritual": false
+     },
+     "hp": 420
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.262
+       ],
+       "antecipacao": [
+        0.262,
+        0.525
+       ],
+       "janela": [
+        0.525,
+        0.69
+       ],
+       "contato": 0.625,
+       "recuperacao": [
+        0.69,
+        1.252
+       ],
+       "dur": 1.252
+      },
+      "alcance": 14.588,
+      "investida": 0,
+      "dano": 1,
+      "ritual": false
+     },
+     "hp": 420
+    }
+   ]
+  },
+  "serracorion": {
+   "nome": "Serracórion",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "alerta": "alert",
+    "ameaca": "threat_display",
+    "comer": "feed"
+   },
+   "massaKg": 1200,
+   "biomas": [
+    "deserto",
+    "megadunas"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/serracorion/lab-v01/serracorion-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/serracorion/v03/serracorion-v03-rig-animado-LOD0.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/serracorion.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_pinca",
+      "arma": "pincas",
+      "fases": {
+       "sinal": [
+        0,
+        0.68
+       ],
+       "antecipacao": [
+        0.68,
+        1.19
+       ],
+       "janela": [
+        1.19,
+        1.53
+       ],
+       "contato": 1.309,
+       "recuperacao": [
+        1.53,
+        2.89
+       ],
+       "dur": 2.89
+      },
+      "alcance": 6.58,
+      "investida": 0,
+      "dano": 12,
+      "ritual": false
+     },
+     "hp": 320
+    },
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_ferrao",
+      "arma": "ferrao",
+      "fases": {
+       "sinal": [
+        0,
+        0.765
+       ],
+       "antecipacao": [
+        0.765,
+        1.36
+       ],
+       "janela": [
+        1.36,
+        1.666
+       ],
+       "contato": 1.513,
+       "recuperacao": [
+        1.666,
+        2.856
+       ],
+       "dur": 2.856
+      },
+      "alcance": 7.256,
+      "investida": 0,
+      "dano": 12,
+      "ritual": false
+     },
+     "hp": 320
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_pinca_emboscada",
+      "arma": "pincas",
+      "fases": {
+       "sinal": [
+        0,
+        0.255
+       ],
+       "antecipacao": [
+        0.255,
+        1.275
+       ],
+       "janela": [
+        1.275,
+        1.615
+       ],
+       "contato": 1.394,
+       "recuperacao": [
+        1.615,
+        2.975
+       ],
+       "dur": 2.975
+      },
+      "alcance": 6.581,
+      "investida": 0,
+      "dano": 12,
+      "ritual": false
+     },
+     "hp": 320
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_duelo_pincas",
+      "arma": "pincas",
+      "fases": {
+       "sinal": [
+        0,
+        0.85
+       ],
+       "antecipacao": [
+        0.85,
+        1.615
+       ],
+       "janela": [
+        1.615,
+        3.145
+       ],
+       "contato": 1.717,
+       "recuperacao": [
+        3.145,
+        4.505
+       ],
+       "dur": 4.505
+      },
+      "alcance": 6.44,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 320
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_pinca",
+      "arma": "pincas",
+      "fases": {
+       "sinal": [
+        0,
+        0.68
+       ],
+       "antecipacao": [
+        0.68,
+        1.19
+       ],
+       "janela": [
+        1.19,
+        1.53
+       ],
+       "contato": 1.309,
+       "recuperacao": [
+        1.53,
+        2.89
+       ],
+       "dur": 2.89
+      },
+      "alcance": 6.58,
+      "investida": 0,
+      "dano": 12,
+      "ritual": false
+     },
+     "hp": 320
+    }
+   ]
+  },
+  "sevilho": {
+   "nome": "Sevilho",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "farejar": "sniff",
+    "alerta": "alert",
+    "descanso": "rest"
+   },
+   "massaKg": 3,
+   "biomas": [
+    "savana"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/sevilho/lab-v01/sevilho-lab-v01-lod0.glb",
+      "assets/models/creatures/sevilho/lab-v01/sevilho-lab-v01-lod1.glb",
+      "assets/models/creatures/sevilho/lab-v01/sevilho-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/sevilho/sevilho-savanna-faceted-v02-LOD0.glb",
+      "assets/models/creatures/sevilho/sevilho-savanna-faceted-v02-LOD1.glb",
+      "assets/models/creatures/sevilho/sevilho-savanna-faceted-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/sevilho.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_ombro",
+      "arma": "ombro",
+      "fases": {
+       "sinal": [
+        0,
+        0.413
+       ],
+       "antecipacao": [
+        0.413,
+        0.743
+       ],
+       "janela": [
+        0.743,
+        1.733
+       ],
+       "contato": 0.843,
+       "recuperacao": [
+        1.733,
+        2.31
+       ],
+       "dur": 2.31
+      },
+      "alcance": 0.374,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 18
+    }
+   ]
+  },
+  "silvarano": {
+   "nome": "Silvarano",
+   "papel": "presa",
+   "cobertos": {
+    "corrida": "sprint",
+    "ocioso": "idle",
+    "curva_esq": "turn_left",
+    "curva_dir": "turn_right",
+    "comer": "browse",
+    "beber": "drink",
+    "chamado": "alarm_call"
+   },
+   "massaKg": 140,
+   "biomas": [
+    "temperada",
+    "vertical"
+   ],
+   "variantes": {
+    "temperate": {
+     "lab": [
+      "assets/models/creatures/silvarano/lab-v01/silvarano-temperate-lab-v01-lod0.glb",
+      "assets/models/creatures/silvarano/lab-v01/silvarano-temperate-lab-v01-lod1.glb",
+      "assets/models/creatures/silvarano/lab-v01/silvarano-temperate-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/silvarano/silvarano-temperate-optimized-v02-LOD0.glb",
+      "assets/models/creatures/silvarano/silvarano-temperate-optimized-v02-LOD1.glb",
+      "assets/models/creatures/silvarano/silvarano-temperate-optimized-v02-LOD2.glb"
+     ]
+    },
+    "tropical": {
+     "lab": [
+      "assets/models/creatures/silvarano/lab-v01/silvarano-tropical-lab-v01-lod0.glb",
+      "assets/models/creatures/silvarano/lab-v01/silvarano-tropical-lab-v01-lod1.glb",
+      "assets/models/creatures/silvarano/lab-v01/silvarano-tropical-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/silvarano/silvarano-tropical-optimized-v02-LOD0.glb",
+      "assets/models/creatures/silvarano/silvarano-tropical-optimized-v02-LOD1.glb",
+      "assets/models/creatures/silvarano/silvarano-tropical-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/silvarano.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_cauda",
+      "arma": "cauda",
+      "fases": {
+       "sinal": [
+        0,
+        0.458
+       ],
+       "antecipacao": [
+        0.458,
+        0.858
+       ],
+       "janela": [
+        0.858,
+        1.144
+       ],
+       "contato": 0.995,
+       "recuperacao": [
+        1.144,
+        2.059
+       ],
+       "dur": 2.059
+      },
+      "alcance": 1.049,
+      "investida": 0,
+      "dano": 7,
+      "ritual": false
+     },
+     "hp": 79
+    }
+   ]
+  },
+  "sirocauro": {
+   "nome": "sirocauro",
+   "papel": "predador",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "deserto",
+    "savana"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/sirocauro/lab-v01/sirocauro-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/sirocauro.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/sirocauro.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.34
+       ],
+       "antecipacao": [
+        0.34,
+        0.765
+       ],
+       "janela": [
+        0.765,
+        1.139
+       ],
+       "contato": 0.901,
+       "recuperacao": [
+        1.139,
+        2.414
+       ],
+       "dur": 2.414
+      },
+      "alcance": 6.579,
+      "investida": 1.759,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.595
+       ],
+       "antecipacao": [
+        0.595,
+        1.19
+       ],
+       "janela": [
+        1.19,
+        1.564
+       ],
+       "contato": 1.326,
+       "recuperacao": [
+        1.564,
+        2.839
+       ],
+       "dur": 2.839
+      },
+      "alcance": 6.219,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_duelo_cabeca",
+      "arma": "cabeca",
+      "fases": {
+       "sinal": [
+        0,
+        0.85
+       ],
+       "antecipacao": [
+        0.85,
+        1.615
+       ],
+       "janela": [
+        1.615,
+        3.145
+       ],
+       "contato": 1.717,
+       "recuperacao": [
+        3.145,
+        4.505
+       ],
+       "dur": 4.505
+      },
+      "alcance": 4.904,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.595
+       ],
+       "antecipacao": [
+        0.595,
+        1.19
+       ],
+       "janela": [
+        1.19,
+        1.564
+       ],
+       "contato": 1.326,
+       "recuperacao": [
+        1.564,
+        2.839
+       ],
+       "dur": 2.839
+      },
+      "alcance": 6.219,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "talvero": {
+   "nome": "Talvero",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "graze",
+    "alerta": "alert"
+   },
+   "massaKg": 210,
+   "biomas": [
+    "savana"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/talvero/lab-v01/talvero-lab-v01-lod0.glb",
+      "assets/models/creatures/talvero/lab-v01/talvero-lab-v01-lod1.glb",
+      "assets/models/creatures/talvero/lab-v01/talvero-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/talvero/talvero-savanna-animated-v05-LOD0.glb",
+      "assets/models/creatures/talvero/talvero-savanna-animated-v05-LOD1.glb",
+      "assets/models/creatures/talvero/talvero-savanna-animated-v05-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/talvero.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_coice",
+      "arma": "cascos",
+      "fases": {
+       "sinal": [
+        0,
+        0.521
+       ],
+       "antecipacao": [
+        0.521,
+        0.912
+       ],
+       "janela": [
+        0.912,
+        1.146
+       ],
+       "contato": 1.029,
+       "recuperacao": [
+        1.146,
+        2.188
+       ],
+       "dur": 2.188
+      },
+      "alcance": 1.836,
+      "investida": 0,
+      "dano": 9,
+      "ritual": false
+     },
+     "hp": 95
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_coice_ritual",
+      "arma": "cascos",
+      "fases": {
+       "sinal": [
+        0,
+        0.521
+       ],
+       "antecipacao": [
+        0.521,
+        0.912
+       ],
+       "janela": [
+        0.912,
+        1.146
+       ],
+       "contato": 1.029,
+       "recuperacao": [
+        1.146,
+        2.188
+       ],
+       "dur": 2.188
+      },
+      "alcance": 1.836,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 95
+    }
+   ]
+  },
+  "tarruco": {
+   "nome": "Tarruco",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "forage",
+    "alerta": "alert",
+    "farejar": "sniff"
+   },
+   "massaKg": 12,
+   "biomas": [
+    "savana"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/tarruco/lab-v01/tarruco-lab-v01-lod0.glb",
+      "assets/models/creatures/tarruco/lab-v01/tarruco-lab-v01-lod1.glb",
+      "assets/models/creatures/tarruco/lab-v01/tarruco-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/tarruco/tarruco-savanna-optimized-v02-LOD0.glb",
+      "assets/models/creatures/tarruco/tarruco-savanna-optimized-v02-LOD1.glb",
+      "assets/models/creatures/tarruco/tarruco-savanna-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/tarruco.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_carga_presas",
+      "arma": "presas",
+      "fases": {
+       "sinal": [
+        0,
+        0.45
+       ],
+       "antecipacao": [
+        0.45,
+        1.05
+       ],
+       "janela": [
+        1.05,
+        1.238
+       ],
+       "contato": 1.15,
+       "recuperacao": [
+        1.238,
+        1.988
+       ],
+       "dur": 1.988
+      },
+      "alcance": 0.569,
+      "investida": 1.107,
+      "dano": 2,
+      "ritual": false
+     },
+     "hp": 60
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_focinho",
+      "arma": "focinho",
+      "fases": {
+       "sinal": [
+        0,
+        0.413
+       ],
+       "antecipacao": [
+        0.413,
+        0.743
+       ],
+       "janela": [
+        0.743,
+        1.733
+       ],
+       "contato": 0.843,
+       "recuperacao": [
+        1.733,
+        2.31
+       ],
+       "dur": 2.31
+      },
+      "alcance": 0.603,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 60
+    }
+   ]
+  },
+  "torvalho": {
+   "nome": "Torvalho",
+   "papel": "presa",
+   "cobertos": {
+    "corrida": "run",
+    "ocioso": "idle",
+    "comer": "graze",
+    "farejar": "sniff_air",
+    "alerta": "alert",
+    "chamado": "alarm_bellow",
+    "beber": "drink",
+    "curva_esq": "turn_left",
+    "curva_dir": "turn_right"
+   },
+   "massaKg": 650,
+   "biomas": [
+    "planicies",
+    "temperada"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/torvalho/lab-v01/torvalho-lab-v01-lod0.glb",
+      "assets/models/creatures/torvalho/lab-v01/torvalho-lab-v01-lod1.glb",
+      "assets/models/creatures/torvalho/lab-v01/torvalho-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/torvalho/torvalho-optimized-v02-LOD0.glb",
+      "assets/models/creatures/torvalho/torvalho-optimized-v02-LOD1.glb",
+      "assets/models/creatures/torvalho/torvalho-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/torvalho.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_carga_chifres",
+      "arma": "chifres",
+      "fases": {
+       "sinal": [
+        0,
+        0.718
+       ],
+       "antecipacao": [
+        0.718,
+        1.675
+       ],
+       "janela": [
+        1.675,
+        1.974
+       ],
+       "contato": 1.819,
+       "recuperacao": [
+        1.974,
+        3.171
+       ],
+       "dur": 3.171
+      },
+      "alcance": 1.289,
+      "investida": 2.708,
+      "dano": 15,
+      "ritual": false
+     },
+     "hp": 161
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_chifre",
+      "arma": "chifre",
+      "fases": {
+       "sinal": [
+        0,
+        0.658
+       ],
+       "antecipacao": [
+        0.658,
+        1.185
+       ],
+       "janela": [
+        1.185,
+        2.764
+       ],
+       "contato": 1.285,
+       "recuperacao": [
+        2.764,
+        3.686
+       ],
+       "dur": 3.686
+      },
+      "alcance": 1.414,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 161
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_carga_chifres",
+      "arma": "chifres",
+      "fases": {
+       "sinal": [
+        0,
+        0.718
+       ],
+       "antecipacao": [
+        0.718,
+        1.675
+       ],
+       "janela": [
+        1.675,
+        1.974
+       ],
+       "contato": 1.819,
+       "recuperacao": [
+        1.974,
+        3.171
+       ],
+       "dur": 3.171
+      },
+      "alcance": 1.289,
+      "investida": 2.708,
+      "dano": 15,
+      "ritual": false
+     },
+     "hp": 161
+    }
+   ]
+  },
+  "torvardo": {
+   "nome": "Torvardo",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "graze",
+    "alerta": "alert",
+    "ameaca": "threat",
+    "beber": "drink"
+   },
+   "massaKg": 1400,
+   "biomas": [
+    "savana",
+    "planicies"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/torvardo/lab-v01/torvardo-lab-v01-lod0.glb",
+      "assets/models/creatures/torvardo/lab-v01/torvardo-lab-v01-lod1.glb",
+      "assets/models/creatures/torvardo/lab-v01/torvardo-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/torvardo/torvardo-savanna-animated-v02-LOD0.glb",
+      "assets/models/creatures/torvardo/torvardo-savanna-animated-v02-LOD1.glb",
+      "assets/models/creatures/torvardo/torvardo-savanna-animated-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/torvardo.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_carga_chifres",
+      "arma": "chifres",
+      "fases": {
+       "sinal": [
+        0,
+        0.85
+       ],
+       "antecipacao": [
+        0.85,
+        1.984
+       ],
+       "janela": [
+        1.984,
+        2.339
+       ],
+       "contato": 2.155,
+       "recuperacao": [
+        2.339,
+        3.756
+       ],
+       "dur": 3.756
+      },
+      "alcance": 2.19,
+      "investida": 3.96,
+      "dano": 22,
+      "ritual": false
+     },
+     "hp": 232
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_testa",
+      "arma": "testa",
+      "fases": {
+       "sinal": [
+        0,
+        0.78
+       ],
+       "antecipacao": [
+        0.78,
+        1.403
+       ],
+       "janela": [
+        1.403,
+        3.274
+       ],
+       "contato": 1.503,
+       "recuperacao": [
+        3.274,
+        4.366
+       ],
+       "dur": 4.366
+      },
+      "alcance": 2.396,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 232
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_carga_chifres",
+      "arma": "chifres",
+      "fases": {
+       "sinal": [
+        0,
+        0.85
+       ],
+       "antecipacao": [
+        0.85,
+        1.984
+       ],
+       "janela": [
+        1.984,
+        2.339
+       ],
+       "contato": 2.155,
+       "recuperacao": [
+        2.339,
+        3.756
+       ],
+       "dur": 3.756
+      },
+      "alcance": 2.19,
+      "investida": 3.96,
+      "dano": 22,
+      "ritual": false
+     },
+     "hp": 232
+    }
+   ]
+  },
+  "tufrilo": {
+   "nome": "Tufrilo",
+   "papel": "presa",
+   "cobertos": {
+    "farejar": "sniff",
+    "comer": "forage",
+    "alerta": "look_around",
+    "beber": "drink"
+   },
+   "massaKg": 4,
+   "biomas": [
+    "temperada",
+    "planicies"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/tufrilo/lab-v01/tufrilo-lab-v01-lod0.glb",
+      "assets/models/creatures/tufrilo/lab-v01/tufrilo-lab-v01-lod1.glb",
+      "assets/models/creatures/tufrilo/lab-v01/tufrilo-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/tufrilo/tufrilo-optimized-v02-LOD0.glb",
+      "assets/models/creatures/tufrilo/tufrilo-optimized-v02-LOD1.glb",
+      "assets/models/creatures/tufrilo/tufrilo-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/tufrilo.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_boxe",
+      "arma": "patas",
+      "fases": {
+       "sinal": [
+        0,
+        0.45
+       ],
+       "antecipacao": [
+        0.45,
+        0.675
+       ],
+       "janela": [
+        0.675,
+        1.35
+       ],
+       "contato": 0.775,
+       "recuperacao": [
+        1.35,
+        1.875
+       ],
+       "dur": 1.875
+      },
+      "alcance": 0.294,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 19
+    }
+   ]
+  },
+  "tufrino": {
+   "nome": "tufrino",
+   "papel": "presa",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/tufrino/lab-v01/tufrino-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/tufrino.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/tufrino.json",
+   "ataques": []
+  },
+  "tumbira": {
+   "nome": "tumbira",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "corrida": "flee",
+    "curva_esq": "turn_left",
+    "curva_dir": "turn_right",
+    "alerta": "alert",
+    "comer": "forage",
+    "beber": "drink",
+    "golpe_frente": "hurt",
+    "chamado": "call",
+    "farejar": "social_sniff_v4"
+   },
+   "massaKg": null,
+   "biomas": [
+    "temperada",
+    "planicies"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/tumbira/lab-v01/tumbira-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/ia-criaturas/animacoes/v4/tumbira/v02/tumbira-v02-skinned-animated-LOD0-anim-v4.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/tumbira.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_carga_focinho",
+      "arma": "focinho",
+      "fases": {
+       "sinal": [
+        0,
+        0.45
+       ],
+       "antecipacao": [
+        0.45,
+        1.05
+       ],
+       "janela": [
+        1.05,
+        1.238
+       ],
+       "contato": 1.15,
+       "recuperacao": [
+        1.238,
+        1.988
+       ],
+       "dur": 1.988
+      },
+      "alcance": 0.643,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_focinho",
+      "arma": "focinho",
+      "fases": {
+       "sinal": [
+        0,
+        0.413
+       ],
+       "antecipacao": [
+        0.413,
+        0.743
+       ],
+       "janela": [
+        0.743,
+        1.733
+       ],
+       "contato": 0.843,
+       "recuperacao": [
+        1.733,
+        2.31
+       ],
+       "dur": 2.31
+      },
+      "alcance": 0.7,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 30
+    }
+   ]
+  },
+  "turvagal": {
+   "nome": "Turvagal",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "graze",
+    "beber": "drink",
+    "ameaca": "threat"
+   },
+   "massaKg": 320,
+   "biomas": [
+    "savana",
+    "manguezal",
+    "aguas"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/turvagal/lab-v01/turvagal-lab-v01-lod0.glb",
+      "assets/models/creatures/turvagal/lab-v01/turvagal-lab-v01-lod1.glb",
+      "assets/models/creatures/turvagal/lab-v01/turvagal-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/turvagal/turvagal-savanna-animated-v03-LOD0.glb",
+      "assets/models/creatures/turvagal/turvagal-savanna-animated-v03-LOD1.glb",
+      "assets/models/creatures/turvagal/turvagal-savanna-animated-v03-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/turvagal.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_carga_massa",
+      "arma": "massa",
+      "fases": {
+       "sinal": [
+        0,
+        0.651
+       ],
+       "antecipacao": [
+        0.651,
+        1.519
+       ],
+       "janela": [
+        1.519,
+        1.791
+       ],
+       "contato": 1.65,
+       "recuperacao": [
+        1.791,
+        2.876
+       ],
+       "dur": 2.876
+      },
+      "alcance": 2.024,
+      "investida": 2.295,
+      "dano": 11,
+      "ritual": false
+     },
+     "hp": 115
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_testa",
+      "arma": "testa",
+      "fases": {
+       "sinal": [
+        0,
+        0.597
+       ],
+       "antecipacao": [
+        0.597,
+        1.074
+       ],
+       "janela": [
+        1.074,
+        2.507
+       ],
+       "contato": 1.174,
+       "recuperacao": [
+        2.507,
+        3.343
+       ],
+       "dur": 3.343
+      },
+      "alcance": 2.113,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 115
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_carga_massa",
+      "arma": "massa",
+      "fases": {
+       "sinal": [
+        0,
+        0.651
+       ],
+       "antecipacao": [
+        0.651,
+        1.519
+       ],
+       "janela": [
+        1.519,
+        1.791
+       ],
+       "contato": 1.65,
+       "recuperacao": [
+        1.791,
+        2.876
+       ],
+       "dur": 2.876
+      },
+      "alcance": 2.024,
+      "investida": 2.295,
+      "dano": 11,
+      "ritual": false
+     },
+     "hp": 115
+    }
+   ]
+  },
+  "varrisco": {
+   "nome": "Varrisco",
+   "papel": "predador",
+   "cobertos": {
+    "ocioso": "idle",
+    "alerta": "alert",
+    "farejar": "sniff",
+    "comer": "feed",
+    "beber": "drink",
+    "ameaca": "threat_display",
+    "pousar": "jump_land",
+    "golpe_frente": "hurt_head"
+   },
+   "massaKg": 70,
+   "biomas": [
+    "savana",
+    "deserto"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/varrisco/lab-v01/varrisco-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "assets/models/creatures/varrisco/v11/varrisco-animated-v11-LOD0.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/varrisco.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_bote_foice",
+      "arma": "foice",
+      "fases": {
+       "sinal": [
+        0,
+        0.446
+       ],
+       "antecipacao": [
+        0.446,
+        0.948
+       ],
+       "janela": [
+        0.948,
+        1.283
+       ],
+       "contato": 1.193,
+       "recuperacao": [
+        1.283,
+        2.286
+       ],
+       "dur": 2.286
+      },
+      "alcance": 0.974,
+      "investida": 1.934,
+      "dano": 7,
+      "ritual": false
+     },
+     "hp": 160
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_bote_garra",
+      "arma": "garra",
+      "fases": {
+       "sinal": [
+        0,
+        0.446
+       ],
+       "antecipacao": [
+        0.446,
+        0.948
+       ],
+       "janela": [
+        0.948,
+        1.283
+       ],
+       "contato": 1.193,
+       "recuperacao": [
+        1.283,
+        2.286
+       ],
+       "dur": 2.286
+      },
+      "alcance": 0.974,
+      "investida": 1.934,
+      "dano": 7,
+      "ritual": false
+     },
+     "hp": 160
+    },
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_mordida_ritual",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.429
+       ],
+       "antecipacao": [
+        0.429,
+        0.859
+       ],
+       "janela": [
+        0.859,
+        1.129
+       ],
+       "contato": 0.959,
+       "recuperacao": [
+        1.129,
+        2.049
+       ],
+       "dur": 2.049
+      },
+      "alcance": 1.14,
+      "investida": 0,
+      "dano": 7,
+      "ritual": false
+     },
+     "hp": 160
+    }
+   ]
+  },
+  "velsari": {
+   "nome": "Velsari",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "comer": "graze",
+    "alerta": "alert",
+    "chamado": "call"
+   },
+   "massaKg": 22,
+   "biomas": [
+    "savana"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/velsari/lab-v01/velsari-lab-v01-lod0.glb",
+      "assets/models/creatures/velsari/lab-v01/velsari-lab-v01-lod1.glb",
+      "assets/models/creatures/velsari/lab-v01/velsari-lab-v01-lod2.glb"
+     ],
+     "base": [
+      "assets/models/creatures/velsari/velsari-savanna-optimized-v02-LOD0.glb",
+      "assets/models/creatures/velsari/velsari-savanna-optimized-v02-LOD1.glb",
+      "assets/models/creatures/velsari/velsari-savanna-optimized-v02-LOD2.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/velsari.json",
+   "ataques": [
+    {
+     "contexto": "territorio",
+     "ataque": {
+      "clipe": "atk_empurrao_chifre",
+      "arma": "chifre",
+      "fases": {
+       "sinal": [
+        0,
+        0.49
+       ],
+       "antecipacao": [
+        0.49,
+        0.882
+       ],
+       "janela": [
+        0.882,
+        2.058
+       ],
+       "contato": 0.982,
+       "recuperacao": [
+        2.058,
+        2.743
+       ],
+       "dur": 2.743
+      },
+      "alcance": 0.91,
+      "investida": 0,
+      "dano": 0,
+      "ritual": true
+     },
+     "hp": 100
+    }
+   ]
+  },
+  "velufim": {
+   "nome": "velufim",
+   "papel": "presa",
+   "cobertos": {
+    "ocioso": "idle",
+    "andar": "walk",
+    "corrida": "flee",
+    "curva_esq": "turn_left",
+    "curva_dir": "turn_right",
+    "alerta": "alert",
+    "beber": "drink",
+    "golpe_frente": "hurt"
+   },
+   "massaKg": null,
+   "biomas": [
+    "bosque",
+    "temperada"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/velufim/lab-v01/velufim-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/ia-criaturas/animacoes/v4/velufim/v02/velufim-v02-skinned-animated-LOD0-anim-v4.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/velufim.json",
+   "ataques": []
+  },
+  "wyvern_montanha": {
+   "nome": "wyvern-montanha",
+   "papel": "predador",
+   "cobertos": {},
+   "massaKg": null,
+   "biomas": [
+    "cordilheira"
+   ],
+   "variantes": {
+    "padrao": {
+     "lab": [
+      "assets/models/creatures/wyvern-montanha/lab-v01/wyvern_montanha-lab-v01-lod0.glb"
+     ],
+     "base": [
+      "labs/criaturas-v01/.tmp/rigs/wyvern_montanha.glb"
+     ]
+    }
+   },
+   "som": "labs/criaturas-v01/som/especies/wyvern_montanha.json",
+   "ataques": [
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.25
+       ],
+       "antecipacao": [
+        0.25,
+        0.563
+       ],
+       "janela": [
+        0.563,
+        0.838
+       ],
+       "contato": 0.663,
+       "recuperacao": [
+        0.838,
+        1.775
+       ],
+       "dur": 1.775
+      },
+      "alcance": 3.608,
+      "investida": 0.76,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "hunter",
+     "ataque": {
+      "clipe": "atk_golpe_asa",
+      "arma": "asas",
+      "fases": {
+       "sinal": [
+        0,
+        0.438
+       ],
+       "antecipacao": [
+        0.438,
+        0.813
+       ],
+       "janela": [
+        0.813,
+        1.063
+       ],
+       "contato": 0.938,
+       "recuperacao": [
+        1.063,
+        1.938
+       ],
+       "dur": 1.938
+      },
+      "alcance": 3.072,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "presa",
+     "ataque": {
+      "clipe": "atk_mergulho_aereo_mordida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.625
+       ],
+       "antecipacao": [
+        0.625,
+        1.25
+       ],
+       "janela": [
+        1.25,
+        1.563
+       ],
+       "contato": 1.4,
+       "recuperacao": [
+        1.563,
+        2.688
+       ],
+       "dur": 2.688
+      },
+      "alcance": 3.514,
+      "investida": 0,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    },
+    {
+     "contexto": "carnivoro",
+     "ataque": {
+      "clipe": "atk_mordida_investida",
+      "arma": "mordida",
+      "fases": {
+       "sinal": [
+        0,
+        0.25
+       ],
+       "antecipacao": [
+        0.25,
+        0.563
+       ],
+       "janela": [
+        0.563,
+        0.838
+       ],
+       "contato": 0.663,
+       "recuperacao": [
+        0.838,
+        1.775
+       ],
+       "dur": 1.775
+      },
+      "alcance": 3.608,
+      "investida": 0.76,
+      "dano": 3,
+      "ritual": false
+     },
+     "hp": 30
+    }
+   ]
+  }
+ }
+}

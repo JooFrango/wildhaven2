@@ -1,0 +1,135 @@
+{
+ "id": "arenoceto",
+ "nome": "Arenoceto",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 20000,
+ "biomasMapa": [
+  "megadunas",
+  "deserto"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "megadunas, deserto",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "dieta": {
+   "texto": "filtra microfauna e sementes da areia solta",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arenoceto.json"
+   ]
+  },
+  "agua": {
+   "texto": "metabólica; emerge nos oásis em seca longa",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arenoceto.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 20 m em 150°, audição 25 m, olfato 15 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arenoceto.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "nada sob a areia funda das megadunas",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno, emerge ao amanhecer e ao entardecer",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arenoceto.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitário",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/arenoceto.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "mergulha fundo na tempestade de areia e no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "colossal, sem predador natural; levanta presas pequenas ao emergir",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "sopro de areia pelo espiráculo, ronco grave sentido no chão",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "sulcos longos de dorso na areia, crateras de emersão",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "indiferente, agressivo se cercado",
+ "anatomia": "nadador_areia",
+ "armas": [
+  "nadadeira",
+  "cauda",
+  "massa"
+ ],
+ "encontros": {
+  "hunter": "ignora a distância; perto demais, bate a nadadeira e mergulha",
+  "presa": null,
+  "territorio": null,
+  "carnivoro": "mergulha e se afasta; nada enfrenta o seu porte"
+ },
+ "fontesBrutas": {
+  "ficha": null,
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/arenoceto.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\arenoceto\\v02\\README.md"
+ },
+ "numeros": {
+  "andarMps": 0.8,
+  "correrMps": 1.8,
+  "hp": 900,
+  "dano": 0,
+  "ataquesIA": [
+   {
+    "nome": "investida",
+    "alcance": 7,
+    "dano": 55,
+    "preparoSeg": 1.2,
+    "recargaSeg": 6,
+    "regioes": [
+     "tronco",
+     "flanco"
+    ],
+    "clipe": "charge"
+   },
+   {
+    "nome": "golpe_de_cauda",
+    "alcance": 9,
+    "dano": 42,
+    "preparoSeg": 0.9,
+    "recargaSeg": 4.5,
+    "regioes": [
+     "flanco",
+     "pernas"
+    ],
+    "clipe": "tail_slam"
+   },
+   {
+    "nome": "varrida_de_nadadeira",
+    "alcance": 6,
+    "dano": 24,
+    "preparoSeg": 0.7,
+    "recargaSeg": 3,
+    "regioes": [
+     "tronco",
+     "pernas"
+    ],
+    "clipe": "fin_sweep"
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "id": "talvero",
+ "nome": "Talvero",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 210,
+ "biomasMapa": [
+  "savana"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana",
+   "fonte": [
+    "creatures/species/talvero.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "capins e vegetação rasteira",
+   "fonte": [
+    "creatures/species/talvero.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe todo dia",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "capim alto",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "manadas",
+   "fonte": [
+    "creatures/species/talvero.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "sombra no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de gravarto e varrisco",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "relincho de alarme",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas de casco, capim pastado",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "arisco",
+ "anatomia": "quad_casco",
+ "armas": [
+  "coice",
+  "fuga"
+ ],
+ "encontros": {
+  "hunter": "foge a galope; coice se acuado",
+  "presa": null,
+  "territorio": "coices e empinadas",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/talvero.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 95,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

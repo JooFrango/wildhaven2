@@ -1,0 +1,119 @@
+{
+ "id": "frutavil",
+ "nome": "Frutavil",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 3,
+ "biomasMapa": [
+  "temperada",
+  "savana",
+  "planicies"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "temperada, savana, planicies",
+   "fonte": [
+    "creatures/species/frutavil.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "frutas e sementes",
+   "fonte": [
+    "creatures/species/frutavil.json",
+    "labs/ia-criaturas/config/eco/especies/frutavil.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe em poças",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/frutavil.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 34 m em 310°, audição 22 m, olfato 2 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/frutavil.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "copa das árvores frutíferas",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/frutavil.json"
+   ]
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/frutavil.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "bandos de 3–7",
+   "fonte": [
+    "creatures/species/frutavil.json",
+    "labs/ia-criaturas/config/eco/especies/frutavil.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "abriga-se na copa na chuva",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de carniroca; dispersa sementes",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/frutavil.json"
+   ]
+  },
+  "sinais": {
+   "texto": "piado e voo curto",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "frutas bicadas, pegadas leves",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "arisco",
+ "anatomia": "ave_voadora",
+ "armas": [
+  "voo"
+ ],
+ "encontros": {
+  "hunter": "voo curto para a árvore",
+  "presa": null,
+  "territorio": "disputas de poleiro",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/frutavil.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/frutavil.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 0.9,
+  "correrMps": 3.4,
+  "hp": 14,
+  "dano": 0,
+  "ataquesIA": [
+   {
+    "nome": "bicada",
+    "alcance": 0.25,
+    "dano": 1,
+    "preparoSeg": 0.2,
+    "recargaSeg": 1,
+    "regioes": [
+     "cabeca",
+     "pernas"
+    ],
+    "clipe": "peck"
+   }
+  ]
+ }
+}

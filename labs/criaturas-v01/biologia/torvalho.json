@@ -1,0 +1,103 @@
+{
+ "id": "torvalho",
+ "nome": "Torvalho",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 650,
+ "biomasMapa": [
+  "planicies",
+  "temperada"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "planicies, temperada",
+   "fonte": [
+    "creatures/species/torvalho.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\torvalho\\README.md"
+   ]
+  },
+  "dieta": {
+   "texto": "capins, ervas e brotos",
+   "fonte": [
+    "creatures/species/torvalho.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\torvalho\\README.md"
+   ]
+  },
+  "agua": {
+   "texto": "bebe todo dia",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 38 m em movimento / 16 m parado (300°), audição 35 m, olfato 45 m",
+   "fonte": [
+    "creatures/species/torvalho.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "bordas de floresta",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "manadas",
+   "fonte": [
+    "creatures/species/torvalho.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "manada se fecha na chuva",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de lobrapedra e nharuk (filhotes)",
+   "fonte": [
+    "creatures/species/torvalho.json"
+   ]
+  },
+  "sinais": {
+   "texto": "mugido de alarme, pisotear",
+   "fonte": [
+    "creatures/species/torvalho.json"
+   ]
+  },
+  "rastros": {
+   "texto": "trilhas de manada, esterco",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "protetor",
+ "anatomia": "quad_casco",
+ "armas": [
+  "chifres",
+  "carga"
+ ],
+ "encontros": {
+  "hunter": "pisoteia, abaixa os chifres e carrega",
+  "presa": null,
+  "territorio": "empurrões de chifre",
+  "carnivoro": "carga em defesa"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/torvalho.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\torvalho\\README.md"
+ },
+ "numeros": {
+  "andarMps": 1,
+  "correrMps": 8.5,
+  "hp": 161,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

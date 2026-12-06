@@ -1,0 +1,99 @@
+{
+ "id": "dunlingua",
+ "nome": "Dunlíngua",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 100,
+ "biomasMapa": [
+  "deserto",
+  "megadunas"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "deserto, megadunas",
+   "fonte": [
+    "creatures/species/dunlingua.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\dunlingua\\README.md"
+   ]
+  },
+  "dieta": {
+   "texto": "cupins",
+   "fonte": [
+    "creatures/species/dunlingua.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\dunlingua\\README.md"
+   ]
+  },
+  "agua": {
+   "texto": "metabólica; bebe em oásis",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão ? m em movimento / ? m parado (265°), audição ? m, olfato ? m",
+   "fonte": [
+    "creatures/species/dunlingua.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "tocas em dunas firmes",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "noturno",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "solitário",
+   "fonte": [
+    "creatures/species/dunlingua.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "toca no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "concorre com pica-termita nos cupinzeiros; presa de serpaduna",
+   "fonte": [
+    "creatures/species/dunlingua.json"
+   ]
+  },
+  "sinais": {
+   "texto": "fungado, batida de cauda",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "cupinzeiros abertos, longos sulcos de língua",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "pacato, defensivo com garras",
+ "anatomia": "quad_garra",
+ "armas": [
+  "garras de escavação"
+ ],
+ "encontros": {
+  "hunter": "fica em pé e golpeia com as garras",
+  "presa": null,
+  "territorio": "empurrões e fungados",
+  "carnivoro": "ergue-se e mostra as garras"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/dunlingua.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\dunlingua\\README.md"
+ },
+ "numeros": {
+  "andarMps": 2,
+  "correrMps": 6,
+  "hp": 68,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

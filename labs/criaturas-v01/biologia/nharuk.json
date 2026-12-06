@@ -1,0 +1,100 @@
+{
+ "id": "nharuk",
+ "nome": "Nharuk",
+ "origemModelo": "build-real-v04-2",
+ "papel": "predador",
+ "massaKg": 80,
+ "biomasMapa": [
+  "vertical",
+  "temperada",
+  "planicies"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "vertical, temperada, planicies",
+   "fonte": [
+    "creatures/species/nharuk.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "cavoru, cervalume e silvarano",
+   "fonte": [
+    "creatures/species/nharuk.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe nos rios",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 48 m em movimento / 21 m parado (205°), audição 42 m, olfato 55 m",
+   "fonte": [
+    "creatures/species/nharuk.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "mata densa e rochas",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "crepuscular",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "solitário, territorial",
+   "fonte": [
+    "creatures/species/nharuk.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "caça com chuva leve",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "predador de topo da floresta; disputa com lobrapedra",
+   "fonte": [
+    "creatures/species/nharuk.json"
+   ]
+  },
+  "sinais": {
+   "texto": "rugido e marcas de garra",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas de pata grande, arranhões em troncos",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "furtivo",
+ "anatomia": "quad_pata",
+ "armas": [
+  "garras",
+  "mordida"
+ ],
+ "encontros": {
+  "hunter": "espreita, ameaça e bote com garras",
+  "presa": "espreita, bote e mordida",
+  "territorio": "rugido e postura",
+  "carnivoro": "ameaça e pode atacar"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/nharuk.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\nharuk\\v02\\README.md"
+ },
+ "numeros": {
+  "andarMps": 1.25,
+  "correrMps": 12.5,
+  "hp": 62,
+  "dano": 12,
+  "ataquesIA": null
+ }
+}

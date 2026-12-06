@@ -1,0 +1,95 @@
+{
+ "id": "arbelio",
+ "nome": "Arbélio",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 5,
+ "biomasMapa": [
+  "savana",
+  "planicies"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana, planicies",
+   "fonte": [
+    "creatures/species/arbelio.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "folhas novas, brotos, flores e vagens de acácia",
+   "fonte": [
+    "creatures/species/arbelio.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe pouco; tira água das folhas, desce ao bebedouro no fim da tarde",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "galhadas baixas de acácia e moitas espinhosas",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno, pausas no calor do meio-dia",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "pares ou pequenos grupos de 2–4",
+   "fonte": [
+    "creatures/species/arbelio.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "sobe para a copa no calor; abriga-se sob galhos na chuva",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de varrisco, gravarto e carniroca; dispersa sementes de acácia",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "assobio curto de alarme, cauda erguida",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas pequenas de 4 dedos ao pé das acácias, cascas roídas, vagens abertas",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "arisco, nunca enfrenta",
+ "anatomia": "quad_pata",
+ "armas": [
+  "fuga",
+  "escalada"
+ ],
+ "encontros": {
+  "hunter": "congela, depois foge em zigue-zague para a árvore e sobe",
+  "presa": null,
+  "territorio": "empurrões de cabeça entre machos na copa, sem ferimento",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/arbelio.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 21,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

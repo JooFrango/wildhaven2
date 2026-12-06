@@ -1,0 +1,897 @@
+{
+ "parametros": {
+  "setor": "deserto",
+  "fonte": "lab",
+  "n": 16,
+  "enc": 1,
+  "efeitos": true,
+  "audio": true,
+  "vel": 1,
+  "semente": 7,
+  "raio": 40,
+  "cam": "perto",
+  "fundir": true,
+  "cobertura": true,
+  "mistura": true,
+  "bench": null,
+  "gravar": "deserto-normal",
+  "dur": 40
+ },
+ "maquina": {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "nucleos": 8,
+  "memoriaGB": 16,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "tela": [
+   800,
+   600,
+   1
+  ]
+ },
+ "mapa": {
+  "bioma": "deserto",
+  "url": "/mapas/setores/deserto/Deserto-Arido-V08-R1.glb",
+  "bytes": 161658104,
+  "sha256": "45ad8a9a90a5763ef543a0d104b1881f1140c44d3437d9bc9799cbdd16307170",
+  "esperado": "45ad8a9a90a5763ef543a0d104b1881f1140c44d3437d9bc9799cbdd16307170",
+  "confere": true
+ },
+ "cena": {
+  "coberturaGrade": 1,
+  "setor": "deserto",
+  "centro": [
+   -11211.7,
+   180.5,
+   -606.1
+  ],
+  "raio": 40,
+  "malhasTerreno": 201,
+  "modoChao": "max",
+  "solo": "areia",
+  "especies": [
+   "arenoceto",
+   "arraia_de_areia",
+   "caudraco",
+   "clavascarnio",
+   "cornevio",
+   "cromatil",
+   "dunebrio",
+   "dunlingua",
+   "escarvao",
+   "fossario",
+   "garruva",
+   "lajurim",
+   "raizauro",
+   "rocantraz",
+   "serpaduna",
+   "serracorion",
+   "sirocauro",
+   "varrisco"
+  ],
+  "instanciasCriadas": 26,
+  "instanciasMultidao": 16,
+  "encontrosSimultaneos": 1
+ },
+ "carga": {
+  "mapa_ms": 2057,
+  "grade_ms": 115,
+  "fusao": {
+   "arenoceto-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "arraia_de_areia-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "caudraco-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "clavascarnio-lab-v01-lod0.glb": {
+    "antes": 144,
+    "depois": 1,
+    "ossos": 37
+   },
+   "cornevio-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "cromatil-lab-v01-lod1.glb": {
+    "antes": 34,
+    "depois": 1,
+    "ossos": 17
+   },
+   "cromatil-lab-v01-lod2.glb": {
+    "antes": 31,
+    "depois": 1,
+    "ossos": 17
+   },
+   "cromatil-lab-v01-lod0.glb": {
+    "antes": 34,
+    "depois": 1,
+    "ossos": 17
+   },
+   "dunebrio-lab-v01-lod1.glb": {
+    "antes": 21,
+    "depois": 1,
+    "ossos": 11
+   },
+   "dunebrio-lab-v01-lod0.glb": {
+    "antes": 21,
+    "depois": 1,
+    "ossos": 11
+   },
+   "dunebrio-lab-v01-lod2.glb": {
+    "antes": 21,
+    "depois": 1,
+    "ossos": 11
+   },
+   "dunlingua-lab-v01-lod2.glb": {
+    "antes": 53,
+    "depois": 2,
+    "ossos": 20
+   },
+   "dunlingua-lab-v01-lod1.glb": {
+    "antes": 53,
+    "depois": 2,
+    "ossos": 20
+   },
+   "dunlingua-lab-v01-lod0.glb": {
+    "antes": 53,
+    "depois": 2,
+    "ossos": 20
+   },
+   "escarvao-cobre-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "escarvao-oliva-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "escarvao-rubro-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "fossario-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "garruva-lab-v01-lod1.glb": {
+    "antes": 22,
+    "depois": 2,
+    "ossos": 17
+   },
+   "garruva-lab-v01-lod0.glb": {
+    "antes": 22,
+    "depois": 2,
+    "ossos": 17
+   },
+   "garruva-lab-v01-lod2.glb": {
+    "antes": 22,
+    "depois": 2,
+    "ossos": 17
+   },
+   "lajurim-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "raizauro-lab-v01-lod1.glb": {
+    "antes": 24,
+    "depois": 2,
+    "ossos": 17
+   },
+   "raizauro-lab-v01-lod2.glb": {
+    "antes": 24,
+    "depois": 2,
+    "ossos": 17
+   },
+   "raizauro-lab-v01-lod0.glb": {
+    "antes": 24,
+    "depois": 2,
+    "ossos": 17
+   },
+   "rocantraz-desert-lab-v01-lod2.glb": {
+    "antes": 112,
+    "depois": 1,
+    "ossos": 33
+   },
+   "rocantraz-desert-lab-v01-lod1.glb": {
+    "antes": 112,
+    "depois": 1,
+    "ossos": 33
+   },
+   "rocantraz-desert-lab-v01-lod0.glb": {
+    "antes": 112,
+    "depois": 1,
+    "ossos": 33
+   },
+   "rocantraz-forest-lab-v01-lod2.glb": {
+    "antes": 113,
+    "depois": 1,
+    "ossos": 33
+   },
+   "rocantraz-forest-lab-v01-lod1.glb": {
+    "antes": 113,
+    "depois": 1,
+    "ossos": 33
+   },
+   "rocantraz-forest-lab-v01-lod0.glb": {
+    "antes": 113,
+    "depois": 1,
+    "ossos": 33
+   },
+   "serpaduna-lab-v01-lod0.glb": {
+    "antes": 51,
+    "depois": 2,
+    "ossos": 72
+   },
+   "serracorion-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "sirocauro-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "varrisco-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   }
+  },
+  "especies_ms": 4460,
+  "glbs": 35,
+  "glbBytes": 82024940,
+  "total_ms": 7253
+ },
+ "fases": [],
+ "verificacao": {
+  "encontros": [
+   {
+    "especie": "arenoceto",
+    "contexto": "hunter",
+    "alvo": "hunter",
+    "reacao": "nada",
+    "resultado": "Acerto",
+    "esperado": "Acerto",
+    "clipe": "lab_atk_nadadeira",
+    "contatoT": 2.125,
+    "contatosEsperados": 1,
+    "contatoMarcadores": 2,
+    "contatosDespachados": 1,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 1,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 1,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": 0,
+    "sangueNoQuadroDoContato": true,
+    "audioLigado": false,
+    "motivoSemAudio": "sem motor"
+   },
+   {
+    "especie": "arraia_de_areia",
+    "contexto": "hunter",
+    "alvo": "hunter",
+    "reacao": "recuo",
+    "resultado": "Erro",
+    "esperado": "Erro",
+    "clipe": "lab_atk_cauda_erro",
+    "contatoT": 0.905,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   },
+   {
+    "especie": "caudraco",
+    "contexto": "hunter",
+    "alvo": "hunter",
+    "reacao": "esquiva",
+    "resultado": "Esquiva",
+    "esperado": "Esquiva",
+    "clipe": "lab_atk_cauda_erro",
+    "contatoT": 0.662,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   },
+   {
+    "especie": "caudraco",
+    "contexto": "territorio",
+    "alvo": "caudraco",
+    "reacao": "fuga",
+    "resultado": "Fuga",
+    "esperado": "Fuga",
+    "clipe": "lab_atk_cauda_ritual_erro",
+    "contatoT": 0.75,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   },
+   {
+    "especie": "clavascarnio",
+    "contexto": "hunter",
+    "alvo": "hunter",
+    "reacao": "golpe",
+    "resultado": "Interrompido",
+    "esperado": "Interrompido",
+    "clipe": "lab_atk_pinca",
+    "contatoT": 0.999,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   },
+   {
+    "especie": "clavascarnio",
+    "contexto": "presa",
+    "alvo": "arenoceto",
+    "reacao": "recuo",
+    "resultado": "Erro",
+    "esperado": "Erro",
+    "clipe": "lab_atk_pinca_emboscada_erro",
+    "contatoT": 1.064,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   },
+   {
+    "especie": "clavascarnio",
+    "contexto": "territorio",
+    "alvo": "clavascarnio",
+    "reacao": "esquiva",
+    "resultado": "Esquiva",
+    "esperado": "Esquiva",
+    "clipe": "lab_atk_duelo_pincas_erro",
+    "contatoT": 1.321,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   },
+   {
+    "especie": "clavascarnio",
+    "contexto": "carnivoro",
+    "alvo": "escarvao",
+    "reacao": "fuga",
+    "resultado": "Fuga",
+    "esperado": "Fuga",
+    "clipe": "lab_atk_pinca_erro",
+    "contatoT": 0.999,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   },
+   {
+    "especie": "dunlingua",
+    "contexto": "hunter",
+    "alvo": "hunter",
+    "reacao": "fuga",
+    "resultado": "Fuga",
+    "esperado": "Fuga",
+    "clipe": "lab_atk_garra_erro",
+    "contatoT": 0.808,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   },
+   {
+    "especie": "dunlingua",
+    "contexto": "territorio",
+    "alvo": "dunlingua",
+    "reacao": "recuo",
+    "resultado": "Erro",
+    "esperado": "Erro",
+    "clipe": "lab_atk_empurrao_bracos_erro",
+    "contatoT": 1.1,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   }
+  ]
+ },
+ "faltando": [],
+ "pronto": true,
+ "heap": [
+  [
+   7,
+   529.4,
+   105,
+   24,
+   0,
+   0
+  ],
+  [
+   11,
+   529.9,
+   105,
+   24,
+   0,
+   0
+  ],
+  [
+   12,
+   534.2,
+   105,
+   24,
+   65,
+   9
+  ],
+  [
+   13,
+   537.1,
+   105,
+   24,
+   149,
+   15
+  ],
+  [
+   14,
+   539.9,
+   105,
+   24,
+   227,
+   1
+  ],
+  [
+   15,
+   542.3,
+   106,
+   25,
+   227,
+   8
+  ],
+  [
+   16,
+   546.5,
+   107,
+   28,
+   227,
+   1
+  ],
+  [
+   17,
+   548.8,
+   107,
+   28,
+   227,
+   10
+  ],
+  [
+   19,
+   552.3,
+   108,
+   29,
+   227,
+   9
+  ],
+  [
+   20,
+   528.5,
+   108,
+   29,
+   227,
+   19
+  ],
+  [
+   21,
+   529.9,
+   108,
+   29,
+   227,
+   16
+  ],
+  [
+   22,
+   521,
+   110,
+   31,
+   227,
+   5
+  ],
+  [
+   23,
+   522.3,
+   111,
+   33,
+   227,
+   19
+  ],
+  [
+   24,
+   523.8,
+   111,
+   33,
+   227,
+   12
+  ],
+  [
+   25,
+   526.5,
+   111,
+   34,
+   227,
+   0
+  ],
+  [
+   26,
+   528.1,
+   111,
+   34,
+   227,
+   14
+  ],
+  [
+   27,
+   529.3,
+   111,
+   34,
+   227,
+   11
+  ],
+  [
+   28,
+   531.5,
+   112,
+   35,
+   227,
+   10
+  ],
+  [
+   29,
+   532.6,
+   112,
+   35,
+   227,
+   4
+  ],
+  [
+   30,
+   533.7,
+   112,
+   35,
+   227,
+   3
+  ],
+  [
+   31,
+   519,
+   112,
+   35,
+   227,
+   7
+  ],
+  [
+   32,
+   518.4,
+   112,
+   35,
+   227,
+   5
+  ],
+  [
+   33,
+   519.1,
+   112,
+   35,
+   227,
+   9
+  ],
+  [
+   34,
+   518.7,
+   112,
+   35,
+   227,
+   1
+  ],
+  [
+   35,
+   519.1,
+   112,
+   35,
+   227,
+   1
+  ],
+  [
+   36,
+   519,
+   112,
+   36,
+   227,
+   6
+  ],
+  [
+   37,
+   519.8,
+   112,
+   36,
+   227,
+   8
+  ],
+  [
+   38,
+   519.4,
+   112,
+   36,
+   227,
+   6
+  ],
+  [
+   39,
+   518.3,
+   112,
+   36,
+   227,
+   7
+  ],
+  [
+   40,
+   519.1,
+   112,
+   36,
+   227,
+   12
+  ],
+  [
+   41,
+   519.4,
+   113,
+   38,
+   227,
+   13
+  ],
+  [
+   42,
+   519.6,
+   113,
+   38,
+   227,
+   16
+  ],
+  [
+   43,
+   520,
+   114,
+   39,
+   227,
+   4
+  ],
+  [
+   44,
+   520.1,
+   114,
+   39,
+   227,
+   5
+  ],
+  [
+   45,
+   520.8,
+   115,
+   41,
+   227,
+   2
+  ],
+  [
+   46,
+   522.4,
+   115,
+   41,
+   227,
+   3
+  ],
+  [
+   47,
+   521.2,
+   115,
+   41,
+   227,
+   4
+  ],
+  [
+   49,
+   521.8,
+   115,
+   43,
+   227,
+   0
+  ],
+  [
+   50,
+   523.2,
+   115,
+   43,
+   227,
+   2
+  ],
+  [
+   51,
+   521.7,
+   115,
+   43,
+   227,
+   3
+  ],
+  [
+   52,
+   523.3,
+   115,
+   43,
+   227,
+   11
+  ],
+  [
+   53,
+   521.8,
+   115,
+   43,
+   227,
+   9
+  ],
+  [
+   54,
+   523.9,
+   116,
+   44,
+   227,
+   1
+  ],
+  [
+   55,
+   522.3,
+   116,
+   44,
+   227,
+   12
+  ]
+ ],
+ "audio": {
+  "estado": "running",
+  "latenciaBase_ms": 10,
+  "latenciaSaida_ms": 48,
+  "taxa": 48000
+ },
+ "video": {
+  "nome": "deserto-normal",
+  "bytes": 6873279,
+  "status": 201,
+  "audio": true,
+  "vel": 1,
+  "segundos": 40
+ },
+ "navegador": "chrome.exe",
+ "url": "http://127.0.0.1:8097/labs/criaturas-v01/cena/?setor=deserto&n=16&enc=1&cam=perto&semente=7&mistura=1&gravar=deserto-normal&dur=40",
+ "medidoEm": "2026-12-06T07:05:19.167Z"
+}

@@ -1,0 +1,100 @@
+{
+ "id": "silvarano",
+ "nome": "Silvarano",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 140,
+ "biomasMapa": [
+  "temperada",
+  "vertical"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "temperada, vertical",
+   "fonte": [
+    "creatures/species/silvarano.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "folhas largas, brotos, samambaias e flores",
+   "fonte": [
+    "creatures/species/silvarano.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe nos rios",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 45 m em movimento / 18 m parado (290°), audição 38 m, olfato 25 m",
+   "fonte": [
+    "creatures/species/silvarano.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "mata densa",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "grupos familiares",
+   "fonte": [
+    "creatures/species/silvarano.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "toma sol pela manhã",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de nharuk",
+   "fonte": [
+    "creatures/species/silvarano.json"
+   ]
+  },
+  "sinais": {
+   "texto": "batida de cauda e crista erguida",
+   "fonte": [
+    "creatures/species/silvarano.json"
+   ]
+  },
+  "rastros": {
+   "texto": "pegadas de três dedos, folhas mordidas",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "pacato",
+ "anatomia": "quad_garra",
+ "armas": [
+  "cauda"
+ ],
+ "encontros": {
+  "hunter": "foge; acuado, varre a cauda",
+  "presa": null,
+  "territorio": "exibição de crista",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/silvarano.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\silvarano\\README.md"
+ },
+ "numeros": {
+  "andarMps": 1.4,
+  "correrMps": 11,
+  "hp": 79,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

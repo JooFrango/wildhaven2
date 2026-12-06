@@ -1,0 +1,839 @@
+{
+ "parametros": {
+  "setor": "temperada",
+  "fonte": "lab",
+  "n": 16,
+  "enc": 1,
+  "efeitos": true,
+  "audio": true,
+  "vel": 0.25,
+  "semente": 7,
+  "raio": 40,
+  "cam": "perto",
+  "fundir": true,
+  "cobertura": true,
+  "mistura": true,
+  "bench": null,
+  "gravar": "temperada-lento",
+  "dur": 40
+ },
+ "maquina": {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "nucleos": 8,
+  "memoriaGB": 16,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "tela": [
+   800,
+   600,
+   1
+  ]
+ },
+ "mapa": {
+  "bioma": "temperada",
+  "url": "/mapas/setores/temperada/Floresta-Temperada-V09-vale-oculto-R1.glb",
+  "bytes": 225022652,
+  "sha256": "c709c060d2ee441df9921ca1521793d8a72c551d970cd31b23ef60051297e51e",
+  "esperado": "c709c060d2ee441df9921ca1521793d8a72c551d970cd31b23ef60051297e51e",
+  "confere": true
+ },
+ "cena": {
+  "coberturaGrade": 1,
+  "setor": "temperada",
+  "centro": [
+   -126,
+   383.3,
+   -606.1
+  ],
+  "raio": 40,
+  "malhasTerreno": 179,
+  "modoChao": "max",
+  "solo": "terra",
+  "especies": [
+   "boscaranha",
+   "brotarro",
+   "carniroca",
+   "cascarrumo",
+   "cavoru",
+   "cervalume",
+   "cipria",
+   "ferrunco",
+   "folhisco",
+   "frutavil",
+   "lobrapedra",
+   "nharuk",
+   "pica_termita",
+   "rocantraz",
+   "silvarano",
+   "torvalho",
+   "tufrilo",
+   "tumbira",
+   "velufim"
+  ],
+  "instanciasCriadas": 20,
+  "instanciasMultidao": 16,
+  "encontrosSimultaneos": 1
+ },
+ "carga": {
+  "mapa_ms": 2233,
+  "grade_ms": 87,
+  "fusao": {
+   "boscaranha-lab-v01-lod2.glb": {
+    "antes": 23,
+    "depois": 1,
+    "ossos": 33
+   },
+   "boscaranha-lab-v01-lod1.glb": {
+    "antes": 23,
+    "depois": 1,
+    "ossos": 33
+   },
+   "boscaranha-lab-v01-lod0.glb": {
+    "antes": 23,
+    "depois": 1,
+    "ossos": 33
+   },
+   "brotarro-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "carniroca-lab-v01-lod1.glb": {
+    "antes": 18,
+    "depois": 1,
+    "ossos": 18
+   },
+   "carniroca-lab-v01-lod2.glb": {
+    "antes": 18,
+    "depois": 1,
+    "ossos": 18
+   },
+   "carniroca-lab-v01-lod0.glb": {
+    "antes": 18,
+    "depois": 1,
+    "ossos": 18
+   },
+   "cascarrumo-lab-v01-lod2.glb": {
+    "antes": 70,
+    "depois": 1,
+    "ossos": 37
+   },
+   "cascarrumo-lab-v01-lod1.glb": {
+    "antes": 70,
+    "depois": 1,
+    "ossos": 37
+   },
+   "cascarrumo-lab-v01-lod0.glb": {
+    "antes": 70,
+    "depois": 1,
+    "ossos": 37
+   },
+   "cavoru-forest-lab-v01-lod2.glb": {
+    "antes": 32,
+    "depois": 1,
+    "ossos": 24
+   },
+   "cavoru-forest-lab-v01-lod1.glb": {
+    "antes": 32,
+    "depois": 1,
+    "ossos": 24
+   },
+   "cavoru-forest-lab-v01-lod0.glb": {
+    "antes": 32,
+    "depois": 1,
+    "ossos": 24
+   },
+   "cavoru-plains-lab-v01-lod2.glb": {
+    "antes": 32,
+    "depois": 1,
+    "ossos": 24
+   },
+   "cavoru-plains-lab-v01-lod1.glb": {
+    "antes": 32,
+    "depois": 1,
+    "ossos": 24
+   },
+   "cavoru-plains-lab-v01-lod0.glb": {
+    "antes": 32,
+    "depois": 1,
+    "ossos": 24
+   },
+   "cervalume-lab-v01-lod1.glb": {
+    "antes": 12,
+    "depois": 1,
+    "ossos": 23
+   },
+   "cervalume-lab-v01-lod2.glb": {
+    "antes": 12,
+    "depois": 1,
+    "ossos": 23
+   },
+   "cervalume-lab-v01-lod0.glb": {
+    "antes": 12,
+    "depois": 1,
+    "ossos": 23
+   },
+   "cipria-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "ferrunco-lab-v01-lod2.glb": {
+    "antes": 58,
+    "depois": 2,
+    "ossos": 19
+   },
+   "ferrunco-lab-v01-lod1.glb": {
+    "antes": 58,
+    "depois": 2,
+    "ossos": 19
+   },
+   "ferrunco-lab-v01-lod0.glb": {
+    "antes": 58,
+    "depois": 2,
+    "ossos": 19
+   },
+   "folhisco-lab-v01-lod2.glb": {
+    "antes": 20,
+    "depois": 1,
+    "ossos": 11
+   },
+   "folhisco-lab-v01-lod1.glb": {
+    "antes": 20,
+    "depois": 1,
+    "ossos": 11
+   },
+   "folhisco-lab-v01-lod0.glb": {
+    "antes": 20,
+    "depois": 1,
+    "ossos": 11
+   },
+   "frutavil-lab-v01-lod1.glb": {
+    "antes": 26,
+    "depois": 1,
+    "ossos": 11
+   },
+   "frutavil-lab-v01-lod2.glb": {
+    "antes": 25,
+    "depois": 1,
+    "ossos": 11
+   },
+   "frutavil-lab-v01-lod0.glb": {
+    "antes": 26,
+    "depois": 1,
+    "ossos": 11
+   },
+   "lobrapedra-lab-v01-lod1.glb": {
+    "antes": 12,
+    "depois": 1,
+    "ossos": 22
+   },
+   "lobrapedra-lab-v01-lod2.glb": {
+    "antes": 12,
+    "depois": 1,
+    "ossos": 22
+   },
+   "lobrapedra-lab-v01-lod0.glb": {
+    "antes": 12,
+    "depois": 1,
+    "ossos": 22
+   },
+   "nharuk-temperate-plains-lab-v01-lod2.glb": {
+    "antes": 29,
+    "depois": 1,
+    "ossos": 24
+   },
+   "nharuk-temperate-plains-lab-v01-lod1.glb": {
+    "antes": 29,
+    "depois": 1,
+    "ossos": 24
+   },
+   "nharuk-temperate-plains-lab-v01-lod0.glb": {
+    "antes": 29,
+    "depois": 1,
+    "ossos": 24
+   },
+   "nharuk-tropical-lab-v01-lod2.glb": {
+    "antes": 29,
+    "depois": 1,
+    "ossos": 24
+   },
+   "nharuk-tropical-lab-v01-lod1.glb": {
+    "antes": 29,
+    "depois": 1,
+    "ossos": 24
+   },
+   "nharuk-tropical-lab-v01-lod0.glb": {
+    "antes": 29,
+    "depois": 1,
+    "ossos": 24
+   },
+   "pica_termita-lab-v01-lod2.glb": {
+    "antes": 52,
+    "depois": 2,
+    "ossos": 16
+   },
+   "pica_termita-lab-v01-lod1.glb": {
+    "antes": 52,
+    "depois": 2,
+    "ossos": 16
+   },
+   "pica_termita-lab-v01-lod0.glb": {
+    "antes": 52,
+    "depois": 2,
+    "ossos": 16
+   },
+   "rocantraz-desert-lab-v01-lod2.glb": {
+    "antes": 112,
+    "depois": 1,
+    "ossos": 33
+   },
+   "rocantraz-desert-lab-v01-lod1.glb": {
+    "antes": 112,
+    "depois": 1,
+    "ossos": 33
+   },
+   "rocantraz-desert-lab-v01-lod0.glb": {
+    "antes": 112,
+    "depois": 1,
+    "ossos": 33
+   },
+   "rocantraz-forest-lab-v01-lod2.glb": {
+    "antes": 113,
+    "depois": 1,
+    "ossos": 33
+   },
+   "rocantraz-forest-lab-v01-lod1.glb": {
+    "antes": 113,
+    "depois": 1,
+    "ossos": 33
+   },
+   "rocantraz-forest-lab-v01-lod0.glb": {
+    "antes": 113,
+    "depois": 1,
+    "ossos": 33
+   },
+   "silvarano-temperate-lab-v01-lod2.glb": {
+    "antes": 22,
+    "depois": 1,
+    "ossos": 21
+   },
+   "silvarano-temperate-lab-v01-lod1.glb": {
+    "antes": 22,
+    "depois": 1,
+    "ossos": 21
+   },
+   "silvarano-temperate-lab-v01-lod0.glb": {
+    "antes": 22,
+    "depois": 1,
+    "ossos": 21
+   },
+   "silvarano-tropical-lab-v01-lod2.glb": {
+    "antes": 22,
+    "depois": 1,
+    "ossos": 21
+   },
+   "silvarano-tropical-lab-v01-lod1.glb": {
+    "antes": 22,
+    "depois": 1,
+    "ossos": 21
+   },
+   "silvarano-tropical-lab-v01-lod0.glb": {
+    "antes": 22,
+    "depois": 1,
+    "ossos": 21
+   },
+   "torvalho-lab-v01-lod2.glb": {
+    "antes": 31,
+    "depois": 2,
+    "ossos": 23
+   },
+   "torvalho-lab-v01-lod1.glb": {
+    "antes": 31,
+    "depois": 2,
+    "ossos": 23
+   },
+   "torvalho-lab-v01-lod0.glb": {
+    "antes": 31,
+    "depois": 2,
+    "ossos": 23
+   },
+   "tufrilo-lab-v01-lod1.glb": {
+    "antes": 18,
+    "depois": 1,
+    "ossos": 20
+   },
+   "tufrilo-lab-v01-lod2.glb": {
+    "antes": 18,
+    "depois": 1,
+    "ossos": 20
+   },
+   "tufrilo-lab-v01-lod0.glb": {
+    "antes": 18,
+    "depois": 1,
+    "ossos": 20
+   },
+   "tumbira-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   },
+   "velufim-lab-v01-lod0.glb": {
+    "antes": 1,
+    "depois": 1
+   }
+  },
+  "especies_ms": 4424,
+  "glbs": 61,
+  "glbBytes": 73154744,
+  "total_ms": 7456
+ },
+ "fases": [],
+ "verificacao": {
+  "encontros": [
+   {
+    "especie": "boscaranha",
+    "contexto": "hunter",
+    "alvo": "hunter",
+    "reacao": "nada",
+    "resultado": "Acerto",
+    "esperado": "Acerto",
+    "clipe": "lab_atk_mordida",
+    "contatoT": 0.625,
+    "contatosEsperados": 1,
+    "contatoMarcadores": 2,
+    "contatosDespachados": 1,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 1,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 1,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": 0,
+    "sangueNoQuadroDoContato": true,
+    "audioLigado": false,
+    "motivoSemAudio": "sem motor"
+   },
+   {
+    "especie": "boscaranha",
+    "contexto": "presa",
+    "alvo": "brotarro",
+    "reacao": "recuo",
+    "resultado": "Erro",
+    "esperado": "Erro",
+    "clipe": "lab_atk_bote_mordida_erro",
+    "contatoT": 0.803,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   },
+   {
+    "especie": "brotarro",
+    "contexto": "territorio",
+    "alvo": "brotarro",
+    "reacao": "esquiva",
+    "resultado": "Esquiva",
+    "esperado": "Esquiva",
+    "clipe": "lab_atk_empurrao_focinho_erro",
+    "contatoT": 0.843,
+    "contatosEsperados": 0,
+    "contatoMarcadores": 0,
+    "contatosDespachados": 0,
+    "contatosCortadosLod": 0,
+    "contatosSemAudio": 0,
+    "contatosCortadosDistancia": 0,
+    "contatosCortadosLimite": 0,
+    "contatosSemSom": 0,
+    "contatosTocados": 0,
+    "contatosDuplicados": 0,
+    "contatosBloqueados": 0,
+    "impactosSemContato": 0,
+    "marcadoresAposInterrupcao": 0,
+    "sonsAposInterrupcao": 0,
+    "erroContato_ms": null,
+    "sangueNoQuadroDoContato": null,
+    "audioLigado": true
+   }
+  ]
+ },
+ "faltando": [],
+ "pronto": true,
+ "heap": [
+  [
+   7,
+   698.1,
+   48,
+   5,
+   0,
+   0
+  ],
+  [
+   9,
+   698.3,
+   48,
+   5,
+   0,
+   0
+  ],
+  [
+   10,
+   687.4,
+   49,
+   6,
+   140,
+   1
+  ],
+  [
+   11,
+   682.4,
+   49,
+   6,
+   249,
+   0
+  ],
+  [
+   12,
+   683.8,
+   49,
+   6,
+   249,
+   1
+  ],
+  [
+   13,
+   651.7,
+   49,
+   6,
+   249,
+   1
+  ],
+  [
+   14,
+   653,
+   49,
+   6,
+   249,
+   2
+  ],
+  [
+   15,
+   654.3,
+   49,
+   6,
+   249,
+   2
+  ],
+  [
+   16,
+   655.4,
+   49,
+   6,
+   249,
+   2
+  ],
+  [
+   17,
+   656.4,
+   49,
+   6,
+   249,
+   0
+  ],
+  [
+   18,
+   657.2,
+   49,
+   6,
+   249,
+   0
+  ],
+  [
+   19,
+   658.1,
+   49,
+   6,
+   249,
+   2
+  ],
+  [
+   20,
+   659.2,
+   50,
+   7,
+   249,
+   0
+  ],
+  [
+   21,
+   661.6,
+   51,
+   9,
+   249,
+   0
+  ],
+  [
+   22,
+   662.7,
+   51,
+   9,
+   249,
+   4
+  ],
+  [
+   23,
+   663.7,
+   51,
+   9,
+   249,
+   4
+  ],
+  [
+   24,
+   664.8,
+   51,
+   9,
+   249,
+   4
+  ],
+  [
+   25,
+   666,
+   51,
+   9,
+   249,
+   1
+  ],
+  [
+   26,
+   667.2,
+   51,
+   9,
+   249,
+   2
+  ],
+  [
+   27,
+   668.5,
+   51,
+   9,
+   249,
+   3
+  ],
+  [
+   28,
+   669.7,
+   51,
+   9,
+   249,
+   1
+  ],
+  [
+   29,
+   671,
+   51,
+   9,
+   249,
+   1
+  ],
+  [
+   30,
+   672.2,
+   51,
+   9,
+   249,
+   2
+  ],
+  [
+   31,
+   649.9,
+   52,
+   10,
+   249,
+   2
+  ],
+  [
+   32,
+   651,
+   52,
+   10,
+   249,
+   2
+  ],
+  [
+   33,
+   650.5,
+   52,
+   10,
+   249,
+   0
+  ],
+  [
+   34,
+   650.7,
+   52,
+   11,
+   249,
+   12
+  ],
+  [
+   35,
+   650.5,
+   52,
+   11,
+   249,
+   11
+  ],
+  [
+   36,
+   650.3,
+   52,
+   11,
+   249,
+   9
+  ],
+  [
+   37,
+   651.5,
+   52,
+   11,
+   249,
+   9
+  ],
+  [
+   38,
+   651.4,
+   52,
+   11,
+   249,
+   9
+  ],
+  [
+   39,
+   651.5,
+   53,
+   12,
+   249,
+   10
+  ],
+  [
+   40,
+   650.8,
+   53,
+   12,
+   249,
+   4
+  ],
+  [
+   41,
+   650.5,
+   53,
+   12,
+   249,
+   0
+  ],
+  [
+   42,
+   650.2,
+   53,
+   12,
+   249,
+   0
+  ],
+  [
+   43,
+   650.8,
+   53,
+   12,
+   249,
+   0
+  ],
+  [
+   44,
+   650.5,
+   53,
+   12,
+   249,
+   2
+  ],
+  [
+   45,
+   650.9,
+   53,
+   12,
+   249,
+   1
+  ],
+  [
+   46,
+   650.5,
+   53,
+   12,
+   249,
+   12
+  ],
+  [
+   47,
+   650.8,
+   53,
+   12,
+   249,
+   6
+  ],
+  [
+   48,
+   650.5,
+   53,
+   12,
+   249,
+   0
+  ],
+  [
+   49,
+   650.9,
+   55,
+   13,
+   249,
+   6
+  ],
+  [
+   50,
+   652,
+   55,
+   13,
+   249,
+   6
+  ]
+ ],
+ "audio": {
+  "estado": "running",
+  "latenciaBase_ms": 10,
+  "latenciaSaida_ms": 48,
+  "taxa": 48000
+ },
+ "video": {
+  "nome": "temperada-lento",
+  "bytes": 7756957,
+  "status": 201,
+  "audio": true,
+  "vel": 0.25,
+  "segundos": 40
+ },
+ "navegador": "chrome.exe",
+ "url": "http://127.0.0.1:8097/labs/criaturas-v01/cena/?setor=temperada&n=16&enc=1&cam=perto&semente=7&mistura=1&vel=0.25&gravar=temperada-lento&dur=40",
+ "medidoEm": "2026-12-06T07:08:08.124Z"
+}

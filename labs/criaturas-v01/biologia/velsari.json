@@ -1,0 +1,117 @@
+{
+ "id": "velsari",
+ "nome": "Velsari",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 22,
+ "biomasMapa": [
+  "savana"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana",
+   "fonte": [
+    "creatures/species/velsari.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\velsari\\README.md"
+   ]
+  },
+  "dieta": {
+   "texto": "capim e brotos novos",
+   "fonte": [
+    "creatures/species/velsari.json",
+    "labs/ia-criaturas/config/eco/especies/velsari.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\velsari\\README.md"
+   ]
+  },
+  "agua": {
+   "texto": "bebe todo dia",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/velsari.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 38 m em 300°, audição 30 m, olfato 12 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/velsari.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "savana aberta",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/velsari.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "bandos com sentinela",
+   "fonte": [
+    "creatures/species/velsari.json",
+    "labs/ia-criaturas/config/eco/especies/velsari.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "sombra no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa do varrisco",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/velsari.json"
+   ]
+  },
+  "sinais": {
+   "texto": "alarme da sentinela",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas finas de casco",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "arisco",
+ "anatomia": "quad_casco",
+ "armas": [
+  "fuga"
+ ],
+ "encontros": {
+  "hunter": "foge em saltos",
+  "presa": null,
+  "territorio": "empurrões de chifre",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/velsari.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/velsari.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\velsari\\README.md"
+ },
+ "numeros": {
+  "andarMps": 1.3,
+  "correrMps": 12.5,
+  "hp": 100,
+  "dano": 0,
+  "ataquesIA": [
+   {
+    "nome": "coice",
+    "alcance": 1,
+    "dano": 5,
+    "preparoSeg": 0.25,
+    "recargaSeg": 1.4,
+    "regioes": [
+     "cabeca",
+     "tronco"
+    ],
+    "clipe": "leap"
+   }
+  ]
+ }
+}

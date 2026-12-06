@@ -1,0 +1,1957 @@
+{
+ "especie": "pica_termita",
+ "versao": "lab-v01",
+ "gerador": "labs/criaturas-v01/ferramentas/sintetizar.mjs",
+ "data": "2026-12-06",
+ "estado": {
+  "validacaoTecnica": "aprovada",
+  "aprovacaoArtistica": "pendente",
+  "publicacao": "pendente",
+  "integracaoJogo": "não integrado"
+ },
+ "contexto": {
+  "anatomia": "ave_voadora",
+  "pernas": 2,
+  "Lm": 0.547,
+  "H": 2.253,
+  "comprimento": 1.13,
+  "esc": 0.827,
+  "passo": {
+   "V": 0.667,
+   "T": 1.025,
+   "passo": 0.684
+  },
+  "rapida": "corrida",
+  "voa": true,
+  "axial": false,
+  "voz": "ave_pequena",
+  "dieta": "insetivoro"
+ },
+ "limitesValidacao": {
+  "relDeriva": 0.03,
+  "relErro": 0.04,
+  "relPenetra": 0.03,
+  "emenda": 0.1,
+  "saltoMax": 0.35
+ },
+ "lods": [
+  {
+   "arquivo": "assets/models/creatures/pica-termita/lab-v01/pica_termita-lab-v01-lod0.glb",
+   "lod": 0,
+   "base": "assets/models/creatures/pica-termita/pica-termita-optimized-v03-LOD0.glb",
+   "baseSha256": "810f0b045c7e421ccea7a56634553f12592cfb3250593283791bd3092e8e23d1",
+   "bytes": 1509452,
+   "sha256": "1d8ccc740169a54adc1f8d529096c6bd8d5978386112bdae24e73a831dfa3871",
+   "triangulos": 7953,
+   "ossos": 16,
+   "clipes": 46,
+   "clipesNovos": 28,
+   "canais": 475,
+   "nosIgnorados": []
+  },
+  {
+   "arquivo": "assets/models/creatures/pica-termita/lab-v01/pica_termita-lab-v01-lod1.glb",
+   "lod": 1,
+   "base": "assets/models/creatures/pica-termita/pica-termita-optimized-v03-LOD1.glb",
+   "baseSha256": "c01c23d2a75ccb93b775668363306c670b2d2666baeafc3c4ec2332c1a904c5b",
+   "bytes": 1420968,
+   "sha256": "1cda08d57433bf1852d48804df6d110803398ae87ca22ecdecbe69be7e7b67dc",
+   "triangulos": 3964,
+   "ossos": 16,
+   "clipes": 46,
+   "clipesNovos": 28,
+   "canais": 475,
+   "nosIgnorados": []
+  },
+  {
+   "arquivo": "assets/models/creatures/pica-termita/lab-v01/pica_termita-lab-v01-lod2.glb",
+   "lod": 2,
+   "base": "assets/models/creatures/pica-termita/pica-termita-optimized-v03-LOD2.glb",
+   "baseSha256": "d90b69cbd1876c0521ef8e0529fed0271316eecfe2060da15e3a664147cd2a56",
+   "bytes": 1369652,
+   "sha256": "04ca94dc2048887328dd41d52de766eeedcb6198bbad3f0e1cbd5dfe25040f83",
+   "triangulos": 1567,
+   "ossos": 16,
+   "clipes": 46,
+   "clipesNovos": 28,
+   "canais": 475,
+   "nosIgnorados": []
+  }
+ ],
+ "contagem": {
+  "existentes": 18,
+  "existentesUteis": 13,
+  "novos": 28,
+  "novosNucleo": 27,
+  "novosEncontro": 1,
+  "ataques": 0,
+  "funcionais": 41
+ },
+ "nucleoCobertoPorExistente": {
+  "ocioso": "idle",
+  "voo": "fly",
+  "pousar": "land",
+  "alerta": "lookout",
+  "comer": "feed",
+  "golpe_frente": "hurt"
+ },
+ "contextos": {
+  "h": [
+   "lab_decolar"
+  ],
+  "t": [
+   "lab_tamborilar",
+   "lab_decolar"
+  ]
+ },
+ "existentes": {
+  "idle": {
+   "slot": "ocioso",
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.0243,
+   "Vestimada": 0,
+   "util": true
+  },
+  "walk": {
+   "slot": "andar",
+   "dur": 1.25,
+   "penetracao": 0.0589,
+   "deslize": 0.2447,
+   "relDeslize": 0.448,
+   "emenda": 0.0673,
+   "Vestimada": 0,
+   "util": false
+  },
+  "hop": {
+   "slot": null,
+   "dur": 2.3,
+   "penetracao": 0.0443,
+   "deslize": 0.1859,
+   "relDeslize": 0.34,
+   "emenda": 0.0594,
+   "Vestimada": 0.071,
+   "util": false
+  },
+  "fly": {
+   "slot": "voo",
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.1577,
+   "Vestimada": 0,
+   "util": true
+  },
+  "land": {
+   "slot": "pousar",
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0.0284,
+   "relDeslize": 0.052,
+   "emenda": 0.99,
+   "Vestimada": -0.012,
+   "util": true
+  },
+  "lookout": {
+   "slot": "alerta",
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.0869,
+   "Vestimada": 0,
+   "util": true
+  },
+  "inspect": {
+   "slot": null,
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.0481,
+   "Vestimada": 0,
+   "util": true
+  },
+  "peck": {
+   "slot": null,
+   "dur": 1.6,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.4392,
+   "Vestimada": 0,
+   "util": true
+  },
+  "feed": {
+   "slot": "comer",
+   "dur": 1.6,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.4392,
+   "Vestimada": 0,
+   "util": true
+  },
+  "tongue_out": {
+   "slot": null,
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.0243,
+   "Vestimada": 0,
+   "util": true
+  },
+  "tongue_in": {
+   "slot": null,
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.0243,
+   "Vestimada": 0,
+   "util": true
+  },
+  "crest_display": {
+   "slot": null,
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.0279,
+   "Vestimada": 0,
+   "util": true
+  },
+  "wing_spread": {
+   "slot": null,
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.0731,
+   "Vestimada": 0,
+   "util": true
+  },
+  "alert": {
+   "slot": "alerta",
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.0243,
+   "Vestimada": 0,
+   "util": true
+  },
+  "flee": {
+   "slot": "corrida",
+   "dur": 0.75,
+   "penetracao": 0.0589,
+   "deslize": 0.2178,
+   "relDeslize": 0.398,
+   "emenda": 0.1174,
+   "Vestimada": -0.055,
+   "util": false
+  },
+  "rest": {
+   "slot": "descanso",
+   "dur": 2.3,
+   "penetracao": 0.09,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.0243,
+   "Vestimada": 0,
+   "util": false
+  },
+  "hurt": {
+   "slot": "golpe_frente",
+   "dur": 2.3,
+   "penetracao": 0,
+   "deslize": 0,
+   "relDeslize": 0,
+   "emenda": 0.0243,
+   "Vestimada": 0,
+   "util": true
+  },
+  "death": {
+   "slot": "morte",
+   "dur": 1.45,
+   "penetracao": 0.5595,
+   "deslize": 0.5598,
+   "relDeslize": 1.024,
+   "emenda": 0.73,
+   "Vestimada": 0,
+   "util": false
+  }
+ },
+ "clipes": [
+  {
+   "nome": "lab_andar",
+   "origem": "nucleo",
+   "categoria": "locomocao",
+   "loop": true,
+   "dur": 2.0505895698443055,
+   "fps": 30.2352,
+   "quadros": 63,
+   "eventos": [
+    {
+     "t": 0.529,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 1
+    },
+    {
+     "t": 1.025,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 1
+    },
+    {
+     "t": 1.554,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 1
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0.0007,
+    "erroApoio": 0.0007,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0444,
+    "quadros": 63,
+    "relDeriva": 0.0013
+   },
+   "distincao": {
+    "maisProximo": "lab_curva_dir",
+    "distanciaRad": 0.0771
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2352,
+    "V": 0.667,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_cauteloso",
+   "origem": "nucleo",
+   "categoria": "locomocao",
+   "loop": true,
+   "dur": 1.734946608847452,
+   "fps": 29.9721,
+   "quadros": 53,
+   "eventos": [
+    {
+     "t": 0.434,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.68
+    },
+    {
+     "t": 0.867,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.68
+    },
+    {
+     "t": 1.301,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.68
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0704,
+    "quadros": 53,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_andar",
+    "distanciaRad": 0.0959
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.9721,
+    "V": 0.454,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_trote",
+   "origem": "nucleo",
+   "categoria": "locomocao",
+   "loop": true,
+   "dur": 1.6084777960292367,
+   "fps": 29.8419,
+   "quadros": 49,
+   "eventos": [
+    {
+     "t": 0.268,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 2.91
+    },
+    {
+     "t": 0.536,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 2.91
+    },
+    {
+     "t": 0.838,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 2.91
+    },
+    {
+     "t": 1.106,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 2.91
+    },
+    {
+     "t": 1.34,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 2.91
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.1202,
+    "quadros": 49,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_corrida",
+    "distanciaRad": 0.158
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.8419,
+    "V": 1.938,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_corrida",
+   "origem": "nucleo",
+   "categoria": "locomocao",
+   "loop": true,
+   "dur": 1.4558741865687967,
+   "fps": 30.2224,
+   "quadros": 45,
+   "eventos": [
+    {
+     "t": 0.265,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 3
+    },
+    {
+     "t": 0.496,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 3
+    },
+    {
+     "t": 0.728,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 3
+    },
+    {
+     "t": 0.993,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 3
+    },
+    {
+     "t": 1.224,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 3
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.2226,
+    "quadros": 45,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_trote",
+    "distanciaRad": 0.158
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2224,
+    "V": 2.93,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_curva_esq",
+   "origem": "nucleo",
+   "categoria": "locomocao",
+   "loop": true,
+   "dur": 2.0505895698443055,
+   "fps": 30.2352,
+   "quadros": 63,
+   "eventos": [
+    {
+     "t": 0.529,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 1
+    },
+    {
+     "t": 1.025,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 1
+    },
+    {
+     "t": 1.554,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 1
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0.0002,
+    "erroApoio": 0.0002,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0398,
+    "quadros": 63,
+    "relDeriva": 0.0004
+   },
+   "distincao": {
+    "maisProximo": "lab_andar",
+    "distanciaRad": 0.0774
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2352,
+    "V": 0.667,
+    "W": 0.377,
+    "Vl": 0
+   },
+   "nota": "raio 1.77 m"
+  },
+  {
+   "nome": "lab_curva_dir",
+   "origem": "nucleo",
+   "categoria": "locomocao",
+   "loop": true,
+   "dur": 2.0505895698443055,
+   "fps": 30.2352,
+   "quadros": 63,
+   "eventos": [
+    {
+     "t": 0.529,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 1
+    },
+    {
+     "t": 1.025,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 1
+    },
+    {
+     "t": 1.554,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 1
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0522,
+    "quadros": 63,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_andar",
+    "distanciaRad": 0.0771
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2352,
+    "V": 0.667,
+    "W": -0.377,
+    "Vl": 0
+   },
+   "nota": "raio 1.77 m"
+  },
+  {
+   "nome": "lab_arrancar",
+   "origem": "nucleo",
+   "categoria": "transicao",
+   "loop": false,
+   "dur": 1.4881655604911201,
+   "fps": 30.2386,
+   "quadros": 46,
+   "eventos": [
+    {
+     "t": 0.289,
+     "tipo": "impulso"
+    },
+    {
+     "t": 0.827,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 1.24
+    },
+    {
+     "t": 1.091,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 2.72
+    },
+    {
+     "t": 1.356,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 2.91
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.1054,
+    "quadros": 46,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_re",
+    "distanciaRad": 0.1357
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2386,
+    "V": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.004,
+     0.014,
+     0.031,
+     0.054,
+     0.083,
+     0.119,
+     0.161,
+     0.21,
+     0.264,
+     0.326,
+     0.393,
+     0.467,
+     0.548,
+     0.634,
+     0.727,
+     0.827,
+     0.932,
+     1.045,
+     1.163,
+     1.256,
+     1.386,
+     1.522,
+     1.664,
+     1.813,
+     1.938,
+     1.938,
+     1.938,
+     1.938,
+     1.938,
+     1.938,
+     1.938,
+     1.938,
+     1.938,
+     1.938,
+     1.938,
+     1.938
+    ],
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_parar",
+   "origem": "nucleo",
+   "categoria": "transicao",
+   "loop": false,
+   "dur": 1.570841424962849,
+   "fps": 29.9203,
+   "quadros": 48,
+   "eventos": [
+    {
+     "t": 0.267,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 1.03
+    },
+    {
+     "t": 0.331,
+     "tipo": "frear"
+    },
+    {
+     "t": 0.535,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 0.802,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0.0002,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0653,
+    "quadros": 48,
+    "relDeriva": 0.0004
+   },
+   "distincao": {
+    "maisProximo": "lab_esquiva_dir",
+    "distanciaRad": 0.0967
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.9203,
+    "V": [
+     1.938,
+     1.746,
+     1.565,
+     1.393,
+     1.232,
+     1.08,
+     0.939,
+     0.807,
+     0.685,
+     0.574,
+     0.472,
+     0.38,
+     0.298,
+     0.226,
+     0.164,
+     0.112,
+     0.069,
+     0.037,
+     0.015,
+     0.003,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_re",
+   "origem": "nucleo",
+   "categoria": "locomocao",
+   "loop": true,
+   "dur": 1.734946608847452,
+   "fps": 29.9721,
+   "quadros": 53,
+   "eventos": [
+    {
+     "t": 0.434,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 0.867,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 1.301,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0379,
+    "quadros": 53,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_esquiva_esq",
+    "distanciaRad": 0.099
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.9721,
+    "V": -0.255,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_girar_esq",
+   "origem": "nucleo",
+   "categoria": "locomocao",
+   "loop": true,
+   "dur": 1.734946608847452,
+   "fps": 29.9721,
+   "quadros": 53,
+   "eventos": [
+    {
+     "t": 0.434,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 0.867,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 1.301,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0702,
+    "quadros": 53,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "idle",
+    "distanciaRad": 0.133
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.9721,
+    "V": 0,
+    "W": 1.464,
+    "Vl": 0
+   },
+   "nota": "giro no lugar 1.46 rad/s"
+  },
+  {
+   "nome": "lab_girar_dir",
+   "origem": "nucleo",
+   "categoria": "locomocao",
+   "loop": true,
+   "dur": 1.734946608847452,
+   "fps": 29.9721,
+   "quadros": 53,
+   "eventos": [
+    {
+     "t": 0.434,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 0.867,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 1.301,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.069,
+    "quadros": 53,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "idle",
+    "distanciaRad": 0.1324
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.9721,
+    "V": 0,
+    "W": -1.464,
+    "Vl": 0
+   },
+   "nota": "giro no lugar -1.46 rad/s"
+  },
+  {
+   "nome": "lab_deitar",
+   "origem": "nucleo",
+   "categoria": "repouso",
+   "loop": false,
+   "dur": 1.9842207473214934,
+   "fps": 30.2386,
+   "quadros": 61,
+   "eventos": [
+    {
+     "t": 1.587,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 1.587,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 1.654,
+     "tipo": "corpo_chao"
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.004,
+    "quadros": 61,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_morte",
+    "distanciaRad": 0.1846
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2386,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_descanso",
+   "origem": "nucleo",
+   "categoria": "repouso",
+   "loop": true,
+   "dur": 13.146229550744573,
+   "fps": 29.9706,
+   "quadros": 395,
+   "eventos": [],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0,
+    "quadros": 395,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_deitar",
+    "distanciaRad": 0.2534
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.9706,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_levantar",
+   "origem": "nucleo",
+   "categoria": "repouso",
+   "loop": false,
+   "dur": 1.736193153906307,
+   "fps": 29.9506,
+   "quadros": 53,
+   "eventos": [
+    {
+     "t": 0.331,
+     "tipo": "impulso"
+    },
+    {
+     "t": 1.302,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 1.302,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0098,
+    "quadros": 53,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_esquiva_esq",
+    "distanciaRad": 0.1799
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.9506,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_beber",
+   "origem": "nucleo",
+   "categoria": "alimentacao",
+   "loop": false,
+   "dur": 3.307034578869156,
+   "fps": 29.9362,
+   "quadros": 100,
+   "eventos": [
+    {
+     "t": 0.909,
+     "tipo": "lamber_agua"
+    },
+    {
+     "t": 1.488,
+     "tipo": "lamber_agua"
+    },
+    {
+     "t": 2.15,
+     "tipo": "lamber_agua"
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0389,
+    "quadros": 100,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_re",
+    "distanciaRad": 0.1281
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.9362,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_farejar",
+   "origem": "nucleo",
+   "categoria": "percepcao",
+   "loop": false,
+   "dur": 2.4802759341518668,
+   "fps": 29.8354,
+   "quadros": 75,
+   "eventos": [
+    {
+     "t": 0.579,
+     "tipo": "fungar"
+    },
+    {
+     "t": 0.992,
+     "tipo": "fungar"
+    },
+    {
+     "t": 1.488,
+     "tipo": "fungar"
+    },
+    {
+     "t": 1.902,
+     "tipo": "fungar"
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.036,
+    "quadros": 75,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_tamborilar",
+    "distanciaRad": 0.078
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.8354,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_chamado",
+   "origem": "nucleo",
+   "categoria": "comunicacao",
+   "loop": false,
+   "dur": 2.1495724762649515,
+   "fps": 29.7734,
+   "quadros": 65,
+   "eventos": [
+    {
+     "t": 0.703,
+     "tipo": "voz",
+     "som": "ave_pequena:chamado"
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0536,
+    "quadros": 65,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "idle",
+    "distanciaRad": 0.0983
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.7734,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_ameaca",
+   "origem": "nucleo",
+   "categoria": "comunicacao",
+   "loop": false,
+   "dur": 2.4802759341518668,
+   "fps": 29.8354,
+   "quadros": 75,
+   "eventos": [
+    {
+     "t": 0.579,
+     "tipo": "voz",
+     "som": "ave_pequena:ameaca"
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0216,
+    "quadros": 75,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "crest_display",
+    "distanciaRad": 0.2031
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.8354,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_raspar",
+   "origem": "nucleo",
+   "categoria": "habitat",
+   "loop": false,
+   "dur": 1.9842207473214934,
+   "fps": 30.2386,
+   "quadros": 61,
+   "eventos": [
+    {
+     "t": 0.488,
+     "tipo": "raspar"
+    },
+    {
+     "t": 0.595,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 0.901,
+     "tipo": "raspar"
+    },
+    {
+     "t": 0.992,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 1.315,
+     "tipo": "raspar"
+    },
+    {
+     "t": 1.389,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 1.687,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0.0002,
+    "erroApoio": 0.0002,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.1819,
+    "quadros": 61,
+    "relDeriva": 0.0004
+   },
+   "distincao": {
+    "maisProximo": "lab_farejar",
+    "distanciaRad": 0.084
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2386,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_sacudir",
+   "origem": "nucleo",
+   "categoria": "habitat",
+   "loop": false,
+   "dur": 1.4881655604911201,
+   "fps": 30.2386,
+   "quadros": 46,
+   "eventos": [
+    {
+     "t": 0.248,
+     "tipo": "sacudir"
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0.0001,
+    "erroApoio": 0.0001,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.1886,
+    "quadros": 46,
+    "relDeriva": 0.0002
+   },
+   "distincao": {
+    "maisProximo": "idle",
+    "distanciaRad": 0.087
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2386,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_tropeco",
+   "origem": "nucleo",
+   "categoria": "recuperacao",
+   "loop": false,
+   "dur": 1.8188690183780358,
+   "fps": 30.2386,
+   "quadros": 56,
+   "eventos": [
+    {
+     "t": 0.529,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 1
+    },
+    {
+     "t": 0.703,
+     "tipo": "tropeco"
+    },
+    {
+     "t": 0.992,
+     "tipo": "recuperar"
+    },
+    {
+     "t": 1.025,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.51
+    },
+    {
+     "t": 1.554,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.4
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0.0009,
+    "erroApoio": 0.0009,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0647,
+    "quadros": 56,
+    "relDeriva": 0.0016
+   },
+   "distincao": {
+    "maisProximo": "lab_cauteloso",
+    "distanciaRad": 0.1408
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2386,
+    "V": [
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.667,
+     0.644,
+     0.593,
+     0.546,
+     0.503,
+     0.464,
+     0.428,
+     0.396,
+     0.367,
+     0.342,
+     0.32,
+     0.302,
+     0.288,
+     0.277,
+     0.27,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267,
+     0.267
+    ],
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_golpe_lado",
+   "origem": "nucleo",
+   "categoria": "reacao",
+   "loop": false,
+   "dur": 1.2401379670759334,
+   "fps": 29.8354,
+   "quadros": 38,
+   "eventos": [
+    {
+     "t": 0,
+     "tipo": "impacto_recebido"
+    },
+    {
+     "t": 0.041,
+     "tipo": "voz",
+     "som": "ave_pequena:dor"
+    },
+    {
+     "t": 0.335,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 0.938,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0.0006,
+    "erroApoio": 0.0006,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.1897,
+    "quadros": 38,
+    "relDeriva": 0.0011
+   },
+   "distincao": {
+    "maisProximo": "idle",
+    "distanciaRad": 0.1192
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.8354,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_esquiva_esq",
+   "origem": "nucleo",
+   "categoria": "reacao",
+   "loop": false,
+   "dur": 1.2401379670759334,
+   "fps": 29.8354,
+   "quadros": 38,
+   "eventos": [
+    {
+     "t": 0.149,
+     "tipo": "impulso"
+    },
+    {
+     "t": 0.496,
+     "tipo": "pouso"
+    },
+    {
+     "t": 0.503,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 0.503,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0.0001,
+    "erroApoio": 0.0007,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0703,
+    "quadros": 38,
+    "relDeriva": 0.0002
+   },
+   "distincao": {
+    "maisProximo": "lab_esquiva_dir",
+    "distanciaRad": 0.0657
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.8354,
+    "V": 0,
+    "W": 0,
+    "Vl": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1.039,
+     -3.234,
+     -3.234,
+     -3.234,
+     -3.234,
+     -3.234,
+     -3.234,
+     -3.234,
+     -2.653,
+     -0.8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "nota": "salto lateral; o jogo aplica o deslocamento (extras.lab.mov)"
+  },
+  {
+   "nome": "lab_esquiva_dir",
+   "origem": "nucleo",
+   "categoria": "reacao",
+   "loop": false,
+   "dur": 1.2401379670759334,
+   "fps": 29.8354,
+   "quadros": 38,
+   "eventos": [
+    {
+     "t": 0.149,
+     "tipo": "impulso"
+    },
+    {
+     "t": 0.496,
+     "tipo": "pouso"
+    },
+    {
+     "t": 0.503,
+     "tipo": "passo",
+     "perna": 0,
+     "dianteira": false,
+     "forca": 0.3
+    },
+    {
+     "t": 0.503,
+     "tipo": "passo",
+     "perna": 1,
+     "dianteira": false,
+     "forca": 0.3
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0.0001,
+    "erroApoio": 0.0007,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.1298,
+    "quadros": 38,
+    "relDeriva": 0.0002
+   },
+   "distincao": {
+    "maisProximo": "lab_esquiva_esq",
+    "distanciaRad": 0.0657
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.8354,
+    "V": 0,
+    "W": 0,
+    "Vl": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1.039,
+     3.234,
+     3.234,
+     3.234,
+     3.234,
+     3.234,
+     3.234,
+     3.234,
+     2.653,
+     0.8,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "nota": "salto lateral; o jogo aplica o deslocamento (extras.lab.mov)"
+  },
+  {
+   "nome": "lab_morte",
+   "origem": "nucleo",
+   "categoria": "reacao",
+   "loop": false,
+   "dur": 2.1495724762649515,
+   "fps": 29.7734,
+   "quadros": 65,
+   "eventos": [
+    {
+     "t": 0.248,
+     "tipo": "voz",
+     "som": "ave_pequena:dor"
+    },
+    {
+     "t": 1.323,
+     "tipo": "corpo_chao"
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.014,
+    "quadros": 65,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_deitar",
+    "distanciaRad": 0.1846
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 29.7734,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_decolar",
+   "origem": "nucleo",
+   "categoria": "voo",
+   "loop": false,
+   "dur": 1.3228138315476625,
+   "fps": 30.2386,
+   "quadros": 41,
+   "eventos": [
+    {
+     "t": 0.347,
+     "tipo": "impulso"
+    },
+    {
+     "t": 0.372,
+     "tipo": "batida_asa"
+    },
+    {
+     "t": 0.841,
+     "tipo": "batida_asa"
+    },
+    {
+     "t": 1.31,
+     "tipo": "batida_asa"
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.101,
+    "quadros": 41,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_morte",
+    "distanciaRad": 0.3328
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2386,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_planar",
+   "origem": "nucleo",
+   "categoria": "voo",
+   "loop": true,
+   "dur": 4,
+   "fps": 30,
+   "quadros": 121,
+   "eventos": [],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.0215,
+    "quadros": 121,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "lab_descanso",
+    "distanciaRad": 0.3566
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  },
+  {
+   "nome": "lab_tamborilar",
+   "origem": "encontro",
+   "categoria": "comunicacao",
+   "loop": false,
+   "dur": 1.8188690183780358,
+   "fps": 30.2386,
+   "quadros": 56,
+   "eventos": [
+    {
+     "t": 0.372,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 0.441,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 0.51,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 0.579,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 0.648,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 0.717,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 0.785,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 0.854,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 0.923,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 0.992,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 1.061,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 1.13,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 1.199,
+     "tipo": "tamborilar"
+    },
+    {
+     "t": 1.268,
+     "tipo": "tamborilar"
+    }
+   ],
+   "metricas": {
+    "derivaApoio": 0,
+    "erroApoio": 0,
+    "penetracao": 0,
+    "emenda": 0,
+    "saltoMax": 0.1657,
+    "quadros": 56,
+    "relDeriva": 0
+   },
+   "distincao": {
+    "maisProximo": "idle",
+    "distanciaRad": 0.0765
+   },
+   "problemas": [],
+   "mov": {
+    "fps": 30.2386,
+    "V": 0,
+    "W": 0,
+    "Vl": 0
+   }
+  }
+ ],
+ "falhas": []
+}

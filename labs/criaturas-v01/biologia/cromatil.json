@@ -1,0 +1,117 @@
+{
+ "id": "cromatil",
+ "nome": "Cromátil",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 4,
+ "biomasMapa": [
+  "savana",
+  "deserto"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana, deserto",
+   "fonte": [
+    "creatures/species/cromatil.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "folhas, flores, brotos e suculentas",
+   "fonte": [
+    "creatures/species/cromatil.json",
+    "labs/ia-criaturas/config/eco/especies/cromatil.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "suculentas",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/cromatil.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 20 m em 320°, audição 15 m, olfato 5 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/cromatil.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "pedras quentes e fendas",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/cromatil.json"
+   ]
+  },
+  "rotina": {
+   "texto": "diurno, toma sol",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/cromatil.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitário",
+   "fonte": [
+    "creatures/species/cromatil.json",
+    "labs/ia-criaturas/config/eco/especies/cromatil.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "toma sol pela manhã; esconde-se no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de varrisco e carniroca",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/cromatil.json"
+   ]
+  },
+  "sinais": {
+   "texto": "troca de cor e balançar de cabeça",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "rastro de cauda arrastada, flores comidas",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "esquivo",
+ "anatomia": "quad_garra",
+ "armas": [
+  "camuflagem"
+ ],
+ "encontros": {
+  "hunter": "muda de cor, congela, foge para a pedra",
+  "presa": null,
+  "territorio": "balançar de cabeça e mudança de cor",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/cromatil.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/cromatil.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 0.5,
+  "correrMps": 5,
+  "hp": 30,
+  "dano": 0,
+  "ataquesIA": [
+   {
+    "nome": "chicotada_cauda",
+    "alcance": 0.5,
+    "dano": 2,
+    "preparoSeg": 0.2,
+    "recargaSeg": 1.2,
+    "regioes": [
+     "cabeca"
+    ],
+    "clipe": "tail_whip"
+   }
+  ]
+ }
+}
