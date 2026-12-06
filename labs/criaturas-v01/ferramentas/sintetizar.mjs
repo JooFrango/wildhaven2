@@ -107,6 +107,11 @@ export function repertorio(ctx, existentes) {
   return { lista, cobertos, contextos };
 }
 
+const VARIANTES = {
+  nharuk: { base: "temperate-plains", outras: ["tropical"] }, silvarano: { base: "temperate", outras: ["tropical"] },
+  cavoru: { base: "forest", outras: ["plains"] }, rocantraz: { base: "desert", outras: ["forest"] }, escarvao: { base: "cobre", outras: ["oliva", "rubro"] },
+};
+
 export function sintetizarEspecie(e, { gravar = true, saida = "assets" } = {}) {
   const bio = JSON.parse(fs.readFileSync(path.join(LAB, `biologia/${e.id}.json`), "utf8"));
   const base = fs.existsSync(path.join(LAB, `.tmp/rigs/${e.id}.glb`)) ? [path.join(LAB, `.tmp/rigs/${e.id}.glb`)] : e.lods.map(x => path.join(RAIZ, x));
@@ -140,12 +145,16 @@ export function sintetizarEspecie(e, { gravar = true, saida = "assets" } = {}) {
   if (!gravar) return res;
   const dirOut = saida === "assets" ? path.join(RAIZ, `assets/models/creatures/${e.id}/lab-v01`) : path.join(LAB, ".tmp", e.id);
   fs.mkdirSync(dirOut, { recursive: true });
-  base.forEach((arq, n) => {
+  // skins acordadas (diario F0): mesma malha e rig, textura por variante → os mesmos clipes em cada arquivo-irmão
+  const vr = VARIANTES[e.id], conjuntos = [{ variante: vr?.base ?? null, arquivos: base }];
+  for (const o of vr?.outras ?? []) conjuntos.push({ variante: o, arquivos: base.map(f => f.replace(vr.base, o)) });
+  for (const { variante, arquivos } of conjuntos) arquivos.forEach((arq, n) => {
+    if (!fs.existsSync(arq)) throw new Error(`${e.id}: variante ${variante} sem arquivo ${arq}`);
     const { glb, stats } = gravarGlb(arq, clipes.map(c => ({ nome: c.nome, fps: c.fps, quadros: c.quadros, extras: c.extras })));
-    const nomeArq = `${e.id}-lab-v01-lod${n}.glb`, dest = path.join(dirOut, nomeArq);
+    const nomeArq = `${e.id}${vr ? "-" + variante : ""}-lab-v01-lod${n}.glb`, dest = path.join(dirOut, nomeArq);
     fs.writeFileSync(dest, glb);
     const g = readGlb(dest);
-    res.lods.push({ arquivo: path.relative(RAIZ, dest).replaceAll("\\", "/"), base: path.relative(RAIZ, arq).replaceAll("\\", "/"), baseSha256: sha(fs.readFileSync(arq)), bytes: glb.length, sha256: sha(glb),
+    res.lods.push({ arquivo: path.relative(RAIZ, dest).replaceAll("\\", "/"), variante: variante ?? undefined, lod: n, base: path.relative(RAIZ, arq).replaceAll("\\", "/"), baseSha256: sha(fs.readFileSync(arq)), bytes: glb.length, sha256: sha(glb),
       triangulos: triangulos(g), ossos: (g.json.skins ?? []).reduce((s, k) => s + k.joints.length, 0) || r.juntas.length, clipes: g.json.animations.length, clipesNovos: stats.clipes, canais: stats.canais, nosIgnorados: [...new Set(stats.ignorados)] });
   });
   return res;

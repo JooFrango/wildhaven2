@@ -271,7 +271,7 @@ const VOO = {
       olhar(p, 0, 0.2 * sobe);
     },
     pesSoltos: t => t > 0.45 * ctx.esc, recolher: t => clamp((t - 0.5 * ctx.esc) / (0.5 * ctx.esc), 0, 1),
-    eventos: [{ t: 0.42 * ctx.esc, tipo: "impulso" }, ...[0, 1, 2, 3].map(k => ({ t: 0.45 * ctx.esc + k / ctx.fBate, tipo: "batida_asa" }))],
+    eventos: [{ t: 0.42 * ctx.esc, tipo: "impulso" }, ...[0, 1, 2, 3].map(k => ({ t: 0.45 * ctx.esc + k / ctx.fBate, tipo: "batida_asa" })).filter(e => e.t < 1.6 * ctx.esc)],
     semAlcance: true,
   }),
   voo: ctx => ({
@@ -614,6 +614,9 @@ const ATAQUES = {
         p.corpo.u += m(ctx, 1.2 * ctx.Lm * alt + 0.15 * ctx.Lm); p.corpo.pitch += -0.45 * mer; p.asas.abre += 1 - 0.6 * mer; p.asas.dobra += 0.8 * mer;
         p.asas.bate += 0.8 * Math.sin(TAU * ctx.fBate * t) * (1 - mer); olhar(p, 0, -0.3 * mer); p.mandibula += v === "mordida" ? 0.6 * env(t, F.antecipacao[1], F.contato - 0.02 * e, F.contato, F.contato + 0.06 * e) : 0;
         if (erro) p.asas.bate += 1.0 * Math.sin(TAU * ctx.fBate * 1.3 * t) * env(t, F.janela[1], F.janela[1] + 0.1 * e, F.recuperacao[0] + 0.3 * e, F.recuperacao[1]);
+        // agarrar: segura a presa e tenta erguê-la com batidas fortes; garras: golpe de passagem e sobe solto
+        if (v === "agarrar" && !erro) { const ergue = env(t, F.contato, F.janela[1], F.recuperacao[0] + 0.25 * e, F.recuperacao[1]); p.corpo.u += m(ctx, 0.35 * ctx.Lm * ergue); p.asas.bate += 1.1 * Math.sin(TAU * ctx.fBate * 1.6 * t) * ergue; p.corpo.pitch += 0.25 * ergue; }
+        if (v === "agarrar" && erro) { const tateia = env(t, F.contato, F.janela[1], F.recuperacao[0], F.recuperacao[1]); p.corpo.roll += 0.2 * Math.sin(TAU * 2.2 * t) * tateia; p.corpo.yaw += 0.25 * tateia; olhar(p, 0.4 * Math.sin(TAU * 1.5 * t) * tateia, -0.2 * tateia); }
       },
       pesSoltos: () => true, recolher: (t, F, erro) => 1 - env(t, F.antecipacao[1] - 0.1 * ctx.esc, F.contato - 0.03 * ctx.esc, F.janela[1], F.recuperacao[0] + 0.2 * ctx.esc) * 0.9,
       semAlcance: true, voz: ctx.vozAmeaca,

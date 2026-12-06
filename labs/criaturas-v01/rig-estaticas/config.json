@@ -1,0 +1,192 @@
+{
+ "_doc": "Marcos do esqueleto por espécie em coordenadas da criatura: f ao longo de 'frente' (cabeça), s para a direita (frente × cima; os membros dão |s| e são espelhados para L = s<0 e R = s>0), h acima do vértice mais baixo. Pontos do eixo são [f, h] (h null = meio da fatia central). coluna = pelve, espinha, peito; pernas.pontos = quadril, joelho, pé (+ ponta opcional; senão o pé desce até o chão); asas.pontos = ombro, cotovelo, mão, ponta. regras: a primeira que casa (partes = regex do nome da peça, regiao = faixas f/s/h) limita os ossos (ossos = regex), fixa um só (rigido) ou nomeia o osso pelo regex da peça (osso, com $1…).",
+ "branquelope": {
+  "cima": "+Z",
+  "frente": "-X",
+  "coluna": [[-0.33, 0.72], [0.05, 0.75], [0.42, 0.75]],
+  "pescoco": [[0.58, 0.88]],
+  "cabeca": [0.72, 1.08],
+  "cabecaFim": [1.04, 1.02],
+  "cauda": [[-0.45, 0.72], [-0.61, 0.66]],
+  "pernas": [
+   { "nome": "hind", "pai": "pelvis", "pontos": [[-0.36, 0.19, 0.62], [-0.23, 0.19, 0.3], [-0.29, 0.19, 0.09]] },
+   { "nome": "front", "pai": "chest", "pontos": [[0.45, 0.19, 0.64], [0.41, 0.19, 0.33], [0.5, 0.19, 0.09]] }
+  ],
+  "regras": [
+   { "regiao": { "f": [0.3, 1.1], "h": [1.15, 1.5] }, "ossos": "_head$", "rigido": true }
+  ]
+ },
+ "nevisco": {
+  "cima": "+Z",
+  "frente": "-X",
+  "coluna": [[-0.3, 0.55], [0.05, 0.6], [0.38, 0.62]],
+  "pescoco": [[0.48, 0.75]],
+  "cabeca": [0.6, 0.95],
+  "cabecaFim": [0.9, 0.72],
+  "cauda": [[-0.52, 0.6], [-0.64, 0.62]],
+  "pernas": [
+   { "nome": "hind", "pai": "pelvis", "pontos": [[-0.36, 0.31, 0.36], [-0.33, 0.31, 0.2], [-0.4, 0.31, 0.07]] },
+   { "nome": "front", "pai": "chest", "pontos": [[0.47, 0.31, 0.36], [0.44, 0.31, 0.2], [0.5, 0.31, 0.07]] }
+  ],
+  "regras": [
+   { "regiao": { "f": [0.4, 0.95], "h": [1, 1.45] }, "ossos": "_head$", "rigido": true }
+  ]
+ },
+ "casquim": {
+  "cima": "+Z",
+  "frente": "-X",
+  "coluna": [[-0.4, 0.5], [0.05, 0.55], [0.5, 0.55]],
+  "pescoco": [[0.66, 0.58]],
+  "cabeca": [0.8, 0.62],
+  "cabecaFim": [1.03, 0.5],
+  "cauda": [[-0.55, 0.45], [-0.72, 0.45], [-0.88, 0.45]],
+  "pernas": [
+   { "nome": "hind", "pai": "pelvis", "pontos": [[-0.48, 0.32, 0.4], [-0.42, 0.35, 0.21], [-0.47, 0.36, 0.07]] },
+   { "nome": "front", "pai": "chest", "pontos": [[0.66, 0.4, 0.4], [0.63, 0.41, 0.21], [0.7, 0.42, 0.08]] }
+  ]
+ },
+ "gelfaro": {
+  "_nota": "só as patas do meio tocam o chão; os membros traseiros do blockout ficam suspensos (h >= 0,27) e viram cadeia extra sem IK",
+  "cima": "+Z",
+  "frente": "+X",
+  "coluna": [[-0.6, 0.8], [0.1, 0.78], [0.5, 0.85]],
+  "pescoco": [[0.7, 0.95]],
+  "cabeca": [0.95, 1.1],
+  "cabecaFim": [1.3, 1.4],
+  "cauda": [[-0.85, 0.9], [-1.11, 0.9]],
+  "pernas": [
+   { "pai": "spine", "pontos": [[0.12, 0.17, 0.66], [0.25, 0.18, 0.37], [0.1, 0.18, 0.1]] }
+  ],
+  "membros": [
+   { "tipo": "membro_tras", "nomes": [ "0", "1" ], "pai": "pelvis", "pontos": [[-0.5, 0.17, 0.62], [-0.75, 0.18, 0.42], [-0.95, 0.18, 0.27]] }
+  ]
+ },
+ "tufrino": {
+  "cima": "+Z",
+  "frente": "-X",
+  "coluna": [[-0.15, 0.6], [0.05, 0.68], [0.25, 0.78]],
+  "pescoco": [[0.33, 0.95]],
+  "cabeca": [0.45, 1.12],
+  "cabecaFim": [0.77, 1.07],
+  "cauda": [[-0.45, 0.66], [-0.76, 0.66]],
+  "pernas": [
+   { "pai": "pelvis", "pontos": [[-0.15, 0.2, 0.45], [-0.1, 0.2, 0.28], [-0.2, 0.21, 0.08]] }
+  ],
+  "asas": { "pontos": [[0.2, 0.3, 0.85], [0.05, 0.42, 0.78], [-0.2, 0.44, 0.72], [-0.45, 0.36, 0.68]] }
+ },
+ "dodarro": {
+  "cima": "+Y",
+  "frente": "+X",
+  "coluna": [[-0.3, 1.45], [0.1, 1.6], [0.42, 1.85]],
+  "pescoco": [[0.6, 2.15]],
+  "cabeca": [0.85, 2.45],
+  "cabecaFim": [1.86, 2.25],
+  "cauda": [[-0.9, 1.75], [-1.67, 1.95]],
+  "pernas": [
+   { "pai": "pelvis", "pontos": [[-0.25, 0.3, 1.15], [0.05, 0.33, 0.68], [-0.18, 0.33, 0.18]] }
+  ],
+  "asas": { "pontos": [[0.3, 0.45, 1.85], [-0.1, 0.7, 1.75], [-0.6, 0.75, 1.65], [-1.3, 0.7, 1.55]] }
+ },
+ "sirocauro": {
+  "cima": "+Z",
+  "frente": "-X",
+  "coluna": [[-1.2, 3.8], [0.6, 3.9], [2.2, 4]],
+  "pescoco": [[2.9, null]],
+  "cabeca": [3.6, 4.3],
+  "cabecaFim": [5.88, 4],
+  "cauda": [[-3, null], [-4.8, null], [-6.6, null], [-8.66, null]],
+  "pernas": [
+   { "pai": "pelvis", "pontos": [[-1.4, 1.2, 3.6], [0.1, 1.5, 2.2], [-1.25, 1.6, 0.55]] }
+  ],
+  "bracos": { "pontos": [[1, 1.2, 4.3], [1.9, 1.7, 3.5], [2.8, 1.7, 2.7], [3.3, 1.6, 2.2]] }
+ },
+ "wyvern_montanha": {
+  "cima": "+Y",
+  "frente": "+X",
+  "coluna": [[-0.8, 1.6], [-0.1, 1.75], [0.6, 1.9]],
+  "pescoco": [[1.1, null], [1.6, null]],
+  "cabeca": [2.2, 3.2],
+  "cabecaFim": [3.68, 3],
+  "cauda": [[-1.6, null], [-2.5, null], [-3.4, null], [-4.5, null]],
+  "pernas": [
+   { "pai": "pelvis", "pontos": [[-0.8, 0.55, 1.25], [-0.4, 0.65, 0.75], [-0.65, 0.65, 0.2]] }
+  ],
+  "asas": { "pontos": [[0.2, 0.8, 2.3], [-0.4, 2.3, 2.6], [-0.9, 4.3, 3.6], [-1.25, 6.6, 4.8]] }
+ },
+ "quedravo": {
+  "cima": "+Y",
+  "frente": "+X",
+  "coluna": [[-0.6, 1.25], [0.05, 1.4], [0.55, 1.6]],
+  "pescoco": [[0.85, 1.9]],
+  "cabeca": [1.15, 2.3],
+  "cabecaFim": [1.94, 2.3],
+  "cauda": [[-1.5, 1.2], [-2.1, 1.15], [-2.74, 1.1]],
+  "pernas": [
+   { "pai": "pelvis", "pontos": [[-0.3, 0.45, 1.05], [-0.02, 0.5, 0.62], [-0.25, 0.5, 0.15]] }
+  ],
+  "asas": { "pontos": [[-0.3, 0.5, 1.9], [-0.8, 2.2, 2.3], [-1.1, 4, 3], [-1.35, 5.5, 3.7]] },
+  "regras": [
+   { "partes": "^(head_face|feather_collar_crest)$", "ossos": "_(head|neck_0)$" },
+   { "partes": "^legs_", "ossos": "_leg_|_pelvis$" },
+   { "partes": "^flight_", "ossos": "_wing_|_chest$" },
+   { "partes": "^tail_feathers$", "ossos": "_tail_" },
+   { "partes": "^(torso|chest_feathers)$", "ossos": "_(pelvis|spine|chest|neck_0|tail_0)$" }
+  ]
+ },
+ "brejaveo": {
+  "cima": "+Z",
+  "frente": "-X",
+  "coluna": [[-0.8, 1.3], [0.1, 1.35], [0.9, 1.35]],
+  "pescoco": [[1.35, 1.5]],
+  "cabeca": [1.95, 1.75],
+  "cabecaFim": [2.82, 1.75],
+  "mandibula": [[1.95, 1.5], [2.78, 1.45]],
+  "cauda": [[-1.2, 1.2], [-1.95, 1.15], [-2.7, 1.1]],
+  "pernas": [
+   { "nome": "hind", "pai": "pelvis", "pontos": [[-0.75, 0.6, 1.05], [-1.05, 0.85, 0.55], [-1, 0.95, 0.15]] },
+   { "nome": "front", "pai": "chest", "pontos": [[1.1, 0.5, 1.35], [1.28, 1, 0.75], [1.5, 1.2, 0.25]] }
+  ],
+  "regras": [
+   { "partes": "^(04|05|09|10|11|12|13|14|15|16|17)_", "ossos": "_head$", "rigido": true },
+   { "partes": "^(06|08|18)_", "ossos": "_jaw$", "rigido": true },
+   { "partes": "^07_", "ossos": "_(jaw|neck_0)$" },
+   { "partes": "^02_", "ossos": "_(neck_0|head|chest)$" },
+   { "partes": "^(22|23)_", "ossos": "_leg_hind_.*_foot$", "rigido": true },
+   { "partes": "^(26|27|34)_", "ossos": "_leg_front_.*_foot$", "rigido": true },
+   { "partes": "^19_", "ossos": "_leg_hind_|_pelvis$" },
+   { "partes": "^24_", "ossos": "_leg_front_|_chest$" },
+   { "partes": "^(28|29|30|31|32|33|35)_", "ossos": "_(pelvis|spine|chest)$" },
+   { "partes": "^03_", "ossos": "_tail_|_pelvis$" },
+   { "partes": "^01_", "ossos": "_(pelvis|spine|chest|neck_0|tail_0)$" }
+  ]
+ },
+ "clavascarnio": {
+  "cima": "+Y",
+  "frente": "-Z",
+  "coluna": [[-0.6, 1.35], [0, 1.4], [0.55, 1.4]],
+  "cabeca": [0.95, 1.5],
+  "cabecaFim": [1.2, 1.5],
+  "mandibula": [[0.85, 1.3], [1.15, 1.2]],
+  "pernas": [
+   { "nome": "1", "pai": "chest", "pontos": [[0.56, 1.15, 1.3], [1, 1.8, 0.81], [0.86, 2.12, 0.17]] },
+   { "nome": "2", "pai": "chest", "pontos": [[0.17, 1.25, 1.3], [0.31, 1.91, 0.81], [0.18, 2.3, 0.17]] },
+   { "nome": "3", "pai": "pelvis", "pontos": [[-0.32, 1.41, 1.35], [-0.65, 1.8, 0.81], [-0.78, 2.3, 0.17]] },
+   { "nome": "4", "pai": "pelvis", "pontos": [[-0.72, 1.51, 1.35], [-1.35, 1.91, 0.81], [-1.45, 2.12, 0.17]] }
+  ],
+  "bracos": { "nomes": [ "upper", "lower", "hand", "finger" ], "pontos": [[0.55, 0.8, 1.35], [1.15, 1.3, 1.35], [1.4, 1.45, 1.85], [1.9, 1.6, 1.85], [2.85, 1.6, 1.8]] },
+  "regras": [
+   { "partes": "^walk_([LR])([1-4])_(hinge|spur|femur)$", "osso": "clavascarnio_leg_$2_$1_upper" },
+   { "partes": "^walk_([LR])([1-4])_(tarsal_hinge|tibia)$", "osso": "clavascarnio_leg_$2_$1_lower" },
+   { "partes": "^walk_([LR])([1-4])_digging_claw$", "osso": "clavascarnio_leg_$2_$1_foot" },
+   { "partes": "^walk_[LR][12]_coxa$", "osso": "clavascarnio_chest" },
+   { "partes": "^walk_[LR][34]_coxa$", "osso": "clavascarnio_pelvis" },
+   { "partes": "^cheliped_([LR])_merus$", "osso": "clavascarnio_arm_$1_upper" },
+   { "partes": "^cheliped_([LR])_(elbow|carpus)$", "osso": "clavascarnio_arm_$1_lower" },
+   { "partes": "^chela_([LR])_(palm|fixed_finger|upper_tooth_\\d|armored_spur_\\d)$", "osso": "clavascarnio_arm_$1_hand" },
+   { "partes": "^chela_([LR])_(opposing_finger|lower_tooth_\\d)$", "osso": "clavascarnio_arm_$1_finger" },
+   { "partes": "^(eyestalk|compound_eye|eye_brow_spike|palp|facial_horn|front_brow)", "ossos": "_head$", "rigido": true },
+   { "partes": "^oral_", "ossos": "_jaw$", "rigido": true },
+   { "partes": ".", "ossos": "_(pelvis|spine|chest|head)$" }
+  ]
+ }
+}
