@@ -23,7 +23,10 @@ const P = {
   efeitos: qs.get("efeitos") !== "0", audio: qs.get("audio") !== "0", vel: +(qs.get("vel") ?? 1), semente: +(qs.get("semente") ?? 1),
   raio: +(qs.get("raio") ?? 40), centro: qs.get("centro")?.split(",").map(Number), especies: qs.get("especies")?.split(","),
   cam: qs.get("cam") ?? "alto", fundir: qs.get("fundir") !== "0", cobertura: qs.get("cobertura") !== "0", mistura: qs.get("mistura") === "1", bench: qs.get("bench"), gravar: qs.get("gravar"), dur: +(qs.get("dur") ?? 20),
+  // luta-piloto: ?luta=arumbar,sirocauro&semente=7&caixas=1&replay=acerto|erroContra&varrer=1-40
+  luta: qs.get("luta")?.split(","), caixas: qs.get("caixas") === "1", replay: qs.get("replay"), varrer: qs.get("varrer"),
 };
+if (P.luta) Object.assign(P, { especies: P.luta, n: 0, enc: 0, fundir: true, cam: qs.get("cam") ?? "luta" });
 const rng = new XorShift32(P.semente || 1), rnd = () => rng.nextF64(), escolher = l => l[Math.floor(rnd() * l.length)];
 const SOLO = { savana: "terra", planicies: "terra", temperada: "terra", cordilheira: "terra", caverna: "terra", deserto: "areia", megadunas: "areia", bosque: "vegetacao", vertical: "vegetacao", aguas: "agua", manguezal: "agua" }[P.setor] ?? "terra";
 const estado = { criaturas: true, encontros: P.fonte === "lab", efeitos: P.efeitos, audio: P.audio };
@@ -173,6 +176,23 @@ function prepararMarcas(objetos) {
   return u;
 }
 
+// vértice (pose atual) mais próximo do ponto de contato; a marca vive na pose de ligação desse vértice.
+// escala (opcional): tamanho da marca em metros (a luta usa o tamanho da arma); sem ela, uma fração da malha.
+function marcarEm(quem, alvoP, escala) {
+  const malha = []; quem.lods[quem.lod].traverse(o => o.isSkinnedMesh && malha.push(o)); if (!malha.length || !quem.marcas) return null;
+  let melhor = null, dmin = Infinity; const v = new THREE.Vector3();
+  for (const m of malha) {
+    const n = m.geometry.attributes.position.count, passo = Math.max(1, Math.floor(n / 600));
+    for (let i = 0; i < n; i += passo) { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld); const d = v.distanceToSquared(alvoP); if (d < dmin) { dmin = d; melhor = [m, i]; } }
+  }
+  const [m, i] = melhor, g = m.geometry, c = new THREE.Vector3().fromBufferAttribute(g.attributes.position, i), nrm = g.attributes.normal ? new THREE.Vector3().fromBufferAttribute(g.attributes.normal, i).normalize() : new THREE.Vector3(0, 1, 0);
+  g.computeBoundingSphere(); const raio = escala ? escala / 0.14 : g.boundingSphere.radius;
+  const aleat = new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5), dir = aleat.cross(nrm).normalize();
+  const u = quem.marcas, k = u.prox; u.prox = (k + 1) % MAX_MARCAS;
+  u.uMC.value[k].set(c.x, c.y, c.z, raio * 0.14); u.uMD.value[k].set(dir.x, dir.y, dir.z, raio * 0.035); u.uMN.value[k].set(nrm.x, nrm.y, nrm.z, raio * 0.009);
+  return { vertice: i, malha: m.name, raioMalha: +raio.toFixed(3), distancia: +Math.sqrt(dmin).toFixed(3) };
+}
+
 // ---------- sangue instanciado + poças ----------
 class Sangue {
   constructor(max = 384, maxPocas = 96) {
@@ -224,6 +244,13 @@ class Sangue {
     this.ativos = ativos; this.pocasAtivas = pocas;
   }
   set visivel(v) { this.gotas.visible = this.pocas.visible = v; }
+  limpar() {
+    const zero = this.m.makeScale(0, 0, 0);
+    this.vida.fill(0); this.pIdade.fill(1e9); this.prox = this.proxPoca = 0;
+    for (let i = 0; i < this.max; i++) this.gotas.setMatrixAt(i, zero);
+    for (let j = 0; j < this.maxPocas; j++) this.pocas.setMatrixAt(j, zero);
+    this.gotas.instanceMatrix.needsUpdate = this.pocas.instanceMatrix.needsUpdate = true;
+  }
 }
 const sangue = new Sangue();
 
@@ -248,15 +275,26 @@ class Instancia {
     if (this.doc && motor) motor.reter(this.doc);
   }
   tem(nome) { const cob = indice.especies[this.id].cobertos?.[nome?.replace(/^lab_/, "")]; return this.r0.clipes.has(nome) || (!!cob && this.r0.clipes.has(cob)); }
-  tocar(nome, { loop } = {}) {
+  // misturar (s): o clipe anterior segue no tempo dele e sai aos poucos (pose e deslocamento), sem estalo na troca
+  tocar(nome, { loop, misturar = 0 } = {}) {
     if (!this.r0.clipes.size) { this.clipe = null; this.dur = 1; this.loop = true; this.tempo = 0; this.tc = 0; this.acoes = []; this.ex = null; return; } // GLB base estático
     const cob = indice.especies[this.id].cobertos?.[nome?.replace(/^lab_/, "")];
     if (!this.r0.clipes.has(nome) && cob && this.r0.clipes.has(cob)) nome = cob; // núcleo coberto por clipe existente (manifesto)
     if (!this.tem(nome)) { M.faltando.push(`${this.id}:${nome}`); nome = [...this.r0.clipes.keys()].find(n => /idle|lab_farejar/.test(n)) ?? [...this.r0.clipes.keys()][0]; }
     const c = this.r0.clipes.get(nome), ex = this.r0.ex.get(nome);
+    if (this.antes) for (const a of this.antes.acoes) a.stop();
+    this.antes = misturar > 0 && this.acoes.length && nome !== this.clipe ? { acoes: this.acoes, ex: this.ex, clipe: this.clipe, tempo: this.tempo, dur: this.dur, loop: this.loop, tc: this.tc, t: 0, T: misturar, w: 0 } : null;
     this.clipe = nome; this.dur = c.duration; this.loop = loop ?? (ex?.loop ?? /andar|trote|corrida|idle|walk|cauteloso|curva/.test(nome)); this.tempo = 0; this.tc = -1e-6;
     this.ex = ex; this.frente.fromArray(ex?.frente ?? this.r0.frente).applyQuaternion(this.r0.orientacao);
-    this.acoes = this.mixers.map((mx, i) => { mx.stopAllAction(); const cl = this.recs[i].clipes.get(nome) ?? c; const a = mx.clipAction(cl); a.play(); a.paused = true; return a; });
+    this.acoes = this.mixers.map((mx, i) => { if (!this.antes) mx.stopAllAction(); const cl = this.recs[i].clipes.get(nome) ?? c; const a = mx.clipAction(cl); a.enabled = true; a.setEffectiveWeight(this.antes ? 0 : 1); a.play(); a.paused = true; return a; });
+  }
+  // deslocamento do clipe neste instante (extras.lab.mov), misturado com o clipe que está saindo: [V, W, Vl]
+  mov() {
+    const am = (ex, tc) => { const mv = ex?.mov; if (!mv) return [0, 0, 0]; const k = Math.max(0, Math.floor(tc * (mv.fps ?? 30))), val = x => (Array.isArray(x) ? x[Math.min(x.length - 1, k)] ?? 0 : x ?? 0); return [val(mv.V), val(mv.W), val(mv.Vl)]; };
+    const m = am(this.ex, Math.max(0, this.tc));
+    if (!this.antes) return m;
+    const w = this.antes.w, n = am(this.antes.ex, this.antes.tc);
+    return m.map((x, i) => w * x + (1 - w) * n[i]);
   }
   get pos() { return this.raiz.position; }
   olharPara(x, z) { this.rumo = ang(new THREE.Vector3(x - this.pos.x, 0, z - this.pos.z)) - ang(this.frente); }
@@ -281,12 +319,18 @@ class Instancia {
     this.pos.y = alturaEm(this.pos.x, this.pos.z) + (this.elevar ?? 0);
     // LOD por distância relativa ao tamanho; além do limite some e não anima
     const d = camPos.distanceTo(this.pos), esc = Math.max(this.alt, this.comp * 0.5);
-    const lod = Math.min(this.lods.length - 1, d < esc * 22 ? 0 : d < esc * 55 ? 1 : 2);
-    const longe = d > esc * 140 + 40;
+    const lod = this.sempreAnima ? 0 : Math.min(this.lods.length - 1, d < esc * 22 ? 0 : d < esc * 55 ? 1 : 2);
+    const longe = !this.sempreAnima && d > esc * 140 + 40;
     this.raiz.visible = !longe;
     if (lod !== this.lod) { this.lods[this.lod].visible = false; this.lods[lod].visible = true; this.lod = lod; }
     esfera.center.copy(this.pos).y += this.alt * 0.5; esfera.radius = esc;
-    this.animou = !longe && frustum.intersectsSphere(esfera);
+    this.animou = this.sempreAnima || (!longe && frustum.intersectsSphere(esfera)); // luta: a pose decide o contato, então anima sempre
+    if (this.antes) { // clipe que sai: segue no tempo dele com peso decrescente
+      const b = this.antes; b.t += dt; b.tempo += dt; b.w = Math.min(1, b.t / b.T); b.tc = b.loop ? b.tempo % b.dur : Math.min(b.tempo, b.dur);
+      if (b.w >= 1) { for (const a of b.acoes) a.stop(); this.antes = null; }
+      else { const a = b.acoes[this.lod]; if (a) { a.time = b.tc; a.setEffectiveWeight(1 - b.w); } }
+    }
+    if (this.acoes[this.lod]) this.acoes[this.lod].setEffectiveWeight(this.antes ? this.antes.w : 1);
     if (this.animou && this.acoes[this.lod]) { const a = this.acoes[this.lod]; a.time = tc; this.mixers[this.lod].update(0); }
     // marcadores de som atravessados neste quadro (tempo do clipe)
     this.tc = tc;
@@ -298,7 +342,7 @@ class Instancia {
     const enc = this.encontro, emJanela = (a, b, t) => t > a && t <= b;
     for (const m of c.marcadores) {
       const passou = t1 >= t0 ? emJanela(t0, t1, m.t) : emJanela(t0, this.dur, m.t) || emJanela(-1, t1, m.t);
-      if (!passou) continue;
+      if (!passou || (this.filtroMarcador && !this.filtroMarcador(m))) continue;
       if (enc) enc.registrarMarcador(this, m);
       if (!estado.audio || !motor || motor.ctx.state !== "running") {
         if (enc && m.contato && this.acerto && enc.atacante === this) { enc.v.contatosSemAudio++; enc.v.motivoSemAudio = !estado.audio ? "audio desligado" : !motor ? "sem motor" : "ctx " + motor.ctx.state; }
@@ -347,6 +391,13 @@ const nova = id => {
   if (fila?.length) { const i = fila.pop(); i.reativar(); return i; }
   const i = new Instancia(id, k.split(":")[1], recursos.get(k)); i.chave = k; M.cena.instanciasCriadas = (M.cena.instanciasCriadas ?? 0) + 1; return i;
 };
+
+// ---------- luta-piloto ----------
+let luta = null;
+if (P.luta) {
+  const { Luta } = await import("./luta.js");
+  luta = new Luta({ cena, camera, centro, alturaEm, nova, sangue, estado, motor: () => motor, marcarEm, prepararMarcas, M, P, SOLO, semear: s => (rng.state = s >>> 0), hud });
+}
 
 // ---------- multidão ----------
 const multidao = [];
@@ -489,20 +540,8 @@ class Encontro {
     sangue.jorrar(p, dir, Math.round(10 + 14 * escala), Math.max(0.5, quem.alt) * escala);
   }
   marcar(quem, de) {
-    // vértice (pose atual) mais próximo do ponto de contato; a marca vive na pose de ligação desse vértice
-    const malha = []; quem.lods[quem.lod].traverse(o => o.isSkinnedMesh && malha.push(o)); if (!malha.length) return;
     const alvoP = quem.pos.clone(); alvoP.y += quem.alt * 0.55; alvoP.addScaledVector(de.pos.clone().sub(quem.pos).setY(0).normalize(), quem.comp * 0.3);
-    let melhor = null, dmin = Infinity; const v = new THREE.Vector3();
-    for (const m of malha) {
-      const n = m.geometry.attributes.position.count, passo = Math.max(1, Math.floor(n / 600));
-      for (let i = 0; i < n; i += passo) { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld); const d = v.distanceToSquared(alvoP); if (d < dmin) { dmin = d; melhor = [m, i]; } }
-    }
-    const [m, i] = melhor, g = m.geometry, c = new THREE.Vector3().fromBufferAttribute(g.attributes.position, i), nrm = g.attributes.normal ? new THREE.Vector3().fromBufferAttribute(g.attributes.normal, i).normalize() : new THREE.Vector3(0, 1, 0);
-    g.computeBoundingSphere(); const raio = g.boundingSphere.radius;
-    const aleat = new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5), dir = aleat.cross(nrm).normalize();
-    const u = quem.marcas, k = u.prox; u.prox = (k + 1) % MAX_MARCAS;
-    u.uMC.value[k].set(c.x, c.y, c.z, raio * 0.14); u.uMD.value[k].set(dir.x, dir.y, dir.z, raio * 0.035); u.uMN.value[k].set(nrm.x, nrm.y, nrm.z, raio * 0.009);
-    this.v.marca = { vertice: i, malha: m.name, raioMalha: +raio.toFixed(3) };
+    const r = marcarEm(quem, alvoP); if (r) this.v.marca = r;
   }
   terminar() {
     if (this.quadroSom !== undefined) this.v.sangueNoQuadroDoContato = this.quadroSom === this.quadroContato;
@@ -533,6 +572,7 @@ $("iniciar").onclick = async () => { await ligarAudio(); $("iniciar").textConten
 
 // ---------- câmeras fixas (mesmas em todas as fases e fontes) ----------
 const CAMS = {
+  luta: () => luta ? [luta.cam.pos, luta.cam.alvo] : CAMS.alto(),
   lateral: () => {
     const e = encontros.find(e => !e.inativo), a = e?.atacante ?? multidao[0];
     if (!a) return CAMS.alto();
@@ -571,6 +611,7 @@ function quadro(agora) {
     if (inst.atualizar(dt, frustum, camera.position, esfera) || (inst.loop && inst.tempo >= inst.dur * inst.voltas)) { inst.tocar(escolher(inst.rotina)); inst.voltas = 1 + Math.floor(rnd() * 2); }
     animadas += inst.animou ? 1 : 0;
   }
+  if (luta) luta.avancar(dt);
   for (const e of encontros) {
     e.visivel = estado.encontros;
     if (!estado.encontros || e.inativo) continue;
@@ -600,7 +641,7 @@ function quadro(agora) {
   if (motor && estado.audio) { const fr = new THREE.Vector3(); camera.getWorldDirection(fr); const b0 = performance.now(); motor.ouvinte(camera.position, fr, camera.up); tempoAudio += performance.now() - b0; }
   if (!P.bench && !P.gravar) ctl.update();
   const a3 = performance.now();
-  if (camAtual === "lateral") porCamera("lateral");
+  if (camAtual === "lateral" || camAtual === "luta") porCamera(camAtual);
   renderer.render(cena, camera);
   const a4 = performance.now();
   if (janela) {
@@ -608,7 +649,9 @@ function quadro(agora) {
     janela.calls = Math.max(janela.calls, renderer.info.render.calls); janela.tris = Math.max(janela.tris, renderer.info.render.triangles); janela.animadas += animadas;
   }
   if (agora - ultimoHeap > 1000) { ultimoHeap = agora; M.heap.push([Math.round(agora / 1000), heap(), renderer.info.memory.geometries, renderer.info.memory.textures, motor?.carregados() ?? 0, motor?.vozes.length ?? 0]); if (M.heap.length > 900) M.heap.shift(); }
-  if (quadroN % 15 === 0) {
+  if (luta) luta.desenhar();
+  if (quadroN % 15 === 0 && luta) luta.mostrar();
+  else if (quadroN % 15 === 0) {
     const ultimos = M.verificacao.encontros.slice(-4).map(v => `${v.especie}/${v.contexto}→${v.resultado}`).join("  ");
     hud(`${P.setor} R1 (SHA ok) · ${P.fonte} · ${camAtual} · ${(1000 / Math.max(1, dtReal * 1000)).toFixed(0)} fps · calls ${renderer.info.render.calls} · tris ${(renderer.info.render.triangles / 1e6).toFixed(2)} M\n` +
       `multidão ${multidao.length} · encontros ${encontros.length} (${M.verificacao.encontros.length} concluídos) · animadas ${animadas} · gotas ${sangue.ativos} poças ${sangue.pocasAtivas ?? 0} · vozes ${motor?.vozes.length ?? 0}\n${ultimos}`);
@@ -664,8 +707,37 @@ async function gravar() {
   M.video = { nome: P.gravar, bytes: blob.size, status: r.status, audio: !!motor && motor.ctx.state === "running", vel: P.vel, segundos: P.dur };
   M.pronto = true; hud($("hud").textContent + `\nVÍDEO SALVO ${P.gravar} (${(blob.size / 1e6).toFixed(1)} MB)`);
 }
-window.__cena = { estado, porCamera, medir, ligarAudio, encontros, multidao, sangue, motor: () => motor };
+// luta: a luta inteira em velocidade normal com som e, em seguida, o replay 0,25× do momento decisivo
+async function gravarLuta() {
+  const fluxo = renderer.domElement.captureStream(30);
+  if (motor) for (const tr of motor.gravacao.stream.getAudioTracks()) fluxo.addTrack(tr);
+  const rec = new MediaRecorder(fluxo, { mimeType: "video/webm;codecs=vp9,opus", videoBitsPerSecond: 3_000_000, audioBitsPerSecond: 128_000 }), partes = [];
+  rec.ondataavailable = e => e.data.size && partes.push(e.data);
+  const fim = new Promise(r => (rec.onstop = r));
+  luta.gravarFita = true; luta.reiniciar(P.semente); await luta.prepararSons();
+  rec.start(1000);
+  const limite = performance.now() + P.dur * 1000;
+  // termina no fim da luta ou, com replay pedido, alguns segundos depois do momento decisivo (vídeo curto)
+  const passou = () => { const m = P.replay && luta.momento(P.replay); return m && luta.t >= m.t1 + 4; };
+  while (!(luta.fim && luta.t >= luta.fim.t + 2) && !passou() && performance.now() < limite) await espera(100);
+  const m = luta.momento(P.replay);
+  if (m) { await luta.reproduzir(m.t0, m.t1, 0.25, m.lentos); while (luta.reproducao) await espera(100); await espera(600); }
+  rec.stop(); await fim;
+  const blob = new Blob(partes, { type: "video/webm" });
+  const r = await fetch(RAIZ + `labs/criaturas-v01/videos/${P.gravar}.webm`, { method: "PUT", body: blob });
+  M.video = { nome: P.gravar, bytes: blob.size, status: r.status, audio: !!motor && motor.ctx.state === "running", semente: P.semente, replay: m ?? null, segundosLuta: +luta.t.toFixed(2) };
+  M.luta = luta.resumo(); M.pronto = true; hud(`VÍDEO SALVO ${P.gravar} (${(blob.size / 1e6).toFixed(1)} MB)`);
+}
+window.__cena = { estado, porCamera, medir, ligarAudio, encontros, multidao, sangue, motor: () => motor, luta };
 if (P.bench || P.gravar) {
   hud("pronto — clique em 'iniciar áudio' para começar");
-  $("iniciar").onclick = async () => { $("iniciar").remove(); if (P.audio) await ligarAudio(); if (P.bench) bench(); else gravar(); };
+  $("iniciar").onclick = async () => { $("iniciar").remove(); if (P.audio) await ligarAudio(); if (P.bench) bench(); else if (luta) gravarLuta(); else gravar(); };
+}
+if (luta && P.varrer) { // varredura de sementes sem desenhar: resumo de cada luta em __metricas.varredura
+  const [a, b] = P.varrer.split("-").map(Number); M.varredura = [];
+  for (let s = a; s <= (b ?? a); s++) { M.varredura.push(luta.simular(s)); hud(`varrendo semente ${s}`); await espera(0); }
+  M.pronto = true;
+} else if (luta && !P.gravar) {
+  luta.reiniciar(P.semente);
+  $("iniciar").onclick = async () => { await ligarAudio(); await luta.prepararSons(); $("iniciar").textContent = "áudio: " + motor.ctx.state; };
 }

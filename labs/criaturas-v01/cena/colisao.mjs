@@ -25,18 +25,25 @@ export function bordaFrontal(alvo, dir) {
   return (b.x-alvo.pos.x)*dir.x + (b.z-alvo.pos.z)*dir.z + raio(b, dir.x, dir.z);
 }
 
-// Teorema dos eixos separadores, com o menor deslocamento que libera os corpos.
-export function separar(a, b, pesoA = 0.5) {
+// Teorema dos eixos separadores: a menor sobreposição dos troncos e a direção que os libera (null se não se tocam).
+export function penetracao(a, b) {
   const limite = a.corpo.alcance + b.corpo.alcance;
-  if (Math.abs(a.pos.x - b.pos.x) >= limite || Math.abs(a.pos.z - b.pos.z) >= limite) return false;
+  if (Math.abs(a.pos.x - b.pos.x) >= limite || Math.abs(a.pos.z - b.pos.z) >= limite) return null;
   const u = projetar(a), v = projetar(b), dx = v.x-u.x, dz = v.z-u.z;
   let menor = Infinity, nx = 0, nz = 0;
   for (const [x,z] of [[u.c,-u.s],[u.s,u.c],[v.c,-v.s],[v.s,v.c]]) {
     const d = dx*x + dz*z, sobre = raio(u,x,z) + raio(v,x,z) - Math.abs(d);
-    if (sobre <= 1e-7) return false;
+    if (sobre <= 1e-7) return null;
     if (sobre < menor) { menor = sobre; nx = d < 0 ? -x : x; nz = d < 0 ? -z : z; }
   }
-  a.pos.x -= pesoA*menor*nx; a.pos.z -= pesoA*menor*nz;
-  b.pos.x += (1-pesoA)*menor*nx; b.pos.z += (1-pesoA)*menor*nz;
+  return { menor, nx, nz };
+}
+
+// O menor deslocamento que libera os corpos; pesoA é a parte que cabe a "a".
+export function separar(a, b, pesoA = 0.5) {
+  const p = penetracao(a, b);
+  if (!p) return false;
+  a.pos.x -= pesoA*p.menor*p.nx; a.pos.z -= pesoA*p.menor*p.nz;
+  b.pos.x += (1-pesoA)*p.menor*p.nx; b.pos.z += (1-pesoA)*p.menor*p.nz;
   return true;
 }

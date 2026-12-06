@@ -25,6 +25,7 @@ Laboratório **independente**: biologia, ecologia, animação, combate, aparênc
 | desempenho | `desempenho/RELATORIO.md` e `desempenho/*.json` |
 | matriz final por espécie | `MATRIZ-ESPECIES.md` / `matriz-especies.json` |
 | vídeos com áudio | `videos/<setor>-normal.webm` e `videos/<setor>-lento.webm` (0,25×) |
+| luta-piloto arumbar × sirocauro | `luta/LUTA-PILOTO.md`, `cena/luta.js`, `luta/*.json`, `videos/luta-*.webm` |
 | diário | `progresso/diario.md` |
 
 ## Reproduzir
@@ -55,6 +56,7 @@ Parâmetros da cena (`cena/cena.js`):
 - `cam=alto|chao|perto|lateral`. A câmera lateral acompanha o primeiro encontro ou, em uma cena sem encontros, a primeira criatura.
 - `bench=1`
 - `gravar=<nome>`
+- luta-piloto: `luta=arumbar,sirocauro&semente=<n>`, com `caixas=1` (cápsulas, regiões e ponto de impacto), `replay=acerto|erroContra` e `varrer=<a>-<b>`. Ver `luta/LUTA-PILOTO.md`.
 
 ## Limites conhecidos
 
