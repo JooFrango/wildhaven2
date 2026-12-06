@@ -1,0 +1,129 @@
+{
+ "id": "serpaduna",
+ "nome": "Serpáduna",
+ "origemModelo": "build-real-v04-2",
+ "papel": "predador",
+ "massaKg": 900,
+ "biomasMapa": [
+  "deserto",
+  "megadunas"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "deserto, megadunas",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "dieta": {
+   "texto": "presas médias e grandes",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serpaduna.json"
+   ]
+  },
+  "agua": {
+   "texto": "metabólica",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serpaduna.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 18 m em 160°, audição 8 m, olfato 45 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serpaduna.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "enterrada na areia",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "noturno",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serpaduna.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitária",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serpaduna.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "enterrada no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "caça dunlingua e arraia",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serpaduna.json"
+   ]
+  },
+  "sinais": {
+   "texto": "chocalho e silvo",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "sulcos sinuosos na areia",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "emboscadora",
+ "anatomia": "serpente",
+ "armas": [
+  "bote",
+  "constrição"
+ ],
+ "encontros": {
+  "hunter": "silvo de aviso, bote e constrição",
+  "presa": "emboscada térmica, bote e constrição",
+  "territorio": "silvo",
+  "carnivoro": "silvo e recuo"
+ },
+ "fontesBrutas": {
+  "ficha": null,
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/serpaduna.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\serpaduna\\v03\\README.md"
+ },
+ "numeros": {
+  "andarMps": 0.8,
+  "correrMps": 4.5,
+  "hp": 420,
+  "dano": 1,
+  "ataquesIA": [
+   {
+    "nome": "bote",
+    "alcance": 4.5,
+    "dano": 4,
+    "preparoSeg": 0.5,
+    "recargaSeg": 4,
+    "regioes": [
+     "pescoco",
+     "tronco",
+     "pernas",
+     "flanco"
+    ],
+    "clipe": "ambush_strike",
+    "exigeSurpresa": true
+   },
+   {
+    "nome": "mordida",
+    "alcance": 2.6,
+    "dano": 3,
+    "preparoSeg": 0.35,
+    "recargaSeg": 2.5,
+    "regioes": [
+     "pescoco",
+     "tronco",
+     "pernas",
+     "flanco"
+    ],
+    "clipe": "venom_bite"
+   }
+  ]
+ }
+}

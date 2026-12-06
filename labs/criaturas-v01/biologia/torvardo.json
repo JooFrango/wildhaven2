@@ -1,0 +1,95 @@
+{
+ "id": "torvardo",
+ "nome": "Torvardo",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 1400,
+ "biomasMapa": [
+  "savana",
+  "planicies"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana, planicies",
+   "fonte": [
+    "creatures/species/torvardo.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "capins altos e duros",
+   "fonte": [
+    "creatures/species/torvardo.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe todo dia",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "savana aberta",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "manadas",
+   "fonte": [
+    "creatures/species/torvardo.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "banho de lama",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "filhotes visados por gravarto",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "mugido grave",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas grandes de casco",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "protetor",
+ "anatomia": "quad_casco",
+ "armas": [
+  "massa",
+  "chifres"
+ ],
+ "encontros": {
+  "hunter": "carga frontal",
+  "presa": null,
+  "territorio": "empurrões de testa",
+  "carnivoro": "carga em defesa"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/torvardo.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 232,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

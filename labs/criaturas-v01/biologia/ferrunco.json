@@ -1,0 +1,122 @@
+{
+ "id": "ferrunco",
+ "nome": "Ferrunco",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 220,
+ "biomasMapa": [
+  "temperada",
+  "vertical",
+  "planicies"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "temperada, vertical, planicies",
+   "fonte": [
+    "creatures/species/ferrunco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\ferrunco\\README.md"
+   ]
+  },
+  "dieta": {
+   "texto": "cupins e formigas",
+   "fonte": [
+    "creatures/species/ferrunco.json",
+    "labs/ia-criaturas/config/eco/especies/ferrunco.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\ferrunco\\README.md"
+   ]
+  },
+  "agua": {
+   "texto": "bebe nos riachos",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/ferrunco.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 30 m em 240°, audição 25 m, olfato 120 m",
+   "fonte": [
+    "creatures/species/ferrunco.json",
+    "labs/ia-criaturas/config/eco/especies/ferrunco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "tocas cavadas",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/ferrunco.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitário, mãe com filhote",
+   "fonte": [
+    "creatures/species/ferrunco.json",
+    "labs/ia-criaturas/config/eco/especies/ferrunco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "toca no frio",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "concorre com pica-termita; presa de nharuk",
+   "fonte": [
+    "creatures/species/ferrunco.json",
+    "labs/ia-criaturas/config/eco/especies/ferrunco.json"
+   ]
+  },
+  "sinais": {
+   "texto": "fungado, batida de garra",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "cupinzeiros rasgados, pegadas com garras longas",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "pacato, perigoso acuado",
+ "anatomia": "quad_garra",
+ "armas": [
+  "garras"
+ ],
+ "encontros": {
+  "hunter": "ergue-se e golpeia com as garras",
+  "presa": null,
+  "territorio": "exibição em pé",
+  "carnivoro": "fica em pé e golpeia"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/ferrunco.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/ferrunco.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\ferrunco\\README.md"
+ },
+ "numeros": {
+  "andarMps": 1.5,
+  "correrMps": 4.5,
+  "hp": 320,
+  "dano": 0,
+  "ataquesIA": [
+   {
+    "nome": "patada",
+    "alcance": 1.2,
+    "dano": 14,
+    "preparoSeg": 0.5,
+    "recargaSeg": 1.8,
+    "regioes": [
+     "tronco",
+     "cabeca",
+     "pernas"
+    ],
+    "clipe": "defend"
+   }
+  ]
+ }
+}

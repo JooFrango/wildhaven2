@@ -1,0 +1,94 @@
+{
+ "id": "mastelio",
+ "nome": "Mastélio",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 975,
+ "biomasMapa": [
+  "savana"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana",
+   "fonte": [
+    "creatures/species/mastelio.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "frutos caídos, vagens grandes e folhas macias",
+   "fonte": [
+    "creatures/species/mastelio.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe muito; usa a tromba",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "bosques de acácia",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "manadas familiares",
+   "fonte": [
+    "creatures/species/mastelio.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "banho de poeira e lama",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "adultos sem predador; filhotes visados",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "trombeta, orelhas abertas",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas grandes e redondas, galhos quebrados",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "calmo, protetor",
+ "anatomia": "quad_casco",
+ "armas": [
+  "tromba",
+  "massa"
+ ],
+ "encontros": {
+  "hunter": "ameaça com a tromba, carga se ameaçado",
+  "presa": null,
+  "territorio": "empurrões de testa",
+  "carnivoro": "carga em defesa dos filhotes"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/mastelio.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 195,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

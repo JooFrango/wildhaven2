@@ -91,3 +91,16 @@ Dodarro (montaria/selvagem) e Wyvern (macho/fêmea, montaria/selvagem) são vari
 ### Decisões da F0
 1. Versão-base de cada espécie: catálogo da Build Real, depois laboratório IA v4, depois o GLB animado com mais clipes (no empate, o que tem mais LODs e a versão mais nova), depois o blockout selvagem mais novo.
 2. Os GLBs novos acrescentam clipes por cima dos originais copiados byte a byte. Os clipes antigos ficam intactos e o arquivo novo ganha nome versionado (`lab-v01`).
+
+### Correção da F0: versões reprovadas
+- **Brejáveo**: forma v01 e rig v02 foram rejeitados visualmente pelo diretor (`brejaveo/v03/README.md`). A base passa a ser o blockout `v03`, que não tem rig.
+- **Sirocauro**: a v04 foi reprovada e o README pede "não reutilizar animação da v04 sem novo skinning" (`sirocauro/v05/README.md`). A base passa a ser o blockout `v05`.
+- Com isso ficam 11 espécies estáticas para riggar: branquelope, brejaveo, casquim, clavascarnio, dodarro, gelfaro, nevisco, quedravo, sirocauro, tufrino e wyvern_montanha.
+- As 60 espécies se dividem em 35 com skin, 14 de nós rígidos e 11 sem rig.
+
+## F1 · Biologia (2026-12-05)
+- Ferramentas: `ferramentas/biologia.mjs` e `biologia/propostas.mjs`. Saída: `biologia/<id>.json` e `biologia/BIOLOGIA.md`.
+- Fontes cruzadas: fichas `creatures/species`, catálogo da Build Real, configs de ecologia da IA v4 (18 espécies), inventário de migração e READMEs dos assets.
+- Ao todo são 660 campos (60 espécies × 11 dimensões). **442 deles (67%) são propostos**, sem fonte, e ficam marcados assim. O restante cita o arquivo de onde veio.
+- O dossiê também registra, por espécie, a reação a cada um dos quatro contextos de encontro, a classe de anatomia do sintetizador e as armas naturais.
+- Validação: `test/biologia.test.mjs` passou. Ele confere 60 dossiês completos, que cada fonte citada existe e que nenhuma presa herbívora tem comportamento de caça.

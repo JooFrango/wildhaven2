@@ -1,0 +1,95 @@
+{
+ "id": "garruva",
+ "nome": "Garruva",
+ "origemModelo": "build-real-v04-2",
+ "papel": "predador",
+ "massaKg": 350,
+ "biomasMapa": [
+  "savana",
+  "deserto"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana, deserto",
+   "fonte": [
+    "creatures/species/garruva.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "carniça e restos de carcaça",
+   "fonte": [
+    "creatures/species/garruva.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe nos poços",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "sombra de rochas",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "solitário, aglomera-se em carcaças",
+   "fonte": [
+    "creatures/species/garruva.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "abriga-se do calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "disputa carcaça com carniroca e varrisco",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "silvo e cauda batendo",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "carcaças rasgadas, pegadas de réptil com cauda arrastada",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "teimoso, perigoso na carcaça",
+ "anatomia": "quad_garra",
+ "armas": [
+  "mandíbula",
+  "cauda"
+ ],
+ "encontros": {
+  "hunter": "silvo, estalo de mandíbula, varrida de cauda e recuo",
+  "presa": "acaba com presa ferida",
+  "territorio": "silvo e investida curta na carcaça",
+  "carnivoro": "disputa a carcaça com estalos"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/garruva.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 120,
+  "dano": 23,
+  "ataquesIA": null
+ }
+}

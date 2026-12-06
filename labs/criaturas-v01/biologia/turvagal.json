@@ -1,0 +1,96 @@
+{
+ "id": "turvagal",
+ "nome": "Turvagal",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 320,
+ "biomasMapa": [
+  "savana",
+  "manguezal",
+  "aguas"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana, manguezal, aguas",
+   "fonte": [
+    "creatures/species/turvagal.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "capins molhados e plantas aquáticas",
+   "fonte": [
+    "creatures/species/turvagal.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "vive nos rios",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "rios e alagados",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "noturno em terra, diurno na água",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "grupos",
+   "fonte": [
+    "creatures/species/turvagal.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "fica na água no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "filhotes visados por fulgaronte",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "bufo e bocejo de ameaça",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "trilhas de lama até a água",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "territorial na água",
+ "anatomia": "quad_casco",
+ "armas": [
+  "mordida",
+  "massa"
+ ],
+ "encontros": {
+  "hunter": "bocejo de ameaça e carga",
+  "presa": null,
+  "territorio": "bocejo e empurrões",
+  "carnivoro": "carga"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/turvagal.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 115,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

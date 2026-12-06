@@ -1,0 +1,95 @@
+{
+ "id": "raizauro",
+ "nome": "Raizauro",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 825,
+ "biomasMapa": [
+  "savana",
+  "deserto"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana, deserto",
+   "fonte": [
+    "creatures/species/raizauro.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "raízes, tubérculos e suculentas",
+   "fonte": [
+    "creatures/species/raizauro.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "suculentas",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "sombra de rochas",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "pequenos grupos",
+   "fonte": [
+    "creatures/species/raizauro.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "banho de poeira",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "adultos pouco caçados",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "bufo e batida de cauda",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "solo revirado, crateras de raízes",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "pacato",
+ "anatomia": "quad_garra",
+ "armas": [
+  "cauda",
+  "massa"
+ ],
+ "encontros": {
+  "hunter": "bate a cauda e recua",
+  "presa": null,
+  "territorio": "empurrões de flanco",
+  "carnivoro": "varre a cauda"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/raizauro.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 180,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "cervalume",
+ "nome": "Cervalume",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 20,
+ "biomasMapa": [
+  "temperada",
+  "planicies",
+  "cordilheira"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "temperada, planicies, cordilheira",
+   "fonte": [
+    "creatures/species/cervalume.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "brotos, folhas, liquens",
+   "fonte": [
+    "creatures/species/cervalume.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe ao amanhecer",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "bordas de floresta",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "crepuscular",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "manadas pequenas",
+   "fonte": [
+    "creatures/species/cervalume.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "pelagem de inverno; desce do alto na neve",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de lobrapedra e nharuk",
+   "fonte": [
+    "creatures/species/cervalume.json"
+   ]
+  },
+  "sinais": {
+   "texto": "latido de alarme, cauda branca erguida",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas de casco fendido, galhos roídos, chifres raspados nos troncos",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "arisco",
+ "anatomia": "quad_casco",
+ "armas": [
+  "galhada",
+  "fuga"
+ ],
+ "encontros": {
+  "hunter": "foge em saltos",
+  "presa": null,
+  "territorio": "duelo de galhadas no cio",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/cervalume.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 35,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

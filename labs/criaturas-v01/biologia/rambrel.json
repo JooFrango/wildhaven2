@@ -1,0 +1,94 @@
+{
+ "id": "rambrel",
+ "nome": "Rambrél",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 250,
+ "biomasMapa": [
+  "savana"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana",
+   "fonte": [
+    "creatures/species/rambrel.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "folhas, brotos, flores e frutas de acácia",
+   "fonte": [
+    "creatures/species/rambrel.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe todo dia",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "bosques de acácia",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "manadas",
+   "fonte": [
+    "creatures/species/rambrel.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "sombra no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de gravarto e varrisco",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "balido de alarme",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas de casco, galhos pelados",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "arisco",
+ "anatomia": "quad_casco",
+ "armas": [
+  "chifres",
+  "fuga"
+ ],
+ "encontros": {
+  "hunter": "foge saltando",
+  "presa": null,
+  "territorio": "duelo de chifres",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/rambrel.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 103,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

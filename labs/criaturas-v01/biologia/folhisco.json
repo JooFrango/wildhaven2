@@ -1,0 +1,122 @@
+{
+ "id": "folhisco",
+ "nome": "Folhisco",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 2.5,
+ "biomasMapa": [
+  "temperada"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "temperada",
+   "fonte": [
+    "creatures/species/folhisco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "sementes, brotos, folhas novas, bagas e frutas caídas",
+   "fonte": [
+    "creatures/species/folhisco.json",
+    "labs/ia-criaturas/config/eco/especies/folhisco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe em poças e riachos",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/folhisco.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 30 m em 300°, audição 20 m, olfato 4 m",
+   "fonte": [
+    "creatures/species/folhisco.json",
+    "labs/ia-criaturas/config/eco/especies/folhisco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "arbustos baixos e cobertura",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/folhisco.json"
+   ]
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/folhisco.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "bandos de 4–9",
+   "fonte": [
+    "creatures/species/folhisco.json",
+    "labs/ia-criaturas/config/eco/especies/folhisco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "abriga-se sob arbustos na chuva",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de boscaranha e lobrapedra; dispersa sementes",
+   "fonte": [
+    "creatures/species/folhisco.json",
+    "labs/ia-criaturas/config/eco/especies/folhisco.json"
+   ]
+  },
+  "sinais": {
+   "texto": "chamado de alarme, crista erguida",
+   "fonte": [
+    "creatures/species/folhisco.json"
+   ]
+  },
+  "rastros": {
+   "texto": "pegadas de três dedos, folhiço ciscado",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "arisco",
+ "anatomia": "ave_terrestre",
+ "armas": [
+  "fuga"
+ ],
+ "encontros": {
+  "hunter": "congela, examina, chama e dispara",
+  "presa": null,
+  "territorio": "corridas curtas entre machos",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/folhisco.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/folhisco.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\folhisco\\README.md"
+ },
+ "numeros": {
+  "andarMps": 1.1,
+  "correrMps": 5,
+  "hp": 14,
+  "dano": 0,
+  "ataquesIA": [
+   {
+    "nome": "bicada",
+    "alcance": 0.4,
+    "dano": 1,
+    "preparoSeg": 0.2,
+    "recargaSeg": 1,
+    "regioes": [
+     "cabeca",
+     "pernas"
+    ],
+    "clipe": "peck"
+   }
+  ]
+ }
+}

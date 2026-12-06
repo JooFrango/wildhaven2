@@ -1,0 +1,126 @@
+{
+ "id": "carniroca",
+ "nome": "Carniroca",
+ "origemModelo": "build-real-v04-2",
+ "papel": "predador",
+ "massaKg": 6,
+ "biomasMapa": [
+  "temperada",
+  "planicies",
+  "savana",
+  "cordilheira"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "temperada, planicies, savana, cordilheira",
+   "fonte": [
+    "creatures/species/carniroca.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\carniroca\\README.md"
+   ]
+  },
+  "dieta": {
+   "texto": "carniça, ovos e presas pequenas oportunistas",
+   "fonte": [
+    "creatures/species/carniroca.json",
+    "labs/ia-criaturas/config/eco/especies/carniroca.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\carniroca\\README.md"
+   ]
+  },
+  "agua": {
+   "texto": "bebe em poças e riachos",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/carniroca.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 120 m em 250°, audição 30 m, olfato 90 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/carniroca.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "poleiros em árvores mortas e penhascos",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno, plana nas térmicas",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/carniroca.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitário, aglomera-se em carcaças",
+   "fonte": [
+    "creatures/species/carniroca.json",
+    "labs/ia-criaturas/config/eco/especies/carniroca.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "fica no poleiro na chuva; voa mais em dia de sol",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "segue predadores até carcaças; disputa restos com garruva",
+   "fonte": [
+    "creatures/species/carniroca.json",
+    "labs/ia-criaturas/config/eco/especies/carniroca.json"
+   ]
+  },
+  "sinais": {
+   "texto": "grasnido rouco, abrir de asas na carcaça",
+   "fonte": [
+    "creatures/species/carniroca.json"
+   ]
+  },
+  "rastros": {
+   "texto": "pegadas de três dedos e penas em carcaças, regurgitos",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "oportunista, covarde diante de grandes",
+ "anatomia": "ave_voadora",
+ "armas": [
+  "bico",
+  "garras",
+  "voo"
+ ],
+ "encontros": {
+  "hunter": "voa para longe; ameaçada na carcaça, abre as asas e bica",
+  "presa": "mergulho curto sobre presa ferida ou filhote",
+  "territorio": "brigas barulhentas de asa na carcaça",
+  "carnivoro": "cede a carcaça, espera por perto"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/carniroca.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/carniroca.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\carniroca\\README.md"
+ },
+ "numeros": {
+  "andarMps": 0.6,
+  "correrMps": 2.6,
+  "hp": 45,
+  "dano": 1,
+  "ataquesIA": [
+   {
+    "nome": "bicada",
+    "alcance": 0.6,
+    "dano": 4,
+    "preparoSeg": 0.3,
+    "recargaSeg": 1.2,
+    "regioes": [
+     "cabeca",
+     "tronco",
+     "flanco"
+    ],
+    "clipe": "peck_carrion"
+   }
+  ]
+ }
+}

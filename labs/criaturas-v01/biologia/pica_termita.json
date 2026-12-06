@@ -1,0 +1,125 @@
+{
+ "id": "pica_termita",
+ "nome": "Pica-Termita de Crista",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 2,
+ "biomasMapa": [
+  "savana",
+  "planicies",
+  "temperada"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana, planicies, temperada",
+   "fonte": [
+    "creatures/species/pica_termita.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\pica-termita\\README.md"
+   ]
+  },
+  "dieta": {
+   "texto": "cupins e larvas",
+   "fonte": [
+    "creatures/species/pica_termita.json",
+    "labs/ia-criaturas/config/eco/especies/pica-termita.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\pica-termita\\README.md"
+   ]
+  },
+  "agua": {
+   "texto": "bebe em poças",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/pica-termita.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 60 m em 295°, audição 20 m, olfato 6 m",
+   "fonte": [
+    "creatures/species/pica_termita.json",
+    "labs/ia-criaturas/config/eco/especies/pica-termita.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "ninhos em cupinzeiros mortos",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/pica-termita.json"
+   ]
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/pica-termita.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitário, territorial",
+   "fonte": [
+    "creatures/species/pica_termita.json",
+    "labs/ia-criaturas/config/eco/especies/pica-termita.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "abriga-se na chuva",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "concorre com dunlingua e ferrunco",
+   "fonte": [
+    "creatures/species/pica_termita.json",
+    "labs/ia-criaturas/config/eco/especies/pica-termita.json"
+   ]
+  },
+  "sinais": {
+   "texto": "tamborilar de bico",
+   "fonte": [
+    "creatures/species/pica_termita.json"
+   ]
+  },
+  "rastros": {
+   "texto": "furos em cupinzeiros",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "territorial",
+ "anatomia": "ave_voadora",
+ "armas": [
+  "bico"
+ ],
+ "encontros": {
+  "hunter": "voa para longe",
+  "presa": null,
+  "territorio": "tamborilar e voo de perseguição",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/pica_termita.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/pica-termita.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\pica-termita\\README.md"
+ },
+ "numeros": {
+  "andarMps": 0.6666666666666666,
+  "correrMps": 2,
+  "hp": 20,
+  "dano": 0,
+  "ataquesIA": [
+   {
+    "nome": "bicada",
+    "alcance": 0.5,
+    "dano": 2,
+    "preparoSeg": 0.2,
+    "recargaSeg": 1,
+    "regioes": [
+     "cabeca",
+     "pernas"
+    ],
+    "clipe": "peck"
+   }
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "id": "sevilho",
+ "nome": "Sevilho",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 3,
+ "biomasMapa": [
+  "savana"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana",
+   "fonte": [
+    "creatures/species/sevilho.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "sementes de capim, grãos e frutos secos",
+   "fonte": [
+    "creatures/species/sevilho.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "metabólica",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 30 m em movimento / 12 m parado, audição 30 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "tufos de capim",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "diurno",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "colônias",
+   "fonte": [
+    "creatures/species/sevilho.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "toca no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de varrisco e carniroca",
+   "fonte": "proposto"
+  },
+  "sinais": {
+   "texto": "chiado de alarme",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "sementes roídas, trilhas no capim",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "arisco",
+ "anatomia": "quad_pata",
+ "armas": [
+  "fuga"
+ ],
+ "encontros": {
+  "hunter": "foge para a toca",
+  "presa": null,
+  "territorio": "empurrões",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/sevilho.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.2,
+  "correrMps": 4,
+  "hp": 18,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

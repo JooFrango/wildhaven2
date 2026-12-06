@@ -1,0 +1,117 @@
+{
+ "id": "tarruco",
+ "nome": "Tarruco",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 12,
+ "biomasMapa": [
+  "savana"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "savana",
+   "fonte": [
+    "creatures/species/tarruco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\tarruco\\README.md"
+   ]
+  },
+  "dieta": {
+   "texto": "raízes superficiais, brotos e frutas caídas",
+   "fonte": [
+    "creatures/species/tarruco.json",
+    "labs/ia-criaturas/config/eco/especies/tarruco.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\tarruco\\README.md"
+   ]
+  },
+  "agua": {
+   "texto": "bebe em poças",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/tarruco.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 22 m em 280°, audição 28 m, olfato 25 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/tarruco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "tocas",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "crepuscular",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/tarruco.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitário, mãe com filhote",
+   "fonte": [
+    "creatures/species/tarruco.json",
+    "labs/ia-criaturas/config/eco/especies/tarruco.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "toca no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de varrisco",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/tarruco.json"
+   ]
+  },
+  "sinais": {
+   "texto": "grunhido",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "focinhadas",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "pacato, briga acuado",
+ "anatomia": "quad_casco",
+ "armas": [
+  "presas"
+ ],
+ "encontros": {
+  "hunter": "foge; acuado, investe",
+  "presa": null,
+  "territorio": "empurrões de focinho",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/tarruco.json",
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/tarruco.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\tarruco\\README.md"
+ },
+ "numeros": {
+  "andarMps": 0.9,
+  "correrMps": 6.7,
+  "hp": 60,
+  "dano": 0,
+  "ataquesIA": [
+   {
+    "nome": "mordida_defensiva",
+    "alcance": 0.5,
+    "dano": 3,
+    "preparoSeg": 0.2,
+    "recargaSeg": 1,
+    "regioes": [
+     "cabeca",
+     "pernas"
+    ],
+    "clipe": "alert"
+   }
+  ]
+ }
+}

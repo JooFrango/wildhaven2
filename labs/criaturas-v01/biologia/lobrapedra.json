@@ -1,0 +1,97 @@
+{
+ "id": "lobrapedra",
+ "nome": "Lobrapedra",
+ "origemModelo": "build-real-v04-2",
+ "papel": "predador",
+ "massaKg": 55,
+ "biomasMapa": [
+  "temperada",
+  "cordilheira"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "temperada, cordilheira",
+   "fonte": [
+    "creatures/species/lobrapedra.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "dieta": {
+   "texto": "mamíferos pequenos e cervalume",
+   "fonte": [
+    "creatures/species/lobrapedra.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json"
+   ]
+  },
+  "agua": {
+   "texto": "bebe nos riachos",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 40 m em movimento / 18 m parado, audição 60 m",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "tocas em pedra",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "crepuscular",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "matilhas",
+   "fonte": [
+    "creatures/species/lobrapedra.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "pelagem espessa; caça na neve",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "caça cervalume e cavoru; concorre com nharuk",
+   "fonte": [
+    "creatures/species/lobrapedra.json"
+   ]
+  },
+  "sinais": {
+   "texto": "uivo de matilha",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "pegadas em fila, carcaças",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "cooperativo",
+ "anatomia": "quad_pata",
+ "armas": [
+  "mordida"
+ ],
+ "encontros": {
+  "hunter": "cerca em matilha e morde",
+  "presa": "perseguição em matilha",
+  "territorio": "rosnado e postura",
+  "carnivoro": "matilha encara e afugenta"
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/lobrapedra.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": null
+ },
+ "numeros": {
+  "andarMps": 1.4,
+  "correrMps": 6.5,
+  "hp": 95,
+  "dano": 11,
+  "ataquesIA": null
+ }
+}

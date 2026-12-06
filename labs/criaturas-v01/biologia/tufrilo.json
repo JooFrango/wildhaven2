@@ -1,0 +1,102 @@
+{
+ "id": "tufrilo",
+ "nome": "Tufrilo",
+ "origemModelo": "build-real-v04-2",
+ "papel": "presa",
+ "massaKg": 4,
+ "biomasMapa": [
+  "temperada",
+  "planicies"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "temperada, planicies",
+   "fonte": [
+    "creatures/species/tufrilo.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\tufrilo\\README.md"
+   ]
+  },
+  "dieta": {
+   "texto": "sementes, brotos, folhas, bagas e ervas",
+   "fonte": [
+    "creatures/species/tufrilo.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+    "docs/migracao/inventario-criaturas.json",
+    "assets\\models\\creatures\\tufrilo\\README.md"
+   ]
+  },
+  "agua": {
+   "texto": "bebe em poças",
+   "fonte": "proposto"
+  },
+  "sentidos": {
+   "texto": "visão 19 m em movimento / 7 m parado (275°), audição 30 m, olfato 15 m",
+   "fonte": [
+    "creatures/species/tufrilo.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "tocas nos arbustos",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "crepuscular",
+   "fonte": "proposto"
+  },
+  "sociabilidade": {
+   "texto": "colônias",
+   "fonte": [
+    "creatures/species/tufrilo.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "toca no frio",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "presa de boscaranha e lobrapedra",
+   "fonte": [
+    "creatures/species/tufrilo.json"
+   ]
+  },
+  "sinais": {
+   "texto": "batida de pé",
+   "fonte": [
+    "creatures/species/tufrilo.json"
+   ]
+  },
+  "rastros": {
+   "texto": "pegadas pequenas, bolinhas de fezes",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "arisco",
+ "anatomia": "quad_pata",
+ "armas": [
+  "fuga"
+ ],
+ "encontros": {
+  "hunter": "foge para a toca",
+  "presa": null,
+  "territorio": "boxe",
+  "carnivoro": null
+ },
+ "fontesBrutas": {
+  "ficha": "creatures/species/tufrilo.json",
+  "ecoIA": null,
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\tufrilo\\README.md"
+ },
+ "numeros": {
+  "andarMps": 0.68,
+  "correrMps": 5.1,
+  "hp": 19,
+  "dano": 0,
+  "ataquesIA": null
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "id": "serracorion",
+ "nome": "Serracórion",
+ "origemModelo": "build-real-v04-2",
+ "papel": "predador",
+ "massaKg": 1200,
+ "biomasMapa": [
+  "deserto",
+  "megadunas"
+ ],
+ "dimensoes": {
+  "habitat": {
+   "texto": "deserto, megadunas",
+   "fonte": [
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "dieta": {
+   "texto": "presas grandes",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serracorion.json"
+   ]
+  },
+  "agua": {
+   "texto": "metabólica",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serracorion.json"
+   ]
+  },
+  "sentidos": {
+   "texto": "visão 22 m em 300°, audição 30 m, olfato 55 m",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serracorion.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "abrigo": {
+   "texto": "enterrado",
+   "fonte": "proposto"
+  },
+  "rotina": {
+   "texto": "crepuscular",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serracorion.json"
+   ]
+  },
+  "sociabilidade": {
+   "texto": "solitário",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serracorion.json",
+    "game/build-real-v04-2/data/gameplay-provisorio-v04.json"
+   ]
+  },
+  "clima": {
+   "texto": "enterrado no calor",
+   "fonte": "proposto"
+  },
+  "relacoes": {
+   "texto": "predador de topo das dunas",
+   "fonte": [
+    "labs/ia-criaturas/config/eco/especies/serracorion.json"
+   ]
+  },
+  "sinais": {
+   "texto": "chiado de cauda",
+   "fonte": "proposto"
+  },
+  "rastros": {
+   "texto": "sulcos largos",
+   "fonte": "proposto"
+  }
+ },
+ "temperamento": "agressivo",
+ "anatomia": "escorpiao8",
+ "armas": [
+  "pinças",
+  "ferrão"
+ ],
+ "encontros": {
+  "hunter": "pinça e ferrão",
+  "presa": "emboscada com pinça e ferrão",
+  "territorio": "duelo de pinças",
+  "carnivoro": "enfrenta"
+ },
+ "fontesBrutas": {
+  "ficha": null,
+  "ecoIA": "labs/ia-criaturas/config/eco/especies/serracorion.json",
+  "catalogo": "game/build-real-v04-2/data/gameplay-provisorio-v04.json",
+  "migracao": "docs/migracao/inventario-criaturas.json",
+  "readme": "assets\\models\\creatures\\serracorion\\v03\\README.md"
+ },
+ "numeros": {
+  "andarMps": 1.1,
+  "correrMps": 7.5,
+  "hp": 320,
+  "dano": 12,
+  "ataquesIA": [
+   {
+    "nome": "pinca",
+    "alcance": 3.4,
+    "dano": 28,
+    "preparoSeg": 0.4,
+    "recargaSeg": 1.6,
+    "regioes": [
+     "pernas",
+     "flanco",
+     "tronco"
+    ],
+    "clipe": "pincer_grab"
+   },
+   {
+    "nome": "pancada_de_pinca",
+    "alcance": 3,
+    "dano": 38,
+    "preparoSeg": 0.6,
+    "recargaSeg": 2.8,
+    "regioes": [
+     "tronco",
+     "cabeca"
+    ],
+    "clipe": "pincer_slam"
+   },
+   {
+    "nome": "mordida",
+    "alcance": 2.2,
+    "dano": 24,
+    "preparoSeg": 0.35,
+    "recargaSeg": 1.4,
+    "regioes": [
+     "pescoco",
+     "tronco"
+    ],
+    "clipe": "bite"
+   },
+   {
+    "nome": "ferroada_de_cauda",
+    "alcance": 4.2,
+    "dano": 46,
+    "preparoSeg": 0.7,
+    "recargaSeg": 4.5,
+    "regioes": [
+     "tronco",
+     "pescoco"
+    ],
+    "clipe": "tail_sting",
+    "exigeSurpresa": true
+   }
+  ]
+ }
+}

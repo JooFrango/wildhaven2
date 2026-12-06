@@ -22,6 +22,11 @@ const FORA = {
   "torvardo-v03-pilot": "piloto facetado v03 da mesma espécie torvardo",
   "temperate-wildlife-pair-v01": "lote com cópias v01 de carniroca e tufrilo (já canônicos)",
 };
+// versão animada reprovada pelo diretor: a base passa a ser o blockout novo (sem rig), conforme o README da pasta
+const REPROVADO = {
+  brejaveo: ["assets/models/creatures/brejaveo/v03/brejaveo-v03-anatomia-blockout.glb", "brejaveo/v03/README.md: forma v01 e rig v02 rejeitados; v03 é a proposta atual"],
+  sirocauro: ["assets/models/creatures/sirocauro/v05/sirocauro-v05-blockout.glb", "sirocauro/v05/README.md: v04 reprovada; não reutilizar animação da v04 sem novo skinning"],
+};
 // lotes com mais de uma espécie: prefixo do arquivo → id
 const LOTES = { detritivoros: ["cascarrumo", "dunebrio", "nivelio"] };
 // variantes acordadas (fichas/GLBs): id → {variante: arquivo-ou-paleta}
@@ -68,6 +73,7 @@ for (const [dir, rs] of Object.entries(porDir)) {
   const id = n(dir);
   if (FORA[dir]) { foraLista.push({ id: dir, motivo: FORA[dir] }); continue; }
   if (feitos.has(id)) continue;
+  if (REPROVADO[id]) { add(id, "assets-estatico", [REPROVADO[id][0]], { motivoBase: REPROVADO[id][1] }); feitos.add(id); continue; }
   const grupos = LOTES[dir] ? LOTES[dir].map(p => [p, rs.filter(r => path.basename(r.arquivo).startsWith(p))]) : [[id, rs]];
   for (const [eid, lista] of grupos) {
     const anim = lista.filter(r => r.animacoes?.length).sort((a, b) => b.animacoes.length - a.animacoes.length || versao(b.arquivo) - versao(a.arquivo));

@@ -5,20 +5,21 @@
   "especies": 60,
   "porOrigem": {
    "build-real-v04-2": 34,
-   "assets-estatico": 9,
-   "assets-animado": 10,
+   "assets-estatico": 11,
    "laboratorio-ia-v4": 4,
-   "lote": 3
+   "lote": 3,
+   "assets-animado": 8
   },
   "porRig": {
    "nos_rigidos": 14,
-   "skin": 37,
-   "sem_rig": 9
+   "skin": 35,
+   "sem_rig": 11
   },
   "abaixoDe20": [
    "arbelio:11",
    "arumbar:8",
    "branquelope:0",
+   "brejaveo:0",
    "cascarrumo:7",
    "casquim:0",
    "caudraco:16",
@@ -50,6 +51,7 @@
    "rocantraz:12",
    "serpaduna:13",
    "sevilho:11",
+   "sirocauro:0",
    "talvero:10",
    "tarruco:10",
    "torvardo:12",
@@ -58,7 +60,7 @@
    "velsari:10",
    "wyvern_montanha:0"
   ],
-  "clipesExistentes": 941
+  "clipesExistentes": 876
  },
  "foraDaContagem": [
   {
@@ -308,46 +310,22 @@
   },
   {
    "id": "brejaveo",
-   "origem": "assets-animado",
+   "origem": "assets-estatico",
    "lods": [
-    "assets/models/creatures/brejaveo/v02/brejaveo-v02-skinned-animated-LOD0.glb"
+    "assets/models/creatures/brejaveo/v03/brejaveo-v03-anatomia-blockout.glb"
    ],
    "lod0": {
-    "bytes": 695708,
-    "sha256": "c184a77c3505cfbad400dbebeb7af5e4171b65c91ac6f3300c1d229ef12276da"
+    "bytes": 466968,
+    "sha256": "b06878ac4c590f20fdea154c52225b9c57c23cf93aa763860f5b55bc1d875603"
    },
-   "clipes": 24,
-   "nomesClipes": [
-    "idle",
-    "walk",
-    "run",
-    "wade",
-    "stalk",
-    "takeoff",
-    "fly",
-    "glide",
-    "landing",
-    "tongue_aim",
-    "tongue_strike",
-    "tongue_hook_pull",
-    "bite_swallow",
-    "ambush",
-    "feed",
-    "hide",
-    "rest",
-    "sleep",
-    "alert",
-    "threat",
-    "hurt",
-    "death",
-    "turn_left",
-    "turn_right"
-   ],
-   "skins": 1,
-   "juntas": 33,
-   "nos": 123,
-   "malhas": 89,
-   "rig": "skin"
+   "clipes": 0,
+   "nomesClipes": [],
+   "skins": 0,
+   "juntas": 0,
+   "nos": 87,
+   "malhas": 86,
+   "rig": "sem_rig",
+   "motivoBase": "brejaveo/v03/README.md: forma v01 e rig v02 rejeitados; v03 é a proposta atual"
   },
   {
    "id": "brotarro",
@@ -1854,63 +1832,22 @@
   },
   {
    "id": "sirocauro",
-   "origem": "assets-animado",
+   "origem": "assets-estatico",
    "lods": [
-    "assets/models/creatures/sirocauro/v04/sirocauro-v04.glb"
+    "assets/models/creatures/sirocauro/v05/sirocauro-v05-blockout.glb"
    ],
    "lod0": {
-    "bytes": 1919156,
-    "sha256": "7ac13a8b71a941c45a296fce7c645e8f3c3c33b7c545a1379681d797db5f693c"
+    "bytes": 623000,
+    "sha256": "c10f4bdf92760574c94d6252b631ab691ba55f309ad5b63e6acce9ef408e5837"
    },
-   "clipes": 41,
-   "nomesClipes": [
-    "idle",
-    "walk",
-    "run",
-    "sprint",
-    "backstep",
-    "strafe_left",
-    "strafe_right",
-    "turn_left",
-    "turn_right",
-    "alert",
-    "roar",
-    "threaten",
-    "rest",
-    "rest_rise",
-    "eat",
-    "bite",
-    "bite_heavy",
-    "claw_left",
-    "claw_right",
-    "stomp_left",
-    "stomp_right",
-    "tail_sweep_left",
-    "tail_sweep_right",
-    "body_slam",
-    "feint",
-    "dodge_left",
-    "dodge_right",
-    "grab_start",
-    "grab_hold",
-    "grab_release",
-    "hurt_head",
-    "hurt_leg",
-    "stagger",
-    "fall",
-    "get_up",
-    "exhausted",
-    "death",
-    "storm_charge",
-    "storm_sustain",
-    "fire_inhale",
-    "fire_burst"
-   ],
-   "skins": 1,
-   "juntas": 27,
-   "nos": 30,
+   "clipes": 0,
+   "nomesClipes": [],
+   "skins": 0,
+   "juntas": 0,
+   "nos": 1,
    "malhas": 1,
-   "rig": "skin"
+   "rig": "sem_rig",
+   "motivoBase": "sirocauro/v05/README.md: v04 reprovada; não reutilizar animação da v04 sem novo skinning"
   },
   {
    "id": "talvero",
