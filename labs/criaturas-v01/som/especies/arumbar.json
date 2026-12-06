@@ -1,0 +1,1443 @@
+{
+ "id": "arumbar",
+ "nome": "Arumbar",
+ "origem": "laboratório de criaturas v01",
+ "perfil": {
+  "massaKg": 3500,
+  "massaEstimada": false,
+  "anatomia": "quadrupede",
+  "pe": "casco",
+  "voz": "bovino_grave",
+  "taxa": 0.521,
+  "ganho": 0.988,
+  "justificativa": "3,5 t blindado tipo bisão; passada lenta e muito pesada"
+ },
+ "clipes": {
+  "idle": {
+   "dur": 2.45,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "walk": {
+   "dur": 1.75,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.349,
+     "som": "passo"
+    },
+    {
+     "t": 1.198,
+     "som": "passo"
+    },
+    {
+     "t": 1.381,
+     "som": "passo"
+    },
+    {
+     "t": 1.718,
+     "som": "passo"
+    }
+   ]
+  },
+  "run": {
+   "dur": 0.85,
+   "categoria": "locomocao",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.302,
+     "som": "passo"
+    },
+    {
+     "t": 0.372,
+     "som": "passo"
+    },
+    {
+     "t": 0.718,
+     "som": "passo"
+    },
+    {
+     "t": 0.798,
+     "som": "passo"
+    }
+   ]
+  },
+  "graze": {
+   "dur": 3.1,
+   "categoria": "comer",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.285,
+     "som": "mastigar"
+    },
+    {
+     "t": 0.393,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.464,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.82,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.216,
+     "som": "mastigar"
+    },
+    {
+     "t": 1.809,
+     "som": "mastigar"
+    },
+    {
+     "t": 2.365,
+     "som": "mastigar"
+    },
+    {
+     "t": 3.011,
+     "som": "mastigar"
+    }
+   ]
+  },
+  "drink": {
+   "dur": 3,
+   "categoria": "beber",
+   "classe": "compartilhado",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.529,
+     "som": "beber"
+    }
+   ]
+  },
+  "alert": {
+   "dur": 2.3,
+   "categoria": "silencio",
+   "classe": "silencio",
+   "loop": true,
+   "marcadores": [],
+   "nota": "silêncio intencional: repouso/observação"
+  },
+  "charge": {
+   "dur": 0.85,
+   "categoria": "ataque_golpe",
+   "classe": "compartilhado",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.302,
+     "som": "passo"
+    },
+    {
+     "t": 0.367,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 0.372,
+     "som": "passo"
+    },
+    {
+     "t": 0.583,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true
+    },
+    {
+     "t": 0.718,
+     "som": "passo"
+    },
+    {
+     "t": 0.798,
+     "som": "passo"
+    }
+   ]
+  },
+  "death": {
+   "dur": 1.65,
+   "categoria": "morte",
+   "classe": "proprio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.67,
+     "som": "voz_morte"
+    },
+    {
+     "t": 1.633,
+     "som": "queda"
+    }
+   ]
+  },
+  "lab_andar": {
+   "dur": 2.16,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.299,
+     "som": "passo"
+    },
+    {
+     "t": 0.565,
+     "som": "passo"
+    },
+    {
+     "t": 0.831,
+     "som": "passo"
+    },
+    {
+     "t": 1.096,
+     "som": "passo"
+    },
+    {
+     "t": 1.362,
+     "som": "passo"
+    },
+    {
+     "t": 1.628,
+     "som": "passo"
+    },
+    {
+     "t": 1.894,
+     "som": "passo"
+    }
+   ]
+  },
+  "lab_cauteloso": {
+   "dur": 1.993,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.266,
+     "som": "passo",
+     "ganho": 0.71
+    },
+    {
+     "t": 0.498,
+     "som": "passo",
+     "ganho": 0.71
+    },
+    {
+     "t": 0.764,
+     "som": "passo",
+     "ganho": 0.71
+    },
+    {
+     "t": 0.996,
+     "som": "passo",
+     "ganho": 0.71
+    },
+    {
+     "t": 1.262,
+     "som": "passo",
+     "ganho": 0.71
+    },
+    {
+     "t": 1.495,
+     "som": "passo",
+     "ganho": 0.71
+    },
+    {
+     "t": 1.76,
+     "som": "passo",
+     "ganho": 0.71
+    }
+   ]
+  },
+  "lab_trote": {
+   "dur": 1.821,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.331,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.331,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.629,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.629,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.927,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.927,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.225,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.225,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.523,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.523,
+     "som": "passo",
+     "ganho": 1.6
+    }
+   ]
+  },
+  "lab_corrida": {
+   "dur": 1.557,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.033,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.199,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.232,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.464,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.53,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.729,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.762,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.994,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.06,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.225,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.292,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.523,
+     "som": "passo",
+     "ganho": 1.6
+    }
+   ]
+  },
+  "lab_curva_esq": {
+   "dur": 2.16,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.299,
+     "som": "passo"
+    },
+    {
+     "t": 0.565,
+     "som": "passo"
+    },
+    {
+     "t": 0.831,
+     "som": "passo"
+    },
+    {
+     "t": 1.096,
+     "som": "passo"
+    },
+    {
+     "t": 1.362,
+     "som": "passo"
+    },
+    {
+     "t": 1.628,
+     "som": "passo"
+    },
+    {
+     "t": 1.894,
+     "som": "passo"
+    }
+   ]
+  },
+  "lab_curva_dir": {
+   "dur": 2.16,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.299,
+     "som": "passo"
+    },
+    {
+     "t": 0.565,
+     "som": "passo"
+    },
+    {
+     "t": 0.831,
+     "som": "passo"
+    },
+    {
+     "t": 1.096,
+     "som": "passo"
+    },
+    {
+     "t": 1.362,
+     "som": "passo"
+    },
+    {
+     "t": 1.628,
+     "som": "passo"
+    },
+    {
+     "t": 1.894,
+     "som": "passo"
+    }
+   ]
+  },
+  "lab_arrancar": {
+   "dur": 2.807,
+   "categoria": "transicao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.546,
+     "som": "passo",
+     "ganho": 1.3
+    },
+    {
+     "t": 0.936,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.936,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.237,
+     "som": "passo",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.237,
+     "som": "passo",
+     "ganho": 0.6
+    },
+    {
+     "t": 1.537,
+     "som": "passo",
+     "ganho": 1.23
+    },
+    {
+     "t": 1.537,
+     "som": "passo",
+     "ganho": 1.23
+    },
+    {
+     "t": 1.838,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.838,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.139,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.139,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.44,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.44,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.741,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.741,
+     "som": "passo",
+     "ganho": 1.6
+    }
+   ]
+  },
+  "lab_parar": {
+   "dur": 2.963,
+   "categoria": "transicao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.333,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.333,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.624,
+     "som": "cavar",
+     "ganho": 0.7
+    },
+    {
+     "t": 0.633,
+     "som": "passo",
+     "ganho": 0.74
+    },
+    {
+     "t": 0.633,
+     "som": "passo",
+     "ganho": 0.74
+    },
+    {
+     "t": 0.932,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.932,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.232,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.232,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.532,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.532,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_re": {
+   "dur": 1.993,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.266,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.498,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.764,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.996,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.262,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.495,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.76,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_girar_esq": {
+   "dur": 1.993,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.266,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.498,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.764,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.996,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.262,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.495,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.76,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_girar_dir": {
+   "dur": 1.993,
+   "categoria": "locomocao",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": [
+    {
+     "t": 0.266,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.498,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.764,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.996,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.262,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.495,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.76,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_deitar": {
+   "dur": 3.743,
+   "categoria": "repouso",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 2.974,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.974,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.974,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.974,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3.119,
+     "som": "queda"
+    }
+   ]
+  },
+  "lab_descanso": {
+   "dur": 24.8,
+   "categoria": "repouso",
+   "classe": "laboratorio",
+   "loop": true,
+   "marcadores": []
+  },
+  "lab_levantar": {
+   "dur": 3.275,
+   "categoria": "repouso",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.624,
+     "som": "passo",
+     "ganho": 1.3
+    },
+    {
+     "t": 2.44,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.44,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.44,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.44,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_farejar": {
+   "dur": 4.679,
+   "categoria": "percepcao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.092,
+     "som": "farejar"
+    },
+    {
+     "t": 1.872,
+     "som": "farejar"
+    },
+    {
+     "t": 2.807,
+     "som": "farejar"
+    },
+    {
+     "t": 3.587,
+     "som": "farejar"
+    }
+   ]
+  },
+  "lab_chamado": {
+   "dur": 4.055,
+   "categoria": "comunicacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.326,
+     "som": "voz_chamado"
+    }
+   ]
+  },
+  "lab_ameaca": {
+   "dur": 4.679,
+   "categoria": "comunicacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.092,
+     "som": "voz_ameaca"
+    },
+    {
+     "t": 3.353,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 3.376,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_raspar": {
+   "dur": 3.743,
+   "categoria": "habitat",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.92,
+     "som": "cavar"
+    },
+    {
+     "t": 1.069,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.7,
+     "som": "cavar"
+    },
+    {
+     "t": 1.872,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.339,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.48,
+     "som": "cavar"
+    },
+    {
+     "t": 2.64,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3.142,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_sacudir": {
+   "dur": 2.807,
+   "categoria": "habitat",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.468,
+     "som": "farfalhar"
+    }
+   ]
+  },
+  "lab_tropeco": {
+   "dur": 3.431,
+   "categoria": "recuperacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.3,
+     "som": "passo"
+    },
+    {
+     "t": 0.566,
+     "som": "passo"
+    },
+    {
+     "t": 0.833,
+     "som": "passo"
+    },
+    {
+     "t": 1.099,
+     "som": "passo"
+    },
+    {
+     "t": 1.326,
+     "som": "cavar",
+     "ganho": 0.7
+    },
+    {
+     "t": 1.366,
+     "som": "passo"
+    },
+    {
+     "t": 1.632,
+     "som": "passo",
+     "ganho": 0.74
+    },
+    {
+     "t": 1.899,
+     "som": "passo",
+     "ganho": 0.53
+    },
+    {
+     "t": 2.165,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.432,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.698,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.998,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3.265,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_golpe_frente": {
+   "dur": 2.339,
+   "categoria": "reacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.078,
+     "som": "voz_dor"
+    },
+    {
+     "t": 0.635,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.802,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.738,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.905,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_golpe_lado": {
+   "dur": 2.339,
+   "categoria": "reacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.078,
+     "som": "voz_dor"
+    },
+    {
+     "t": 0.635,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.802,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.738,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.905,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_esquiva_esq": {
+   "dur": 2.339,
+   "categoria": "reacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.281,
+     "som": "passo",
+     "ganho": 1.3
+    },
+    {
+     "t": 0.936,
+     "som": "queda",
+     "ganho": 0.6
+    },
+    {
+     "t": 0.969,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.969,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.969,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.969,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_esquiva_dir": {
+   "dur": 2.339,
+   "categoria": "reacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.281,
+     "som": "passo",
+     "ganho": 1.3
+    },
+    {
+     "t": 0.936,
+     "som": "queda",
+     "ganho": 0.6
+    },
+    {
+     "t": 0.969,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.969,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.969,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.969,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_morte": {
+   "dur": 4.055,
+   "categoria": "reacao",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.468,
+     "som": "voz_dor"
+    },
+    {
+     "t": 2.495,
+     "som": "queda"
+    }
+   ]
+  },
+  "lab_atk_carga_chifres": {
+   "dur": 4.133,
+   "categoria": "ataque",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.1,
+     "som": "voz_ameaca"
+    },
+    {
+     "t": 0.468,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.5,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.936,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.967,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.3,
+     "som": "passo",
+     "ganho": 1.01
+    },
+    {
+     "t": 1.5,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.567,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.767,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.8,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.033,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.1,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.184,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 2.267,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.333,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.371,
+     "som": "impacto",
+     "tipo": "chifres",
+     "contato": true
+    },
+    {
+     "t": 2.533,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.6,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.8,
+     "som": "passo",
+     "ganho": 0.55
+    },
+    {
+     "t": 2.833,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3.066,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3.133,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_atk_carga_chifres_erro": {
+   "dur": 4.523,
+   "categoria": "ataque_erro",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 0.1,
+     "som": "voz_ameaca"
+    },
+    {
+     "t": 0.468,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.499,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 0.936,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 0.964,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 1.297,
+     "som": "passo",
+     "ganho": 1.01
+    },
+    {
+     "t": 1.497,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.563,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.763,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 1.796,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.029,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.095,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.184,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 2.262,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.328,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.561,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.594,
+     "som": "passo",
+     "ganho": 1.6
+    },
+    {
+     "t": 2.794,
+     "som": "passo",
+     "ganho": 0.63
+    },
+    {
+     "t": 2.827,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3.06,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3.126,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  },
+  "lab_atk_empurrao_testa": {
+   "dur": 4.804,
+   "categoria": "ataque",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.544,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 1.644,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true,
+     "ganho": 0.6
+    },
+    {
+     "t": 2.245,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true,
+     "ganho": 0.4,
+     "pulso": true
+    },
+    {
+     "t": 2.435,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 3.274,
+     "som": "impacto",
+     "tipo": "golpe",
+     "contato": true,
+     "ganho": 0.4,
+     "pulso": true
+    }
+   ]
+  },
+  "lab_atk_empurrao_testa_erro": {
+   "dur": 5.194,
+   "categoria": "ataque_erro",
+   "classe": "laboratorio",
+   "loop": false,
+   "marcadores": [
+    {
+     "t": 1.544,
+     "som": "sopro",
+     "ganho": 0.8
+    },
+    {
+     "t": 2.33,
+     "som": "passo",
+     "ganho": 0.5
+    },
+    {
+     "t": 2.43,
+     "som": "passo",
+     "ganho": 0.5
+    }
+   ]
+  }
+ }
+}

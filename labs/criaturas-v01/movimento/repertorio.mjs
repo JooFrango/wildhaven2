@@ -760,7 +760,7 @@ export const NOMES_VOO = Object.keys(VOO);
 export const EQUIV = {
   andar: /^(walk|walk_cycle|locomotion_walk|andar|walk_loop)$/i, cauteloso: /stalk|sneak|cautious|creep/i, trote: /^(trot|jog)/i, corrida: /^(run|gallop|sprint|flee|run_cycle|galope)/i,
   curva_esq: /turn_?left|curve_?left/i, curva_dir: /turn_?right|curve_?right/i, ocioso: /^(idle|breath|breathing|idle_loop|idle_breath)/i, descanso: /^(rest|sleep|lie|lying)/i,
-  deitar: /lie_?down|sit_?down/i, levantar: /get_?up|stand_?up|rise/i, comer: /graze|feed|eat|forage|browse|peck_ground/i, beber: /drink/i, farejar: /sniff|smell/i,
+  deitar: /lie_?down|sit_?down/i, levantar: /get_?up|stand_?up|rise/i, comer: /graze|feed|(^|_)eat|meat|forage|browse|peck_ground/i, beber: /drink/i, farejar: /sniff|smell/i,
   alerta: /alert|listen|look/i, chamado: /call|howl|bellow|song|chirp|vocal/i, ameaca: /threat|intimid|warn|display_threat|growl|hiss/i, raspar: /dig|scrape|paw/i,
   sacudir: /shake|groom/i, golpe_frente: /hurt|hit|damage|flinch/i, morte: /death|die/i, voo: /^fly|flap/i, planar: /glide|soar/i, decolar: /take_?off/i, pousar: /land/i,
 };

@@ -3,6 +3,7 @@
 // Saída em assets: assets/models/creatures/<id>/lab-v01/<id>-lab-v01-lod<n>.glb + <id>-lab-v01.manifest.json
 import fs from "node:fs";
 import path from "node:path";
+import { dirLabAssets } from "./pastas.mjs";
 import crypto from "node:crypto";
 import { readGlb, prepareClip, worldMatrices } from "../../audio-criaturas/tools/gltf.mjs";
 import { carregarRig } from "../movimento/rig.mjs";
@@ -143,7 +144,7 @@ export function sintetizarEspecie(e, { gravar = true, saida = "assets" } = {}) {
   }
   const res = { id: e.id, limites: ctx.pernasRigidas ? LIMITES_RIGIDAS : LIMITES, ctx: resumoCtx(ctx), existentes, cobertos, contextos, clipes, falhas, lods: [] };
   if (!gravar) return res;
-  const dirOut = saida === "assets" ? path.join(RAIZ, `assets/models/creatures/${e.id}/lab-v01`) : path.join(LAB, ".tmp", e.id);
+  const dirOut = saida === "assets" ? dirLabAssets(RAIZ, e.id) : path.join(LAB, ".tmp", e.id);
   fs.mkdirSync(dirOut, { recursive: true });
   // skins acordadas (diario F0): mesma malha e rig, textura por variante → os mesmos clipes em cada arquivo-irmão
   const vr = VARIANTES[e.id], conjuntos = [{ variante: vr?.base ?? null, arquivos: base }];
@@ -186,7 +187,7 @@ if (import.meta.url === new URL(process.argv[1], "file:").href || process.argv[1
     try {
       const res = sintetizarEspecie(e, { gravar: !opc["sem-gravar"], saida: opc.saida ?? ".tmp" });
       const man = manifesto(res, e);
-      const dir = opc.saida === "assets" ? path.join(RAIZ, `assets/models/creatures/${e.id}/lab-v01`) : path.join(LAB, ".tmp", e.id);
+      const dir = opc.saida === "assets" ? dirLabAssets(RAIZ, e.id) : path.join(LAB, ".tmp", e.id);
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, `${e.id}-lab-v01.manifest.json`), JSON.stringify(man, null, 1) + "\n");
       console.log(`${e.id.padEnd(17)} novos ${String(man.contagem.novos).padStart(2)} (atk ${man.contagem.ataques}) úteis ${man.contagem.existentesUteis}/${man.contagem.existentes} funcionais ${man.contagem.funcionais} | ${((Date.now() - t0) / 1000).toFixed(1)} s | ${res.lods.map(l => (l.bytes / 1e6).toFixed(2) + "MB").join(" ")}${res.falhas.length ? "\n   falhas: " + res.falhas.join("; ") : ""}`);

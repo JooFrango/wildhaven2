@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Wildhaven · criaturas v01 · cena nos mapas R1</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #ddd; font: 13px system-ui, sans-serif; overflow: hidden; }
+  #vista { position: absolute; inset: 0; }
+  #hud { position: absolute; left: 8px; top: 8px; white-space: pre; background: #000a; padding: 6px 8px; border-radius: 4px; pointer-events: none; }
+  #iniciar { position: absolute; right: 8px; top: 8px; padding: 8px 14px; font-size: 14px; }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="vista"></div>
+<div id="hud">carregando…</div>
+<button id="iniciar">iniciar áudio</button>
+<script type="module" src="cena.js"></script>
+</body>
+</html>

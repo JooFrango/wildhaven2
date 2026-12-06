@@ -104,3 +104,36 @@ Dodarro (montaria/selvagem) e Wyvern (macho/fêmea, montaria/selvagem) são vari
 - Ao todo são 660 campos (60 espécies × 11 dimensões). **442 deles (67%) são propostos**, sem fonte, e ficam marcados assim. O restante cita o arquivo de onde veio.
 - O dossiê também registra, por espécie, a reação a cada um dos quatro contextos de encontro, a classe de anatomia do sintetizador e as armas naturais.
 - Validação: `test/biologia.test.mjs` passou. Ele confere 60 dossiês completos, que cada fonte citada existe e que nenhuma presa herbívora tem comportamento de caça.
+
+## F2 · Núcleo de movimento e clipes (2026-12-05/06)
+- Pipeline: `movimento/rig.mjs` detecta os papéis dos ossos. `sintese.mjs` cuida da IK com saturação suave acima de 0,96 do alcance. `passada.mjs` simula a passada com aquecimento para clipes que começam em movimento. `executor.mjs` faz as passadas e métricas, com fps por espécie de 30 a 60, conforme a perna mais rápida. `repertorio.mjs` define os clipes e os encontros. `ferramentas/sintetizar.mjs` valida e grava GLB + manifesto.
+- **Validação técnica por clipe:**
+  - limites: deriva 0,03, erro 0,04, penetração 0,03, emenda 0,1, salto 0,35 (rígidos 0,08/0,15);
+  - distinção: menos de 0,015 rad = "quase cópia", não conta;
+  - falhas marcadas no manifesto e em `extras.lab.problemas`, nunca escondidas.
+- **Correções que mudaram o resultado:**
+  - loop com a última pose apontando para o mesmo objeto da primeira (compensação dupla no quadro 0): andar de 29 para 40 ok, corrida de 17 para 40;
+  - falta de aquecimento em tropeço/arrancar: de 25 para 35 ok;
+  - pitch descontrolado: limite de ±0,3;
+  - fps por espécie: viradas de pé do velufim.
+- **Verificação:** `ferramentas/verificar.mjs` relê o GLB contra os quadros (rot ≤ 0,0016 rad, pos ≤ 0,0005). Determinismo: mesmo SHA em dois processos (torvardo, escarvão).
+
+## F3 · Rig das 11 estáticas (2026-12-06)
+- `rig-estaticas/rigar.mjs` + `config.json`, por um subagente (um por vez, pedido do responsável). Esqueleto por marcos da espécie, pesos por distância aos segmentos e autoverificação de pose de repouso (pior erro 3,8e-7).
+- Avisos para a arte:
+  - **gelfaro:** os membros traseiros não tocam o chão no blockout, então foi animado como bípede;
+  - **sirocauro:** joelho adiantado para dar alcance à investida;
+  - **quedravo:** a nomeação `legs_R`/`flight_R` está espelhada.
+- O quedravo tinha `mergulho_aereo` garras/agarrar idênticos. O agarrar agora ergue a presa (no erro, tateia).
+
+## F5 · Encontros (2026-12-06)
+- **Matriz:** `ferramentas/matriz.mjs` gera 240 linhas (60 × 4 contextos) com 116 ataques. Alcance e investida são medidos no clipe.
+- **Crate:** `encontros-rs` (wh-core por `path`, sem edição) não foi compilado: falta `link.exe` e Windows SDK.
+- **Espelho JS:** `encontros/resolver.mjs`, com 505/505 cenários (Acerto 116, Erro 116, Esquiva 116, Fuga 116, Interrompido 41).
+- Contrato e pendências em `encontros/INTEGRACAO-SERVIDOR.md`.
+
+## F7 · Som (2026-12-06)
+- **Síntese:** `som/sintetizar.mjs` reaproveita o sintetizador do lab de áudio (exportado, com `main` protegido) e gera as vozes que faltavam e os sons novos: chifres, descarga, gás, língua, tamborilar e rasgar.
+- **Marcadores:** `som/especies/<id>.json` deriva os marcadores dos eventos do clipe. Contato vira impacto da arma (`contato: true`, só toca com acerto). Pulsos do ritual levam `pulso: true`. Golpe vazio só faz estalo de mordida/bico/pinça.
+- **Checagens instrumentais** em `som/RELATORIO.json`: nenhum impacto em clipe de erro, todo ataque com contato, eventos fora do clipe descartados e relatados (10 passos no fim de tropeço/arrancar/fuga).
+- **Bug corrigido no `EQUIV`:** `comer` casava `eat` dentro de "thr*eat*en", "br*eat*hing" e "d*eat*h". 8 espécies usavam ameaça/respiração/morte como "comer". Agora o padrão é ancorado, e essas espécies ganham `lab_comer` sintetizado.

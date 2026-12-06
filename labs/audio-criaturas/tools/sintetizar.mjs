@@ -146,7 +146,11 @@ const VOZ = {
 VOZ.bovino_grave = { ...VOZ.bovino, m: 450 }; // mesmas receitas do bovino, uma oitava abaixo para 1,4–3,5 t
 const VOICE_VARIANTS = { voz_chamado: 3, voz_ameaca: 2, voz_dor: 2, voz_morte: 1, voz_rugido: 2 };
 
-// ---------------------------------------------------------------- principal
+// reaproveitado pelo laboratório de criaturas (labs/criaturas-v01/som/sintetizar.mjs)
+export { SR, rng, seedOf, buf, biquad, noise, env, decay, bell, mix, tone, grains, click, normalize, wav, voice, hiss, chirp, stridulate, seq, F, LEVEL, DIST, VOZ, VOICE_VARIANTS };
+
+// ---------------------------------------------------------------- principal (só quando executado diretamente)
+if (process.argv[1]?.replaceAll("\\", "/").includes("audio-criaturas/tools/sintetizar")) {
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const kit = { versao: "kit-audio-criaturas-v01", formato: { tipo: "audio/wav", pcm: "16-bit", canais: 1, taxaHz: SR }, origem: "síntese procedural original (tools/sintetizar.mjs), sem amostras de terceiros", licenca: "CC0-1.0 (ver LICENCA-AUDIO.md)", niveisRmsDbfs: LEVEL, distancias: DIST, compartilhado: {}, especies: {} };
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -175,3 +179,4 @@ for (const f of fs.readdirSync(espDir).sort()) {
 fs.writeFileSync(path.join(process.cwd(), LAB, "manifest/kit.json"), JSON.stringify(kit, null, 1) + "\n");
 const all = [...Object.values(kit.compartilhado), ...Object.values(kit.especies).flatMap(e => Object.values(e.sons))].flatMap(s => s.variantes);
 console.log("arquivos", all.length, "bytes", all.reduce((s, f) => s + f.bytes, 0), "compartilhados", Object.keys(kit.compartilhado).length, "espécies", Object.keys(kit.especies).length);
+}
