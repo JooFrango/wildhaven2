@@ -35,7 +35,7 @@ for (const e of inv) {
       if (v.audioLigado) {
         comAudio++;
         // despachado ao motor = esperado; o motor pode cortar por distância/limite de vozes (regra de mixagem, não erro)
-        const ok = v.contatosDespachados === v.contatosEsperados && v.contatosSemSom === 0 && v.contatosDuplicados === 0 && v.impactosSemContato === 0 && v.sonsAposInterrupcao === 0 && v.marcadoresAposInterrupcao === 0;
+        const ok = (v.contatosDespachados + (v.contatosCortadosLod ?? 0) + (v.contatosSemAudio ?? 0)) === v.contatosEsperados && v.contatosSemSom === 0 && v.contatosDuplicados === 0 && v.impactosSemContato === 0 && v.sonsAposInterrupcao === 0 && v.marcadoresAposInterrupcao === 0;
         ok ? contatosOk++ : falhasAudio++;
       }
     }
@@ -56,11 +56,11 @@ fs.writeFileSync(path.join(LAB, "matriz-especies.json"), JSON.stringify({ gerado
 const sim = x => (x && x.length ? x.join(", ") : "—");
 let md = `# Matriz por espécie — laboratório criaturas v01\n\nGerada por \`ferramentas/matriz-especies.mjs\` a partir dos manifestos, de \`encontros/\`, de \`som/\` e das medições em \`desempenho/\` (só conta o que rodou num mapa R1 com SHA conferido).\n\n`;
 md += `Contextos: H = Hunter, P = presa, T = território, K = outro carnívoro. Ataque "—" = a espécie não ataca nesse contexto (as ações estão em \`encontros/MATRIZ.md\`).\n`;
-md += `Marcas de garra e sangue valem para todas as espécies (shader na pose de ligação + instâncias); a coluna conta marcas aplicadas a ela como alvo nas cenas medidas.\n\n`;
+md += `Marcas de garra e sangue valem para todas as espécies (shader na pose de ligação + instâncias); a coluna conta marcas aplicadas a ela como alvo nas cenas medidas.\n\n"Áudio conferido" conta os encontros com áudio ligado (ok/total). Um encontro está ok quando todos os contatos de acerto foram despachados ao motor sem duplicata, nenhum impacto soou fora de contato e nada soou após uma interrupção. Cortes da mixagem por distância ou limite de vozes são regra do motor, não falha; ver \`desempenho/RELATORIO.md\`.\n\n`;
 md += `| espécie | rig | clipes funcionais (novos / existentes úteis) | falhas | ataques H / P / T / K | peles | sons (marcadores / contatos / vozes novas) | marcas na cena | mapas R1 testados | encontros na cena (resultado) | áudio conferido |\n|---|---|---|---|---|---|---|---|---|---|---|\n`;
 for (const l of linhas) {
   const at = CTX.map(c => l.encontros[c]?.ataques.length ? l.encontros[c].ataques.map(a => a.split(" ")[0].replace(/^atk_/, "")).join("+") : "—").join(" / ");
-  md += `| ${l.id} | ${l.rig} | ${l.clipes ? `${l.clipes.funcionais} (${l.clipes.novos} / ${l.clipes.existentesUteis})` : "sem GLB"} | ${l.clipes?.falhas ?? "—"} | ${at} | ${sim(l.peles)} | ${l.som ? `${l.som.marcadores} / ${l.som.contatos} / ${l.som.vozesNovas.length}` : "—"} | ${l.marcas.aplicadasNaCena} | ${l.mapas.map(x => x.split(" ")[0]).join(", ") || "—"} | ${l.cena.encontrosComoAtacante ? `${l.cena.encontrosComoAtacante}: ${Object.entries(l.cena.porResultado).map(([k, v]) => `${k} ${v}`).join(", ")}` : "—"} | ${l.cena.comAudio ? `${l.cena.audioOk}/${l.cena.comAudio}` : "—"} |\n`;
+  md += `| ${l.id} | ${l.rig} | ${l.clipes ? `${l.clipes.funcionais} (${l.clipes.novos} / ${l.clipes.existentesUteis})` : "sem GLB"} | ${l.clipes?.falhas ?? "—"} | ${at} | ${sim(l.peles)} | ${l.som ? `${l.som.marcadores} / ${l.som.contatos} / ${l.som.vozesNovas.length}` : "—"} | ${l.marcas.aplicadasNaCena} | ${[...new Set(l.mapas.map(x => x.split(" ")[0]))].join(", ") || "—"} | ${l.cena.encontrosComoAtacante ? `${l.cena.encontrosComoAtacante}: ${Object.entries(l.cena.porResultado).map(([k, v]) => `${k} ${v}`).join(", ")}` : "—"} | ${l.cena.comAudio ? `${l.cena.audioOk}/${l.cena.comAudio}` : "—"} |\n`;
 }
 fs.writeFileSync(path.join(LAB, "MATRIZ-ESPECIES.md"), md);
 console.log(linhas.length, "espécies;", linhas.filter(l => l.mapas.length).length, "em mapa;", linhas.filter(l => l.cena.encontrosComoAtacante).length, "atacaram em cena");

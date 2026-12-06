@@ -8,14 +8,14 @@ import path from "node:path";
 
 const [query, saida, limite = "600"] = process.argv.slice(2);
 const CHROME = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"].find(fs.existsSync);
-const PORTA = 9333, perfil = fs.mkdtempSync(path.join(os.tmpdir(), "wh-cena-"));
+const PORTA = 9300 + Math.floor(Math.random() * 600), perfil = fs.mkdtempSync(path.join(os.tmpdir(), "wh-cena-"));
 const url = `http://127.0.0.1:${process.env.PORTA_LAB ?? 8097}/labs/criaturas-v01/cena/?${query}`;
 const proc = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORTA}`, `--user-data-dir=${perfil}`, "--window-size=1280,720",
   "--autoplay-policy=no-user-gesture-required", "--enable-precise-memory-info", "--ignore-gpu-blocklist", "--disable-background-timer-throttling",
   "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "about:blank"], { stdio: "ignore" });
 const espera = ms => new Promise(r => setTimeout(r, ms));
 let alvo;
-for (let i = 0; i < 50 && !alvo; i++) { await espera(200); try { alvo = (await (await fetch(`http://127.0.0.1:${PORTA}/json/list`)).json()).find(t => t.type === "page"); } catch {} }
+for (let i = 0; i < 150 && !alvo; i++) { await espera(200); try { alvo = (await (await fetch(`http://127.0.0.1:${PORTA}/json/list`)).json()).find(t => t.type === "page"); } catch {} }
 if (!alvo) { proc.kill(); throw new Error("Chrome sem CDP"); }
 const ws = new WebSocket(alvo.webSocketDebuggerUrl);
 await new Promise(r => (ws.onopen = r));
@@ -42,5 +42,6 @@ try {
   fs.writeFileSync(saida, JSON.stringify({ ...JSON.parse(M), navegador: path.basename(CHROME), url, medidoEm: new Date().toISOString() }, null, 1));
   console.log("ok", saida, ((Date.now() - t0) / 1000).toFixed(0) + " s");
 } finally {
-  ws.close(); proc.kill(); await espera(500); fs.rmSync(perfil, { recursive: true, force: true });
+  ws.close(); proc.kill(); await espera(1500);
+  try { fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); } catch (e) { console.log("aviso: perfil temporário não removido:", e.code); }
 }

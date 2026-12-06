@@ -85,6 +85,8 @@ for (const [id, fn] of Object.entries(NOVOS)) {
   const vs = []; for (let v = 1; v <= 3; v++) vs.push(escrever(`compartilhado/${id}-${v}.wav`, normalize(fn(rng(seedOf(id + v))), NIVEL(id))));
   kit.compartilhado[id] = { grupo: GRUPO_NOVO[id], variantes: vs };
 }
+// contato de bico: o kit do lab de áudio só tem "bicada" (foley); o impacto usa as mesmas amostras no grupo impacto
+kit.compartilhado.impacto_bicada = { grupo: "impacto", variantes: kit.compartilhado.bicada.variantes };
 const dirMan = opc.manifestos === "assets" ? id => dirLabAssets(RAIZ, id) : id => path.join(LAB, ".tmp", id);
 fs.mkdirSync(path.join(AQUI, "especies"), { recursive: true });
 const relatorio = { geradoPor: "labs/criaturas-v01/som/sintetizar.mjs", verificacao: "instrumental (contagem de marcadores, sem escuta)", especies: {}, problemas: [] };
@@ -103,6 +105,10 @@ for (const e of inv.especies) {
     const ms = [];
     for (const ev of c.eventos) { const m = marcador(ev, ctx); if (!m) continue; if (ev.t >= c.dur) { relatorio.problemas.push(`${e.id}/${c.nome}: ${ev.tipo} fora do clipe (${ev.t})`); continue; } const t = +Math.max(0, ev.t).toFixed(3); ms.push({ t, ...m }); if (m.som.startsWith("voz_")) vozesUsadas.add(m.som); }
     ms.sort((a, b) => a.t - b.t);
+    for (const m of ms) { // todo id que o MotorAudio vai pedir precisa existir no kit (senão ele cala sem avisar)
+      const id = m.som === "impacto" ? "impacto_" + m.tipo : m.som;
+      if (!/^(passo|passo_agua|voz_)/.test(id) && !kit.compartilhado[id]) relatorio.problemas.push(`${e.id}/${c.nome}: som ${id} não existe no kit`);
+    }
     // checagens instrumentais
     const erro = /_erro$/.test(c.nome);
     if (erro && ms.some(m => m.contato)) relatorio.problemas.push(`${e.id}/${c.nome}: impacto em clipe de erro`);

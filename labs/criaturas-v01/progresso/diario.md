@@ -137,3 +137,32 @@ Dodarro (montaria/selvagem) e Wyvern (macho/fêmea, montaria/selvagem) são vari
 - **Marcadores:** `som/especies/<id>.json` deriva os marcadores dos eventos do clipe. Contato vira impacto da arma (`contato: true`, só toca com acerto). Pulsos do ritual levam `pulso: true`. Golpe vazio só faz estalo de mordida/bico/pinça.
 - **Checagens instrumentais** em `som/RELATORIO.json`: nenhum impacto em clipe de erro, todo ataque com contato, eventos fora do clipe descartados e relatados (10 passos no fim de tropeço/arrancar/fuga).
 - **Bug corrigido no `EQUIV`:** `comer` casava `eat` dentro de "thr*eat*en", "br*eat*hing" e "d*eat*h". 8 espécies usavam ameaça/respiração/morte como "comer". Agora o padrão é ancorado, e essas espécies ganham `lab_comer` sintetizado.
+
+## F6/F8/F9 · Cena nos mapas R1, efeitos, áudio e desempenho (2026-12-06)
+- **Mapas:** `ferramentas/servir.mjs` serve os mapas da sessão "mapas" só para leitura e só os arquivos de `manifest/mapas.json`. A cena confere o SHA-256 no navegador antes de usar: os 11 R1 conferem.
+- **Setores testados:** 10, todos com espécies. A caverna ficou de fora: nenhuma espécie tem a caverna como bioma na biologia.
+- **Cena (`cena/`):**
+  - grade de altura das malhas `Terreno_*`;
+  - multidão por bioma e encontros simultâneos pelo `resolver.mjs`, em fila de cobertura: todos os ataques do setor, com acerto na 1ª volta e os outros resultados em seguida;
+  - marcas de garra calculadas na pose de ligação do vértice, por isso seguem a pele animada;
+  - sangue instanciado (384 gotas) com poças que se juntam (96, em anel);
+  - LOD por distância e corte de animação fora do frustum;
+  - pool de instâncias;
+  - MotorAudio do lab de áudio.
+- **Otimização medida (`cena/fundir.js`):** funde as malhas de cada espécie no carregamento, uma SkinnedMesh por material. Partes rígidas viram pele com peso 1, e materiais simples ficam com a cor assada no vértice. Resultado: 28 malhas por criatura em média, até 144, passam para 1–2.
+  - `cena/teste-fusao.html`: 138 GLBs, desvio ≤ 3e-8 da diagonal.
+  - Achado de bug: malha não-osso com filhos (pescoço → cabeça do cromatil) levava a subárvore junto.
+- **Medição:** Chrome sem cabeça via CDP (`ferramentas/medir-cena.mjs`, `bench.mjs`). O painel do app, oculto, estrangula o rAF para cerca de 12 Hz, então não serve para medir. Máquina: Intel Iris Xe, 8 núcleos lógicos, 16 GB.
+- **Bugs achados pela instrumentação e corrigidos:**
+  - contato de bico pedia `impacto_bicada`, ausente no kit, e o motor calava sem avisar. O som ganhou o alias e uma checagem "id existe no kit";
+  - `boneTexture` sem reuso: entrou o pool;
+  - o procurador do Hunter criava geometria a cada encontro;
+  - sangue e contato caíam em quadros diferentes: a ordem de atualização foi corrigida;
+  - `comer` casava `eat` em threaten/breathing/death.
+- **Resultados** em `desempenho/RELATORIO.md`. Na savana, antes × depois (3 repetições, mesmas câmeras): de 1007 para 52 draw calls com a fusão, 60 fps estáveis. Encontros e som: 0 contatos sem motivo, 0 duplicados, 0 impactos falsos, 0 sons após interrupção, sangue e som no mesmo quadro em 143/143.
+- **Vídeos:** `videos/<setor>-normal|lento.webm` (savana, deserto, temperada), 40 s, VP9 + Opus, com resultados alternados. O WebM do MediaRecorder não grava a duração no cabeçalho.
+
+## F10 · Publicação (2026-12-06)
+- Síntese final em `assets/models/creatures/<pasta>/lab-v01/`: 60 espécies, 138 GLBs, mínimo de 20 clipes funcionais (cascarrumo), média 34,6. Inclui manifesto e README por pasta.
+- A pasta segue a que o projeto já usa (`arraia-de-areia`, `lagarto-papagaio`, `pica-termita`, `wyvern-montanha`). Os detritívoros saem da pasta de grupo para pastas próprias.
+- Matriz por espécie em `MATRIZ-ESPECIES.md`: 60 em mapa R1; as 51 que atacam rodaram todos os seus contextos em cena; áudio conferido em 1669/1669 encontros.

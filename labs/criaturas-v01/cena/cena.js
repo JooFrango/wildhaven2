@@ -21,7 +21,7 @@ const P = {
   setor: qs.get("setor") ?? "savana", fonte: qs.get("fonte") ?? "lab", n: +(qs.get("n") ?? 24), enc: +(qs.get("enc") ?? 4),
   efeitos: qs.get("efeitos") !== "0", audio: qs.get("audio") !== "0", vel: +(qs.get("vel") ?? 1), semente: +(qs.get("semente") ?? 1),
   raio: +(qs.get("raio") ?? 40), centro: qs.get("centro")?.split(",").map(Number), especies: qs.get("especies")?.split(","),
-  cam: qs.get("cam") ?? "alto", fundir: qs.get("fundir") !== "0", cobertura: qs.get("cobertura") !== "0", bench: qs.get("bench"), gravar: qs.get("gravar"), dur: +(qs.get("dur") ?? 20),
+  cam: qs.get("cam") ?? "alto", fundir: qs.get("fundir") !== "0", cobertura: qs.get("cobertura") !== "0", mistura: qs.get("mistura") === "1", bench: qs.get("bench"), gravar: qs.get("gravar"), dur: +(qs.get("dur") ?? 20),
 };
 const rng = new XorShift32(P.semente || 1), rnd = () => rng.nextF64(), escolher = l => l[Math.floor(rnd() * l.length)];
 const SOLO = { savana: "terra", planicies: "terra", temperada: "terra", cordilheira: "terra", caverna: "terra", deserto: "areia", megadunas: "areia", bosque: "vegetacao", vertical: "vegetacao", aguas: "agua", manguezal: "agua" }[P.setor] ?? "terra";
@@ -219,6 +219,7 @@ const ROTINA = ["lab_andar", "lab_andar", "lab_cauteloso", "lab_curva_esq", "lab
 const ROTINA_BASE = /walk|idle|graze|andar|trot|rest|alert/i;
 const ang = v => Math.atan2(-v.z, v.x);
 const instancias = new Set();
+const inst_ehAtacante = (enc, inst) => enc.atacante === inst;
 class Instancia {
   constructor(id, variante, recs) {
     this.id = id; this.recs = recs; this.r0 = recs[0]; this.alt = this.r0.alt; this.comp = this.r0.comp;
@@ -233,7 +234,7 @@ class Instancia {
   tocar(nome, { loop } = {}) {
     if (!this.r0.clipes.size) { this.clipe = null; this.dur = 1; this.loop = true; this.tempo = 0; this.tc = 0; this.acoes = []; this.ex = null; return; } // GLB base estático
     const cob = indice.especies[this.id].cobertos?.[nome?.replace(/^lab_/, "")];
-    if (!this.tem(nome) && cob && this.tem(cob)) nome = cob; // núcleo coberto por clipe existente (manifesto)
+    if (!this.r0.clipes.has(nome) && cob && this.r0.clipes.has(cob)) nome = cob; // núcleo coberto por clipe existente (manifesto)
     if (!this.tem(nome)) { M.faltando.push(`${this.id}:${nome}`); nome = [...this.r0.clipes.keys()].find(n => /idle|lab_farejar/.test(n)) ?? [...this.r0.clipes.keys()][0]; }
     const c = this.r0.clipes.get(nome), ex = this.r0.ex.get(nome);
     this.clipe = nome; this.dur = c.duration; this.loop = loop ?? (ex?.loop ?? /andar|trote|corrida|idle|walk|cauteloso|curva/.test(nome)); this.tempo = 0; this.tc = -1e-6;
@@ -282,8 +283,11 @@ class Instancia {
       const passou = t1 >= t0 ? emJanela(t0, t1, m.t) : emJanela(t0, this.dur, m.t) || emJanela(-1, t1, m.t);
       if (!passou) continue;
       if (enc) enc.registrarMarcador(this, m);
-      if (!estado.audio || !motor || motor.ctx.state !== "running") continue;
-      if (!this.raiz.visible) continue;
+      if (!estado.audio || !motor || motor.ctx.state !== "running") {
+        if (enc && m.contato && this.acerto && enc.atacante === this) { enc.v.contatosSemAudio++; enc.v.motivoSemAudio = !estado.audio ? "audio desligado" : !motor ? "sem motor" : "ctx " + motor.ctx.state; }
+        continue;
+      }
+      if (!this.raiz.visible) { if (enc && m.contato && this.acerto && inst_ehAtacante(enc, this)) enc.v.contatosCortadosLod++; continue; } // fora do alcance de LOD: não soa
       const a0 = performance.now(), dist0 = motor.stats.cortadosDistancia, lim0 = motor.stats.cortadosLimite;
       const ids = motor.tocar(this.doc, m, { pos: this.pos, ouvinte: camera.position, acerto: this.acerto, solo: SOLO, dono: this });
       tempoAudio += performance.now() - a0;
@@ -343,10 +347,10 @@ for (let i = 0; i < P.n; i++) {
 }
 
 // ---------- Hunter (procurador visual: o servidor só conhece posição, força e arma) ----------
+const GEO_HUNTER = new THREE.CapsuleGeometry(0.28, 1.2, 4, 8).translate(0, 0.88, 0), MAT_HUNTER = new THREE.MeshLambertMaterial({ color: 0x2f5d8a }); // compartilhados: nada a descartar por encontro
 class Hunter {
   constructor() {
-    this.raiz = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 1.2, 4, 8), new THREE.MeshLambertMaterial({ color: 0x2f5d8a }));
-    this.raiz.geometry.translate(0, 0.88, 0); cena.add(this.raiz); this.alt = 1.8; this.comp = 0.6; this.id = "hunter";
+    this.raiz = new THREE.Mesh(GEO_HUNTER, MAT_HUNTER); cena.add(this.raiz); this.alt = 1.8; this.comp = 0.6; this.id = "hunter";
   }
   get pos() { return this.raiz.position; }
   liberar() { cena.remove(this.raiz); }
@@ -364,7 +368,7 @@ class Encontro {
     let id, e, req, esperado;
     if (P.cobertura) {
       const k = filaK++;[id, e] = itens[k % itens.length];
-      const vs = cenarios(id, e.contexto, e.ataque, e.hp);[req, esperado] = vs[Math.floor(k / itens.length) % vs.length];
+      const vs = cenarios(id, e.contexto, e.ataque, e.hp);[req, esperado] = vs[(P.mistura ? k : Math.floor(k / itens.length)) % vs.length]; // mistura: resultados alternados já na 1ª volta (vídeos)
     } else { [id, e] = escolher(itens); [req, esperado] = escolher(cenarios(id, e.contexto, e.ataque, e.hp)); }
     req.semente = 1 + Math.floor(rnd() * 1e6); req.ruido = 0;
     const res = resolver(req);
@@ -386,10 +390,10 @@ class Encontro {
     this.alvo.pos.copy(this.alvoBase);
     if (this.alvo instanceof Instancia) { this.alvo.tocar(this.alvo.tem("lab_farejar") ? "lab_farejar" : "idle", { loop: true }); this.alvo.olharPara(this.local.x, this.local.z); }
     else this.alvo.raiz.rotation.y = ang(dir.clone().negate()) - Math.PI / 2;
-    this.reagiu = false; this.contatoFeito = false; this.interrompidoEm = null; this.tocados = new Set();
+    this.reagiu = false; this.contatoFeito = false; this.interrompidoEm = null; this.tocados = new Set(); this.quadroSom = undefined; this.quadroContato = undefined;
     this.v = { especie: id, contexto: e.contexto, alvo: alvoId ?? "hunter", reacao: req.reacao.tipo, resultado: res.resultado, esperado, clipe: this.atacante.clipe,
       contatoT: req.ataque.fases.contato, contatosEsperados: res.resultado === "Acerto" ? (this.atacante.doc?.clipes[this.atacante.clipe]?.marcadores.filter(m => m.contato).length ?? 1) : 0,
-      contatoMarcadores: 0, contatosDespachados: 0, contatosCortadosDistancia: 0, contatosCortadosLimite: 0, contatosSemSom: 0, contatosTocados: 0, contatosDuplicados: 0, contatosBloqueados: 0,
+      contatoMarcadores: 0, contatosDespachados: 0, contatosCortadosLod: 0, contatosSemAudio: 0, contatosCortadosDistancia: 0, contatosCortadosLimite: 0, contatosSemSom: 0, contatosTocados: 0, contatosDuplicados: 0, contatosBloqueados: 0,
       impactosSemContato: 0, marcadoresAposInterrupcao: 0, sonsAposInterrupcao: 0, erroContato_ms: null, sangueNoQuadroDoContato: null, audioLigado: estado.audio && motor?.ctx.state === "running" };
   }
   registrarMarcador(inst, m) {
@@ -408,7 +412,7 @@ class Encontro {
     if (m.contato && ids.length) {
       this.v.contatosTocados++;
       if (this.tocados.has(m.t)) this.v.contatosDuplicados++; this.tocados.add(m.t);
-      if (!m.pulso) this.v.sangueNoQuadroDoContato = this.quadroContato === quadroN;
+      if (!m.pulso) this.quadroSom = quadroN;
     }
     if (!m.contato && imp.length) this.v.impactosSemContato++;
     if (this.interrompidoEm !== null) this.v.sonsAposInterrupcao += ids.length && inst.clipe === this.v.clipe ? 1 : 0;
@@ -476,6 +480,7 @@ class Encontro {
     this.v.marca = { vertice: i, malha: m.name, raioMalha: +raio.toFixed(3) };
   }
   terminar() {
+    if (this.quadroSom !== undefined) this.v.sangueNoQuadroDoContato = this.quadroSom === this.quadroContato;
     M.verificacao.encontros.push(this.v);
     if (M.verificacao.encontros.length > 600) M.verificacao.encontros.shift();
     this.atacante.liberar(); this.alvo.liberar(); this.iniciar();

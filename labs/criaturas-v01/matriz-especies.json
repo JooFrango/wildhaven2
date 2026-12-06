@@ -1,0 +1,6131 @@
+{
+ "geradoEm": "2026-12-06T07:16:57.934Z",
+ "saida": "assets",
+ "benches": [
+  "desempenho/aguas-depois.json",
+  "desempenho/bosque-depois.json",
+  "desempenho/cordilheira-depois.json",
+  "desempenho/deserto-depois.json",
+  "desempenho/manguezal-depois.json",
+  "desempenho/megadunas-depois.json",
+  "desempenho/planicies-depois.json",
+  "desempenho/savana-antes-base-r2.json",
+  "desempenho/savana-antes-base-r3.json",
+  "desempenho/savana-antes-base.json",
+  "desempenho/savana-depois-r2.json",
+  "desempenho/savana-depois-r3.json",
+  "desempenho/savana-depois-sem-fusao-r2.json",
+  "desempenho/savana-depois-sem-fusao-r3.json",
+  "desempenho/savana-depois-sem-fusao.json",
+  "desempenho/savana-depois.json",
+  "desempenho/savana-estabilidade-300.json",
+  "desempenho/savana-multidao-60.json",
+  "desempenho/temperada-depois.json",
+  "desempenho/vertical-depois.json",
+  "desempenho/video-deserto-lento.json",
+  "desempenho/video-deserto-normal.json",
+  "desempenho/video-savana-lento.json",
+  "desempenho/video-savana-normal.json",
+  "desempenho/video-temperada-lento.json",
+  "desempenho/video-temperada-normal.json"
+ ],
+ "especies": [
+  {
+   "id": "arbelio",
+   "nome": "arbelio",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 29,
+    "novos": 30,
+    "existentesUteis": 5,
+    "ataques": 1,
+    "falhas": 6,
+    "falhasLista": [
+     "lab_andar: salto 0.3671",
+     "lab_curva_esq: salto 0.413",
+     "lab_girar_esq: salto 0.3561",
+     "lab_girar_dir: salto 0.3561",
+     "lab_tropeco: salto 0.4034",
+     "lab_fuga_zigue: salto 0.5901"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 5012,
+     "ossos": 17,
+     "bytes": 1025816
+    },
+    {
+     "lod": 1,
+     "triangulos": 3532,
+     "ossos": 17,
+     "bytes": 901452
+    },
+    {
+     "lod": 2,
+     "triangulos": 2680,
+     "ossos": 17,
+     "bytes": 829872
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "congela, depois foge em zigue-zague para a árvore e sobe",
+     "ataques": [],
+     "outras": [
+      "lab_congelar",
+      "lab_fuga_zigue"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de cabeça entre machos na copa, sem ferimento",
+     "ataques": [
+      "atk_empurrao_testa (testa, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 41,
+    "marcadores": 249,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / roedor"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 31
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 42,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 13,
+     "Erro": 10,
+     "Esquiva": 10,
+     "Fuga": 9
+    },
+    "comAudio": 30,
+    "audioOk": 30,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "arenoceto",
+   "nome": "arenoceto",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 40,
+    "novos": 20,
+    "existentesUteis": 20,
+    "ataques": 1,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2052,
+     "ossos": 16,
+     "bytes": 1861456
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "ignora a distância; perto demais, bate a nadadeira e mergulha",
+     "ataques": [
+      "atk_nadadeira (nadadeira)"
+     ],
+     "outras": [
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "mergulha e se afasta; nada enfrenta o seu porte",
+     "ataques": [],
+     "outras": [
+      "lab_abrigar"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 40,
+    "marcadores": 46,
+    "contatos": 3,
+    "vozesNovas": [],
+    "perfil": "nenhum / baleia_areia"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 7
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "megadunas (desempenho/megadunas-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 11,
+    "contextosRodados": [
+     "hunter"
+    ],
+    "porResultado": {
+     "Acerto": 4,
+     "Erro": 2,
+     "Esquiva": 2,
+     "Fuga": 2,
+     "Interrompido": 1
+    },
+    "comAudio": 6,
+    "audioOk": 6,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "arraia_de_areia",
+   "nome": "arraia_de_areia",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 44,
+    "novos": 22,
+    "existentesUteis": 22,
+    "ataques": 1,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 6576,
+     "ossos": 23,
+     "bytes": 5935712
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge sob a areia; acuada, ergue a borda e bate a cauda",
+     "ataques": [
+      "atk_cauda (cauda)"
+     ],
+     "outras": [
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "exibição de nadadeiras entre machos",
+     "ataques": [],
+     "outras": [
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 44,
+    "marcadores": 52,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "nenhum / raia"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "megadunas (desempenho/megadunas-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 11,
+    "contextosRodados": [
+     "hunter"
+    ],
+    "porResultado": {
+     "Acerto": 2,
+     "Erro": 4,
+     "Esquiva": 2,
+     "Fuga": 2,
+     "Interrompido": 1
+    },
+    "comAudio": 8,
+    "audioOk": 8,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "arumbar",
+   "nome": "arumbar",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 32,
+    "novos": 29,
+    "existentesUteis": 4,
+    "ataques": 2,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_atk_carga_chifres: salto 0.4693"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 37935,
+     "ossos": 70,
+     "bytes": 4530000
+    },
+    {
+     "lod": 1,
+     "triangulos": 15937,
+     "ossos": 70,
+     "bytes": 4097708
+    },
+    {
+     "lod": 2,
+     "triangulos": 6453,
+     "ossos": 70,
+     "bytes": 3911408
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "aviso de cabeça baixa, carga curta; foge se o Hunter não recuar",
+     "ataques": [
+      "atk_carga_chifres (chifres)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrão frontal de testa entre machos",
+     "ataques": [
+      "atk_empurrao_testa (testa, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "forma círculo protegendo filhotes e carrega",
+     "ataques": [
+      "atk_carga_chifres (chifres)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 37,
+    "marcadores": 237,
+    "contatos": 5,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "casco / bovino_grave"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 8
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 111,
+    "contextosRodados": [
+     "hunter",
+     "carnivoro",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 32,
+     "Erro": 32,
+     "Esquiva": 30,
+     "Fuga": 15,
+     "Interrompido": 2
+    },
+    "comAudio": 81,
+    "audioOk": 81,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "boscaranha",
+   "nome": "boscaranha",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 35,
+    "novos": 32,
+    "existentesUteis": 7,
+    "ataques": 2,
+    "falhas": 4,
+    "falhasLista": [
+     "lab_tropeco: deriva 0.0309",
+     "lab_golpe_lado: deriva 0.0678, erro 0.068",
+     "lab_atk_mordida_erro: deriva 0.0735, erro 0.079",
+     "lab_atk_bote_mordida_erro: deriva 0.1159, erro 0.116"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 13482,
+     "ossos": 33,
+     "bytes": 1476700
+    },
+    {
+     "lod": 1,
+     "triangulos": 6778,
+     "ossos": 33,
+     "bytes": 1274996
+    },
+    {
+     "lod": 2,
+     "triangulos": 2685,
+     "ossos": 33,
+     "bytes": 1147252
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "recua para a toca; acuada, ergue as patas dianteiras e morde",
+     "ataques": [
+      "atk_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_recuo",
+      "lab_erguer"
+     ]
+    },
+    "presa": {
+     "intencao": "emboscada de seda, salto curto e mordida que imobiliza",
+     "ataques": [
+      "atk_bote_mordida (mordida)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "exibição de patas erguidas, recuo",
+     "ataques": [],
+     "outras": [
+      "lab_erguer",
+      "lab_recuo"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "recua para a toca",
+     "ataques": [],
+     "outras": [
+      "lab_recuo"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 54,
+    "marcadores": 469,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "quitina / artropode"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 2
+   },
+   "mapas": [
+    "bosque (desempenho/bosque-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 58,
+    "contextosRodados": [
+     "hunter",
+     "presa"
+    ],
+    "porResultado": {
+     "Acerto": 16,
+     "Erro": 15,
+     "Esquiva": 11,
+     "Fuga": 11,
+     "Interrompido": 5
+    },
+    "comAudio": 32,
+    "audioOk": 32,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "branquelope",
+   "nome": "branquelope",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 31,
+    "novos": 32,
+    "existentesUteis": 0,
+    "ataques": 1,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_fuga_saltos: salto 0.564"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1332,
+     "ossos": 18,
+     "bytes": 2159492
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "saltos altos de fuga encosta acima",
+     "ataques": [],
+     "outras": [
+      "lab_fuga_saltos"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "duelos de chifre entre machos",
+     "ataques": [
+      "atk_duelo_chifres (chifres, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 32,
+    "marcadores": 178,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "casco / bovino"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 6
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 5,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 2,
+     "Erro": 1,
+     "Esquiva": 1,
+     "Fuga": 1
+    },
+    "comAudio": 3,
+    "audioOk": 3,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "brejaveo",
+   "nome": "brejaveo",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 35,
+    "novos": 35,
+    "existentesUteis": 0,
+    "ataques": 2,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 5164,
+     "ossos": 20,
+     "bytes": 1392208
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "salto planado para a água",
+     "ataques": [],
+     "outras": [
+      "lab_salto_fuga"
+     ]
+    },
+    "presa": {
+     "intencao": "espreita na água rasa e lança a língua",
+     "ataques": [
+      "atk_lingua (lingua)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "inflar e coaxar, empurrões com as asas",
+     "ataques": [
+      "atk_empurrao_asas (asas, ritual)"
+     ],
+     "outras": [
+      "lab_inflar"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "foge para a água",
+     "ataques": [],
+     "outras": [
+      "lab_salto_fuga"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 35,
+    "marcadores": 208,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "pata / fungador"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 8
+   },
+   "mapas": [
+    "aguas (desempenho/aguas-depois.json)",
+    "manguezal (desempenho/manguezal-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 31,
+    "contextosRodados": [
+     "presa",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 10,
+     "Erro": 8,
+     "Esquiva": 7,
+     "Fuga": 6
+    },
+    "comAudio": 17,
+    "audioOk": 17,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "brotarro",
+   "nome": "brotarro",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 34,
+    "novos": 28,
+    "existentesUteis": 6,
+    "ataques": 1,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1444,
+     "ossos": 21,
+     "bytes": 1489364
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge para a toca",
+     "ataques": [],
+     "outras": [
+      "lab_corrida",
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de focinho",
+     "ataques": [
+      "atk_empurrao_focinho (focinho, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 59,
+    "marcadores": 197,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_ameaca"
+    ],
+    "perfil": "casco / fungador"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 13
+   },
+   "mapas": [
+    "bosque (desempenho/bosque-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 27,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 7,
+     "Erro": 6,
+     "Esquiva": 8,
+     "Fuga": 6
+    },
+    "comAudio": 16,
+    "audioOk": 16,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "carniroca",
+   "nome": "carniroca",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 50,
+    "novos": 34,
+    "existentesUteis": 16,
+    "ataques": 3,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 12984,
+     "ossos": 18,
+     "bytes": 993016
+    },
+    {
+     "lod": 1,
+     "triangulos": 6488,
+     "ossos": 18,
+     "bytes": 792284
+    },
+    {
+     "lod": 2,
+     "triangulos": 2593,
+     "ossos": 18,
+     "bytes": 670176
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "voa para longe; ameaçada na carcaça, abre as asas e bica",
+     "ataques": [
+      "atk_bicada (bico)"
+     ],
+     "outras": [
+      "lab_decolar_fuga",
+      "lab_exibicao"
+     ]
+    },
+    "presa": {
+     "intencao": "mergulho curto sobre presa ferida ou filhote",
+     "ataques": [
+      "atk_mergulho_aereo_garras (garras)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "brigas barulhentas de asa na carcaça",
+     "ataques": [
+      "atk_golpe_asa (asas)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "cede a carcaça, espera por perto",
+     "ataques": [],
+     "outras": [
+      "lab_recuo"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 59,
+    "marcadores": 148,
+    "contatos": 3,
+    "vozesNovas": [],
+    "perfil": "ave / ave_grande"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 66
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)",
+    "planicies (desempenho/planicies-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 139,
+    "contextosRodados": [
+     "hunter",
+     "territorio",
+     "presa"
+    ],
+    "porResultado": {
+     "Acerto": 41,
+     "Erro": 38,
+     "Esquiva": 36,
+     "Fuga": 20,
+     "Interrompido": 4
+    },
+    "comAudio": 106,
+    "audioOk": 106,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "cascarrumo",
+   "nome": "cascarrumo",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 20,
+    "novos": 30,
+    "existentesUteis": 4,
+    "ataques": 0,
+    "falhas": 14,
+    "falhasLista": [
+     "lab_curva_esq: deriva 0.3041, erro 0.255",
+     "lab_curva_dir: deriva 0.2954, erro 0.242",
+     "lab_arrancar: deriva 0.0939",
+     "lab_girar_esq: deriva 0.2347",
+     "lab_girar_dir: deriva 0.234",
+     "lab_deitar: erro 0.180",
+     "lab_descanso: erro 0.181",
+     "lab_levantar: erro 0.193",
+     "lab_comer: deriva 0.1026",
+     "lab_beber: deriva 0.1652, erro 0.165",
+     "lab_sacudir: deriva 0.1389",
+     "lab_tropeco: deriva 0.2866, erro 0.340"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 6476,
+     "ossos": 37,
+     "bytes": 1659192
+    },
+    {
+     "lod": 1,
+     "triangulos": 3170,
+     "ossos": 37,
+     "bytes": 1586484
+    },
+    {
+     "lod": 2,
+     "triangulos": 1296,
+     "ossos": 37,
+     "bytes": 1543420
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "enrola-se na carapaça",
+     "ataques": [],
+     "outras": [
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 30,
+    "marcadores": 1004,
+    "contatos": 0,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "quitina / artropode"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "bosque (desempenho/bosque-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 0,
+    "contextosRodados": [],
+    "porResultado": {},
+    "comAudio": 0,
+    "audioOk": 0,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "casquim",
+   "nome": "casquim",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 30,
+    "novos": 32,
+    "existentesUteis": 0,
+    "ataques": 1,
+    "falhas": 2,
+    "falhasLista": [
+     "lab_sacudir: salto 0.5356",
+     "lab_abrigar: salto 0.3977"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2966,
+     "ossos": 19,
+     "bytes": 2487280
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "assobio e mergulho na toca",
+     "ataques": [],
+     "outras": [
+      "lab_chamado",
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões com os antebraços",
+     "ataques": [
+      "atk_empurrao_bracos (bracos, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 32,
+    "marcadores": 174,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "pata / canideo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 1
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 5,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 2,
+     "Erro": 1,
+     "Esquiva": 1,
+     "Fuga": 1
+    },
+    "comAudio": 3,
+    "audioOk": 3,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "caudraco",
+   "nome": "caudraco",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 30,
+    "novos": 29,
+    "existentesUteis": 6,
+    "ataques": 2,
+    "falhas": 5,
+    "falhasLista": [
+     "lab_andar: salto 0.465",
+     "lab_curva_esq: salto 0.4995",
+     "lab_curva_dir: salto 0.491",
+     "lab_girar_esq: salto 0.3796",
+     "lab_tropeco: salto 0.4819"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1888,
+     "ossos": 26,
+     "bytes": 4536980
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "varre a cauda e bloqueia a toca com o corpo",
+     "ataques": [
+      "atk_cauda (cauda)"
+     ],
+     "outras": [
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "golpes de cauda",
+     "ataques": [
+      "atk_cauda_ritual (cauda, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "entra na fenda",
+     "ataques": [],
+     "outras": [
+      "lab_abrigar"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 29,
+    "marcadores": 206,
+    "contatos": 2,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / reptil_sibilo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 1
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 10,
+    "contextosRodados": [
+     "hunter",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 2,
+     "Erro": 2,
+     "Esquiva": 3,
+     "Fuga": 3
+    },
+    "comAudio": 8,
+    "audioOk": 8,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "cavoru",
+   "nome": "cavoru",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 37,
+    "novos": 26,
+    "existentesUteis": 12,
+    "ataques": 2,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_atk_mordida_investida_erro: salto 0.5102"
+    ]
+   },
+   "peles": [
+    "forest",
+    "plains"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 18472,
+     "ossos": 24,
+     "bytes": 1250380
+    },
+    {
+     "lod": 1,
+     "triangulos": 8978,
+     "ossos": 24,
+     "bytes": 962744
+    },
+    {
+     "lod": 2,
+     "triangulos": 3487,
+     "ossos": 24,
+     "bytes": 792060
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge; acuado, investe e morde",
+     "ataques": [
+      "atk_mordida_investida (mordida)"
+     ],
+     "outras": [
+      "lab_corrida"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de ombro",
+     "ataques": [
+      "atk_empurrao_ombro (ombro, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "foge para o mato denso",
+     "ataques": [],
+     "outras": [
+      "lab_corrida"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 53,
+    "marcadores": 234,
+    "contatos": 5,
+    "vozesNovas": [
+     "voz_ameaca"
+    ],
+    "perfil": "pata / roedor_grande"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 18,
+    "contextosRodados": [
+     "hunter",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 4,
+     "Erro": 5,
+     "Esquiva": 4,
+     "Fuga": 5
+    },
+    "comAudio": 12,
+    "audioOk": 12,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "cervalume",
+   "nome": "cervalume",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 33,
+    "novos": 27,
+    "existentesUteis": 7,
+    "ataques": 1,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_fuga_saltos: salto 0.5851"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1492,
+     "ossos": 23,
+     "bytes": 604316
+    },
+    {
+     "lod": 1,
+     "triangulos": 896,
+     "ossos": 23,
+     "bytes": 579480
+    },
+    {
+     "lod": 2,
+     "triangulos": 447,
+     "ossos": 23,
+     "bytes": 558264
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge em saltos",
+     "ataques": [],
+     "outras": [
+      "lab_fuga_saltos"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "duelo de galhadas no cio",
+     "ataques": [
+      "atk_duelo_galhada (galhada, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 41,
+    "marcadores": 173,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "casco / cervideo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 2
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)",
+    "planicies (desempenho/planicies-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 14,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 5,
+     "Erro": 3,
+     "Esquiva": 3,
+     "Fuga": 3
+    },
+    "comAudio": 10,
+    "audioOk": 10,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "cipria",
+   "nome": "cipria",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 25,
+    "novos": 30,
+    "existentesUteis": 4,
+    "ataques": 1,
+    "falhas": 9,
+    "falhasLista": [
+     "lab_andar: salto 0.4534",
+     "lab_cauteloso: salto 0.8462",
+     "lab_curva_esq: salto 0.453",
+     "lab_curva_dir: salto 0.4451",
+     "lab_re: deriva 0.2801, erro 0.300, emenda 0.5558, salto 0.6648",
+     "lab_girar_esq: deriva 0.2161, erro 0.216, salto 1.0685",
+     "lab_girar_dir: deriva 0.2056, erro 0.249, emenda 0.4915, salto 0.6291",
+     "lab_tropeco: salto 0.4746",
+     "lab_fuga_saltos: salto 1.1351"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1546,
+     "ossos": 22,
+     "bytes": 1411212
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge em saltos",
+     "ataques": [],
+     "outras": [
+      "lab_fuga_saltos"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de testa",
+     "ataques": [
+      "atk_empurrao_testa (testa, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 61,
+    "marcadores": 232,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_ameaca"
+    ],
+    "perfil": "casco / cervideo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 5
+   },
+   "mapas": [
+    "bosque (desempenho/bosque-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 26,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 7,
+     "Erro": 7,
+     "Esquiva": 6,
+     "Fuga": 6
+    },
+    "comAudio": 16,
+    "audioOk": 16,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "clavascarnio",
+   "nome": "clavascarnio",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 36,
+    "novos": 36,
+    "existentesUteis": 0,
+    "ataques": 3,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 6152,
+     "ossos": 37,
+     "bytes": 3677632
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "emerge da areia e golpeia com a pinça",
+     "ataques": [
+      "atk_pinca (pincas)"
+     ],
+     "outras": [
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": "emboscada sob a areia por vibração",
+     "ataques": [
+      "atk_pinca_emboscada (pincas)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "duelo de pinças",
+     "ataques": [
+      "atk_duelo_pincas (pincas, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "pinça de ameaça e ataque",
+     "ataques": [
+      "atk_pinca (pincas)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 36,
+    "marcadores": 369,
+    "contatos": 5,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "quitina / artropode"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 6
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "megadunas (desempenho/megadunas-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 40,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "territorio",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 11,
+     "Erro": 9,
+     "Esquiva": 9,
+     "Fuga": 9,
+     "Interrompido": 2
+    },
+    "comAudio": 31,
+    "audioOk": 31,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "cornevio",
+   "nome": "cornevio",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 31,
+    "novos": 27,
+    "existentesUteis": 5,
+    "ataques": 0,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_girar_esq: deriva 0.1906, erro 0.191, salto 0.5405"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1536,
+     "ossos": 26,
+     "bytes": 4468996
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "infla as costelas, mostra os chifres e foge",
+     "ataques": [],
+     "outras": [
+      "lab_inflar",
+      "lab_exibicao",
+      "lab_corrida"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "exibição de chifres",
+     "ataques": [],
+     "outras": [
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 27,
+    "marcadores": 187,
+    "contatos": 0,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / reptil_sibilo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 0,
+    "contextosRodados": [],
+    "porResultado": {},
+    "comAudio": 0,
+    "audioOk": 0,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "cromatil",
+   "nome": "cromatil",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 33,
+    "novos": 29,
+    "existentesUteis": 5,
+    "ataques": 0,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_corrida: salto 0.4147"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 7283,
+     "ossos": 17,
+     "bytes": 797984
+    },
+    {
+     "lod": 1,
+     "triangulos": 3780,
+     "ossos": 17,
+     "bytes": 699540
+    },
+    {
+     "lod": 2,
+     "triangulos": 2632,
+     "ossos": 17,
+     "bytes": 662336
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "muda de cor, congela, foge para a pedra",
+     "ataques": [],
+     "outras": [
+      "lab_congelar",
+      "lab_corrida"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "balançar de cabeça e mudança de cor",
+     "ataques": [],
+     "outras": [
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 40,
+    "marcadores": 193,
+    "contatos": 1,
+    "vozesNovas": [
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / reptil_sibilo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 0,
+    "contextosRodados": [],
+    "porResultado": {},
+    "comAudio": 0,
+    "audioOk": 0,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "dodarro",
+   "nome": "dodarro",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 35,
+    "novos": 35,
+    "existentesUteis": 0,
+    "ataques": 2,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 3955,
+     "ossos": 18,
+     "bytes": 1603448
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "abre as asas, bica e foge correndo",
+     "ataques": [
+      "atk_bicada (bico)"
+     ],
+     "outras": [
+      "lab_exibicao",
+      "lab_corrida"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de peito",
+     "ataques": [
+      "atk_empurrao_peito (peito, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "cede a carcaça",
+     "ataques": [],
+     "outras": [
+      "lab_recuo"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 35,
+    "marcadores": 110,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "ave / ave_grande"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 5
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 71,
+    "contextosRodados": [
+     "hunter",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 22,
+     "Erro": 20,
+     "Esquiva": 20,
+     "Fuga": 7,
+     "Interrompido": 2
+    },
+    "comAudio": 56,
+    "audioOk": 56,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "dunebrio",
+   "nome": "dunebrio",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 25,
+    "novos": 30,
+    "existentesUteis": 2,
+    "ataques": 0,
+    "falhas": 7,
+    "falhasLista": [
+     "lab_curva_esq: deriva 0.1326",
+     "lab_curva_dir: deriva 0.135",
+     "lab_girar_esq: deriva 0.1652",
+     "lab_girar_dir: deriva 0.1652",
+     "lab_beber: deriva 0.0836",
+     "lab_sacudir: deriva 0.0933",
+     "lab_golpe_lado: deriva 0.1209, erro 0.265"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2988,
+     "ossos": 11,
+     "bytes": 554228
+    },
+    {
+     "lod": 1,
+     "triangulos": 1480,
+     "ossos": 11,
+     "bytes": 521016
+    },
+    {
+     "lod": 2,
+     "triangulos": 580,
+     "ossos": 11,
+     "bytes": 499552
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "enterra-se",
+     "ataques": [],
+     "outras": [
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 30,
+    "marcadores": 259,
+    "contatos": 0,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "quitina / artropode"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "megadunas (desempenho/megadunas-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 0,
+    "contextosRodados": [],
+    "porResultado": {},
+    "comAudio": 0,
+    "audioOk": 0,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "dunlingua",
+   "nome": "dunlingua",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 39,
+    "novos": 32,
+    "existentesUteis": 7,
+    "ataques": 2,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 11957,
+     "ossos": 20,
+     "bytes": 2142724
+    },
+    {
+     "lod": 1,
+     "triangulos": 5964,
+     "ossos": 20,
+     "bytes": 1999128
+    },
+    {
+     "lod": 2,
+     "triangulos": 2447,
+     "ossos": 20,
+     "bytes": 1921384
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "fica em pé e golpeia com as garras",
+     "ataques": [
+      "atk_garra (garra)"
+     ],
+     "outras": [
+      "lab_erguer"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões e fungados",
+     "ataques": [
+      "atk_empurrao_bracos (bracos, ritual)"
+     ],
+     "outras": [
+      "lab_farejar"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "ergue-se e mostra as garras",
+     "ataques": [],
+     "outras": [
+      "lab_erguer",
+      "lab_exibicao"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 48,
+    "marcadores": 240,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "garra / fungador"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 1
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "megadunas (desempenho/megadunas-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 20,
+    "contextosRodados": [
+     "hunter",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 5,
+     "Erro": 5,
+     "Esquiva": 4,
+     "Fuga": 5,
+     "Interrompido": 1
+    },
+    "comAudio": 14,
+    "audioOk": 14,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "escarvao",
+   "nome": "escarvao",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 39,
+    "novos": 33,
+    "existentesUteis": 6,
+    "ataques": 3,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "cobre",
+    "oliva",
+    "rubro"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 3487,
+     "ossos": 51,
+     "bytes": 3181812
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "ergue as pinças e pica com o ferrão",
+     "ataques": [
+      "atk_ferrao (ferrao)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    },
+    "presa": {
+     "intencao": "espera enterrado, agarra com pinças e pica",
+     "ataques": [
+      "atk_pinca_emboscada (pincas)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "duelo de pinças",
+     "ataques": [
+      "atk_duelo_pincas (pincas, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "foge para a areia",
+     "ataques": [],
+     "outras": [
+      "lab_corrida",
+      "lab_abrigar"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 51,
+    "marcadores": 346,
+    "contatos": 9,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "quitina / artropode"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 1
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "megadunas (desempenho/megadunas-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 25,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 6,
+     "Erro": 6,
+     "Esquiva": 6,
+     "Fuga": 6,
+     "Interrompido": 1
+    },
+    "comAudio": 16,
+    "audioOk": 16,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "ferrunco",
+   "nome": "ferrunco",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 35,
+    "novos": 28,
+    "existentesUteis": 7,
+    "ataques": 1,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 8952,
+     "ossos": 19,
+     "bytes": 1904368
+    },
+    {
+     "lod": 1,
+     "triangulos": 4456,
+     "ossos": 19,
+     "bytes": 1790284
+    },
+    {
+     "lod": 2,
+     "triangulos": 1753,
+     "ossos": 19,
+     "bytes": 1730236
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "ergue-se e golpeia com as garras",
+     "ataques": [
+      "atk_garra (garra)"
+     ],
+     "outras": [
+      "lab_erguer"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "exibição em pé",
+     "ataques": [],
+     "outras": [
+      "lab_erguer"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "fica em pé e golpeia",
+     "ataques": [
+      "atk_garra (garra)"
+     ],
+     "outras": [
+      "lab_erguer"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 44,
+    "marcadores": 237,
+    "contatos": 1,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "garra / fungador"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 4
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "vertical (desempenho/vertical-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 29,
+    "contextosRodados": [
+     "hunter",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 9,
+     "Erro": 7,
+     "Esquiva": 6,
+     "Fuga": 6,
+     "Interrompido": 1
+    },
+    "comAudio": 19,
+    "audioOk": 19,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "folhisco",
+   "nome": "folhisco",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 30,
+    "novos": 27,
+    "existentesUteis": 8,
+    "ataques": 0,
+    "falhas": 5,
+    "falhasLista": [
+     "lab_andar: salto 0.4222",
+     "lab_curva_esq: salto 0.432",
+     "lab_curva_dir: salto 0.3979",
+     "lab_tropeco: salto 0.4747",
+     "lab_fuga_zigue: salto 0.7144"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 12486,
+     "ossos": 11,
+     "bytes": 690688
+    },
+    {
+     "lod": 1,
+     "triangulos": 5486,
+     "ossos": 11,
+     "bytes": 473660
+    },
+    {
+     "lod": 2,
+     "triangulos": 2194,
+     "ossos": 11,
+     "bytes": 372664
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "congela, examina, chama e dispara",
+     "ataques": [],
+     "outras": [
+      "lab_congelar",
+      "lab_farejar",
+      "lab_chamado",
+      "lab_corrida"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "corridas curtas entre machos",
+     "ataques": [],
+     "outras": [
+      "lab_fuga_zigue"
+     ]
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 42,
+    "marcadores": 132,
+    "contatos": 0,
+    "vozesNovas": [
+     "voz_ameaca"
+    ],
+    "perfil": "ave / ave_pequena"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 0,
+    "contextosRodados": [],
+    "porResultado": {},
+    "comAudio": 0,
+    "audioOk": 0,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "fossario",
+   "nome": "fossario",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 32,
+    "novos": 28,
+    "existentesUteis": 5,
+    "ataques": 1,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_atk_empurrao_ombro_erro: deriva 0.3818, erro 0.382"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1602,
+     "ossos": 26,
+     "bytes": 4475688
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "mergulha na areia, deixa a cauda-isca",
+     "ataques": [],
+     "outras": [
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões",
+     "ataques": [
+      "atk_empurrao_ombro (ombro, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 28,
+    "marcadores": 202,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / reptil_sibilo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "megadunas (desempenho/megadunas-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 7,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 2,
+     "Erro": 2,
+     "Esquiva": 2,
+     "Fuga": 1
+    },
+    "comAudio": 4,
+    "audioOk": 4,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "frutavil",
+   "nome": "frutavil",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 37,
+    "novos": 31,
+    "existentesUteis": 6,
+    "ataques": 1,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 5724,
+     "ossos": 11,
+     "bytes": 548692
+    },
+    {
+     "lod": 1,
+     "triangulos": 3514,
+     "ossos": 11,
+     "bytes": 485564
+    },
+    {
+     "lod": 2,
+     "triangulos": 2118,
+     "ossos": 11,
+     "bytes": 440940
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "voo curto para a árvore",
+     "ataques": [],
+     "outras": [
+      "lab_decolar_fuga"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "disputas de poleiro",
+     "ataques": [
+      "atk_golpe_asa (asas)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 42,
+    "marcadores": 123,
+    "contatos": 1,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "ave / ave_pequena"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 4
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 40,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 12,
+     "Erro": 12,
+     "Esquiva": 11,
+     "Fuga": 5
+    },
+    "comAudio": 31,
+    "audioOk": 31,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "fulgaronte",
+   "nome": "fulgaronte",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 34,
+    "novos": 34,
+    "existentesUteis": 4,
+    "ataques": 3,
+    "falhas": 4,
+    "falhasLista": [
+     "lab_curva_dir: deriva 0.0355",
+     "lab_girar_esq: emenda 0.1791",
+     "lab_atk_mordida_investida: deriva 0.2155, erro 0.215, penetra 0.094, salto 1.8916",
+     "lab_atk_mordida_investida_erro: deriva 0.4623, erro 0.462, salto 1.0239"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2688,
+     "ossos": 36,
+     "bytes": 3684656
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "aviso elétrico, mordida investindo e chicote de cauda",
+     "ataques": [
+      "atk_descarga (descarga)",
+      "atk_mordida_investida (mordida)",
+      "atk_cauda (cauda)"
+     ],
+     "outras": []
+    },
+    "presa": {
+     "intencao": "nado de espreita e mordida investindo",
+     "ataques": [
+      "atk_mordida_investida (mordida)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "rugido e aviso elétrico",
+     "ataques": [
+      "atk_descarga (descarga)"
+     ],
+     "outras": [
+      "lab_rugido"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "enfrenta",
+     "ataques": [
+      "atk_mordida_investida (mordida)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 34,
+    "marcadores": 178,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / reptil_sibilo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 1
+   },
+   "mapas": [
+    "aguas (desempenho/aguas-depois.json)",
+    "cordilheira (desempenho/cordilheira-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 61,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "carnivoro",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 18,
+     "Erro": 15,
+     "Esquiva": 12,
+     "Fuga": 12,
+     "Interrompido": 4
+    },
+    "comAudio": 34,
+    "audioOk": 34,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "garruva",
+   "nome": "garruva",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 40,
+    "novos": 32,
+    "existentesUteis": 8,
+    "ataques": 3,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2167,
+     "ossos": 17,
+     "bytes": 858944
+    },
+    {
+     "lod": 1,
+     "triangulos": 1475,
+     "ossos": 17,
+     "bytes": 836460
+    },
+    {
+     "lod": 2,
+     "triangulos": 847,
+     "ossos": 17,
+     "bytes": 828152
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "silvo, estalo de mandíbula, varrida de cauda e recuo",
+     "ataques": [
+      "atk_cauda (cauda)"
+     ],
+     "outras": [
+      "lab_rugido",
+      "lab_recuo"
+     ]
+    },
+    "presa": {
+     "intencao": "acaba com presa ferida",
+     "ataques": [
+      "atk_mordida (mordida)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "silvo e investida curta na carcaça",
+     "ataques": [
+      "atk_mordida_investida (mordida)"
+     ],
+     "outras": [
+      "lab_rugido"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "disputa a carcaça com estalos",
+     "ataques": [
+      "atk_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 45,
+    "marcadores": 263,
+    "contatos": 5,
+    "vozesNovas": [
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "pata / carnivoro"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 2
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 132,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "territorio",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 43,
+     "Erro": 40,
+     "Esquiva": 39,
+     "Fuga": 8,
+     "Interrompido": 2
+    },
+    "comAudio": 97,
+    "audioOk": 97,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "gelfaro",
+   "nome": "gelfaro",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 32,
+    "novos": 35,
+    "existentesUteis": 0,
+    "ataques": 2,
+    "falhas": 3,
+    "falhasLista": [
+     "lab_atk_mordida_investida_erro: salto 0.4379",
+     "lab_atk_bote_mordida: salto 0.399",
+     "lab_atk_bote_mordida_erro: salto 0.4771"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1376,
+     "ossos": 17,
+     "bytes": 1984852
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "espreita e investe",
+     "ataques": [
+      "atk_mordida_investida (mordida)"
+     ],
+     "outras": [
+      "lab_cauteloso"
+     ]
+    },
+    "presa": {
+     "intencao": "espreita na neve e salto curto",
+     "ataques": [
+      "atk_bote_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_cauteloso"
+     ]
+    },
+    "territorio": {
+     "intencao": "uivo e postura",
+     "ataques": [],
+     "outras": [
+      "lab_chamado",
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "evita o wyvern",
+     "ataques": [],
+     "outras": [
+      "lab_recuo"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 35,
+    "marcadores": 117,
+    "contatos": 2,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "pata / canideo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 8,
+    "contextosRodados": [
+     "hunter",
+     "presa"
+    ],
+    "porResultado": {
+     "Acerto": 2,
+     "Erro": 2,
+     "Esquiva": 2,
+     "Fuga": 2
+    },
+    "comAudio": 6,
+    "audioOk": 6,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "gravarto",
+   "nome": "gravarto",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 37,
+    "novos": 31,
+    "existentesUteis": 6,
+    "ataques": 4,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 4888,
+     "ossos": 27,
+     "bytes": 6159092
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "ameaça, investe e morde; varre a cauda se cercado",
+     "ataques": [
+      "atk_mordida_investida (mordida)",
+      "atk_cauda (cauda)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    },
+    "presa": {
+     "intencao": "espreita, arrancada curta e mordida",
+     "ataques": [
+      "atk_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_cauteloso",
+      "lab_arrancar"
+     ]
+    },
+    "territorio": {
+     "intencao": "ameaça e varrida de cauda",
+     "ataques": [
+      "atk_cauda_ritual (cauda, ritual)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "ameaça e disputa",
+     "ataques": [
+      "atk_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 31,
+    "marcadores": 235,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / reptil_sibilo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 1
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 167,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "territorio",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 51,
+     "Erro": 50,
+     "Esquiva": 48,
+     "Fuga": 14,
+     "Interrompido": 4
+    },
+    "comAudio": 117,
+    "audioOk": 117,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "lagarto_papagaio",
+   "nome": "lagarto_papagaio",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 44,
+    "novos": 26,
+    "existentesUteis": 18,
+    "ataques": 2,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 4946,
+     "ossos": 24,
+     "bytes": 4051344
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "solta gás venenoso e recua",
+     "ataques": [
+      "atk_gas (gas)"
+     ],
+     "outras": [
+      "lab_recuo"
+     ]
+    },
+    "presa": {
+     "intencao": "bote em insetos",
+     "ataques": [
+      "atk_bicada (bico)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "exibição de crista",
+     "ataques": [],
+     "outras": [
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "gás de defesa",
+     "ataques": [
+      "atk_gas (gas)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 26,
+    "marcadores": 147,
+    "contatos": 2,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / reptil_sibilo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 4
+   },
+   "mapas": [
+    "manguezal (desempenho/manguezal-depois.json)",
+    "vertical (desempenho/vertical-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 45,
+    "contextosRodados": [
+     "presa",
+     "hunter",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 14,
+     "Erro": 11,
+     "Esquiva": 9,
+     "Fuga": 9,
+     "Interrompido": 2
+    },
+    "comAudio": 24,
+    "audioOk": 24,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "lajurim",
+   "nome": "lajurim",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 27,
+    "novos": 28,
+    "existentesUteis": 4,
+    "ataques": 1,
+    "falhas": 5,
+    "falhasLista": [
+     "lab_sacudir: deriva 0.2382, erro 0.238",
+     "lab_golpe_lado: deriva 0.2961, erro 0.296",
+     "lab_abrigar: deriva 0.7249, erro 0.725",
+     "lab_atk_empurrao_flanco: deriva 0.4275, erro 0.427",
+     "lab_atk_empurrao_flanco_erro: deriva 0.4854, erro 0.485"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1588,
+     "ossos": 26,
+     "bytes": 4493456
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "entra na fenda e trava o corpo",
+     "ataques": [],
+     "outras": [
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões",
+     "ataques": [
+      "atk_empurrao_flanco (flanco, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 28,
+    "marcadores": 198,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / reptil_sibilo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 3,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 1,
+     "Erro": 1,
+     "Esquiva": 1
+    },
+    "comAudio": 2,
+    "audioOk": 2,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "lobrapedra",
+   "nome": "lobrapedra",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 34,
+    "novos": 30,
+    "existentesUteis": 6,
+    "ataques": 2,
+    "falhas": 2,
+    "falhasLista": [
+     "lab_atk_mordida_investida: salto 0.4101",
+     "lab_atk_mordida_investida_erro: salto 2.5162"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1246,
+     "ossos": 22,
+     "bytes": 733224
+    },
+    {
+     "lod": 1,
+     "triangulos": 746,
+     "ossos": 22,
+     "bytes": 705708
+    },
+    {
+     "lod": 2,
+     "triangulos": 373,
+     "ossos": 22,
+     "bytes": 687020
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "cerca em matilha e morde",
+     "ataques": [
+      "atk_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_curva_esq"
+     ]
+    },
+    "presa": {
+     "intencao": "perseguição em matilha",
+     "ataques": [
+      "atk_mordida_investida (mordida)"
+     ],
+     "outras": [
+      "lab_corrida"
+     ]
+    },
+    "territorio": {
+     "intencao": "rosnado e postura",
+     "ataques": [],
+     "outras": [
+      "lab_rugido",
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "matilha encara e afugenta",
+     "ataques": [],
+     "outras": [
+      "lab_ameaca"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 46,
+    "marcadores": 213,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "pata / canideo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 16,
+    "contextosRodados": [
+     "hunter",
+     "presa"
+    ],
+    "porResultado": {
+     "Acerto": 4,
+     "Erro": 4,
+     "Esquiva": 4,
+     "Fuga": 4
+    },
+    "comAudio": 12,
+    "audioOk": 12,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "mastelio",
+   "nome": "mastelio",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 36,
+    "novos": 29,
+    "existentesUteis": 8,
+    "ataques": 2,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_atk_carga_tromba: salto 0.6051"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1554,
+     "ossos": 19,
+     "bytes": 775396
+    },
+    {
+     "lod": 1,
+     "triangulos": 1086,
+     "ossos": 19,
+     "bytes": 759872
+    },
+    {
+     "lod": 2,
+     "triangulos": 806,
+     "ossos": 19,
+     "bytes": 756776
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "ameaça com a tromba, carga se ameaçado",
+     "ataques": [
+      "atk_carga_tromba (tromba)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de testa",
+     "ataques": [
+      "atk_empurrao_testa (testa, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "carga em defesa dos filhotes",
+     "ataques": [
+      "atk_carga_tromba (tromba)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 41,
+    "marcadores": 223,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "casco / tromba"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 6
+   },
+   "mapas": [
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 87,
+    "contextosRodados": [
+     "hunter",
+     "territorio",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 27,
+     "Erro": 27,
+     "Esquiva": 26,
+     "Fuga": 6,
+     "Interrompido": 1
+    },
+    "comAudio": 60,
+    "audioOk": 60,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "nevisco",
+   "nome": "nevisco",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 31,
+    "novos": 32,
+    "existentesUteis": 0,
+    "ataques": 1,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_fuga_saltos: salto 1.0852"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2164,
+     "ossos": 18,
+     "bytes": 2414180
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge saltando",
+     "ataques": [],
+     "outras": [
+      "lab_fuga_saltos"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de chifre",
+     "ataques": [
+      "atk_empurrao_chifre (chifre, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 32,
+    "marcadores": 185,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "casco / bovino"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 4,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 1,
+     "Erro": 1,
+     "Esquiva": 1,
+     "Fuga": 1
+    },
+    "comAudio": 3,
+    "audioOk": 3,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "nharuk",
+   "nome": "nharuk",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 35,
+    "novos": 30,
+    "existentesUteis": 11,
+    "ataques": 3,
+    "falhas": 6,
+    "falhasLista": [
+     "lab_atk_bote_garra: salto 0.3836",
+     "lab_atk_bote_garra_erro: salto 0.3682",
+     "lab_atk_bote_mordida: salto 0.4906",
+     "lab_atk_bote_mordida_erro: salto 0.5276",
+     "lab_atk_garra: salto 0.4303",
+     "lab_atk_garra_erro: salto 0.4211"
+    ]
+   },
+   "peles": [
+    "temperate-plains",
+    "tropical"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 15966,
+     "ossos": 24,
+     "bytes": 1209204
+    },
+    {
+     "lod": 1,
+     "triangulos": 7983,
+     "ossos": 24,
+     "bytes": 969780
+    },
+    {
+     "lod": 2,
+     "triangulos": 3186,
+     "ossos": 24,
+     "bytes": 821344
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "espreita, ameaça e bote com garras",
+     "ataques": [
+      "atk_bote_garra (garra)"
+     ],
+     "outras": [
+      "lab_cauteloso",
+      "lab_ameaca"
+     ]
+    },
+    "presa": {
+     "intencao": "espreita, bote e mordida",
+     "ataques": [
+      "atk_bote_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_cauteloso"
+     ]
+    },
+    "territorio": {
+     "intencao": "rugido e postura",
+     "ataques": [],
+     "outras": [
+      "lab_rugido",
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "ameaça e pode atacar",
+     "ataques": [
+      "atk_garra (garra)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 57,
+    "marcadores": 226,
+    "contatos": 6,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "pata / felino"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 1
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "vertical (desempenho/vertical-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 38,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 12,
+     "Erro": 10,
+     "Esquiva": 9,
+     "Fuga": 6,
+     "Interrompido": 1
+    },
+    "comAudio": 25,
+    "audioOk": 25,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "nivelio",
+   "nome": "nivelio",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 23,
+    "novos": 29,
+    "existentesUteis": 6,
+    "ataques": 0,
+    "falhas": 12,
+    "falhasLista": [
+     "lab_curva_esq: deriva 0.1515, erro 0.151",
+     "lab_curva_dir: deriva 0.1283, erro 0.156",
+     "lab_girar_esq: deriva 0.1305",
+     "lab_girar_dir: deriva 0.1298",
+     "lab_deitar: erro 0.168",
+     "lab_descanso: erro 0.169",
+     "lab_levantar: erro 0.179",
+     "lab_beber: deriva 0.1109",
+     "lab_sacudir: deriva 0.1283",
+     "lab_tropeco: deriva 0.1146, erro 0.189",
+     "lab_golpe_lado: deriva 0.1769, erro 0.305",
+     "lab_salto_fuga: salto 0.5062"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2394,
+     "ossos": 12,
+     "bytes": 558456
+    },
+    {
+     "lod": 1,
+     "triangulos": 1186,
+     "ossos": 12,
+     "bytes": 531896
+    },
+    {
+     "lod": 2,
+     "triangulos": 477,
+     "ossos": 12,
+     "bytes": 516328
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "salta para longe",
+     "ataques": [],
+     "outras": [
+      "lab_salto_fuga"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 29,
+    "marcadores": 271,
+    "contatos": 0,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "quitina / artropode"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 0,
+    "contextosRodados": [],
+    "porResultado": {},
+    "comAudio": 0,
+    "audioOk": 0,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "pica_termita",
+   "nome": "pica_termita",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 41,
+    "novos": 28,
+    "existentesUteis": 13,
+    "ataques": 0,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 7953,
+     "ossos": 16,
+     "bytes": 1509452
+    },
+    {
+     "lod": 1,
+     "triangulos": 3964,
+     "ossos": 16,
+     "bytes": 1420968
+    },
+    {
+     "lod": 2,
+     "triangulos": 1567,
+     "ossos": 16,
+     "bytes": 1369652
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "voa para longe",
+     "ataques": [],
+     "outras": [
+      "lab_decolar_fuga"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "tamborilar e voo de perseguição",
+     "ataques": [],
+     "outras": [
+      "lab_tamborilar",
+      "lab_decolar_fuga"
+     ]
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 46,
+    "marcadores": 133,
+    "contatos": 0,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "ave / ave_pequena"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 0,
+    "contextosRodados": [],
+    "porResultado": {},
+    "comAudio": 0,
+    "audioOk": 0,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "quedravo",
+   "nome": "quedravo",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 37,
+    "novos": 38,
+    "existentesUteis": 0,
+    "ataques": 2,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_pousar: salto 0.4079"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2000,
+     "ossos": 19,
+     "bytes": 2157480
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "voo rasante e garras",
+     "ataques": [
+      "atk_mergulho_aereo_garras (garras)"
+     ],
+     "outras": []
+    },
+    "presa": {
+     "intencao": "agarra em voo e solta sobre as rochas",
+     "ataques": [
+      "atk_mergulho_aereo_agarrar (agarrar)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "voos de exibição",
+     "ataques": [],
+     "outras": [
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "voo de intimidação",
+     "ataques": [],
+     "outras": [
+      "lab_exibicao"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 38,
+    "marcadores": 118,
+    "contatos": 2,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "ave / ave_grande"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 8,
+    "contextosRodados": [
+     "hunter",
+     "presa"
+    ],
+    "porResultado": {
+     "Acerto": 2,
+     "Erro": 2,
+     "Esquiva": 2,
+     "Fuga": 2
+    },
+    "comAudio": 6,
+    "audioOk": 6,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "raizauro",
+   "nome": "raizauro",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 38,
+    "novos": 31,
+    "existentesUteis": 7,
+    "ataques": 2,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2159,
+     "ossos": 17,
+     "bytes": 808468
+    },
+    {
+     "lod": 1,
+     "triangulos": 1495,
+     "ossos": 17,
+     "bytes": 786848
+    },
+    {
+     "lod": 2,
+     "triangulos": 891,
+     "ossos": 17,
+     "bytes": 778824
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "bate a cauda e recua",
+     "ataques": [
+      "atk_cauda (cauda)"
+     ],
+     "outras": [
+      "lab_recuo"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de flanco",
+     "ataques": [
+      "atk_empurrao_flanco (flanco, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "varre a cauda",
+     "ataques": [
+      "atk_cauda (cauda)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 43,
+    "marcadores": 236,
+    "contatos": 5,
+    "vozesNovas": [
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / reptil_grave"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 8
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 96,
+    "contextosRodados": [
+     "hunter",
+     "territorio",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 30,
+     "Erro": 30,
+     "Esquiva": 29,
+     "Fuga": 6,
+     "Interrompido": 1
+    },
+    "comAudio": 68,
+    "audioOk": 68,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "rambrel",
+   "nome": "rambrel",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 35,
+    "novos": 29,
+    "existentesUteis": 6,
+    "ataques": 1,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 22426,
+     "ossos": 17,
+     "bytes": 1407552
+    },
+    {
+     "lod": 1,
+     "triangulos": 10143,
+     "ossos": 17,
+     "bytes": 1040904
+    },
+    {
+     "lod": 2,
+     "triangulos": 7410,
+     "ossos": 17,
+     "bytes": 955268
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge saltando",
+     "ataques": [],
+     "outras": [
+      "lab_fuga_saltos"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "duelo de chifres",
+     "ataques": [
+      "atk_duelo_chifres (chifres, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 40,
+    "marcadores": 192,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "casco / caprino"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 8
+   },
+   "mapas": [
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 29,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 9,
+     "Erro": 9,
+     "Esquiva": 9,
+     "Fuga": 2
+    },
+    "comAudio": 21,
+    "audioOk": 21,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "rambrel_chapadas",
+   "nome": "rambrel_chapadas",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 34,
+    "novos": 29,
+    "existentesUteis": 6,
+    "ataques": 1,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_fuga_saltos: salto 0.3508"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 24627,
+     "ossos": 17,
+     "bytes": 1493532
+    },
+    {
+     "lod": 1,
+     "triangulos": 10758,
+     "ossos": 17,
+     "bytes": 1073596
+    },
+    {
+     "lod": 2,
+     "triangulos": 7758,
+     "ossos": 17,
+     "bytes": 979280
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge pelas encostas",
+     "ataques": [],
+     "outras": [
+      "lab_fuga_saltos"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "duelo de chifres",
+     "ataques": [
+      "atk_duelo_chifres (chifres, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 29,
+    "marcadores": 171,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "casco / bovino"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 9
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 33,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 10,
+     "Erro": 10,
+     "Esquiva": 10,
+     "Fuga": 3
+    },
+    "comAudio": 24,
+    "audioOk": 24,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "rocantraz",
+   "nome": "rocantraz",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 40,
+    "novos": 35,
+    "existentesUteis": 5,
+    "ataques": 4,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "desert",
+    "forest"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 41961,
+     "ossos": 33,
+     "bytes": 3269284
+    },
+    {
+     "lod": 1,
+     "triangulos": 17927,
+     "ossos": 33,
+     "bytes": 2798828
+    },
+    {
+     "lod": 2,
+     "triangulos": 6914,
+     "ossos": 33,
+     "bytes": 2583164
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "rugido, investida, golpe e esmagamento",
+     "ataques": [
+      "atk_carga_cabeca (cabeca)",
+      "atk_garra (garra)"
+     ],
+     "outras": [
+      "lab_rugido"
+     ]
+    },
+    "presa": {
+     "intencao": "investida explosiva curta",
+     "ataques": [
+      "atk_mordida_investida (mordida)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "rugido e golpe",
+     "ataques": [
+      "atk_mordida_ritual (mordida)"
+     ],
+     "outras": [
+      "lab_rugido"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "enfrenta",
+     "ataques": [
+      "atk_garra (garra)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 47,
+    "marcadores": 150,
+    "contatos": 7,
+    "vozesNovas": [
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / rugido_grande"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 2
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "vertical (desempenho/vertical-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 60,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "territorio",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 18,
+     "Erro": 15,
+     "Esquiva": 15,
+     "Fuga": 10,
+     "Interrompido": 2
+    },
+    "comAudio": 40,
+    "audioOk": 40,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "serpaduna",
+   "nome": "serpaduna",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 40,
+    "novos": 28,
+    "existentesUteis": 13,
+    "ataques": 1,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_atk_mordida_erro: salto 0.4742"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 8198,
+     "ossos": 72,
+     "bytes": 2895140
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "silvo de aviso, bote e constrição",
+     "ataques": [
+      "atk_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_rugido",
+      "lab_constricao"
+     ]
+    },
+    "presa": {
+     "intencao": "emboscada térmica, bote e constrição",
+     "ataques": [
+      "atk_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_constricao"
+     ]
+    },
+    "territorio": {
+     "intencao": "silvo",
+     "ataques": [],
+     "outras": [
+      "lab_rugido"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "silvo e recuo",
+     "ataques": [],
+     "outras": [
+      "lab_rugido",
+      "lab_recuo"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 41,
+    "marcadores": 49,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "nenhum / reptil_sibilo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "megadunas (desempenho/megadunas-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 14,
+    "contextosRodados": [
+     "hunter",
+     "presa"
+    ],
+    "porResultado": {
+     "Acerto": 4,
+     "Erro": 4,
+     "Esquiva": 4,
+     "Fuga": 2
+    },
+    "comAudio": 8,
+    "audioOk": 8,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "serracorion",
+   "nome": "serracorion",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 40,
+    "novos": 33,
+    "existentesUteis": 7,
+    "ataques": 4,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 4815,
+     "ossos": 43,
+     "bytes": 4823032
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "pinça e ferrão",
+     "ataques": [
+      "atk_pinca (pincas)",
+      "atk_ferrao (ferrao)"
+     ],
+     "outras": []
+    },
+    "presa": {
+     "intencao": "emboscada com pinça e ferrão",
+     "ataques": [
+      "atk_pinca_emboscada (pincas)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "duelo de pinças",
+     "ataques": [
+      "atk_duelo_pincas (pincas, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "enfrenta",
+     "ataques": [
+      "atk_pinca (pincas)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 53,
+    "marcadores": 300,
+    "contatos": 12,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "quitina / artropode"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 2
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "megadunas (desempenho/megadunas-depois.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 35,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "territorio",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 10,
+     "Erro": 10,
+     "Esquiva": 10,
+     "Fuga": 5
+    },
+    "comAudio": 25,
+    "audioOk": 25,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "sevilho",
+   "nome": "sevilho",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 31,
+    "novos": 28,
+    "existentesUteis": 4,
+    "ataques": 1,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_curva_esq: salto 0.358"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 5006,
+     "ossos": 19,
+     "bytes": 1069384
+    },
+    {
+     "lod": 1,
+     "triangulos": 3524,
+     "ossos": 19,
+     "bytes": 944884
+    },
+    {
+     "lod": 2,
+     "triangulos": 2480,
+     "ossos": 19,
+     "bytes": 857160
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge para a toca",
+     "ataques": [],
+     "outras": [
+      "lab_corrida",
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões",
+     "ataques": [
+      "atk_empurrao_ombro (ombro, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 39,
+    "marcadores": 196,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "pata / roedor"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 5
+   },
+   "mapas": [
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 29,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 9,
+     "Erro": 9,
+     "Esquiva": 9,
+     "Fuga": 2
+    },
+    "comAudio": 21,
+    "audioOk": 21,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "silvarano",
+   "nome": "silvarano",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 40,
+    "novos": 25,
+    "existentesUteis": 15,
+    "ataques": 1,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "temperate",
+    "tropical"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 13983,
+     "ossos": 21,
+     "bytes": 1056372
+    },
+    {
+     "lod": 1,
+     "triangulos": 6482,
+     "ossos": 21,
+     "bytes": 811184
+    },
+    {
+     "lod": 2,
+     "triangulos": 2490,
+     "ossos": 21,
+     "bytes": 684220
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge; acuado, varre a cauda",
+     "ataques": [
+      "atk_cauda (cauda)"
+     ],
+     "outras": [
+      "lab_corrida"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "exibição de crista",
+     "ataques": [],
+     "outras": [
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 53,
+    "marcadores": 175,
+    "contatos": 3,
+    "vozesNovas": [],
+    "perfil": "casco / cervideo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "temperada (desempenho/temperada-depois.json)",
+    "vertical (desempenho/vertical-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 9,
+    "contextosRodados": [
+     "hunter"
+    ],
+    "porResultado": {
+     "Acerto": 2,
+     "Erro": 2,
+     "Esquiva": 2,
+     "Fuga": 2,
+     "Interrompido": 1
+    },
+    "comAudio": 6,
+    "audioOk": 6,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "sirocauro",
+   "nome": "sirocauro",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 36,
+    "novos": 36,
+    "existentesUteis": 0,
+    "ataques": 3,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 3510,
+     "ossos": 20,
+     "bytes": 1655140
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "investida e mordida",
+     "ataques": [
+      "atk_mordida_investida (mordida)"
+     ],
+     "outras": []
+    },
+    "presa": {
+     "intencao": "perseguição e mordida",
+     "ataques": [
+      "atk_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_corrida"
+     ]
+    },
+    "territorio": {
+     "intencao": "rugido e cabeçadas",
+     "ataques": [
+      "atk_duelo_cabeca (cabeca, ritual)"
+     ],
+     "outras": [
+      "lab_rugido"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "enfrenta",
+     "ataques": [
+      "atk_mordida (mordida)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 36,
+    "marcadores": 111,
+    "contatos": 5,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / rugido_grande"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 9
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 128,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "carnivoro",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 40,
+     "Erro": 40,
+     "Esquiva": 39,
+     "Fuga": 8,
+     "Interrompido": 1
+    },
+    "comAudio": 96,
+    "audioOk": 96,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "talvero",
+   "nome": "talvero",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 29,
+    "novos": 30,
+    "existentesUteis": 3,
+    "ataques": 2,
+    "falhas": 4,
+    "falhasLista": [
+     "lab_atk_coice: salto 0.7197",
+     "lab_atk_coice_erro: salto 1.4553",
+     "lab_atk_coice_ritual: salto 0.7282",
+     "lab_atk_coice_ritual_erro: salto 1.4539"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 25247,
+     "ossos": 17,
+     "bytes": 1343336
+    },
+    {
+     "lod": 1,
+     "triangulos": 9929,
+     "ossos": 17,
+     "bytes": 967804
+    },
+    {
+     "lod": 2,
+     "triangulos": 5571,
+     "ossos": 17,
+     "bytes": 852428
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge a galope; coice se acuado",
+     "ataques": [
+      "atk_coice (cascos)"
+     ],
+     "outras": [
+      "lab_corrida"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "coices e empinadas",
+     "ataques": [
+      "atk_coice_ritual (cascos, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 40,
+    "marcadores": 186,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "casco / equino"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 8
+   },
+   "mapas": [
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 58,
+    "contextosRodados": [
+     "hunter",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 18,
+     "Erro": 18,
+     "Esquiva": 17,
+     "Fuga": 4,
+     "Interrompido": 1
+    },
+    "comAudio": 47,
+    "audioOk": 47,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "tarruco",
+   "nome": "tarruco",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 32,
+    "novos": 29,
+    "existentesUteis": 4,
+    "ataques": 2,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_atk_carga_presas: salto 0.4056"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 21982,
+     "ossos": 20,
+     "bytes": 1815720
+    },
+    {
+     "lod": 1,
+     "triangulos": 9969,
+     "ossos": 20,
+     "bytes": 1575800
+    },
+    {
+     "lod": 2,
+     "triangulos": 3956,
+     "ossos": 20,
+     "bytes": 1455672
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge; acuado, investe",
+     "ataques": [
+      "atk_carga_presas (presas)"
+     ],
+     "outras": [
+      "lab_corrida"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de focinho",
+     "ataques": [
+      "atk_empurrao_focinho (focinho, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 39,
+    "marcadores": 254,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "pata / suino"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 5
+   },
+   "mapas": [
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 58,
+    "contextosRodados": [
+     "hunter",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 18,
+     "Erro": 18,
+     "Esquiva": 17,
+     "Fuga": 4,
+     "Interrompido": 1
+    },
+    "comAudio": 52,
+    "audioOk": 52,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "torvalho",
+   "nome": "torvalho",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 37,
+    "novos": 24,
+    "existentesUteis": 14,
+    "ataques": 2,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_atk_carga_chifres: salto 0.5005"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 24968,
+     "ossos": 23,
+     "bytes": 1433828
+    },
+    {
+     "lod": 1,
+     "triangulos": 11977,
+     "ossos": 23,
+     "bytes": 1035616
+    },
+    {
+     "lod": 2,
+     "triangulos": 4977,
+     "ossos": 23,
+     "bytes": 817412
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "pisoteia, abaixa os chifres e carrega",
+     "ataques": [
+      "atk_carga_chifres (chifres)"
+     ],
+     "outras": [
+      "lab_raspar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de chifre",
+     "ataques": [
+      "atk_empurrao_chifre (chifre, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "carga em defesa",
+     "ataques": [
+      "atk_carga_chifres (chifres)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 51,
+    "marcadores": 214,
+    "contatos": 8,
+    "vozesNovas": [
+     "voz_ameaca"
+    ],
+    "perfil": "casco / bovino"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 2
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 21,
+    "contextosRodados": [
+     "hunter",
+     "carnivoro",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 6,
+     "Erro": 6,
+     "Esquiva": 6,
+     "Fuga": 3
+    },
+    "comAudio": 15,
+    "audioOk": 15,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "torvardo",
+   "nome": "torvardo",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 34,
+    "novos": 28,
+    "existentesUteis": 6,
+    "ataques": 2,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2013,
+     "ossos": 17,
+     "bytes": 742944
+    },
+    {
+     "lod": 1,
+     "triangulos": 1389,
+     "ossos": 17,
+     "bytes": 722428
+    },
+    {
+     "lod": 2,
+     "triangulos": 959,
+     "ossos": 17,
+     "bytes": 717436
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "carga frontal",
+     "ataques": [
+      "atk_carga_chifres (chifres)"
+     ],
+     "outras": []
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de testa",
+     "ataques": [
+      "atk_empurrao_testa (testa, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": "carga em defesa",
+     "ataques": [
+      "atk_carga_chifres (chifres)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 40,
+    "marcadores": 213,
+    "contatos": 7,
+    "vozesNovas": [
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "casco / bovino_grave"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 10
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 96,
+    "contextosRodados": [
+     "hunter",
+     "territorio",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 30,
+     "Erro": 30,
+     "Esquiva": 29,
+     "Fuga": 6,
+     "Interrompido": 1
+    },
+    "comAudio": 87,
+    "audioOk": 87,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "tufrilo",
+   "nome": "tufrilo",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 30,
+    "novos": 28,
+    "existentesUteis": 7,
+    "ataques": 1,
+    "falhas": 5,
+    "falhasLista": [
+     "lab_andar: salto 0.5056",
+     "lab_corrida: salto 0.4011",
+     "lab_curva_esq: salto 0.5048",
+     "lab_curva_dir: salto 0.4887",
+     "lab_tropeco: salto 0.5665"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 8286,
+     "ossos": 20,
+     "bytes": 856388
+    },
+    {
+     "lod": 1,
+     "triangulos": 5191,
+     "ossos": 20,
+     "bytes": 761960
+    },
+    {
+     "lod": 2,
+     "triangulos": 1988,
+     "ossos": 20,
+     "bytes": 665224
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge para a toca",
+     "ataques": [],
+     "outras": [
+      "lab_corrida",
+      "lab_abrigar"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "boxe",
+     "ataques": [
+      "atk_boxe (patas, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 53,
+    "marcadores": 249,
+    "contatos": 1,
+    "vozesNovas": [
+     "voz_ameaca"
+    ],
+    "perfil": "pata / roedor"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 2
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 7,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 2,
+     "Erro": 2,
+     "Esquiva": 2,
+     "Fuga": 1
+    },
+    "comAudio": 5,
+    "audioOk": 5,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "tufrino",
+   "nome": "tufrino",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 30,
+    "novos": 30,
+    "existentesUteis": 0,
+    "ataques": 0,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 2014,
+     "ossos": 18,
+     "bytes": 2098420
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge e voa baixo",
+     "ataques": [],
+     "outras": [
+      "lab_corrida"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "eriçar de penas",
+     "ataques": [],
+     "outras": [
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 30,
+    "marcadores": 95,
+    "contatos": 0,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "ave / ave_grande"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 0,
+    "contextosRodados": [],
+    "porResultado": {},
+    "comAudio": 0,
+    "audioOk": 0,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "tumbira",
+   "nome": "tumbira",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 26,
+    "novos": 23,
+    "existentesUteis": 24,
+    "ataques": 2,
+    "falhas": 21,
+    "falhasLista": [
+     "lab_andar: erro 0.103",
+     "lab_cauteloso: erro 0.092",
+     "lab_trote: erro 0.096",
+     "lab_arrancar: erro 0.108",
+     "lab_parar: deriva 0.0332, erro 0.096",
+     "lab_re: erro 0.087",
+     "lab_girar_esq: erro 0.125",
+     "lab_girar_dir: erro 0.133",
+     "lab_deitar: deriva 0.0393, erro 0.101",
+     "lab_descanso: erro 0.083",
+     "lab_levantar: deriva 0.0399, erro 0.101",
+     "lab_ameaca: deriva 0.0648, erro 0.154"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1308,
+     "ossos": 22,
+     "bytes": 1331468
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge; acuado, investe",
+     "ataques": [
+      "atk_carga_focinho (focinho)"
+     ],
+     "outras": [
+      "lab_corrida"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de focinho",
+     "ataques": [
+      "atk_empurrao_focinho (focinho, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 55,
+    "marcadores": 109,
+    "contatos": 5,
+    "vozesNovas": [
+     "voz_ameaca"
+    ],
+    "perfil": "pata / suino"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 2
+   },
+   "mapas": [
+    "planicies (desempenho/planicies-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 14,
+    "contextosRodados": [
+     "hunter",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 4,
+     "Erro": 4,
+     "Esquiva": 4,
+     "Fuga": 2
+    },
+    "comAudio": 10,
+    "audioOk": 10,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "turvagal",
+   "nome": "turvagal",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 31,
+    "novos": 29,
+    "existentesUteis": 5,
+    "ataques": 2,
+    "falhas": 3,
+    "falhasLista": [
+     "lab_corrida: salto 0.5033",
+     "lab_atk_carga_massa: salto 0.569",
+     "lab_atk_carga_massa_erro: salto 0.5495"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 21909,
+     "ossos": 17,
+     "bytes": 1359668
+    },
+    {
+     "lod": 1,
+     "triangulos": 9041,
+     "ossos": 17,
+     "bytes": 965104
+    },
+    {
+     "lod": 2,
+     "triangulos": 5169,
+     "ossos": 17,
+     "bytes": 843164
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "bocejo de ameaça e carga",
+     "ataques": [
+      "atk_carga_massa (massa)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "bocejo e empurrões",
+     "ataques": [
+      "atk_empurrao_testa (testa, ritual)"
+     ],
+     "outras": [
+      "lab_ameaca"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "carga",
+     "ataques": [
+      "atk_carga_massa (massa)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 40,
+    "marcadores": 232,
+    "contatos": 4,
+    "vozesNovas": [
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "casco / hipopotamo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 18
+   },
+   "mapas": [
+    "aguas (desempenho/aguas-depois.json)",
+    "manguezal (desempenho/manguezal-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 129,
+    "contextosRodados": [
+     "hunter",
+     "territorio",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 39,
+     "Erro": 37,
+     "Esquiva": 35,
+     "Fuga": 15,
+     "Interrompido": 3
+    },
+    "comAudio": 107,
+    "audioOk": 107,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "varrisco",
+   "nome": "varrisco",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 49,
+    "novos": 30,
+    "existentesUteis": 22,
+    "ataques": 3,
+    "falhas": 3,
+    "falhasLista": [
+     "lab_atk_bote_foice: salto 0.6165",
+     "lab_atk_bote_foice_erro: salto 0.7177",
+     "lab_atk_mordida_ritual: salto 0.372"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 3044,
+     "ossos": 22,
+     "bytes": 1643680
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "espreita, finta, bote e garra em foice",
+     "ataques": [
+      "atk_bote_foice (foice)"
+     ],
+     "outras": [
+      "lab_cauteloso",
+      "lab_finta"
+     ]
+    },
+    "presa": {
+     "intencao": "espreita, bote e garra",
+     "ataques": [
+      "atk_bote_garra (garra)"
+     ],
+     "outras": [
+      "lab_cauteloso"
+     ]
+    },
+    "territorio": {
+     "intencao": "rugido e mordidas",
+     "ataques": [
+      "atk_mordida_ritual (mordida)"
+     ],
+     "outras": [
+      "lab_rugido"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "foge do rocantraz",
+     "ataques": [],
+     "outras": [
+      "lab_corrida"
+     ]
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 85,
+    "marcadores": 211,
+    "contatos": 16,
+    "vozesNovas": [
+     "voz_chamado"
+    ],
+    "perfil": "garra / raptor"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 10
+   },
+   "mapas": [
+    "deserto (desempenho/deserto-depois.json)",
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "deserto (desempenho/video-deserto-lento.json)",
+    "deserto (desempenho/video-deserto-normal.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 96,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 30,
+     "Erro": 30,
+     "Esquiva": 29,
+     "Fuga": 6,
+     "Interrompido": 1
+    },
+    "comAudio": 93,
+    "audioOk": 93,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "velsari",
+   "nome": "velsari",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 33,
+    "novos": 28,
+    "existentesUteis": 5,
+    "ataques": 1,
+    "falhas": 0,
+    "falhasLista": []
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 17972,
+     "ossos": 19,
+     "bytes": 1711368
+    },
+    {
+     "lod": 1,
+     "triangulos": 7965,
+     "ossos": 19,
+     "bytes": 1512892
+    },
+    {
+     "lod": 2,
+     "triangulos": 2972,
+     "ossos": 19,
+     "bytes": 1413700
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "foge em saltos",
+     "ataques": [],
+     "outras": [
+      "lab_fuga_saltos"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "empurrões de chifre",
+     "ataques": [
+      "atk_empurrao_chifre (chifre, ritual)"
+     ],
+     "outras": []
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 38,
+    "marcadores": 199,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_dor"
+    ],
+    "perfil": "casco / cervideo"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 6
+   },
+   "mapas": [
+    "savana (desempenho/savana-antes-base-r2.json)",
+    "savana (desempenho/savana-antes-base-r3.json)",
+    "savana (desempenho/savana-antes-base.json)",
+    "savana (desempenho/savana-depois-r2.json)",
+    "savana (desempenho/savana-depois-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r2.json)",
+    "savana (desempenho/savana-depois-sem-fusao-r3.json)",
+    "savana (desempenho/savana-depois-sem-fusao.json)",
+    "savana (desempenho/savana-depois.json)",
+    "savana (desempenho/savana-estabilidade-300.json)",
+    "savana (desempenho/savana-multidao-60.json)",
+    "savana (desempenho/video-savana-lento.json)",
+    "savana (desempenho/video-savana-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 28,
+    "contextosRodados": [
+     "territorio"
+    ],
+    "porResultado": {
+     "Acerto": 9,
+     "Erro": 9,
+     "Esquiva": 8,
+     "Fuga": 2
+    },
+    "comAudio": 27,
+    "audioOk": 27,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "velufim",
+   "nome": "velufim",
+   "rig": "existente",
+   "clipes": {
+    "funcionais": 43,
+    "novos": 26,
+    "existentesUteis": 19,
+    "ataques": 0,
+    "falhas": 2,
+    "falhasLista": [
+     "lab_tropeco: salto 0.4933",
+     "lab_fuga_zigue: salto 0.7721"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 1356,
+     "ossos": 21,
+     "bytes": 1299540
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "voa para longe",
+     "ataques": [],
+     "outras": [
+      "lab_decolar_fuga"
+     ]
+    },
+    "presa": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "voos de perseguição",
+     "ataques": [],
+     "outras": [
+      "lab_fuga_zigue"
+     ]
+    },
+    "carnivoro": {
+     "intencao": null,
+     "ataques": [],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 58,
+    "marcadores": 144,
+    "contatos": 1,
+    "vozesNovas": [],
+    "perfil": "ave / ave_pequena"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "bosque (desempenho/bosque-depois.json)",
+    "temperada (desempenho/temperada-depois.json)",
+    "temperada (desempenho/video-temperada-lento.json)",
+    "temperada (desempenho/video-temperada-normal.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 0,
+    "contextosRodados": [],
+    "porResultado": {},
+    "comAudio": 0,
+    "audioOk": 0,
+    "audioFalhas": 0
+   }
+  },
+  {
+   "id": "wyvern_montanha",
+   "nome": "wyvern_montanha",
+   "rig": "gerado no lab (rig-estaticas)",
+   "clipes": {
+    "funcionais": 40,
+    "novos": 41,
+    "existentesUteis": 0,
+    "ataques": 3,
+    "falhas": 1,
+    "falhasLista": [
+     "lab_atk_mordida_investida_erro: salto 0.3749"
+    ]
+   },
+   "peles": [
+    "padrao"
+   ],
+   "lods": [
+    {
+     "lod": 0,
+     "triangulos": 3690,
+     "ossos": 21,
+     "bytes": 1607500
+    }
+   ],
+   "encontros": {
+    "hunter": {
+     "intencao": "rugido, mordida de cobra e golpe de asa",
+     "ataques": [
+      "atk_mordida_investida (mordida)",
+      "atk_golpe_asa (asas)"
+     ],
+     "outras": [
+      "lab_rugido"
+     ]
+    },
+    "presa": {
+     "intencao": "mergulho e mordida",
+     "ataques": [
+      "atk_mergulho_aereo_mordida (mordida)"
+     ],
+     "outras": []
+    },
+    "territorio": {
+     "intencao": "rugido e voo de exibição",
+     "ataques": [],
+     "outras": [
+      "lab_rugido",
+      "lab_exibicao"
+     ]
+    },
+    "carnivoro": {
+     "intencao": "enfrenta",
+     "ataques": [
+      "atk_mordida_investida (mordida)"
+     ],
+     "outras": []
+    }
+   },
+   "som": {
+    "clipesComMarcadores": 41,
+    "marcadores": 122,
+    "contatos": 3,
+    "vozesNovas": [
+     "voz_ameaca",
+     "voz_chamado",
+     "voz_dor"
+    ],
+    "perfil": "garra / rugido_grande"
+   },
+   "marcas": {
+    "suportadas": true,
+    "aplicadasNaCena": 0
+   },
+   "mapas": [
+    "cordilheira (desempenho/cordilheira-depois.json)"
+   ],
+   "cena": {
+    "encontrosComoAtacante": 16,
+    "contextosRodados": [
+     "hunter",
+     "presa",
+     "carnivoro"
+    ],
+    "porResultado": {
+     "Acerto": 4,
+     "Erro": 4,
+     "Esquiva": 4,
+     "Fuga": 4
+    },
+    "comAudio": 12,
+    "audioOk": 12,
+    "audioFalhas": 0
+   }
+  }
+ ]
+}
